@@ -1,0 +1,8365 @@
+{
+  "seal": "06658642a5b81f40ca0c3a60364b3af714d00afc873312a8a8b5f4a0dbc3757c",
+  "grid": {
+    "paired": {
+      "none": [
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 15,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 15,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 15,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 15,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 15,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 15,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 15,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 15,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 15,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 18,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "finish": {
+              "sum": 21,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "greedy": {
+              "sum": 21,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "lookahead": {
+              "sum": 21,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "optimal": {
+              "sum": 21,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "finish": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "greedy": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "lookahead": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "optimal": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        }
+      ],
+      "count": [
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 3,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 15,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 15,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 15,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 15,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 15,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 15,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 15,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 15,
+              "waste": 9,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 15,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                3,
+                3,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 15,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 18,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                1,
+                4,
+                1
+              ]
+            },
+            "finish": {
+              "sum": 21,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "greedy": {
+              "sum": 21,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "lookahead": {
+              "sum": 21,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "optimal": {
+              "sum": 21,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "finish": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "greedy": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "lookahead": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            },
+            "optimal": {
+              "sum": 21,
+              "waste": 21,
+              "hist": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        }
+      ],
+      "ids": [
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        }
+      ],
+      "exact": [
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        }
+      ],
+      "history": [
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 12,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 18,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 30,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 36,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 42,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        },
+        {
+          "groups": 6,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                6
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "mixed": {
+      "none": [
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 30,
+              "waste": 12,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 30,
+              "waste": 12,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 30,
+              "waste": 12,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 30,
+              "waste": 12,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 30,
+              "waste": 24,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 30,
+              "waste": 24,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 30,
+              "waste": 18,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 30,
+              "waste": 18,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 36,
+              "waste": 36,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 36,
+              "waste": 36,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 36,
+              "waste": 24,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 36,
+              "waste": 24,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 30,
+              "waste": 30,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 36,
+              "waste": 54,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 36,
+              "waste": 54,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 36,
+              "waste": 30,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 36,
+              "waste": 30,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 36,
+              "waste": 36,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 42,
+              "waste": 72,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 42,
+              "waste": 72,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 42,
+              "waste": 36,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 42,
+              "waste": 36,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 42,
+              "waste": 42,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 42,
+              "waste": 78,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 42,
+              "waste": 78,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 42,
+              "waste": 42,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 42,
+              "waste": 42,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 48,
+              "waste": 84,
+              "hist": [
+                0,
+                4,
+                16,
+                4,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 84,
+              "hist": [
+                0,
+                4,
+                16,
+                4,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 60,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 48,
+              "waste": 96,
+              "hist": [
+                0,
+                4,
+                16,
+                4,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 96,
+              "hist": [
+                0,
+                4,
+                16,
+                4,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 60,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 60,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 72,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 54,
+              "waste": 108,
+              "hist": [
+                0,
+                2,
+                14,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 54,
+              "waste": 108,
+              "hist": [
+                0,
+                2,
+                14,
+                8,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 54,
+              "waste": 72,
+              "hist": [
+                0,
+                0,
+                18,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 54,
+              "waste": 72,
+              "hist": [
+                0,
+                0,
+                18,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 84,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 54,
+              "waste": 126,
+              "hist": [
+                0,
+                2,
+                14,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 54,
+              "waste": 126,
+              "hist": [
+                0,
+                2,
+                14,
+                8,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 54,
+              "waste": 84,
+              "hist": [
+                0,
+                0,
+                18,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 54,
+              "waste": 84,
+              "hist": [
+                0,
+                0,
+                18,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 96,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 60,
+              "waste": 144,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 60,
+              "waste": 144,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 60,
+              "waste": 96,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 60,
+              "waste": 96,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            }
+          }
+        }
+      ],
+      "count": [
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 6,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 12,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 30,
+              "waste": 12,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 30,
+              "waste": 12,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 30,
+              "waste": 12,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 30,
+              "waste": 12,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 18,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 30,
+              "waste": 24,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 30,
+              "waste": 24,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 30,
+              "waste": 18,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 30,
+              "waste": 18,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 24,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 36,
+              "waste": 36,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 36,
+              "waste": 36,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 36,
+              "waste": 24,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 36,
+              "waste": 24,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 30,
+              "waste": 30,
+              "hist": [
+                0,
+                18,
+                6,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 36,
+              "waste": 54,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 36,
+              "waste": 54,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 36,
+              "waste": 30,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 36,
+              "waste": 30,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 36,
+              "waste": 36,
+              "hist": [
+                0,
+                12,
+                12,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 42,
+              "waste": 72,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 42,
+              "waste": 72,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 42,
+              "waste": 36,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 42,
+              "waste": 36,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 42,
+              "waste": 42,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 42,
+              "waste": 78,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 42,
+              "waste": 78,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 42,
+              "waste": 42,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 42,
+              "waste": 42,
+              "hist": [
+                0,
+                6,
+                18,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 48,
+              "waste": 84,
+              "hist": [
+                0,
+                4,
+                16,
+                4,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 84,
+              "hist": [
+                0,
+                4,
+                16,
+                4,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 60,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 48,
+              "waste": 96,
+              "hist": [
+                0,
+                4,
+                16,
+                4,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 96,
+              "hist": [
+                0,
+                4,
+                16,
+                4,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 60,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 60,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 72,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 54,
+              "waste": 108,
+              "hist": [
+                0,
+                2,
+                14,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 54,
+              "waste": 108,
+              "hist": [
+                0,
+                2,
+                14,
+                8,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 54,
+              "waste": 72,
+              "hist": [
+                0,
+                0,
+                18,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 54,
+              "waste": 72,
+              "hist": [
+                0,
+                0,
+                18,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 84,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 54,
+              "waste": 126,
+              "hist": [
+                0,
+                2,
+                14,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 54,
+              "waste": 126,
+              "hist": [
+                0,
+                2,
+                14,
+                8,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 54,
+              "waste": 84,
+              "hist": [
+                0,
+                0,
+                18,
+                6,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 54,
+              "waste": 84,
+              "hist": [
+                0,
+                0,
+                18,
+                6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 1,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 96,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 60,
+              "waste": 144,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 60,
+              "waste": 144,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 60,
+              "waste": 96,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 60,
+              "waste": 96,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            }
+          }
+        }
+      ],
+      "ids": [
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 32,
+              "waste": 8,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 32,
+              "waste": 8,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 40,
+              "waste": 16,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 40,
+              "waste": 16,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 40,
+              "waste": 32,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 40,
+              "waste": 32,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 8,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 8,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 8,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 16,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 56,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 56,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 56,
+              "waste": 16,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 56,
+              "waste": 16,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 56,
+              "waste": 56,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 56,
+              "waste": 56,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 56,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 56,
+              "waste": 24,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 56,
+              "waste": 32,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 64,
+              "waste": 64,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 64,
+              "waste": 64,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 64,
+              "waste": 32,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 64,
+              "waste": 32,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 64,
+              "waste": 40,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 64,
+              "waste": 80,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 64,
+              "waste": 80,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 64,
+              "waste": 40,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 64,
+              "waste": 40,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 4,
+          "agents": {
+            "cycle": {
+              "sum": 72,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 72,
+              "waste": 96,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 96,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 72,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 48,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        }
+      ],
+      "exact": [
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 56,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 56,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 56,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 64,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 60,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 64,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            },
+            "finish": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            },
+            "greedy": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            },
+            "lookahead": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            },
+            "optimal": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            }
+          }
+        }
+      ],
+      "history": [
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 24,
+              "waste": 0,
+              "hist": [
+                0,
+                24,
+                0,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 32,
+              "waste": 0,
+              "hist": [
+                0,
+                16,
+                8,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 40,
+              "waste": 0,
+              "hist": [
+                0,
+                8,
+                16,
+                0,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 56,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 56,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 56,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                16,
+                8,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 48,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                24,
+                0,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 64,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 60,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                12,
+                12,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 64,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                8,
+                16,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "finish": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "greedy": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "lookahead": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            },
+            "optimal": {
+              "sum": 72,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                24,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "groups": 24,
+          "agents": {
+            "cycle": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            },
+            "finish": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            },
+            "greedy": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            },
+            "lookahead": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            },
+            "optimal": {
+              "sum": 96,
+              "waste": 0,
+              "hist": [
+                0,
+                0,
+                0,
+                0,
+                24
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "diagnosis": [
+    {
+      "optional": [
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "forced": [
+        [
+          24,
+          0
+        ],
+        null,
+        null
+      ]
+    },
+    {
+      "optional": [
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ],
+      "forced": [
+        [
+          24,
+          0
+        ],
+        [
+          24,
+          24
+        ],
+        null
+      ]
+    },
+    {
+      "optional": [
+        [
+          32,
+          0
+        ],
+        [
+          32,
+          0
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "forced": [
+        [
+          32,
+          0
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          24,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          32,
+          0
+        ],
+        [
+          40,
+          24
+        ],
+        [
+          40,
+          24
+        ]
+      ],
+      "forced": [
+        [
+          32,
+          0
+        ],
+        [
+          40,
+          24
+        ],
+        [
+          24,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          40,
+          0
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          48,
+          40
+        ]
+      ],
+      "forced": [
+        [
+          40,
+          0
+        ],
+        [
+          40,
+          24
+        ],
+        [
+          48,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          40,
+          0
+        ],
+        [
+          48,
+          24
+        ],
+        [
+          48,
+          24
+        ]
+      ],
+      "forced": [
+        [
+          40,
+          0
+        ],
+        [
+          48,
+          24
+        ],
+        [
+          48,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          48,
+          0
+        ],
+        [
+          48,
+          0
+        ],
+        [
+          48,
+          0
+        ]
+      ],
+      "forced": [
+        [
+          48,
+          0
+        ],
+        [
+          48,
+          24
+        ],
+        [
+          48,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          48,
+          0
+        ],
+        [
+          60,
+          24
+        ],
+        [
+          60,
+          24
+        ]
+      ],
+      "forced": [
+        [
+          48,
+          0
+        ],
+        [
+          60,
+          24
+        ],
+        [
+          48,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          56,
+          0
+        ],
+        [
+          60,
+          24
+        ],
+        [
+          72,
+          48
+        ]
+      ],
+      "forced": [
+        [
+          56,
+          0
+        ],
+        [
+          60,
+          24
+        ],
+        [
+          72,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          56,
+          0
+        ],
+        [
+          72,
+          24
+        ],
+        [
+          72,
+          24
+        ]
+      ],
+      "forced": [
+        [
+          56,
+          0
+        ],
+        [
+          72,
+          24
+        ],
+        [
+          72,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          64,
+          0
+        ],
+        [
+          72,
+          24
+        ],
+        [
+          72,
+          24
+        ]
+      ],
+      "forced": [
+        [
+          64,
+          0
+        ],
+        [
+          72,
+          24
+        ],
+        [
+          72,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          64,
+          0
+        ],
+        [
+          72,
+          24
+        ],
+        [
+          72,
+          24
+        ]
+      ],
+      "forced": [
+        [
+          64,
+          0
+        ],
+        [
+          72,
+          24
+        ],
+        [
+          72,
+          48
+        ]
+      ]
+    },
+    {
+      "optional": [
+        [
+          72,
+          0
+        ],
+        [
+          72,
+          0
+        ],
+        [
+          72,
+          0
+        ]
+      ],
+      "forced": [
+        [
+          72,
+          0
+        ],
+        [
+          72,
+          24
+        ],
+        [
+          72,
+          48
+        ]
+      ]
+    }
+  ],
+  "observed": {
+    "primary": {
+      "nights": 6,
+      "allocations": 35,
+      "blindPairHistogram": [
+        0,
+        0,
+        1,
+        4,
+        1
+      ],
+      "cycleMean": [
+        2,
+        2,
+        2,
+        4
+      ],
+      "bestMean": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "gap": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "interaction": 2
+    },
+    "price": {
+      "mandatoryMean": [
+        4,
+        3,
+        3,
+        2,
+        2
+      ],
+      "optionalMean": [
+        4,
+        3,
+        3,
+        3,
+        3
+      ],
+      "mandatoryFloor": [
+        4,
+        3,
+        3,
+        2,
+        2
+      ],
+      "blindFloor": 2
+    },
+    "information": {
+      "pairedGroups": [
+        1,
+        1,
+        6,
+        6,
+        6
+      ],
+      "mixedGroups": [
+        1,
+        1,
+        4,
+        24,
+        24
+      ],
+      "mixedAtTwoSums": [
+        30,
+        30,
+        32,
+        48,
+        48
+      ],
+      "countEqualsNone": true,
+      "historyEqualsExact": true,
+      "pairedIdsEqualExact": true
+    },
+    "reasoning": {
+      "at": [
+        2,
+        3,
+        4,
+        12
+      ],
+      "forcedSums": [
+        [
+          32,
+          24,
+          24
+        ],
+        [
+          32,
+          40,
+          24
+        ],
+        [
+          40,
+          40,
+          48
+        ],
+        [
+          72,
+          72,
+          72
+        ]
+      ],
+      "optionalPairsAtCapTwo": [
+        [
+          32,
+          0
+        ],
+        [
+          40,
+          24
+        ],
+        [
+          48,
+          40
+        ],
+        [
+          72,
+          0
+        ]
+      ]
+    },
+    "agents": {
+      "pairedBlindAtFourSums": [
+        12,
+        18,
+        18,
+        18,
+        18
+      ],
+      "pairedAdaptiveAtFourSums": [
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "mixedExactAtSixSums": [
+        48,
+        56,
+        72,
+        48,
+        72
+      ]
+    }
+  }
+}

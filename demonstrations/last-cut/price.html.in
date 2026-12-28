@@ -1,0 +1,36 @@
+<div class="tabs" role="group" aria-label="Experiment">
+ <button data-tab="A"><b>A</b> Invisible cost</button>
+ <button data-tab="B"><b>B</b> Choosing later</button>
+ <button data-tab="C"><b>C</b> Planning limits</button>
+ <button data-tab="D"><b>D</b> Flexibility</button>
+</div>
+<section class="paper lab">
+ <div class="labtitle"><div class="eyebrow" id="label"></div><h2 id="question"></h2></div>
+ <div class="toolbar" id="settings">
+  <label data-for="AB">Roll length<select id="roll"></select></label>
+  <label data-for="AB">Day two order<select id="second"></select></label>
+  <label data-for="AB">Final menu<select id="menu"><option value="general">All pairs</option><option value="two">Two exhibitions</option></select></label>
+  <label data-for="AB">Cut budget<select id="limit"></select></label>
+  <label data-for="B">Client decides<select id="disclose"><option>Before day one</option><option>After day one</option><option selected>After day two</option></select></label>
+  <label data-for="C">Silk left<select id="pieces"></select></label>
+  <label data-for="C">Banners<select id="parts"><option value="0">All orders</option><option value="2">Two</option><option value="3">Three</option><option value="4">Four</option></select></label>
+  <label data-for="C">Planner<select id="agent"></select></label>
+  <label data-for="D">Long storage<select id="storage"></select></label>
+  <label data-for="D">Transport<select id="trans"></select></label>
+  <label data-for="D">Advance fee<select id="premium"></select></label>
+  <label data-for="D">Day three cutter<select id="cap"><option value="1">Available</option><option value="0">Closed</option></select></label>
+  <button class="textlink" id="defaults">Reset</button>
+ </div>
+ <div class="columns">
+  <div class="plot">
+   <div id="chart"></div>
+   <div id="axis"><div class="between"><label for="slider" id="sliderLabel"></label><output id="readout"></output></div><div class="range"><button id="minus" aria-label="Decrease">−</button><input type="range" id="slider" min="0" step="1"><button id="plus" aria-label="Increase">+</button></div></div>
+  </div>
+  <aside id="detail" aria-live="polite"></aside>
+ </div>
+</section>
+<div class="pull" id="lesson"></div>
+<details><summary>How to read the experiments</summary>
+<p>A and B share the same cutting history. The first order always takes two metres. The final menu lists unordered pairs using all leftover silk. To return to the main story choose a 12 m roll, 2 m on day two and the two exhibitions.</p>
+<p>Experiment C starts a separate packing problem with eight metres left. It measures the number of partial plans visited. Experiment D returns to the original exhibition and measures the cost of a guarantee. A hard limit on money or time is different from a limit on the number of cuts.</p>
+<p><a href="README.md">Read the full derivation and the limits of the model →</a></p></details>

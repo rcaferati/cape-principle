@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>04 · The predictability threshold · CAPE</title>
+  <link rel="stylesheet" href="../../../../docs/series/explorations/journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../../../docs/series/explorations/journal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body data-study="04">
+<main>
+  <h1>When does a shortcut <em>lose?</em></h1>
+  <p class="intro">Seal each line exactly once and keep a marginal note intact. Reliable edits seal one line at a time. A batch can seal the whole page in one call, but a missing reply hides where it stopped.</p>
+  <div class="controls">
+    <label>Lines <select id="lines"></select></label>
+    <label>Cost per inspection <select id="price"></select></label>
+    <label>Cost to register a key <select id="setup"></select></label>
+    <label>Batch recovery <select id="policy"><option value="inspect">Inspect progress</option><option value="keyed">Replay with key</option></select></label>
+  </div>
+  <div class="row">
+    <h2>Who can <em>guarantee</em> delivery?</h2>
+    <div id="legend" class="small"></div>
+  </div>
+  <p class="explain">Choose a cell. Read down for more missing replies and across for a larger budget. Switch recovery to see how much a replay key buys.</p>
+  <figure id="plate" aria-label="Guaranteed delivery by maximum interruptions and action budget">
+    <figcaption class="label">Losses ↓ &nbsp; / &nbsp; Budget in action units →</figcaption>
+    <div id="map"></div>
+  </figure>
+  <div class="row" id="selection">
+    <strong id="cell" aria-live="polite"></strong>
+    <button id="reset">Restore example</button>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Method</th><th scope="col">Worst cost</th><th scope="col">In budget</th><th scope="col">Guaranteed?</th></tr></thead>
+    <tbody id="summary"></tbody>
+  </table>
+  <p class="small">“In budget” counts schedules. They carry no real-world probabilities. The map compares the two marked rows.</p>
+  <p class="insight" id="finding"></p>
+
+  <div class="row">
+    <h2>Inspect the <em>trace</em></h2>
+    <div class="row"><button id="worst">Worst case</button><button id="lost">Lost final reply</button><button id="clean">Clean run</button></div>
+  </div>
+  <div id="history">
+    <label for="path" class="small" id="histLabel">Schedule</label>
+    <input id="path" type="range" min="1" max="1" value="1">
+    <div id="interrupt"></div>
+  </div>
+  <p class="explain">Each row shows the operation, the lines actually sealed and the running cost. A question mark means the sender cannot see progress. The dashed line marks the first action the budget cannot cover.</p>
+  <div id="runs"></div>
+  <details>
+    <summary>Why the boundary moves</summary>
+    <p>A serial run needs one action per line and a final check. With <i>k</i> missing replies, inspection can cost <code>2 + k × (1 + inspection cost)</code> in the worst case. Each interruption can demand both an inspection and a new attempt. Losing only the final receipt saves the last attempt because an inspection confirms completion.</p>
+    <p>A stable key lets the executor resume the same request without sealing a line twice. Its maximum is <code>2 + key cost + k</code>. Registration pays for itself in worst-case units as soon as the total inspection charge it avoids exceeds the key cost.</p>
+  </details>
+  <details>
+    <summary>Which failures count?</summary>
+    <p>Each attempted batch can halt at any unfinished prefix, including no progress, or finish with a lost reply. Once all seals exist, further receipt lookups, inspections and the final audit always work. A serial write always succeeds by assumption. Its trace repeats across the same disturbance labels for comparison.</p>
+    <p>We enumerate every ordered progress history up to the selected loss limit. A larger count can reflect more ways to describe partial progress. Neither cost nor schedule coverage estimates elapsed time or likelihood. These are three fixed procedures for the same document.</p>
+  </details>
+</main>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cost of Operational Guarantees · CAPE Field Studies</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav aria-label="Sections">
+  <a class="brand" href="#top"><svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+    <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+    <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+  </svg><span>CAPE <i>Field Studies</i></span></a>
+  <div><a href="#probes">Compiler</a><a href="#replay">Replay</a><a href="#cost">Cost</a><a href="#forecast">Forecasts</a><a href="#method">Method</a></div>
+</nav>
+<header>
+  <div>
+    <p class="kicker">Case study 02 &nbsp;/&nbsp; Side effects &nbsp;/&nbsp; S07</p>
+    <h1>The Cost of <i>Operational Guarantees</i></h1>
+    <p class="lede">A reply for A arrives after the user has switched to B. Can a compiler keep A off the screen? What must the program check at runtime?</p>
+  </div>
+  <figure id="engraving" aria-hidden="true"></figure>
+</header>
+<noscript>Enable JavaScript to explore the recordings offline.</noscript>
+<section id="probes" aria-labelledby="probe-title">
+  <div class="row">
+    <div>
+      <p class="kicker">Plate I &nbsp;/&nbsp; Compiler</p>
+      <h2 id="probe-title">Who can <i>publish?</i></h2>
+    </div>
+    <div>
+      <span class="micro">Decision function</span>
+      <div class="switch" role="group" aria-label="Decision function">
+        <button data-boundary="open">Open</button>
+        <button data-boundary="pure">Pure</button>
+      </div>
+    </div>
+  </div>
+  <p class="lede" id="boundary"></p>
+  <div class="matrix">
+    <div>
+      <table class="probes" aria-label="Choose a check to inspect its source and verdict">
+        <thead><tr>
+          <th scope="col">Probe</th>
+          <th scope="col"><span class="full">JavaScript</span><span class="short">JS</span></th>
+          <th scope="col"><span class="full">TypeScript</span><span class="short">TS</span></th>
+          <th scope="col">Koka</th>
+        </tr></thead>
+        <tbody id="admissions"></tbody>
+      </table>
+      <p class="fine">Choose a cell to read its source. Each check uses the same stale input when the program runs. A printed marker stands in for a direct publication.</p>
+    </div>
+    <article id="probe" aria-labelledby="probe-name">
+      <p class="micro" id="probe-check"></p>
+      <h3 id="probe-name"></h3>
+      <p class="fine" id="probe-summary" role="status"></p>
+      <pre id="source" tabindex="0" aria-label="Probe source"></pre>
+      <p class="micro" id="response-label"></p>
+      <pre id="response" tabindex="0" aria-labelledby="response-label"></pre>
+    </article>
+  </div>
+  <div class="row callout">
+    <p id="lesson"></p>
+    <a href="#replay" class="link" id="try-stale">Replay a stale reply ↓</a>
+  </div>
+</section>
+
+<section id="replay" aria-labelledby="replay-title">
+  <p class="kicker">Plate II &nbsp;/&nbsp; Runtime</p>
+  <h2 id="replay-title">Which reply <i>belongs on screen?</i></h2>
+  <p class="lede">Here the decision can only return a proposal. A local check lives in the callback. A shared guard checks every proposal just before publication.</p>
+  <div class="controls">
+    <div>
+      <span class="micro">Task</span>
+      <div class="switch" role="group" aria-label="Replay task">
+        <button data-task="late">Late reply</button>
+        <button data-task="writers">Five writers</button>
+      </div>
+    </div>
+    <label><span class="micro">Change one rule</span><select id="fault"></select></label>
+    <label><span class="micro">Affected site</span><select id="site"></select></label>
+    <button class="link" id="reset">Reset ↺</button>
+  </div>
+  <p id="caption"></p>
+  <div class="transport">
+    <button id="prev" aria-label="Previous step">←</button>
+    <div role="group" aria-label="Jump to a delivery" id="steps"></div>
+    <button id="next" aria-label="Next step">→</button>
+  </div>
+  <div class="row delivery">
+    <p id="event"></p>
+    <button class="link" id="jump">First mismatch →</button>
+  </div>
+  <div id="screens"></div>
+  <p id="insight" role="status"></p>
+  <div class="row">
+    <p class="fine" id="contract"></p>
+    <a class="link" href="#cost">Measure this change ↓</a>
+  </div>
+  <details>
+    <summary>Read the full delivery log</summary>
+    <p id="log-note"></p>
+    <table class="log" aria-label="Publication and visible state after each delivery">
+      <thead id="log-head"></thead>
+      <tbody id="log"></tbody>
+    </table>
+  </details>
+</section>
+
+<section id="cost" aria-labelledby="cost-title">
+  <p class="kicker">Plate III &nbsp;/&nbsp; Measurements</p>
+  <h2 id="cost-title">How many histories <i>expose every omission?</i></h2>
+  <p class="lede">One history can reveal several missing checks. For each group of omissions, find the smallest set of histories that catches every omission that changes behavior.</p>
+  <div class="row">
+    <div class="switch" role="group" aria-label="Measurement task">
+      <button data-task="late">Late reply</button>
+      <button data-task="writers">Five writers</button>
+    </div>
+    <p class="micro" id="total"></p>
+  </div>
+  <div id="minima" aria-live="polite"></div>
+  <p class="fine" id="banks"></p>
+  <details>
+    <summary>Inspect the smallest sets of histories</summary>
+    <p>Each number identifies one history, starting at zero in the task’s recorded order. Giving blanket permission or refusing everything are separate controls. They do not contribute to these minima.</p>
+    <div id="witnesses"></div>
+  </details>
+  <div class="row chart-controls">
+    <h3>How often does one change matter?</h3>
+    <label><span class="micro">Measure</span><select id="metric">
+      <option value="wrong">Histories with a mismatch</option>
+      <option value="extra">Extra publication first</option>
+      <option value="missed">Missed publication first</option>
+      <option value="finalWrong">Wrong final display</option>
+      <option value="writes">Publications</option>
+    </select></label>
+    <label><span class="micro">Local omission site</span><select id="chart-site"></select></label>
+  </div>
+  <p id="scale" class="fine"></p>
+  <table class="chart" aria-label="Counts by change and implementation">
+    <thead><tr><th scope="col">Change</th><th scope="col" class="rust">Local checks</th><th scope="col" class="sea">Shared guard</th></tr></thead>
+    <tbody id="bars"></tbody>
+  </table>
+  <p class="fine">Choose a change to replay one example. The site selector applies only to a local omission. A dash marks a design without that operation.</p>
+  <p class="callout" id="hidden"></p>
+</section>
+
+<section id="forecast" aria-labelledby="forecast-title">
+  <p class="kicker">Plate IV &nbsp;/&nbsp; Full study</p>
+  <h2 id="forecast-title">Forecasts <i>and observations</i></h2>
+  <p class="lede" id="forecast-note"></p>
+  <p id="threshold"></p>
+  <table class="predictions" aria-labelledby="forecast-title">
+    <thead><tr><th scope="col">Measure</th><th scope="col">Forecast</th><th scope="col">Observed</th><th scope="col">Result</th></tr></thead>
+    <tbody id="forecasts"></tbody>
+  </table>
+</section>
+
+<section id="method" aria-labelledby="method-title">
+  <p class="kicker">Notebook &nbsp;/&nbsp; Reproduction</p>
+  <h2 id="method-title">What did we <i>test?</i></h2>
+  <div class="method-copy">
+    <div>
+      <h3>Compiler checks</h3>
+      <p>JavaScript undergoes a syntax check. TypeScript uses strict checking. Koka compiles to a native program. Only Koka’s pure declaration here excludes the output operation. The other two fixtures express the same intent without an extra checker for effects.</p>
+      <p>A function can return a Boolean without reading the current request. The runtime test examines what an executor does with such a decision. The compiler probes run separately.</p>
+    </div>
+    <div>
+      <h3>Recorded histories</h3>
+      <p>The late reply task varies the scene, arrival order, two outcomes and a repeat of B. The writer task replays 366 reserved histories and nine more probes for each of six policy assignments. The same inputs can occur under multiple assignments.</p>
+      <p>One history costs one unit, regardless of length. These counts describe the specified faults and schedules. They cannot estimate production failure rates, engineering time or coding agent performance.</p>
+    </div>
+  </div>
+  <p id="verification"></p>
+  <div class="group resources">
+    <a class="link" href="README.md">Study report ↗</a>
+    <a class="link" href="PROTOCOL.md">Protocol ↗</a>
+    <a class="link" href="AMENDMENT.md">Execution record ↗</a>
+    <a class="link" href="predictions.json">Predictions ↗</a>
+    <a class="link" href="results.json">Results ↗</a>
+  </div>
+  <details>
+    <summary>Inspect the commitment and save the data</summary>
+    <p class="micro">Study commitment · SHA-256</p>
+    <code id="digest"></code>
+    <button class="primary" id="download">Save results JSON ↓</button>
+  </details>
+</section>
+<footer><span>CAPE &nbsp;/&nbsp; Field Studies &nbsp;·&nbsp; S07</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

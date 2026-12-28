@@ -1,0 +1,57 @@
+<div class="bar">
+ <div class="levers">
+  <label><input type="checkbox" id="ensemble"> Ensemble commands</label>
+  <label><input type="checkbox" id="ordered"> Restore order</label>
+ </div>
+ @@BUDGET@@
+</div>
+@@SPLIT@@
+<button data-play="original">▷ Opening</button>
+<button data-play="target" class="primary">▶ Selected score</button>
+@@SPLIT@@
+<div class="duo agencyGrid">
+ <figure class="field">
+  <div class="line"><span class="label accent">4,095 alternative scores</span><span class="label">One point per score</span></div>
+  <div class="map"><canvas id="plot" width="1280" height="1280" tabindex="0" role="group" aria-describedby="guide"></canvas><i id="halo"></i></div>
+  <figcaption id="guide">Each cluster fixes the three percussion parts. Its rings show changes to bass, piano and strings. Select a point or use arrow keys to explore. The first center marks the opening, shown for reference only.</figcaption>
+ </figure>
+ <div class="analysis">
+  <div class="line"><span id="armTitle" class="label accent"></span><span id="terms" class="label"></span></div>
+  <h2><em id="reliable"></em> reliable</h2>
+  <p id="finding"></p>
+  <div id="legend"></div>
+  <div class="line selectHeader"><span class="label">Inspect a score</span><button class="plain" id="nextGap">Next uncertain score</button></div>
+  <div class="selectScore">
+   <div id="trio"></div>
+   <div><div class="seek"><input id="scoreInput" aria-label="Six score digits, 0 to 3" pattern="[0-3]{6}" maxlength="6" inputmode="numeric" required><button id="seek">Go</button><button data-play="inspect" aria-label="Hear selected score">▶</button></div><div id="tag" class="label"></div></div>
+  </div>
+  <p class="caption" id="selection" aria-live="polite"></p>
+  <a href="index.html" data-destination="index.html" id="toStudio">Open this score in the Studio ↗</a>
+  <div class="settings">@@FEES@@</div>
+ </div>
+</div>
+@@SPLIT@@
+<section class="story interaction">
+ <div>
+  <span class="label accent">The interaction</span>
+  <h2 id="delta"></h2>
+  <p id="deltaNote"></p><p id="equation"></p>
+ </div>
+ <div>
+  <div class="armRow label"><span>Compare</span><span>Possible</span><span>Reliable</span></div>
+  <div id="comparison"></div>
+ </div>
+</section>
+<section class="story sensitivity">
+ <div>
+  <span class="label accent">Sensitivity &nbsp; / &nbsp; D compared with B</span>
+  <h2>When is ordering <em>worth it?</em></h2>
+  <p id="feeNote"></p><p id="trade"></p>
+ </div>
+ <div>
+  <div class="line"><span class="label">Ordering fee ↓</span><span class="label">Total budget →</span></div>
+  <div id="heat"></div>
+  <div class="line policyToggle"><button class="plain" id="switchPolicy"></button><span class="label" id="feeMode"></span></div>
+  <p class="caption">Each cell shows D minus B in guaranteed scores. Select one to set the fee and budget and inspect D. A fee is charged once per nonempty ordered batch.</p>
+ </div>
+</section>

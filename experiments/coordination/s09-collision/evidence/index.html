@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Collision · S09 · CAPE Field Studies</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+  <nav aria-label="Study sections">
+    <a class="brand" href="#top">
+      <svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+        <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+        <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+      </svg>
+      <span>CAPE <i>Field Studies</i></span>
+    </a>
+    <div><a href="#replay">Replay</a><a href="#interaction">Interaction</a><a href="#map">All orders</a><a href="#evidence">Evidence</a></div>
+  </nav>
+  <header>
+    <div>
+      <p class="eyebrow">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S09</p>
+      <h1>The <i>Collision</i></h1>
+    </div>
+    <p>Two panels borrow a setting. Each restores it correctly on its own. <i>What happens when their lifetimes overlap?</i></p>
+  </header>
+  <noscript>Enable JavaScript to explore the recorded histories offline.</noscript>
+  <section id="replay" aria-label="The four histories">
+    <div class="controls">
+      <label>Panel order
+        <select id="order">
+          <optgroup label="Partial overlap"><option value="4" selected>Overlap · A opens first</option><option value="5">Overlap · B opens first</option></optgroup>
+          <optgroup label="Nested"><option value="2">B inside A</option><option value="3">A inside B</option></optgroup>
+          <optgroup label="Disjoint"><option value="0">A then B</option><option value="1">B then A</option></optgroup>
+        </select>
+      </label>
+      <label>Close rule
+        <select id="policy">
+          <option value="0">Snapshot</option><option value="1">Owner guard</option><option value="2">Value guard</option>
+          <option value="3">Reset</option><option value="4">Live registry</option><option value="5">Splice</option><option value="6">Silence</option>
+        </select>
+      </label>
+      <label>Settings
+        <select id="layout"><option value="0">One shared</option><option value="1">Two private</option></select>
+      </label>
+      <label>Display values · Base 0
+        <select id="profile"><option value="0">A = 1, B = 2</option><option value="1">A = B = 1</option><option value="2">A = 0, B = 2</option><option value="3">A = 1, B = 0</option><option value="4">A = B = 0</option></select>
+      </label>
+    </div>
+    <div class="plate">
+      <div class="histories">
+        <div class="between">
+          <h2 class="eyebrow">I &nbsp; / &nbsp; Four histories</h2>
+          <div class="switch" role="group" aria-label="What to observe">
+            <button data-lens="wrong">Owner</button><button data-lens="values">Value</button>
+          </div>
+        </div>
+        <div class="timeline" id="timeline" aria-label="Scheduled lifetimes"></div>
+        <div id="matrix" aria-label="Recorded settings after each slot"></div>
+        <div class="legend">
+          <span><b>×</b> <span id="errorLabel">Wrong owner</span></span>
+          <span id="readout">Each cell shows the installed owner</span>
+        </div>
+      </div>
+      <aside>
+        <div class="between"><span id="context" class="eyebrow"></span><span class="micro" id="lineNo"></span></div>
+        <h3 id="title"></h3>
+        <p id="story"></p>
+        <dl id="facts"></dl>
+        <p class="micro" id="capture"></p>
+      </aside>
+    </div>
+    <div class="transport">
+      <button class="filled" id="play">Play</button>
+      <button id="prev" aria-label="Previous slot">←</button>
+      <span>Slot <output id="tick"></output> / 4</span>
+      <button id="next" aria-label="Next slot">→</button>
+      <button id="first">First error</button>
+      <button id="last">End</button>
+      <button class="link" id="export">Save this trace ↓</button>
+    </div>
+    <p id="ruleNote"></p>
+    <div class="sr" role="status" id="announce"></div>
+    <div class="guide">
+      <div><h3>Can you spot the mistake?</h3>
+        <p>Try the hidden error, then switch from <b>Value</b> to <b>Owner</b>. The screen can show the right number while a closed panel still owns the setting.</p>
+      </div>
+      <div class="buttons"><button id="ghost">Hidden error</button><button id="ending">Correct ending</button><button id="repair">Repair the link</button></div>
+    </div>
+  </section>
+  <section id="interaction">
+    <div class="eyebrow">II &nbsp; / &nbsp; Measuring interaction</div>
+    <h2>What changes <i>together?</i></h2>
+    <div class="between">
+      <p class="intro">Compare all four histories over the same four slots. A collision requires both panels to pass alone and fail together. Disabled operations leave their time slots in place.</p>
+      <label>Measure
+        <select id="metric">
+          <option value="wrong">Wrong owners</option><option value="values">Wrong values</option>
+          <option value="forbidden">Forbidden writes</option><option value="missed">Missed updates</option><option value="end">Wrong final owners</option>
+        </select>
+      </label>
+    </div>
+    <div class="between scope"><span id="caseName" class="micro"></span><span id="verdict"></span></div>
+    <div class="equation">
+      <div id="terms"></div>
+      <div class="result"><span class="small">Interaction</span><div class="big" id="delta"></div></div>
+    </div>
+    <p id="description"></p>
+    <p id="interpret"></p>
+    <div class="buttons"><button id="original">Snapshot example</button><button id="silence">Negative interaction</button><a href="#replay">Inspect the replay ↑</a></div>
+  </section>
+  <section id="map">
+    <div class="eyebrow">III &nbsp; / &nbsp; The complete set of orders</div>
+    <h2>When do two panels <i>collide?</i></h2>
+    <p class="intro">Each cell counts incorrect owner observations with both panels enabled. Uppercase opens a panel and lowercase closes it. Select a cell to inspect the order.</p>
+    <div class="between scope"><span id="mapScope" class="micro"></span><button id="switchLayout">Compare private settings</button></div>
+    <div class="mapGrid" id="grid"></div>
+    <div class="legend"><span>0 &nbsp; Correct</span><span><b>1–2</b> &nbsp; Collision</span><span>Control &nbsp; Silence fails alone</span></div>
+    <p id="mapStory"></p>
+  </section>
+  <section id="evidence">
+    <div class="eyebrow">IV &nbsp; / &nbsp; Independent verification</div>
+    <h2>What a final check <i>misses.</i></h2>
+    <div id="counts"></div>
+    <div class="guide">
+      <div><h3>Two checks can miss the same mistake.</h3>
+        <p id="overlap"></p>
+      </div>
+      <button id="bothChecks">Replay one of the eight ↑</button>
+    </div>
+    <p class="intro" id="record"></p>
+    <p class="intro">A separate Python verifier reconstructed the histories from each panel’s active interval and a log of writes. All examples are synthetic. Correct ownership is a requirement of this experiment. A hidden mismatch alone does not establish harm to a user.</p>
+    <details id="forecast">
+      <summary><span id="tally"></span><span aria-hidden="true">＋</span></summary>
+      <table><thead><tr><th>Prediction</th><th>Expected</th><th>Observed</th></tr></thead><tbody id="forecasts"></tbody></table>
+    </details>
+    <div class="resources"><a href="README.md">Report</a><a href="PROTOCOL.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Verifier</a></div>
+    <p class="micro">Execution manifest · SHA-256 <span id="seal"></span></p>
+  </section>
+  <footer><a href="../README.md">Case Study 2 &nbsp; / &nbsp; The Cost of Side Effects</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Two Clocks of a Promise · CAPE</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <a class="mark" href="../README.md"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M1 6 19 14V30L1 22ZM22 14 39 6V22L22 30Z"/><path d="M4 1 20 8 36 1M4 6 20 13 36 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>CAPE</a>
+    <span class="caps">Mathematics &nbsp; / &nbsp; X05 follow-up</span>
+    <a href="../observation-window.md">Read the derivation ↗</a>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>The Two Clocks <em>of a Promise</em></h1>
+      <p>After a title edit, a user wants to choose later between checking every neighboring field and checking just the accent color. When can we promise an answer to either question?</p>
+      <details><summary>What counts as an answer?</summary>
+        <p>Both checks require the new title. The user picks one check. A certain “yes” or “no” counts as delivery. A guess or refusal earns nothing. Each possible combination of changes is equally likely. Both questions have equal weight, independent of the edit.</p>
+        <p>Both schedules keep going to their fixed limit. Reads inspect the title, Accent, then the remaining fields. A receipt reports title success and how many neighbors changed. A spare call buys an Accent read. Every write costs one call. Future calls within budget are guaranteed.</p>
+      </details>
+    </div>
+    <svg class="clocks" viewBox="0 0 252 132" fill="none" aria-hidden="true">
+      <defs>
+        <g id="dial" stroke="currentColor">
+          <circle r="55"/><circle r="52" stroke-width=".6"/>
+          <circle r="46" stroke-width="6" pathLength="60" stroke-dasharray=".12 .88"/>
+          <circle r="44" stroke-width="10" pathLength="12" stroke-dasharray=".08 .92"/>
+          <circle r="36" stroke-width=".4"/><circle r="3" fill="currentColor"/>
+          <path d="M-3 -55V-61H3V-55M-7 -61H7V-66H-7Z"/>
+        </g>
+      </defs>
+      <g transform="translate(62 71)" class="green"><use href="#dial"/>
+        <path fill="currentColor" d="M0 0V-35A35 35 0 0 1 30.31 17.5Z" opacity=".13"/>
+        <path stroke="currentColor" stroke-width="2.2" d="M0 -37V0L29 17"/></g>
+      <g transform="translate(190 71)" class="rust"><use href="#dial"/>
+        <path fill="currentColor" d="M0 0V-35A35 35 0 0 1 0 35Z" opacity=".13"/>
+        <path stroke="currentColor" stroke-width="2.2" d="M0 -37V31"/></g>
+    </svg>
+  </div>
+</header>
+<main>
+  <noscript>Enable JavaScript for the comparison or follow the derivation above.</noscript>
+  <div class="examples"><span class="caps">Try a case</span>
+    <button id="example">Eight documents</button><button id="reverse">The reversal</button>
+    <button id="probe">One extra call</button><button id="cost">Out of budget</button>
+  </div>
+  <section class="comparison" aria-label="Interactive comparison">
+    <div class="controls">
+      <h2>The edit</h2>
+      <label for="neighbors">Neighboring fields <output id="nOut" for="neighbors"></output></label>
+      <input id="neighbors" type="range" min="1" max="8" value="2">
+      <label for="fee">Receipt setup fee <output id="feeOut" for="fee"></output></label>
+      <input id="fee" type="range" min="0" max="4" value="1">
+      <label for="budget">Total call budget <output id="bOut" for="budget"></output></label>
+      <input id="budget" type="range" min="1" max="10" value="3">
+      <p id="scope" class="small"></p>
+      <h3>At the deadline</h3>
+      <table aria-label="Terminal coverage">
+        <thead><tr><th>Measure</th><th class="green">Reads</th><th class="rust">Receipt</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A · Delivery</th><td id="ar"></td><td id="ac"></td></tr>
+          <tr><th scope="row">P · Choice</th><td id="pr"></td><td id="pc"></td></tr>
+        </tbody>
+      </table>
+      <p class="small">A counts answered questions. P counts documents where either question could be answered.</p>
+    </div>
+    <div class="chart">
+      <div class="line"><h2>Can we promise now?</h2>
+        <div class="switch" role="group" aria-label="Commitment clock">
+          <button id="obs" aria-pressed="true">Observations</button><button id="calls" aria-pressed="false">Calls spent</button>
+        </div>
+      </div>
+      <p id="clockNote" class="small"></p>
+      <div class="scores">
+        <div class="green"><b>Targeted reads</b><strong id="qr"></strong><span id="rt"></span></div>
+        <div class="rust"><b>Trusted receipt</b><strong id="qc"></strong><span id="ct"></span></div>
+      </div>
+      <figure>
+        <div id="plot" aria-hidden="true"></div>
+        <figcaption>Q · Share of documents where the current evidence guarantees an answer to either question by the deadline.</figcaption>
+      </figure>
+      <label for="point">Moment of commitment <output id="pointOut" for="point"></output></label>
+      <input id="point" type="range" min="0" max="3" value="1">
+      <p id="finding" class="finding" aria-live="polite"></p>
+      <details><summary>Inspect exact counts</summary><div id="counts"></div></details>
+    </div>
+  </section>
+  <section class="atlas" aria-labelledby="atlasTitle">
+    <div><div class="caps">Across the sweep</div><h2 id="atlasTitle">Where the lead reverses</h2>
+      <p>Set the budget to the setup fee plus two calls, just enough for a receipt. In the marked cases, targeted reads preserve more choice, yet a receipt can promise more after one observation.</p>
+      <p class="small">Select a cell to load that case above. Each cell shows one field count and fee at this budget boundary. The other budgets produced no first-observation reversals.</p>
+    </div>
+    <div><div id="map"></div><p class="small" id="mapNote"></p></div>
+  </section>
+</main>
+<footer><a href="../../../experiments/information/x05-observation/README.md">Original X05</a><a href="predictions.md">Predictions</a><a href="../observation-window.md">Proof and checks ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cost of Distinct Decisions · CAPE Field Studies</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="top">
+<nav aria-label="Sections">
+ <a class="brand" href="#top"><svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+  <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+  <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+ </svg><span>CAPE <i>Field Studies</i></span></a>
+ <div><a href="#compare">Overview</a><a href="#objective">Writers</a><a href="#inspect">Faults</a><a href="#length">Tokens</a><a href="#forecast">Forecasts</a><a href="#method">Method</a></div>
+</nav>
+<header>
+ <div>
+  <p class="kicker">Case study 02 &nbsp;/&nbsp; Side effects &nbsp;/&nbsp; S06.3</p>
+  <h1>The Cost of <i>Distinct Decisions</i></h1>
+  <p class="lede">Five callbacks can update the screen. When each follows a different rule, how many previews does it take to expose every single mistake in a known set?</p>
+ </div>
+ <figure id="engraving" aria-hidden="true"></figure>
+</header>
+<noscript>Enable JavaScript to explore the recorded fault checks offline.</noscript>
+<section id="compare" aria-labelledby="chartTitle">
+ <div class="strip">
+  <p id="headline"></p>
+  <a href="#method">How the checks work ↓</a>
+ </div>
+ <div class="controls">
+  <div>
+   <h2 class="micro" id="chartTitle">Measure by policy count</h2>
+   <div class="switch" role="group" aria-labelledby="chartTitle">
+    <button data-metric="min">Minimum previews</button>
+    <button data-metric="caught">Faults exposed</button>
+    <button data-metric="certified">Fully checked</button>
+   </div>
+  </div>
+  <div class="slider">
+   <label class="micro" for="budget">Public preview budget</label>
+   <div><output for="budget" id="allowance"></output><input id="budget" type="range" min="0" max="9" step="1" value="3"></div>
+  </div>
+  <div>
+   <span class="micro">Presets</span>
+   <div class="switch" role="group" aria-label="Public preview budget presets">
+    <button data-budget="0">0</button><button data-budget="1">1</button><button data-budget="3">3</button>
+   </div>
+  </div>
+  <button id="reset" class="link">Reset ↺</button>
+ </div>
+ <div id="chart">
+  <div class="chart-head micro">
+   <span>Policies</span><span>Objectives</span><span class="distributed">Distributed checks</span><span class="guarded">Shared guard</span>
+  </div>
+  <div id="bars" role="group" aria-label="Select a policy count"></div>
+ </div>
+ <div class="context">
+  <p id="change" aria-live="polite"></p>
+  <a href="#objective">Inspect five writers ↓</a>
+ </div>
+ <p id="chartNote" class="fine"></p>
+ <details>
+  <summary>How can the two designs expose different numbers of faults?</summary>
+  <p>One objective assigns a policy to each of the five writers. Each writer can receive one of four incorrect policies, giving 20 substitutions in either design. Each writer must also check the login, the success of the reply and the revision.</p>
+  <p>With distributed checks, editing a writer can drop any of those three conditions. This adds 15 possible mistakes. A shared guard enforces the three conditions outside the local edit. We count only edits that can change behavior and test mistakes in the guard separately.</p>
+  <p>For each objective and design we can choose the most revealing subset of the nine public previews, knowing the possible edits. A budget limits how many previews the subset may use. This gives the best coverage achievable with that menu.</p>
+ </details>
+ <details id="distribution">
+  <summary id="distributionTitle"></summary>
+  <p>Each cell counts objectives whose smallest complete set has exactly that many previews. Choose a column to set the budget above.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Distribution of the minimum preview count">
+   <table class="histogram"><thead id="bins"></thead><tbody id="frequencies"></tbody></table>
+  </div>
+ </details>
+</section>
+
+<section class="chapter" id="objective">
+ <p class="kicker">Plate I &nbsp;/&nbsp; One objective</p>
+ <h2>Who may <i>write?</i></h2>
+ <p class="lede">All five policies allow a manual reply. R also accepts retries, F accepts refreshes and S accepts restores. A accepts all four modes. M accepts manual replies alone.</p>
+ <div class="picker">
+  <label><span class="micro">Policies</span><select id="policies"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></label>
+  <label><span class="micro">Assignment</span><select id="assignment"></select></label>
+  <div class="transport"><button class="link" id="previous">← Previous</button><button class="link" id="next">Next →</button></div>
+  <div class="index micro" id="position"></div>
+ </div>
+ <div class="writers" id="writers" role="group" aria-label="Change each writer’s policy"></div>
+ <p id="warning" role="status" hidden>Four distinct policies fall outside the study. Change one more writer or pick a recorded assignment. The comparisons still show <strong id="lastValid"></strong>.</p>
+ <div class="context">
+  <h3 id="optimum"></h3>
+  <a href="#compare">Change budget ↑</a>
+ </div>
+ <div id="sets" aria-live="polite"></div>
+ <p class="fine">Each line shows one best set for the current budget. Ties favor fewer previews, then the lowest numerical bit mask. Choose a preview to see exactly what it tests.</p>
+ <div class="placement">
+  <p id="placement"></p>
+  <button class="link" id="arrange">Move the same policies →</button>
+ </div>
+ <details id="examples">
+  <summary>Can the same five rules cost less to check?</summary>
+  <p>Compare two assignments with the same three retry writers, one refresh writer and one restore writer. Both guarded patches cost 51 tokens. Start with a budget of two previews.</p>
+  <div class="transport">
+   <button class="link" data-example="RRRFS">RRRFS · Three needed</button>
+   <button class="link" data-example="RRFSR">RRFSR · Two needed</button>
+  </div>
+  <p>For RRFSR, Mix 1 and Mix 3 together give every writer one mode it should accept and a different one it should reject. That pair of answers distinguishes each writer from all four alternatives. For RRRFS, no pair on the menu can do that for everyone at once.</p>
+  <p>There is also a reversal. Manual-only writers must reject all three automatic modes. One uniform rule can therefore need more checks than two distinct rules.</p>
+  <div class="transport">
+   <button class="link" data-example="MMMMM">MMMMM · Three needed</button>
+   <button class="link" data-example="RRRRF">RRRRF · Two needed</button>
+  </div>
+ </details>
+</section>
+
+<section class="chapter" id="inspect">
+ <p class="kicker">Plate II &nbsp;/&nbsp; One change at a time</p>
+ <h2>Would the preview <i>catch it?</i></h2>
+ <p class="lede">Compare the required action with the action after one edit. Each public preview visits writers 1 through 5 in order. The same edit also faces 366 reserved histories.</p>
+ <div class="inspector">
+  <label><span class="micro">Design</span><select id="architecture"><option value="distributed">Distributed checks</option><option value="guarded">Shared guard</option></select></label>
+  <label><span class="micro">Single edit</span><select id="fault"></select></label>
+  <label><span class="micro">Public preview</span><select id="preview"></select></label>
+ </div>
+ <div class="transport">
+  <button class="link" id="witness">Show a revealing preview →</button>
+  <button class="link" id="exception">Ignore one exception →</button>
+  <button class="link" id="survivor">Find an edit the best set misses →</button>
+ </div>
+ <div class="specimen">
+  <p class="micro" id="subject"></p>
+  <h3 id="finding" aria-live="polite"></h3>
+  <p id="evidence" aria-live="polite"></p>
+  <div class="scroll desktopTrace" tabindex="0" role="region" aria-label="Five replies and their actions">
+   <table class="actions">
+    <thead id="sequence"></thead>
+    <tbody>
+     <tr id="mode"></tr>
+     <tr id="expected"></tr>
+     <tr id="actual"></tr>
+    </tbody>
+   </table>
+  </div>
+  <table class="mobileTrace" aria-label="Five replies and their actions">
+   <thead><tr><th scope="col">Writer</th><th scope="col">Mode</th><th scope="col">Required</th><th scope="col">Edited</th></tr></thead>
+   <tbody id="mobileTrace"></tbody>
+  </table>
+  <p id="reserved" class="fine"></p>
+ </div>
+ <p id="audit" class="finding"></p>
+ <details>
+  <summary>What if the shared guard itself is broken?</summary>
+  <p>Three separate controls drop a common check for every writer. These changes are outside the local edit interface and the main coverage scores. Choose a control to inspect its effect on the same objective.</p>
+  <table class="controls-table">
+   <thead><tr><th scope="col">Omitted check</th><th scope="col">Revealing previews</th><th scope="col">Histories with a difference</th></tr></thead>
+   <tbody id="global"></tbody>
+  </table>
+  <p>Removing the shared login check affected 121 of 366 histories per objective. The five local omissions affected 121, 1, 1, 1 and 1 respectively. The shared fault had 4.84 times the mean local reach and tied the worst local fault. Only writer 1 carried an expired reply in the mixed account histories.</p>
+ </details>
+</section>
+
+<section class="chapter" id="length">
+ <p class="kicker">Plate III &nbsp;/&nbsp; Matched payloads</p>
+ <h2>What has to be <i>written?</i></h2>
+ <p class="lede">A grouped edit states one default policy and lists exceptions. An explicit edit names all five writers. Both spellings give each writer the same rule.</p>
+ <div class="context">
+  <h3 id="tokenTitle"></h3><a href="#objective">Change writers ↑</a>
+ </div>
+ <table class="counts">
+  <thead><tr><th scope="col">Payload</th><th scope="col">Entries</th><th scope="col" class="distributed">Distributed checks</th><th scope="col" class="guarded">Shared guard</th></tr></thead>
+  <tbody id="tokens"></tbody>
+ </table>
+ <p id="grouping"></p>
+ <p class="fine">Token counts cover only the compact JSON payload, using <code>o200k_base</code>. A distributed edit spells out every check. A guarded edit supplies just the policy term. Text length alone tells us little about the difficulty of choosing the rule.</p>
+ <details>
+  <summary>Read the two grouped payloads</summary>
+  <p>The default is the most frequent policy. Ties follow the order M, R, F, S, A.</p>
+  <p class="micro distributed">Distributed checks</p><pre id="distributedPayload"></pre>
+  <p class="micro guarded">Shared guard</p><pre id="guardedPayload"></pre>
+ </details>
+ <details>
+  <summary>Compare mean token counts across all objectives</summary>
+  <div class="scroll" tabindex="0" role="region" aria-label="Mean payload tokens">
+   <table class="means">
+    <thead><tr><th rowspan="2" scope="col">Policies</th><th colspan="2" scope="colgroup">Grouped</th><th colspan="2" scope="colgroup">Explicit</th></tr>
+     <tr><th scope="col">Distributed</th><th scope="col">Guarded</th><th scope="col">Distributed</th><th scope="col">Guarded</th></tr></thead>
+    <tbody id="tokenMeans"></tbody>
+   </table>
+  </div>
+ </details>
+</section>
+
+<section class="chapter" id="forecast">
+ <p class="kicker">Plate IV &nbsp;/&nbsp; Full study</p>
+ <h2>Forecasts <i>and observations</i></h2>
+ <p class="lede" id="forecastNote"></p>
+ <table class="forecasts">
+  <thead><tr><th scope="col">Measure</th><th scope="col">Forecast</th><th scope="col">Observed</th><th scope="col">Result</th></tr></thead>
+  <tbody id="forecasts"></tbody>
+ </table>
+</section>
+<section class="chapter" id="method">
+ <p class="kicker">Notebook &nbsp;/&nbsp; Reproduction</p>
+ <h2>What counts as <i>evidence?</i></h2>
+ <p class="lede">This is a deterministic study of fault detection. It measures what a fixed set of previews can reveal about a known objective. No coding agent chooses a patch or a preview.</p>
+ <p>Each preview tests all five writers. Three test retry, refresh or restore on every writer. Three mix the modes across writers. The remaining three each isolate one failure condition. That separation explains the exact three-preview difference. A different menu could change it.</p>
+ <p>The mean rose by 0.8 previews from one policy to five. The count alone can mislead. A manual-only writer needs three checks to rule out every automatic mode. All five-policy objectives include one. Only one of the five uniform objectives does.</p>
+ <p>JavaScript and TypeScript produced identical actions. A separate Python implementation reconstructed the expected outcomes, checked 73,150 fault records and independently searched all 512 preview subsets for each objective.</p>
+ <p>Writers are distinct. Swapping two different policies creates a new objective. The study includes every assignment using one, two, three or five policies. A complete check exposes every harmful single edit in the specified family. Other errors and combinations can still escape.</p>
+ <p>A reply must belong to the current login epoch, succeed and have a revision newer than the live one. The writer then applies its policy to the reply mode. A preview exposes an edit when the required and edited actions first differ.</p>
+ <details>
+  <summary>Recorded data and local verification</summary>
+  <p>The study folder includes the forecast, local commitment and reproduction instructions. The downloaded archive contains the objectives, preview masks, counts of reserved histories, token counts and forecast verdicts. A trace digest covers the required actions across all 375 histories for the selected objective.</p>
+  <p class="micro">Study commitment · SHA-256</p><code id="digest"></code>
+  <p class="micro" id="traceLabel"></p><code id="trace"></code>
+ </details>
+ <button class="primary" id="download">Save results JSON ↓</button>
+</section>
+<footer><span>CAPE &nbsp;/&nbsp; Field Studies &nbsp;·&nbsp; S06.3</span><a href="#top">Back to top ↑</a></footer>
+</main>
+<script id="archive" type="application/json">/*ARCHIVE*/</script>
+<script>/*LOGIC*/</script>
+</body>
+</html>

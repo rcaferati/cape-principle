@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The Allocation Experiment · The Observatory · CAPE</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f2f1e9;--bg:#080f1c;--sheet:#101c2b;--line:#2d3c50;--soft:#a7b8cc;--gold:#f4c98c;--ice:#95dfd3;--red:#f39882;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.54 system-ui,-apple-system,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 45% -20%,#162b42aa,transparent 62%),var(--bg);min-height:100vh;font-variant-numeric:tabular-nums}
+.wrap{width:min(1240px,92%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover:not(:disabled){color:var(--gold)}
+button,input,select{font:inherit;color:inherit;min-width:0;cursor:pointer}
+button,select{border:1px solid #425269;background:#122033;border-radius:6px;min-height:38px;font-size:13px;padding:7px 13px;line-height:1.3;transition:background .12s}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button:hover:not(:disabled),select:hover:not(:disabled){background:#1a2a40;border-color:#9aa9bc}
+input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.primary{font-weight:650;background:var(--gold);color:#171912;border-color:var(--gold);min-height:44px;padding:10px 20px;font-size:14px}
+button.primary:hover:not(:disabled){background:#ffdbac;color:#111820;border-color:transparent}
+.square{width:36px;min-height:36px;font-size:18px;padding:0;flex-shrink:0}
+label{font-size:12px;line-height:1.4;color:#bacad9;display:grid;gap:5px}
+label select{color:var(--ink);width:100%}
+strong,b{font-weight:600}
+nav,footer,.between,header,.routes,.brand,.controls,.scrub,.scope-head,.trail,.gamehead,.fields,.tabs,.adder,.steps,#chips,.actions>div,.stats,.minirow,footer div{display:flex;align-items:center}
+nav,footer,.between,header,.scope-head,.trail,.gamehead,.stats{justify-content:space-between}
+nav{height:72px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font:21px var(--serif);letter-spacing:.07em}
+.brand svg{color:var(--gold);width:36px}
+.brand small,.kicker,.legend,.axis,.code,.meta,.plateid,.count,.waste,#tick,#chips,.actions #summary{font:11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+.brand small{padding-left:16px;border-left:1px solid #425064;margin-left:5px}
+.routes{gap:32px;height:100%}
+.routes a{display:flex;height:100%;align-items:center;gap:9px;color:#bfccda;font-size:14px;position:relative}
+.routes a b{font:11px var(--mono);opacity:.8}
+.routes a[aria-current],.routes a:hover,.next,.kicker,.tabs [aria-pressed=true],.code,.chartrow.hit strong,.chartrow.hit span,.statement em,h1 em,h2 em{color:var(--gold)}
+.routes a[aria-current]:after{content:"";position:absolute;bottom:-1px;width:100%;height:2px;background:currentColor}
+header{padding:32px 0 30px;gap:26px;align-items:flex-end}
+header>p{max-width:420px;font-size:16px;line-height:1.55;margin:0 0 2px;color:#c2cfdf}
+.kicker{margin:0 0 8px;letter-spacing:.15em;font-size:11px}
+h1,h2,h3{font:normal clamp(47px,5.3vw,76px)/1.03 var(--serif);letter-spacing:-.045em;margin:0}
+body:not(.index) h1{font-size:clamp(44px,4.1vw,62px)}
+h2{font-size:clamp(27px,2.6vw,37px);line-height:1.15;letter-spacing:-.03em}
+h3{font-size:24px;letter-spacing:-.015em}
+p{color:#bac9da}
+p strong,.message strong{color:var(--ink)}
+.controls,.box,.scope,.miss{border:1px solid var(--line);background:linear-gradient(120deg,#121f30,#0d1928);border-radius:12px}
+.controls{gap:22px;padding:13px 19px;align-items:center}
+.controls>label{width:14%}
+#play{min-width:190px}
+.scrub{flex:1;gap:14px}
+.scrub>div{flex:1}
+#clock{color:var(--ink);font-size:13px}
+input[type=range]{margin:0;appearance:none;display:block;width:100%;height:24px;background:transparent;padding:0;accent-color:var(--gold)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--gold) var(--ratio),#39485b var(--ratio));border-radius:3px}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--gold);width:14px;height:14px;border-radius:50%;margin-top:-5px;box-shadow:0 0 0 4px #f5ce8521}
+input[type=range]::-moz-range-track{height:4px;background:#39485b}
+input[type=range]::-moz-range-progress{background:var(--gold);height:4px}
+input[type=range]::-moz-range-thumb{border:0;background:var(--gold)}
+.legend{margin:22px 2px 12px;gap:8px;letter-spacing:.06em}
+.swatch{display:inline-block;width:7px;height:7px;background:var(--ice);border-radius:50%;vertical-align:1px}
+.gold{background:var(--gold)}.red{background:var(--red)}
+#panels,.explain,.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scope{padding:16px 18px 13px;min-width:0}
+.scope.chosen{background:linear-gradient(130deg,#122a31,#0c1b29);border-color:#426864}
+.scope-head{gap:11px;margin-bottom:13px}
+.code{border:1px solid #665949;background:#312e2a;padding:3px 7px;border-radius:50%}
+.scope-head h2{font-size:25px;margin-right:auto}
+.scope-head strong{color:var(--ice);font-size:23px;font-weight:500;line-height:1;white-space:nowrap}
+.scope-head small{font-size:14px;color:var(--soft)}
+.meta{font-size:10px;letter-spacing:.04em;margin-right:12px}
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.plate{position:relative;aspect-ratio:1.09;background:#06101d;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #283f53}
+.plate canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.plate:after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#020711a6,transparent 29%,transparent 66%,#020711cf)}
+.plateid,.count{position:absolute;left:8px;top:6px;z-index:1;color:#eff6ff;font-weight:600;text-shadow:0 1px 4px #000}
+.count{top:auto;left:auto;bottom:6px;right:7px;letter-spacing:.04em}
+.resolved .count{color:var(--ice)}
+.plate.active{box-shadow:0 0 0 2px var(--gold)}
+.trail{gap:8px;margin-top:12px}
+.steps{gap:4px}
+.steps span{font:11px/22px var(--mono);min-width:24px;text-align:center;background:#192538;color:#8394ac;border-radius:4px}
+.steps .taken{background:#2a4054;color:#d1e4f4}
+.steps .excess{color:var(--red);background:#452e32}
+.steps span:nth-child(5){margin-left:7px}
+.steps .latest{box-shadow:inset 0 0 0 1px var(--gold)}
+.waste{letter-spacing:0;font-size:10px}
+.statement{border-left:2px solid var(--gold);padding:3px 20px;font:clamp(20px,1.8vw,25px)/1.45 var(--serif);margin:26px 0 30px}
+.explain{padding:30px 0;border-top:1px solid var(--line);gap:7%}
+.explain .kicker{margin:0 0 15px}
+.minirow{gap:14px;margin:16px 0}
+.minirow span{width:83px}
+.track{position:relative;height:9px;background:#26364a;border-radius:3px;flex:1}
+.track i{display:block;height:100%;background:var(--ice);border-radius:3px}
+.track b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold)}
+footer{border-top:1px solid var(--line);padding:24px 0 42px;gap:16px;font-size:13px;color:var(--soft)}
+footer div{gap:20px}
+.next{font:20px var(--serif)}
+.settings{display:grid;grid-template-columns:1.1fr .9fr .9fr 1.1fr 1fr 1fr;gap:15px}
+.settings>label{width:auto}
+.game,.lab{padding:clamp(16px,2.2vw,32px)}
+.gamehead{margin-bottom:22px}
+#chips{gap:5px;align-self:center}
+#chips i{background:#354960;border-radius:3px;width:18px;height:29px}
+#chips .base{background:var(--soft)}
+#chips .tax{background:var(--red)}
+#chips .taken{background:var(--gold)}
+#tiles{gap:18px}
+.target{text-align:center}
+.target .plate{aspect-ratio:1.4}
+.target .plateid,.target .count{font-size:12px;left:12px;top:10px}
+.target .count{top:auto;left:auto;right:12px;bottom:10px}
+.target h3{margin-top:14px}
+.fact{font-size:13px;margin:6px 0 0}
+.adder{justify-content:center;gap:16px;margin-top:12px}
+output{font-size:18px;min-width:2em}
+.message{margin:22px 0;padding:15px 0;border:solid var(--line);border-width:1px 0;color:#d5dfeb}
+.actions>div{gap:8px}
+.actions #summary{letter-spacing:.03em}
+#review{margin-top:28px}
+#review .explain{border:0;padding:0}
+#review .kicker{margin-bottom:12px}
+#review p strong{white-space:nowrap}
+.tabs{gap:8px;margin:5px 0 14px}
+.tabs button{font-size:14px;flex:1;line-height:2.2;color:#c2cfdf;border:1px solid var(--line);background:#0f1b2c}
+.tabs span{font-family:var(--mono);margin-right:.55em;opacity:.7}
+.tabs [aria-pressed=true]{border-color:#917955;background:#2d2b29}
+.labtop{flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.labtop h2{font-size:clamp(26px,2.35vw,34px)}
+.fields{gap:12px;flex-wrap:wrap}
+.dash{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4%}
+.analysis{border-left:1px solid var(--line);padding:0 0 0 9%}
+.axis{margin-bottom:17px;font-size:10px}
+.chartrow{margin-bottom:15px}
+.chartrow .between{gap:10px;margin-bottom:6px}
+.chartrow span{margin-right:auto}
+.chartrow small,.linechart+p{color:var(--soft);font-size:12px}
+.chartrow strong{font-weight:500;width:38px;text-align:right}
+.chartrow.hit .track i{background:var(--gold)}
+.stats{gap:10px;margin:18px 0 22px}
+.stats>div{flex:1}
+dt{font-size:12px;color:var(--soft)}
+dd{margin:0;font:36px/1.3 var(--serif)}
+#finding{font:22px/1.45 var(--serif)}
+#account,#control{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+#account p{font-size:14px;margin:5px 0}
+#budgetLabel{font-size:14px;color:var(--ink)}
+#units{color:var(--gold);font-size:14px}
+#control .scrub{margin:6px 0 15px}
+.linechart{display:flex;gap:6px;height:65px;align-items:stretch;margin-bottom:28px}
+.linechart button{min-width:0;border:0;border-radius:0;flex:1;background:#172638;padding:0;position:relative}
+.linechart i{position:absolute;bottom:0;left:0;right:0;background:#485d77}
+.linechart [aria-pressed=true] i{background:var(--gold)}
+.linechart button:hover i{background:var(--ice)}
+.linechart span{position:absolute;top:103%;left:0;right:0;font:11px/21px var(--mono)}
+.linechart+p{margin:0}
+.miss{margin:10px 0 35px;padding:17px 24px}
+.miss summary{cursor:pointer;color:var(--gold)}
+.miss>p{max-width:80ch}
+@media(max-width:1050px){
+ .wrap{width:94%}header>p{max-width:340px;font-size:14px}.controls{gap:12px}.scope{padding:13px}.meta{margin-right:4px}.scope-head{gap:8px}.steps span{min-width:20px}
+ .plates{gap:5px}.scope-head h2{font-size:23px}.dash{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+}
+@media(max-width:890px){
+ header{align-items:start;flex-direction:column;gap:12px;padding:25px 0}header>p{max-width:60ch}
+ .brand small{display:none}.routes{gap:20px}.controls{flex-wrap:wrap}.controls>label{flex:1}.index .scrub{min-width:50%}
+ #panels{gap:10px}.meta{order:4;width:100%}.scope-head{flex-wrap:wrap;row-gap:5px}
+ .trail{flex-wrap:wrap}.waste{margin-left:auto}.steps span{min-width:16px}.legend{font-size:10px}
+ .settings{grid-template-columns:repeat(3,1fr)}#tiles{gap:12px}.target .plate{aspect-ratio:1}
+ .tabs button{font-size:13px;padding:8px 3px}.stats{gap:6px}dd{font-size:29px}#finding{font-size:19px}
+}
+@media(max-width:740px){
+ .wrap{width:92%}nav{height:auto;align-items:start;flex-direction:column;padding-top:12px}.brand small{display:inline}.brand{font-size:20px}
+ .routes{width:100%;justify-content:space-between;gap:8px}.routes a{height:46px;font-size:13px;gap:6px}
+ .kicker{font-size:10px}h1,body:not(.index) h1{font-size:clamp(37px,8.8vw,52px)}
+ header{padding:23px 0 20px}.controls{padding:14px;gap:10px}.index .scrub{order:-1;min-width:100%}#play{flex:1;min-width:68%;order:0}#reset{order:1}.index .controls label:not(#clock){min-width:42%;order:2}
+ #panels,.explain,.dash{grid-template-columns:minmax(0,1fr);gap:18px}
+ .scope-head{position:relative}.scope-head .meta{width:auto;order:0}.plate{aspect-ratio:1.2}.steps span{min-width:21px}
+ .legend,.actions,.gamehead,footer{flex-direction:column;align-items:stretch;gap:12px}.legend{gap:6px;margin:15px 0 11px}.statement{padding:0 14px}
+ footer{gap:24px}footer div{flex-wrap:wrap;gap:12px 17px}footer .next{order:-1}
+ .settings,.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}
+ #chips{align-self:stretch;gap:4px}#chips i{flex:1;height:14px}.target .plate{aspect-ratio:1.3}.target h3{font-size:20px;margin-top:10px}
+ .adder{gap:8px;margin-top:6px}.fact{font-size:12px}.message{font-size:14px;margin:16px 0}
+ .actions>div{justify-content:space-between}.actions button{padding:10px;min-height:44px}
+ .analysis{border-left:0;padding:22px 0 0;border-top:1px solid var(--line)}.labtop{margin-bottom:18px}
+ .fields{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields:has(label:not([hidden])){margin-top:4px}
+ .chartrow{font-size:14px}.tabs button{font-size:14px}.axis{letter-spacing:.05em;flex-wrap:wrap}.lab{padding:18px}
+}
+@media(max-width:485px){
+ .scope-head .meta{width:100%;order:4}.steps span{min-width:17px}.steps{gap:3px}.plate{aspect-ratio:.95}
+ .count{font-size:10px;bottom:3px;right:4px}.plateid{top:3px;left:5px}.steps span:nth-child(5){margin-left:4px}
+ .routes a{font-size:12px;gap:4px}.routes a b{font-size:10px}.target .plate{aspect-ratio:1.1}
+ .scope{padding:12px}.scrub{gap:9px}.waste{font-size:9px}.linechart{gap:3px}.chartrow small{font-size:11px}
+ .tabs button{font-size:12px}.chartrow .between{gap:4px}.analysis .kicker{letter-spacing:.07em}
+ .index .legend>span:last-child{font-size:9px;letter-spacing:0}.actions #summary{font-size:10px}
+}
+@media(max-width:369px){
+ .routes a b{display:none}.steps span{min-width:15px}.steps{gap:2px}.scope{padding:10px}
+ .adder{gap:3px}.legend,.axis{font-size:9px;letter-spacing:0}.actions button{font-size:12px;padding:7px}.tabs span{display:none}.chartrow .between{flex-wrap:wrap}.chartrow strong{width:auto}
+ .lab{padding:13px}.fields select,.settings select{padding:6px;font-size:12px}.stats dt{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#extra{margin-top:16px}
+#extra h2{font-size:clamp(24px,2.1vw,33px)}
+#extra p{margin:15px 0 0;font-size:14px;max-width:92ch}
+#cross table{width:100%;border-spacing:4px;table-layout:fixed}
+#cross th{font-weight:450;font-size:13px;color:var(--soft)}
+#cross th:first-child{text-align:left}
+#cross td button{width:100%;border-color:transparent;background:rgba(118,218,216,var(--shade));font-size:15px}
+#cross button[aria-pressed=true],#cross button:hover{border-color:var(--gold);color:var(--gold)}
+.scanplot{display:flex;gap:6px;align-items:stretch;height:115px;margin:0 0 32px}
+.scanplot button{position:relative;flex:1;border-color:transparent;padding:0;border-radius:4px 4px 0 0}
+.scanplot i{background:rgba(105,199,202,.3);inset:auto 0 0;position:absolute}
+.scanplot button[aria-pressed=true] i{background:#f4c98c4d}
+.scanplot b,.scanplot span{position:absolute;inset:auto 0 0;bottom:6px;font:13px var(--mono)}
+.scanplot span{bottom:-22px;color:var(--soft)}
+@media(max-width:720px){
+ #cross table{border-spacing:2px}#cross th span{display:none}#cross th:first-child{width:80px}
+ #cross th{font-size:12px}#cross td button{padding:0;font-size:12px}
+ .scanplot{gap:2px}.scanplot b{font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);margin:auto}
+ .scanplot span{font-size:11px}#extra{padding:12px}
+}
+
+</style>
+</head>
+<body class="allocation">
+<div class="wrap">
+<nav aria-label="Demonstration pages">
+ <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="14"/><ellipse rx="20" ry="6" cx="20" cy="20" transform="rotate(-32 20 20)"/><path fill="currentColor" stroke="none" d="M20 1 Q21 19 31 20 Q21 21 20 39 Q19 21 9 20 Q19 19 20 1"/><circle cx="31.7" cy="12.5" r="2.3" fill="currentColor"/></svg>CAPE <small>Study &nbsp;04</small></a>
+ <div class="routes"><a href="index.html" ><b>01</b> Night shift</a><a href="allocation.html" aria-current="page"><b>02</b> Allocation</a><a href="intelligence.html" ><b>03</b> Intelligence</a></div>
+</nav>
+<header>
+ <div><div class="kicker">Take the controls</div><h1>The <em>Allocation</em> Experiment</h1></div>
+ <p>Choose where to point the telescope. At dawn, compare your plan with the best one possible from the evidence you had.</p>
+</header>
+<noscript>This interactive study requires JavaScript. <a href="README.md">Read the mathematical derivation</a>.</noscript>
+<main>
+<section class="controls settings" aria-label="Night settings">
+ <label>Report timing<select id="timing"><option value="early">After survey</option><option value="late">At dawn</option></select></label>
+ <label>Schedule<select id="binding"><option value="open">Open</option><option value="lock">Locked</option></select></label>
+ <label>Sky<select id="family"><option value="paired">Paired</option><option value="mixed">Mixed</option></select></label>
+ <label>Evidence<select id="level"></select></label>
+ <label>Night length<select id="length"></select></label>
+ <label>Report fee<select id="fee"></select></label>
+</section>
+<div class="between legend"><span id="which"></span><span id="prior"></span></div>
+<section class="game box">
+ <div class="gamehead"><div><div id="phase" class="kicker"></div><h2 id="remaining"></h2></div><div id="chips" aria-label="Time budget"></div></div>
+ <div id="tiles" class="plates"></div>
+ <div class="message" id="notice" role="status"></div>
+ <div class="between actions">
+  <div id="summary"></div><div><button id="back">Clear</button> <button class="primary" id="commit">Run survey</button></div>
+ </div>
+</section>
+<div id="review" hidden></div>
+<aside class="statement" id="tip"></aside>
+
+</main>
+<footer>
+ <div><a href="README.md">Mathematics</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Forecast</a><a href="results.json">Results</a></div>
+ <a class="next" href="intelligence.html">The Architecture of Intelligence &nbsp; →</a>
+</footer>
+</div>
+<script>
+'use strict'
+// All allocations below are additional to the required four-field sweep.
+// A worker gets an entire information set, never the evaluator's private sky.
+const reports = ['none','count','ids','exact','history']
+const workers = ['cycle','finish','greedy','lookahead','optimal']
+const arms = ['A','B','C','D']
+const fields = [0,1,2,3]
+const zeros = () => [0,0,0,0]
+const sum = a => a.reduce((s,v) => s+v,0)
+function skies(family) {
+  const out = []
+  function perm(prefix,rest) {
+    if (!rest.length) out.push(prefix)
+    for (const v of new Set(rest)) {
+      const next=rest.slice()
+      next.splice(next.indexOf(v),1)
+      perm([...prefix,v],next)
+    }
+  }
+  perm([],family==='paired'?[1,1,3,3]:[1,3,5,7])
+  return out
+}
+
+function signal(sky,report) {
+  switch(report) {
+    case 'none': return '-'
+    case 'count': return String(sky.filter(t=>t===1).length)
+    case 'ids': return sky.map(t=>Number(t===1)).join('')
+    case 'exact': return sky.map(t=>t-1).join(',')
+    case 'history': return JSON.stringify(sky.map((t,i)=>[i,1,t===1,t-1]))
+    default: throw Error('Unknown report')
+  }
+}
+function split(group,key) {
+  const bins=new Map()
+  for (const s of group) {
+    const tag=key(s)
+    if (!bins.has(tag)) bins.set(tag,[])
+    bins.get(tag).push(s)
+  }
+  return [...bins.values()]
+}
+function resources(arm,report,k,fee=0) {
+  if (!arms.includes(arm) || !reports.includes(report) || !Number.isInteger(k) || k<0 ||
+      !Number.isInteger(fee) || fee<0) throw Error('Invalid setting')
+  const early = (arm==='B'||arm==='D') && report!=='none'
+  const cost = early ? fee : 0
+  if (cost>k) throw Error('Report costs more than available')
+  return {cost,slots:k-cost,early,view:arm==='D'?report:'none'}
+}
+function allocations(k) {
+  const vectors=[]
+  for(let a=k;a>=0;a--) for(let b=k-a;b>=0;b--) for(let c=k-a-b;c>=0;c--)
+    vectors.push([a,b,c,k-a-b-c])
+  return vectors
+}
+function mark(sky,x) {
+  let score=0,waste=0,partial=0
+  for(const i of fields) {
+    const n=1+x[i]
+    if (n>=sky[i]) {score++;waste+=n-sky[i]}
+    else partial+=n
+  }
+  return {score,waste,partial}
+}
+function summarize(group,x) {
+  const hist=[0,0,0,0,0]
+  let sum=0,waste=0
+  for (const sky of group) {
+    const m=mark(sky,x)
+    hist[m.score]++
+    sum+=m.score
+    waste+=m.waste
+  }
+  return {sum,waste,hist}
+}
+function best(group,k) {
+  // Descending lexicographic generation supplies the final tie break.
+  let winner
+  for (const x of allocations(k)) {
+    const s=summarize(group,x)
+    if (!winner||s.sum>winner.sum||(s.sum===winner.sum&&s.waste<winner.waste))
+      winner={x,...s}
+  }
+  return winner
+}
+function plan(group,k,agent) {
+  if (!group.length||!workers.includes(agent)) throw Error('Invalid decision')
+  if (agent==='optimal') {
+    const {x}=best(group,k)
+    return {x,order:x.flatMap((n,i)=>Array(n).fill(i))}
+  }
+  const x=zeros(),order=[]
+  const gain=(i,d)=>group.filter(s=>s[i]>x[i]+1 && s[i]<=x[i]+1+d).length
+  let next=0
+  while(order.length<k) {
+    const left=k-order.length
+    const active=fields.filter(i=>group.some(s=>s[i]>1+x[i]))
+    let chosen=active[0]??0,steps=1
+    if (active.length && agent==='cycle') chosen=active.find(i=>i>=next)??active[0]
+    if (active.length && agent==='greedy') {
+      let high=0
+      for(let d=1;d<=left;d++) for (const i of active) {
+        const n=gain(i,d)
+        if(n*steps>high*d) {high=n;steps=d;chosen=i}
+      }
+    }
+    if (active.length && agent==='lookahead') {
+      let high=-1
+      for (const i of active) {
+        let value=gain(i,1)
+        if(left>=2) {
+          x[i]++
+          value+=Math.max(...fields.map(j=>gain(j,1)))
+          x[i]--
+        }
+        if(value>high || (value===high && x[i]<x[chosen])) {chosen=i;high=value}
+      }
+    }
+    x[chosen]+=steps
+    for(let j=0;j<steps;j++) order.push(chosen)
+    next=(chosen+1)%4
+  }
+  return {x,order}
+}
+
+// Analysis may stop on different branches at different times. No hindsight.
+// At each node sums are over the same conditional group, so need no rounding.
+function diagnose(group,k,cap,forced=false,seen=[]) {
+  if (forced && cap>k) return null
+  const stop=()=> {
+    const {sum,x}=best(group,k)
+    return {sum,scans:0,x}
+  }
+  if(k===0||cap===0) return stop()
+  const i=fields.find(j=>!seen.includes(j)&&group.every(s=>s[j]>1))
+  const children=split(group,s=>s[i]).map(bin=>({
+    need:bin[0][i]-1,n:bin.length,...diagnose(bin,k-1,cap-1,forced,[...seen,i])
+  }))
+  const scan={sum:sum(children.map(c=>c.sum)),scans:group.length+sum(children.map(c=>c.scans)),i,children}
+  if(forced) return scan
+  const now=stop()
+  return scan.sum>now.sum ? scan : now
+}
+
+;
+// Synthetic plates for the four fields. These are illustrations, never sensor data.
+// The renderer sees only a field index and a clarity supplied by the caller.
+var drawSky = (() => {
+  const N = 672, U = 224, TAU = Math.PI * 2
+  const plates = new Array(4)
+  const square = x => x * x
+  const bell = x => Math.exp(-x * x)
+  const smooth = x => x * x * (3 - 2 * x)
+  const lerp = (a, b, f) => a + f * (b - a)
+  const clamp = x => Math.max(0, Math.min(1, x))
+
+  function seed(value) {
+    let n = value | 0
+    return () => {
+      n ^= n << 13
+      n ^= n >>> 17
+      n ^= n << 5
+      return (n >>> 0) / 4294967296
+    }
+  }
+
+  const noiseSeed = seed(87019)
+  const lattice = Float32Array.from({ length: 65536 }, () => noiseSeed() * 2 - 1)
+  function noise(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y)
+    const a = smooth(x - ix), b = smooth(y - iy)
+    const left = ix & 255, right = (ix + 1) & 255
+    const top = (iy & 255) << 8, bottom = ((iy + 1) & 255) << 8
+    return lerp(lerp(lattice[top + left], lattice[top + right], a),
+      lerp(lattice[bottom + left], lattice[bottom + right], a), b)
+  }
+
+  // Successive octaves rotate to hide the square lattice in the gas filaments.
+  function cloud(x, y, octaves) {
+    let sum = 0, scale = .55
+    for (let k = 0; k < octaves; k++) {
+      sum += scale * noise(x, y)
+      const next = 1.64 * x - 1.27 * y + 32
+      y = 1.27 * x + 1.64 * y - 11
+      x = next
+      scale *= .57
+    }
+    return sum
+  }
+
+  function surface(size) {
+    const node = document.createElement('canvas')
+    node.width = node.height = size
+    return node.getContext('2d')
+  }
+
+  // Intensity of a star image is concentrated in the central disc, with long
+  // faint streaks from a four-vane support. Precompute each spectral tint once.
+  const stamps = new Map()
+  function starStamp(tint) {
+    if (stamps.has(tint)) return stamps.get(tint)
+    const ctx = surface(128)
+    const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
+    for (const [pos, color] of [[0,'#ffffff'], [.045,'#ffffff'], [.085,tint+'ce'],
+      [.14,tint+'59'], [.26,tint+'24'], [.5,tint+'0b'], [1,tint+'00']]) {
+      gradient.addColorStop(pos, color)
+    }
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 128, 128)
+    ctx.translate(64, 64)
+    for (let axis = 0; axis < 4; axis++) {
+      const streak = ctx.createLinearGradient(0, 0, 64, 0)
+      streak.addColorStop(0, '#ffffffed')
+      streak.addColorStop(.26, tint+'88')
+      streak.addColorStop(1, tint+'00')
+      ctx.fillStyle = streak
+      ctx.beginPath()
+      ctx.moveTo(0, -1.35)
+      ctx.lineTo(64, 0)
+      ctx.lineTo(0, 1.35)
+      ctx.fill()
+      ctx.rotate(Math.PI / 2)
+    }
+    stamps.set(tint, ctx.canvas)
+    return ctx.canvas
+  }
+
+  function star(ctx, x, y, size, tint, alpha = 1) {
+    const cx = N / 2 + U * x, cy = N / 2 + U * y
+    ctx.globalAlpha = alpha
+    if (size > 4) {
+      ctx.drawImage(starStamp(tint), cx - size / 2, cy - size / 2, size, size)
+    } else {
+      ctx.fillStyle = tint
+      ctx.fillRect(cx - size / 2, cy - size / 2, size, size)
+    }
+  }
+
+  function background(ctx, rng) {
+    ctx.globalCompositeOperation = 'lighter'
+    const tints = ['#accdff', '#c5dfff', '#ffe5c8', '#f4f4ff']
+    for (let i = 0; i < 1950; i++) {
+      const radius = rng()
+      star(ctx, rng() * 3 - 1.5, rng() * 3 - 1.5,
+        i < 125 ? 9 + 23 * radius * radius : .6 + 1.55 * radius ** 3,
+        tints[Math.floor(rng() * tints.length)], .22 + rng() * .75)
+    }
+    for (const [x, y, size, tint] of [[-.79,-.61,53,'#c3dbff'], [.76,.58,45,'#ffe0ad'],
+      [-.88,.42,34,'#bed4ff'], [.52,-.8,41,'#d1caff'], [.94,-.27,32,'#9ccaff']]) {
+      star(ctx, x + rng() * .2 - .1, y + rng() * .2 - .1, size, tint)
+    }
+  }
+
+  function render(field) {
+    const rng = seed(76097 + field * 743)
+    const base = surface(N), light = surface(N)
+    const dark = base.createImageData(N, N), emission = light.createImageData(N, N)
+    const p = dark.data, q = emission.data
+    for (let row = 0; row < N; row++) {
+      const y = (row + .5 - N / 2) / U
+      for (let col = 0; col < N; col++) {
+        const x = (col + .5 - N / 2) / U, i = (row * N + col) * 4
+        const r2 = x*x + y*y
+        const n = cloud(3.8*x + field * 7, 3.8*y + 4, 5)
+        const haze = (1 + n) * Math.exp(-.78 * r2)
+        const grain = (rng() + rng() - 1) * 9
+        p[i] = 3 + 7*haze + grain
+        p[i+1] = 8 + 12*haze + grain
+        p[i+2] = 18 + 23*haze + 1.3*grain
+        p[i+3] = 255
+        q[i+3] = 255
+        if (r2 > 1.96) continue
+        const fine = cloud(19*x + 7, 19*y - 3, 4)
+        const texture = clamp(.64 + fine * .55 + grain * .03)
+        const edge = smooth(clamp((1.96 - r2) * 1.4))
+        let red, green, blue
+        if (field === 0) {
+          // Tilted two-arm log spiral with a warm bulge and a broken dust lane.
+          const a = .878*x - .479*y, b = (.479*x + .878*y) / .61
+          const r = Math.sqrt(a*a + b*b)
+          const phase = 2 * (Math.atan2(b, a) - 2.95 * Math.log(.18 + r)) + .68*n + .31*fine
+          const arm = Math.exp(3.7 * (Math.cos(phase) - 1))
+          const dust = Math.exp(6 * (Math.cos(phase + .87) - 1))
+          const body = Math.exp(-2.38*r) * smooth(clamp((1.3 - r) * 2.7))
+          const disk = body * (.53 + .55*texture + .29*n) * (1 - .78*dust)
+          const fire = arm * texture * body * (1 + n * .68)
+          const core = 1.48 * Math.exp(-9 * Math.sqrt(a*a + .61*b*b))
+          const hot = smooth(clamp((r - .23) * 2.25))
+          red = 216*disk + 340*core + (525 - hot*290)*fire
+          green = 112*disk + 247*core + (318 + hot*30)*fire
+          blue = 44*disk + 149*core + (133 + hot*536)*fire
+        } else if (field === 1) {
+          // A turbulent, folded sheet of gas with bright ionized ridges.
+          const a = .81*x - .586*y, b = .586*x + .81*y
+          const warp = cloud(2.15*x + 17, 2.15*y - 5, 7)
+          const fold = b + .24*Math.sin(4.75*a + warp) + .56*warp + .17*n + .04*fine
+          const w = bell(a * 1.14) * (.74 + .75*texture + .27*n)
+          const electric = w * (bell(fold * 19) + .43 * bell((fold + .11 + .05*n)*40))
+          const gas = w * (.75*bell((fold + .11)*4.3) + .29*bell((fold + .35)*3.1))
+          const fog = Math.exp(-1.85*r2) * square(.78 + n + fine*.32)
+          const dust = w * bell((fold - .23 + n*.23) * 8)
+          red = 12*gas + 74*electric + 13*fog + 53*dust
+          green = 103*gas + 126*electric + 33*fog + 29*dust
+          blue = 156*gas + 71*electric + 84*fog + 22*dust
+        } else if (field === 2) {
+          // Expanding, ragged shells surrounding a small blue-white core.
+          const a = .92*x + .392*y, b = (-.392*x + .92*y)*1.29
+          const theta = Math.atan2(b, a)
+          const r = Math.sqrt(a*a+b*b) * (1 + .1*n + .053*fine + .03*Math.cos(5*theta))
+          const rim = bell((r-.641)*9.5) * (1 + .6*n) * (.47 + texture)
+          const sheath = (bell((r-.79)*33) + bell((r-.91)*24)*.37) * texture
+          const gas = bell((r-.484)*11) * (.62 + texture)
+          const halo = (.75 + n + .26*fine) * bell(r * 1.16)
+          red = 200*rim + 119*sheath + 53*gas + 72*halo
+          green = 41*rim + 18*sheath + 124*gas + 40*halo
+          blue = 106*rim + 56*sheath + 167*gas + 146*halo
+        } else {
+          const r = Math.sqrt(r2)
+          const envelope = (1 + n*.33 + fine*.23) * Math.exp(-3.7*r)
+          const heart = bell(r*6.6)
+          red = 137*envelope + 105*heart
+          green = 85*envelope + 98*heart
+          blue = 241*envelope + 111*heart
+        }
+        q[i] = red*edge
+        q[i+1] = green*edge
+        q[i+2] = blue*edge
+      }
+    }
+    base.putImageData(dark, 0, 0)
+    light.putImageData(emission, 0, 0)
+    background(base, rng)
+    light.globalCompositeOperation = 'lighter'
+    if (field === 0) {
+      for (let k = 0; k < 5100; k++) {
+        const r = .12 + rng() * 1.05
+        const theta = 2.95 * Math.log(.18 + r) + (k%2)*Math.PI + (rng()+rng()-1)*.54
+        const a = r*Math.cos(theta), b = .61*r*Math.sin(theta)
+        star(light, .878*a + .479*b, -.479*a + .878*b,
+          k < 120 ? 10 + rng()*17 : .65 + rng()**2*1.37,
+          r < .5 ? '#ffe0a8' : '#afcbff', (.15 + .55*rng()) * clamp((1.18 - r)*2))
+      }
+    } else if (field === 1) {
+      star(light, -.17, -.11, 102, '#c2faff')
+      star(light, .22, -.32, 68, '#a8dfff')
+      star(light, -.23, -.035, 45, '#e3ffff')
+      star(light, .38, .18, 43, '#ffd1ae')
+    } else if (field === 2) {
+      star(light, 0, 0, 95, '#a6ebff')
+    } else {
+      const tints = ['#b5bfff','#efcbff','#ffe2a2','#e8f4ff']
+      for (let k = 0; k < 5200; k++) {
+        const radius = 1.18 * rng() ** 1.76, angle = rng() * TAU
+        star(light, Math.cos(angle) * radius, Math.sin(angle) * radius,
+          k < 290 ? 11 + rng()**2*30 : .58 + rng()**2*2.58,
+          tints[k%4], (.35 + .65*rng()) * clamp((1.18-radius) * 1.4))
+      }
+      star(light, -.26, .13, 63, '#ffdab1')
+      star(light, .33, -.28, 71, '#cfbbff')
+    }
+    return [base.canvas, light.canvas]
+  }
+
+  return function drawSky(canvas, field, clarity) {
+    const ctx = canvas.getContext('2d')
+    const w = canvas.width, h = canvas.height
+    if (!w || !h) return
+    const [base, light] = plates[field] || (plates[field] = render(field))
+    const size = Math.max(Math.max(w, h), Math.min(w, h)*1.5)
+    const x = (w - size)*.5, y = (h - size)*.5
+    ctx.save()
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.globalCompositeOperation = 'source-over'
+    ctx.globalAlpha = 1
+    ctx.imageSmoothingQuality = 'high'
+    ctx.drawImage(base, x, y, size, size)
+    ctx.globalCompositeOperation = 'lighter'
+    ctx.globalAlpha = .048 + .952 * clamp(clarity) ** 1.65
+    ctx.drawImage(light, x, y, size, size)
+    ctx.restore()
+  }
+})()
+
+;
+const record={"primary":{"nights":6,"allocations":35,"blindPairHistogram":[0,0,1,4,1],"cycleMean":[2,2,2,4],"bestMean":[3,3,3,4],"gap":[1,1,1,0],"interaction":2},"price":{"mandatoryMean":[4,3,3,2,2],"optionalMean":[4,3,3,3,3],"mandatoryFloor":[4,3,3,2,2],"blindFloor":2},"information":{"pairedGroups":[1,1,6,6,6],"mixedGroups":[1,1,4,24,24],"mixedAtTwoSums":[30,30,32,48,48],"countEqualsNone":true,"historyEqualsExact":true,"pairedIdsEqualExact":true},"reasoning":{"at":[2,3,4,12],"forcedSums":[[32,24,24],[32,40,24],[40,40,48],[72,72,72]],"optionalPairsAtCapTwo":[[32,0],[40,24],[48,40],[72,0]]},"agents":{"pairedBlindAtFourSums":[12,18,18,18,18],"pairedAdaptiveAtFourSums":[24,24,24,24,24],"mixedExactAtSixSums":[48,56,72,48,72]}};
+;
+const $=selector=>document.querySelector(selector)
+const all=selector=>[...document.querySelectorAll(selector)]
+const show=n=>Number(n.toFixed(2)).toString()
+const armNames={A:'Blind',B:'Informed',C:'Flexible',D:'Adaptive'}
+const fieldNames=['Spiral','Veil','Ring','Cluster']
+const ruleNames={cycle:'Cycle',finish:'Finish',greedy:'Greedy',lookahead:'Lookahead',optimal:'Optimal'}
+const reportNames={none:'No report',count:'Count only',ids:'Identities',exact:'Exact needs',history:'Full history'}
+const options=(keys,labels,selected)=>keys.map(k=>`<option value="${k}" ${k===selected?'selected':''}>${labels[k]}</option>`).join('')
+const digit=i=>String(i).padStart(2,'0')
+const letter=i=>'ABCD'[i]
+function describe(arm,report){
+  const timing=report==='none'?'No report':arm==='A'||arm==='C'?'Dawn report':'Early report'
+  return timing+' · '+(arm==='A'||arm==='B'?'Locked':'Open')
+}
+function paint(canvas,i,clarity) {
+  const box=canvas.getBoundingClientRect()
+  const scale=Math.min(window.devicePixelRatio||1,2)
+  const w=Math.round(box.width*scale),h=Math.round(box.height*scale)
+  if(!w||!h)return
+  const stamp=[w,h,i,clarity].join('/')
+  if (canvas.dataset.stamp===stamp)return
+  canvas.width=w
+  canvas.height=h
+  canvas.dataset.stamp=stamp
+  drawSky(canvas,i,clarity)
+}
+function resizePaint(fn) {
+  let r=0
+  window.addEventListener('resize',()=>{cancelAnimationFrame(r);r=requestAnimationFrame(fn)})
+}
+function gauge(selector) {
+  const el=$(selector)
+  el.style.setProperty('--ratio',((+el.value-Number(el.min))/(Number(el.max)-el.min)*100)+'%')
+}
+function effort(name,n) {
+  return `<div><dt>${name}</dt><dd>${n}</dd></div>`
+}
+
+;
+const config=['timing','binding','family','level','length','fee']
+$('#level').innerHTML=options(reports,reportNames,'ids')
+const numbers=n=>Array.from({length:n},(_,i)=>i)
+const tickLabels=n=>n+(n===1?' tick':' ticks')
+$('#length').innerHTML=options(numbers(13).map(i=>i+4),numbers(17).map(tickLabels),8)
+let stage='setup', game, x=zeros(), sky, pendingFee=0, night=null, practice=false
+const labelAmount=n=>n===1?'1 exposure':n+' exposures'
+$('#tiles').innerHTML=fields.map(i=>`<div class="target">
+  <div class="plate"><canvas aria-hidden="true"></canvas><span class="plateid">${letter(i)}</span><span class="count"></span></div>
+  <h3>${fieldNames[i]}</h3><p class="fact"></p>
+  <div class="adder"><button class="square minus" aria-label="Remove exposure from ${fieldNames[i]}">−</button><output></output><button class="square plus" aria-label="Add exposure to ${fieldNames[i]}">+</button></div>
+ </div>`).join('')
+function setup(){
+  stage='setup'
+  practice=false
+  const early=$('#timing').value==='early',locked=$('#binding').value==='lock'
+  const arm=early?(locked?'B':'D'):(locked?'A':'C')
+  const family=$('#family').value,report=$('#level').value,k=+$('#length').value-4
+  const fees=numbers(Math.min(4,k)+1)
+  const paid=early&&report!=='none'
+  $('#fee').innerHTML=options(fees,fees.map(tickLabels),paid?Math.min(pendingFee,k):0)
+  const info=resources(arm,report,k,+$('#fee').value)
+  game={arm,locked,family,report,k,paid,...info}
+  x=zeros()
+  sky=null
+  $('#which').textContent=arm+' · '+armNames[arm]+' observatory'+(report==='none'?' · No report':'')
+  render()
+}
+function message() {
+  const {early,report,locked,cost}=game
+  const fee=report==='none'?'No survey report or fee applies.':cost?'The report costs '+tickLabels(cost)+'.':'No report fee applies.'
+  if(stage==='setup')return 'Each field gets one survey exposure. '+(locked?'Choose all follow-ups before the survey. Once committed, the schedule cannot change.':'You can plan the follow-ups after the survey.')+' '+fee
+  if(stage==='done')return 'Dawn check · The score counts only fully resolved objects.'
+  if(stage==='plan'&&locked)return 'The survey starts after you commit. '+(practice?'Use the needs revealed last time.':'Use the known mix of exposure needs.')
+  const suffix=locked?' Your plan is locked.':''
+  if(report==='none')return 'No survey report was requested. The dawn check will score the schedule.'+suffix
+  if(!early)return 'The survey report arrives at dawn.'+(practice?' You already know this assignment.':' All assignments remain possible.')+suffix
+  const actual=sky.filter(t=>t===1).length
+  if(report==='count')return 'Survey · '+actual+' of four complete. The count omits their locations.'+suffix
+  if(report==='ids')return 'Survey · '+fields.filter(i=>sky[i]===1).map(letter).join(' and ')+' complete. The report identifies every unfinished field.'+suffix
+  if(report==='exact')return 'Survey · Exact remaining exposures appear on each plate.'+suffix
+  return 'Survey log · '+sky.map((n,i)=>'T'+(i+1)+' '+letter(i)+' '+(n===1?'complete':'open')+', '+(n-1)+' left').join(' / ')+suffix
+}
+function review() {
+  const {slots,view,family}=game
+  const group=skies(family).filter(s=>signal(s,view)===signal(sky,view))
+  const m=mark(sky,x)
+  const format=v=>v.join(' · ')
+  function benchmark(cases,known){
+    const mine=summarize(cases,x),top=best(cases,slots)
+    const avg=v=>show(v/cases.length)
+    const heading=known?'Informed practice · Known sky':(practice?'First-attempt benchmark':'At commitment')+' · '+cases.length+' possible '+(cases.length===1?'sky':'skies')
+    const detail=known?'You knew the assignment before choosing.':practice?'This scores your repeat plan as if you had only the original evidence.':'Both plans are averaged over the skies consistent with your evidence at commitment.'
+    return `<div id="${known?'informed':'original'}"><p class="kicker">${heading}</p>
+      <dl class="stats">${effort(known?'Your score':'Your mean',avg(mine.sum))}${effort(known?'Best score':'Best mean',avg(top.sum))}${effort('Gap',avg(top.sum-mine.sum))}</dl>
+      <p>${detail} One best plan was <strong>${format(top.x)}</strong>.</p></div>`
+  }
+  const result=`<div><p class="kicker">This night · Assignment ${digit(night+1)}</p><h2>${m.score} of 4 <em>resolved</em></h2>
+    <p>True needs were <strong>${format(sky)}</strong>. You added <strong>${format(x)}</strong> in field order. You spent ${labelAmount(m.waste)} beyond completion and ${m.partial} on unfinished fields.</p></div>`
+  $('#review').innerHTML=practice
+    ?result+`<div class="explain">${benchmark([sky],true)}${benchmark(group,false)}</div>`
+    :`<div class="explain">${result}${benchmark(group,false)}</div>`
+}
+function render() {
+  const {k,paid,cost,locked,slots,early,report}=game
+  const initial=stage==='setup',planning=stage==='plan',done=stage==='done',bound=stage==='bound'
+  const observed=done||bound||(planning&&!locked)
+  const indexed=observed&&(practice||early&&['ids','exact','history'].includes(report))
+  const exact=indexed&&(practice||report!=='ids')
+  const left=slots-sum(x)
+  $('#prior').textContent=practice?'Informed practice · Same assignment':done?'Assignment revealed':('Hidden needs · '+(game.family==='paired'?'1, 1, 3, 3':'1, 3, 5, 7')+' exposures in some order')
+  for(const name of config)$('#'+name).disabled=!initial||(name==='fee'&&!paid)
+  $('#phase').textContent=initial?'01 / Prepare':planning?'02 / Allocate':bound?'03 / Committed':'04 / Dawn'
+  $('#remaining').textContent=initial?tickLabels(k+4)+' before dawn':done?mark(sky,x).score+' of 4 resolved':bound?'Schedule locked':labelAmount(left)+' left'
+  $('#chips').innerHTML=numbers(k+4).map(i=>`<i title="${i<4?'Survey':i<4+cost?'Fee':i<4+cost+sum(x)?'Allocated':'Available'}" class="${i<4?'base':i<4+cost?'tax':i<4+cost+sum(x)?'taken':''}"></i>`).join('')
+  all('.target').forEach((tile,i)=>{
+    const known=done||indexed
+    const resolved=known&&(done?1+x[i]>=sky[i]:sky[i]===1)
+    const clarity=done?Math.min(1,(1+x[i])/sky[i]):resolved?1:initial?.58:observed?.32:.08
+    paint(tile.querySelector('canvas'),i,clarity)
+    tile.querySelector('.plate').classList.toggle('resolved',resolved)
+    tile.querySelector('.count').textContent=done?(1+x[i])+'/'+sky[i]:initial?'Preview':observed?'1 taken':'Before survey'
+    let fact
+    if(initial)fact='One survey exposure'
+    else if(done)fact=(resolved?'Resolved':'Incomplete')+' · '+sky[i]+' needed'
+    else if(practice&&!observed)fact=labelAmount(sky[i])+' needed'
+    else if(resolved)fact='Complete'
+    else if(exact)fact=(sky[i]-1)+' more needed'
+    else fact=indexed?'Unfinished':'Need unknown'
+    tile.querySelector('.fact').textContent=fact
+    tile.querySelector('.adder').hidden=initial||done
+    tile.querySelector('output').textContent='+'+x[i]
+    tile.querySelector('.minus').disabled=!planning||!x[i]
+    tile.querySelector('.plus').disabled=!planning||!left
+  })
+  $('#notice').textContent=message()
+  $('#summary').textContent='4 survey + '+cost+' fee + '+slots+' follow-up'
+  $('#back').textContent=done?'Repeat night':planning&&sum(x)?'Clear plan':'New setup'
+  $('#back').hidden=initial
+  $('#commit').disabled=planning&&!!left
+  $('#commit').textContent=initial?(locked?'Plan before survey':'Run survey'):done?'New night':bound?'Run schedule':locked?'Commit & survey':'Observe until dawn'
+  $('#review').hidden=!done
+  if(done)review()
+  else $('#review').replaceChildren()
+  $('#tip').innerHTML=practice
+    ?'Repeat night keeps the revealed sky and the same budget. Choose <em>New night</em> after dawn for a fresh draw.'
+    :done?'The gap uses the evidence available when you chose. <em>Repeat night</em> lets you practice with the assignment revealed.':'A tick buys one exposure. Any tick used to obtain a report comes out of the same allowance. <em>Which fields need your attention?</em>'
+}
+function start(draw) {
+  practice=!draw
+  const possibilities=skies(game.family)
+  if(draw)night=Math.floor(Math.random()*possibilities.length)
+  sky=possibilities[night]
+  x=zeros()
+  stage='plan'
+  render()
+}
+$('#commit').onclick=()=>{
+  if(stage==='setup')return start(true)
+  if(stage==='done')return setup()
+  stage=stage==='plan'&&game.locked?'bound':'done'
+  render()
+}
+$('#back').onclick=()=>{
+  if(stage==='done')return start(false)
+  if(stage==='plan'&&sum(x)){x=zeros();render()}else setup()
+}
+for(const name of config)$('#'+name).onchange=()=>{
+  if(name==='fee')pendingFee=+$('#fee').value
+  setup()
+}
+all('.target').forEach((tile,i)=>{
+  tile.querySelector('.minus').onclick=()=>{if(stage==='plan'&&x[i]>0){x[i]--;render()}}
+  tile.querySelector('.plus').onclick=()=>{if(stage==='plan'&&sum(x)<game.slots){x[i]++;render()}}
+})
+setup()
+resizePaint(render)
+
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>02 · The cost of irreversibility · CAPE</title>
+  <link rel="stylesheet" href="../journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../journal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body data-study="02">
+<main>
+  <h1>What does it cost to <em>go back?</em></h1>
+  <p class="intro">Add one letter per revision. A reviewer may ask for any earlier draft, or keep the current one. Which histories leave enough calls to honor that request and preserve a collaborator’s note?</p>
+  <div class="controls setup">
+    <label>Stop after <span class="range-value" aria-hidden="true" id="count"></span><input type="range" min="1" max="8" value="8" id="n"></label>
+    <label>Total calls <span class="range-value" aria-hidden="true" id="amount"></span><input type="range" min="0" max="32" value="14" id="budget"></label>
+    <label>Save every <select id="every"><option>2</option><option>3</option><option selected>4</option><option>8</option></select> edits</label>
+    <label>Save price <select id="price"><option value="1">1 call</option><option value="2">2 calls</option></select></label>
+    <label>Undo depth <select id="depth"></select></label>
+  </div>
+  <div class="row aux">
+    <label>Another writer adds a note <select id="writer"></select></label>
+    <label><input type="checkbox" id="scoped"> Restore letters only</label>
+    <button id="reset">Reset</button>
+  </div>
+  <section aria-label="Restore map">
+    <div class="row"><h2>Which revisions still fit?</h2><div class="legend small"><i></i>Fits <i></i>Over budget</div></div>
+    <p class="small">Each cell includes making the draft, saving history, going back and checking the result. Choose a cost to inspect its route.</p>
+    <div id="matrix"></div>
+    <p class="insight" id="finding" aria-live="polite"></p>
+  </section>
+  <section class="route">
+    <div class="row"><h2 id="method"></h2><label class="dest">Restore revision <span class="range-value" aria-hidden="true" id="dest"></span><input id="target" type="range" min="0" max="8" value="0"></label></div>
+    <div class="timeline" id="timeline">
+      <div class="label">Outgoing edits</div>
+      <div class="rail" id="rail"></div>
+      <svg aria-hidden="true" viewBox="0 0 100 28" preserveAspectRatio="none" id="curve"></svg>
+      <div class="rail" id="branch"></div>
+    </div>
+    <div id="saves" class="small"></div>
+    <div id="receipt" aria-live="polite"></div>
+    <div class="row trace" id="trace"></div>
+  </section>
+  <details>
+    <summary>What is included in a call?</summary>
+    <p>One add, remove, restore, history enrollment or final check costs one call. Periodic saves cost one or two calls each. History retains up to the chosen number of previous revisions. Both history methods also allow manual edits.</p>
+    <p>The note arrives after its specified edit and before any save there. A whole snapshot with an old note is unsafe. “Restore letters only” lets the planner use it without overwriting the live note. The budget starts before the first edit and includes the final independent check, even if the reviewer keeps the latest version.</p>
+  </details>
+</main>
+</body>
+</html>

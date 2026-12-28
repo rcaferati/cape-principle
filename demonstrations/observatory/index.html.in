@@ -1,0 +1,18 @@
+<section class="controls" aria-label="Observation playback">
+ <button class="primary" id="play">▶ &nbsp; Begin observation</button>
+ <div class="scrub">
+ <button id="prev" class="square" aria-label="Previous exposure">−</button>
+ <div><div class="between"><label for="time" id="clock">Dawn</label><span id="tick"></span></div><input id="time" type="range" min="0" max="8" value="8"></div>
+ <button id="next" class="square" aria-label="Next exposure">+</button>
+ </div>
+ <label>Faint fields<select id="pair"></select></label>
+ <label>Worker<select id="worker"></select></label>
+ <button id="reset" class="square" aria-label="Reset to dusk" title="Reset to dusk">↺</button>
+</section>
+<div class="between legend"><span>Observer view · Four telescopes, one sky</span><span><i class="swatch"></i> Resolved &emsp; <i class="swatch gold"></i> Latest exposure &emsp; <i class="swatch red"></i> Redundant</span></div>
+<section id="panels" aria-label="Four synchronized observatories"></section>
+<div id="caption" class="statement" role="status"></div>
+<section class="explain">
+ <div><p class="kicker">Six possible skies</p><h2>Where the gain <em>comes from</em></h2><p>Two bright objects need one exposure each. Two faint ones need three. Each telescope surveys all four fields once. A and B commit to their four follow-ups before the survey. C and D choose after it.</p><p id="rule"></p><p>As observer, you see the true progress on every plate. B and D receive the survey report immediately. Only D can still change its plan.</p></div>
+ <div><p class="kicker">Mean objects resolved · Out of four</p><div id="means"></div><p id="gap"></p></div>
+</section>

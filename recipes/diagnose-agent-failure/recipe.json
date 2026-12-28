@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "slug": "diagnose-agent-failure",
+  "objective": "Decide whether to retry a missing update without duplicating its effects or disturbing completed work.",
+  "searchTerms": [
+    "agent failure",
+    "missing response",
+    "batch update",
+    "timeout",
+    "retry",
+    "duplicate notifications",
+    "lost reply",
+    "partial success",
+    "lost replies",
+    "timeouts",
+    "uncertain write",
+    "missing responses",
+    "did the update go through",
+    "retry after a timeout"
+  ],
+  "conclusions": [
+    "05",
+    "06",
+    "07",
+    "15"
+  ],
+  "incompatibleWith": [],
+  "examples": []
+}

@@ -1,0 +1,39 @@
+<div class="charts">
+ <div class="plots">
+  <div class="headrow row"><span class="label">01 · Possible editions</span><span class="small">Fixed year · log₂ scale</span></div>
+  <div class="legend" id="paletteLegend"></div>
+  <div id="rangeGraph" class="plot"></div>
+  <div class="headrow row secondary"><span class="label">02 · Work per edit</span>
+   <div class="seg" id="metrics"><button data-metric="values">Values</button><button data-metric="bytes">Bytes</button><button data-metric="price">Price</button></div>
+  </div>
+  <div class="legend" id="priceLegend"></div>
+  <div id="costGraph" class="plot"></div>
+  <div class="row below"><span>Choose a plate count on either plot to inspect its submission.</span><button class="link" id="reset">↺ Start over</button></div>
+ </div>
+ <aside class="order">
+  <div class="row"><label class="label" for="size">Plate count</label><output for="size" id="sizeOut"></output></div>
+  <input type="range" min="1" max="12" id="size">
+  <div class="row"><label class="label" for="fields">Fields changed</label><output id="fieldsOut" for="fields"></output></div>
+  <input type="range" min="1" max="7" id="fields">
+  <div class="row shortcuts"><button class="link" id="one">Date only</button><button class="link" id="allFields">Full redesign</button></div>
+  <p id="brief" class="small"></p>
+  <div class="presspick">
+   <div class="row"><label class="label" for="fee">Patch setup fee</label><output for="fee" id="feeOut"></output></div>
+   <input type="range" min="0" max="8" id="fee">
+   <label class="control"><input type="checkbox" id="full">Validate every field</label>
+   <label class="control"><input type="checkbox" id="ext">Offer copy and override</label>
+   <label class="control"><input type="checkbox" id="unit">Charge one unit per copied field</label>
+  </div>
+  <div id="result" aria-live="polite"></div>
+  <p id="provenance" class="small"></p>
+ </aside>
+</div>
+<section class="under">
+ <div class="row"><span class="label red">Inside the press</span><a class="link" data-page="index" href="index.html">Print this edit →</a></div>
+ <h2 id="costHeading"></h2>
+ <div class="costRows" id="ledger"></div>
+ <details open><summary>How the price is calculated</summary>
+  <p>Each supplied value, source reference and validation costs one unit. Full validation reads every resulting field. Otherwise the press checks only supplied values, assuming the approved remainder is still valid. A copy reads and writes the whole source before it applies overrides. The revision guard appears in every request. We measure writes separately.</p>
+ </details>
+ <details><summary>Inspect the values behind both plots</summary><table id="accessible"></table></details>
+</section>

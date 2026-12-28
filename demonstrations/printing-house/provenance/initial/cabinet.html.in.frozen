@@ -1,0 +1,30 @@
+<div class="cab">
+ <section class="portfolio">
+  <div class="row headrow"><span class="label" id="currentPlate"></span><div class="seg"><button id="old">Approved</button><button id="new">Requested</button></div></div>
+  <div class="mat" id="exhibit">
+    <button id="prev" aria-label="Previous plate">←</button>
+    <div id="display"></div>
+    <button id="next" aria-label="Next plate">→</button>
+  </div>
+  <div id="strip" aria-label="Choose a plate" role="group"></div>
+  <div class="row below"><span id="changeNote"></span><button class="link" id="reset">↺ Start over</button></div>
+ </section>
+ <aside class="order">
+  <div class="row"><label for="size" class="label">Plates in this edition</label><output id="sizeOut" for="size"></output></div>
+  <input id="size" type="range" min="1" max="12">
+  <div class="row"><span class="label" id="pick">Border for Plate IV</span><button class="link" id="restore">Restore plate</button></div>
+  <div id="swatch" role="group" aria-labelledby="pick"></div>
+  <button class="link example" id="unusual">Try a rosette on Plate IV →</button>
+  <div class="presspick">
+   <div class="row"><span class="label" id="choose">Choose a press</span><div class="pressbar" role="group" aria-labelledby="choose" id="pressBar"></div></div>
+   <h3 id="pressName"></h3><p id="pressRule"></p>
+  </div>
+  <div id="canPrint" aria-live="polite"></div>
+  <a data-page="index" class="primary" href="index.html"><span>Take to the proof table</span><span>→</span></a>
+ </aside>
+</div>
+<section class="under">
+ <div class="row"><span class="label red">The same plates, two palettes</span><span id="ratio"></span></div>
+ <div class="ranges" id="ranges"></div>
+ <p id="caption"></p>
+</section>

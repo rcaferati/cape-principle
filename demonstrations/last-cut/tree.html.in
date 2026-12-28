@@ -1,0 +1,24 @@
+<section class="toolbar">
+ <div class="choices" id="prep" role="group" aria-label="First preparation"></div>
+ <label>Cut budget <select id="budget"></select></label>
+ <button id="save">Save comparison</button>
+</section>
+<p id="provenance" role="status" hidden></p>
+<div class="key"><div><i></i> Available <i></i> Over budget <i></i> Impossible</div><span>Each branch starts from the same first delivery.</span></div>
+<section class="paper" id="map">
+ <div class="treeHead tag"><span>01 · First handoff</span><span>02 · Choose a branch</span><span>03 · Final options</span></div>
+ <div class="treeBody">
+  <svg id="lines" aria-hidden="true"></svg>
+  <div id="trunk"></div>
+  <div id="buds"></div>
+ </div>
+ <div class="treefoot"><div id="trace" aria-live="polite"></div>
+  <label>Allow replay of<select id="replay"><option value="0">Neither delivery</option><option value="1">Second delivery</option><option value="2">Both deliveries</option></select></label>
+ </div>
+ <p id="replayNote" aria-live="polite"></p><div class="choices" id="forks"></div>
+</section>
+<div id="compare" hidden></div>
+<section class="essay">
+ <div><div class="eyebrow">The timing of choice</div><h2>Can the client still <em>decide?</em></h2><p id="insight"></p></div>
+ <div><dl class="list" id="counts"></dl><p>The second line lets the artisan hear the final choice before cutting again. The third requires one second delivery that works before the client decides.</p></div>
+</section>

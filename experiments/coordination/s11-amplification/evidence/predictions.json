@@ -1,0 +1,107 @@
+[
+  {
+    "id": "solo",
+    "claim": "Total duplicate saves with fewer than two listeners enabled, including cuts",
+    "expected": 0
+  },
+  {
+    "id": "disjoint",
+    "claim": "Nonzero duplicate interactions at k=0 over all orders and policies, intact",
+    "expected": 0
+  },
+  {
+    "id": "always",
+    "claim": "Intact Always groups where duplicate interaction differs from k",
+    "expected": 0
+  },
+  {
+    "id": "increment",
+    "claim": "Change in Always duplicate interaction from k=31 to k=32, n=32, A then B batches",
+    "expected": 1
+  },
+  {
+    "id": "fixed",
+    "claim": "Always duplicate interaction at k=2, n=32, A then B batches",
+    "expected": 2
+  },
+  {
+    "id": "full",
+    "claim": "Always duplicate interaction at n=k=32, A then B batches",
+    "expected": 32
+  },
+  {
+    "id": "gap",
+    "claim": "Largest intact One gap duplicate interaction",
+    "expected": 1
+  },
+  {
+    "id": "plateau",
+    "claim": "Change in One gap duplicate interaction from k=1 to k=32, n=32, A then B batches",
+    "expected": 0
+  },
+  {
+    "id": "batched",
+    "claim": "Last receipt duplicate interaction at n=k=32, A then B batches",
+    "expected": 32
+  },
+  {
+    "id": "paired",
+    "claim": "Last receipt duplicate interaction at n=k=32, alternating A first",
+    "expected": 0
+  },
+  {
+    "id": "small",
+    "claim": "Sum of Last receipt duplicate interactions over all 70 orders at n=k=4, intact",
+    "expected": 152
+  },
+  {
+    "id": "perfect",
+    "claim": "Orders with no Last receipt duplicates at n=k=4, intact and both enabled",
+    "expected": 16
+  },
+  {
+    "id": "perStore",
+    "claim": "Intact Per store groups with duplicate saves or misses when both enabled",
+    "expected": 0
+  },
+  {
+    "id": "global",
+    "claim": "Global missed stores at n=32, k=0, both, A then B batches, intact",
+    "expected": 63
+  },
+  {
+    "id": "floor",
+    "claim": "Per store missed-save interaction at n=k=32, A then B batches, intact",
+    "expected": 32
+  },
+  {
+    "id": "protect",
+    "claim": "Intact minus shared-cut duplicates, Always, n=k=32, both, A then B batches",
+    "expected": 1
+  },
+  {
+    "id": "escape",
+    "claim": "Intact minus shared-cut duplicates, One gap, n=k=32, both, A then B batches",
+    "expected": 1
+  },
+  {
+    "id": "double",
+    "claim": "Intact minus shared-cut duplicates, Last receipt, n=k=2, both, AABB",
+    "expected": 2
+  },
+  {
+    "id": "remote",
+    "claim": "Intact minus private-cut duplicates, Last receipt, n=2 k=1, both, BBAA",
+    "expected": 1
+  },
+  {
+    "id": "price",
+    "claim": "Private-cut minus intact misses, Last receipt, n=2 k=1, both, BBAA",
+    "expected": 1
+  },
+  {
+    "id": "agreement",
+    "claim": "Histories with any cross-language disagreement",
+    "expected": 0
+  }
+]

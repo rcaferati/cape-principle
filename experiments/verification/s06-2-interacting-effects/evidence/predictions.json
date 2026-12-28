@@ -1,0 +1,30 @@
+{
+  "passes": [
+    76,
+    91
+  ],
+  "zero": [
+    16,
+    22
+  ],
+  "consulted": [
+    56,
+    72
+  ],
+  "revised": [
+    6,
+    24
+  ],
+  "positiveTasks": [
+    1,
+    3
+  ],
+  "highGap": [
+    5,
+    22
+  ],
+  "growth": [
+    0,
+    16
+  ]
+}

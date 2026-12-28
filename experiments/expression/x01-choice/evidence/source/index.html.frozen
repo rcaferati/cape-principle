@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>01 · The paradox of choice · CAPE</title>
+  <link rel="stylesheet" href="../journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../journal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body data-study="01">
+<main>
+  <h1>Can a shortcut make a task <em>harder?</em></h1>
+  <p class="intro">Start with three commands that apply tags A, B or C. Try to create each of the seven nonempty combinations exactly. A shortcut applies AB in one call. An alias A′ is another way to apply A.</p>
+  <section class="controls" aria-label="Study settings">
+    <label>Catalog addition
+      <select id="kind">
+        <option value="shortcut">Shortcut AB</option><option value="alias">Alias A′</option>
+        <option value="both">Both commands</option><option value="base">No addition</option>
+      </select>
+    </label>
+    <label>Menu reads <span class="range-value" aria-hidden="true" id="read-count"></span>
+      <input type="range" id="reads" min="0" max="5" value="3">
+    </label>
+    <label>Execution calls <span class="range-value" aria-hidden="true" id="call-count"></span>
+      <input type="range" id="calls" min="1" max="3" value="2">
+    </label>
+  </section>
+  <section class="pair">
+    <div>
+      <h2>Briefs completed out of seven</h2>
+      <p class="small">Mean over every menu order. Choose a search rule.</p>
+      <div class="key small"><span>Original</span><span id="comparison-label">Expanded</span></div>
+      <div id="policies" role="group" aria-label="Search rule"></div>
+    </div>
+    <div class="right">
+      <h2 id="goal-title">Which briefs survive?</h2>
+      <p id="read-detail" class="small"></p>
+      <div id="briefs" role="group" aria-label="Choose a brief to trace"></div>
+      <p class="small" id="guarantee"></p>
+    </div>
+  </section>
+  <p class="insight" id="finding" aria-live="polite"></p>
+  <section aria-labelledby="witness">
+    <div class="row">
+      <h2 id="witness">Trace a single brief</h2>
+      <div class="row pagers">
+        <button id="previous" aria-label="Previous menu">←</button>
+        <span class="small" id="rank"></span>
+        <button id="next" aria-label="Next menu">→</button>
+      </div>
+    </div>
+    <div class="row options">
+      <span id="ordering" class="small"></span>
+      <div class="row pagers">
+        <button id="last">Put additions last</button>
+        <button id="loss">Find a loss</button>
+        <button id="win">Find a gain</button>
+      </div>
+    </div>
+    <div id="paths" aria-live="polite"></div>
+    <p id="reference" class="small"></p>
+  </section>
+  <details>
+    <summary>How the four search rules work</summary>
+    <p><b>Known commands.</b> All command IDs and effects are known without a menu read. This is the execution optimum.</p>
+    <p><b>Indexed search.</b> Read a filtered list. It excludes commands that would add unwanted tags and lists commands adding more requested tags first. Ties retain menu order. The service supplies this ranking for free. Each inspected record costs one read.</p>
+    <p><b>Menu scan.</b> Read the first entries up to the allowance. A command beyond that point is unavailable on this attempt.</p>
+    <p><b>Required review.</b> The whole catalog must be read before any action is allowed. This changes the work required to start.</p>
+    <p>The planner reads the allowed prefix and finds the shortest plan among visible commands. Each trial has separate reading and execution budgets. Reapplying a tag leaves it present. Tags cannot be removed. Every menu ordering has equal weight. Each brief starts from an empty set.</p>
+  </details>
+</main>
+</body>
+</html>

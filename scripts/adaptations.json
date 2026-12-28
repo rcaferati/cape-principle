@@ -1,0 +1,257 @@
+{
+  "withheld": [
+    "experiments/budgets/04-scaling/evidence/source/README.md.frozen",
+    "experiments/coordination/s03-growing-repository/evidence/source/README.md.frozen",
+    "experiments/coordination/s08-cascade/evidence/source/README.md.frozen",
+    "experiments/coordination/s09-collision/evidence/source/README.md.frozen",
+    "experiments/coordination/s10-feedback-loop/evidence/source/README.md.frozen",
+    "experiments/coordination/s11-amplification/evidence/source/README.md.frozen",
+    "experiments/future-freedom/unknown-objectives/evidence/source/README.md.frozen",
+    "experiments/prediction/11d-transfer/evidence/source/README.md.frozen",
+    "experiments/reliability/01-order/evidence/source/README.md.frozen",
+    "experiments/reliability/s01-late-reply/evidence/source/README.md.frozen",
+    "experiments/reliability/s02-cleanup-order/evidence/source/README.md.frozen",
+    "experiments/verification/s04-who-may-write/evidence/source/README.md.frozen",
+    "experiments/verification/s06-3-distinct-decisions/evidence/source/README.md.frozen",
+    "experiments/verification/s07-cost-of-operational-guarantees/evidence/source/README.md.frozen",
+    "experiments/verification/s12-local-change/evidence/source/README.md.frozen",
+    "experiments/verification/s13-breaking-point/evidence/source/README.md.frozen"
+  ],
+  "adapted": {
+    "demonstrations/printing-house/accounting.test.mjs": {
+      "sha256": "fd617450b1a205e8f2f1134fcbf61090fb20516945d870fdfc3b2b8c94362f9b"
+    },
+    "demonstrations/printing-house/check-pages.mjs": {
+      "sha256": "16210a4c7df691016cced6a7fac7512863fb8df7c4b1863749d57eeaf2356005"
+    },
+    "demonstrations/printing-house/provenance/initial/check-pages.mjs.frozen": {
+      "file": "demonstrations/printing-house/provenance/initial/check-pages.mjs.adapted",
+      "sha256": "54335f136d9fdf49755e152e101c0b4a7d570f7e7ff7b27b44283c742743302e"
+    },
+    "demonstrations/same-agent/check-pages.mjs": {
+      "sha256": "a0d159a85109a57771d54029659dd864076ce71454923c8c1cfe5bca53077c3c"
+    },
+    "demonstrations/shortest-crossing/check-pages.mjs": {
+      "sha256": "9822111fa4057e86cabcc1d9d8e3fc1cee2cf1b758539a09efe48da0d0c67ced"
+    },
+    "docs/series/adversarial/README.md": {
+      "sha256": "87db42d905026e96a17b578a054f27c302cdc0997b8b2d43ce45dfe164187dc2"
+    },
+    "docs/series/adversarial/REVIEW.md": {
+      "sha256": "5a15f8acbcb4d0fa69a07209fc05929fa37ca8f5cfb878a434b9f03bc93c8edc"
+    },
+    "docs/series/adversarial/check.mjs": {
+      "sha256": "6b8dcfa1083b8b62fb92ef2d36bb28eda8336d6346009ab4cd94ccfde12897a0"
+    },
+    "docs/series/adversarial/source/README.md.frozen": {
+      "file": "docs/series/adversarial/source/README.md.adapted",
+      "sha256": "40d0c86626538b4398fe736c37fe52d3d9e291cdc95e6c305735598bec002ff2"
+    },
+    "experiments/budgets/04-scaling/evidence/README.md": {
+      "sha256": "5d0126e25f9ee0b4b0193ce451315f02cb726e1acf9a03feeec6ad02c203a7d8"
+    },
+    "experiments/coordination/e04-cost-of-coordination/evidence/README.md": {
+      "sha256": "185dbb9f7f25b1008387a57a03aff11055aeee13f8c010fe8a36fba12eaeb90e"
+    },
+    "experiments/coordination/s03-growing-repository/evidence/README.md": {
+      "sha256": "4f6f619063b5e779cfb5e0af15b953cbe345db060583a58872d7dc59d91548d5"
+    },
+    "experiments/coordination/s03-growing-repository/evidence/lock.mjs": {
+      "sha256": "eb7b3385e43e0cf985c774fab7b8a145a1bf0bfb9c5f2904d447194bdf66e897"
+    },
+    "experiments/coordination/s03-growing-repository/evidence/toolchain.mjs": {
+      "sha256": "8d408db10154650ffe3a5b64a27b076408520e61b17ca8c7dfba0f0a45a1eaf4"
+    },
+    "experiments/coordination/s03-growing-repository/evidence/verify.py": {
+      "sha256": "0589ac1db8c424c37cf65b57214b4cef834fc6a802a15fb5ade8bed26be8ab10"
+    },
+    "experiments/coordination/s08-cascade/evidence/README.md": {
+      "sha256": "15f6b29250b3c8131284d4db59a147816271d3ad5ceaa989b645b24e4a02e97f"
+    },
+    "experiments/coordination/s08-cascade/evidence/run.mjs": {
+      "sha256": "f13fb76c7867285cdd7b7be2ce19951bfc7ce1e301599de3d2682f229d8ec7cb"
+    },
+    "experiments/coordination/s08-cascade/evidence/verify.py": {
+      "sha256": "366052b478c3cd8033979b6d21d1674d3f7cd252f015e6369b03af619b1ff288"
+    },
+    "experiments/coordination/s09-collision/evidence/README.md": {
+      "sha256": "e1912af8822d2c1aaa2bfb4109a93ee9f232c6e8cae7b3f1d70e6f37e4a895a8"
+    },
+    "experiments/coordination/s09-collision/evidence/run.mjs": {
+      "sha256": "f05957ef4aca83bdb0601f9a147f91142c9e53967ba6999d8cd93f30d826259d"
+    },
+    "experiments/coordination/s09-collision/evidence/verify.py": {
+      "sha256": "b82470464035ca02db059c89907897a1f203ee55f3f559e336e49bf320635a68"
+    },
+    "experiments/coordination/s10-feedback-loop/evidence/README.md": {
+      "sha256": "3740828186ca29d08dfd4162471d421951459cd83add5faac4ede3e65159b7e4"
+    },
+    "experiments/coordination/s10-feedback-loop/evidence/run.mjs": {
+      "sha256": "457e41326290fa33b5be9acef4952922ea5e780d7667d635f6adda7a4e5010d6"
+    },
+    "experiments/coordination/s10-feedback-loop/evidence/verify.py": {
+      "sha256": "5c2e10cd3f9e78ee219a548379c540b7de5ec45f07a9afeaf4a8300741b47ec2"
+    },
+    "experiments/coordination/s11-amplification/evidence/README.md": {
+      "sha256": "433ae011cce6023e14b1eb48a758bc5aff3bb01d622740ba5f14daf92c83dd2a"
+    },
+    "experiments/coordination/s11-amplification/evidence/run.mjs": {
+      "sha256": "509e792cb3d32d48e0f54bcb2eb08db0f53e170fb2967d7edc96ff298bd3f4cd"
+    },
+    "experiments/coordination/s11-amplification/evidence/verify.py": {
+      "sha256": "9ce6c4f447fe243fe74bbf121094cc9810ca07c0cf76e38b5f928a65b12ec9bd"
+    },
+    "experiments/expression/10a-interfaces/evidence/README.md": {
+      "sha256": "2dc30a769b5c9442e61f46cf162a6afbddfc8ac2984808570fe3f984332816aa"
+    },
+    "experiments/future-freedom/e03-cost-of-forgetting/evidence/README.md": {
+      "sha256": "db8005b4ad0d3ff97d5ec02e8801fa9d1b85476df83faf51e21af1174d4fe5a1"
+    },
+    "experiments/future-freedom/unknown-objectives/evidence/README.md": {
+      "sha256": "521979ff31e00a2af914a1542e33b084b796acd64018399921c2a37c2d6580e1"
+    },
+    "experiments/information/e01-entropy-of-consequences/evidence/README.md": {
+      "sha256": "c47754cfa38c627327de033c3eeb5d8c23b93fc41258b00f5d070c2044c44aea"
+    },
+    "experiments/information/e02-cost-of-remembering/evidence/README.md": {
+      "sha256": "4f788e43d133dc4ed343e65d6ce7b4cfab58e6d804ea4289a37a9622283c7d46"
+    },
+    "experiments/information/s05-next-decision/evidence/README.md": {
+      "sha256": "62fdedcf5c6457eb3da520301bbf2c5a47c6ae2b327ad1b74dd8472ffcc17525"
+    },
+    "experiments/information/s05-next-decision/evidence/lock.mjs": {
+      "sha256": "8a4c797ce6d97959ad3a7b3bb56ae5979461b8a12ef2d327109180e4a138e01a"
+    },
+    "experiments/information/s05-next-decision/evidence/toolchain.mjs": {
+      "sha256": "32dfe88ce3db2e5cb16f957e3039e58f0a4601d35117c75620e6ca4deb7ca972"
+    },
+    "experiments/information/s05-next-decision/evidence/verify.py": {
+      "sha256": "b20b7ce19ecd502a7fa719a00c8c6206e3970186dd3c7b6628f7789d6226d53d"
+    },
+    "experiments/prediction/11a-prediction/evidence/README.md": {
+      "sha256": "1f5794a79c8ad1505e973566a63d35fe4b10704714d7fd536a12c0af353b6639"
+    },
+    "experiments/prediction/11b-value/evidence/README.md": {
+      "sha256": "c63961a168e451e2cbcf87ee0dad13d5450e88cba3e7ceab06995899a16da36c"
+    },
+    "experiments/prediction/11d-transfer/evidence/README.md": {
+      "sha256": "389f462833db5e0f09fb0656f5bbd4ba270b88cfee1f796c23b47ba792a74c3b"
+    },
+    "experiments/prediction/11e-design/evidence/README.md": {
+      "sha256": "9b1023c621f46737748c0d778f52954af56e3177666f48802cb59430d6066196"
+    },
+    "experiments/reliability/01-order/evidence/README.md": {
+      "sha256": "abb9102c09ab8fe659fdbd1c90cf5618e3cad7f56711206856f42d960198868b"
+    },
+    "experiments/reliability/s01-late-reply/evidence/README.md": {
+      "sha256": "3181c01e991b1a941eb0e606e2ecf2e2fa9110fc26d85d4ede198307ecb51239"
+    },
+    "experiments/reliability/s01-late-reply/evidence/lock.mjs": {
+      "sha256": "f21c1e83f87eb9f972d77054bb6aafc79ccc1cb29bcaea742302fd5c5849a0c7"
+    },
+    "experiments/reliability/s01-late-reply/evidence/preflight/lock.mjs": {
+      "sha256": "b4892e7cad68b8ebb55f8dc39777beb63706e6534e09b8f71c002111f076b7f2"
+    },
+    "experiments/reliability/s01-late-reply/evidence/preflight/toolchain.mjs": {
+      "sha256": "0b6f7e66dcd032acb408d0f4c4713832fb8a207c2df970272ff78833290be8a3"
+    },
+    "experiments/reliability/s01-late-reply/evidence/preflight/verify.py": {
+      "sha256": "526f5db9e28565c39031b2e31538aa3e8841cdea19738945ff5563b89848a3b5"
+    },
+    "experiments/reliability/s01-late-reply/evidence/toolchain.mjs": {
+      "sha256": "0b6f7e66dcd032acb408d0f4c4713832fb8a207c2df970272ff78833290be8a3"
+    },
+    "experiments/reliability/s01-late-reply/evidence/verify.py": {
+      "sha256": "526f5db9e28565c39031b2e31538aa3e8841cdea19738945ff5563b89848a3b5"
+    },
+    "experiments/reliability/s02-cleanup-order/evidence/README.md": {
+      "sha256": "c4d4be1ef824be70a2be82d9168828c10c37df8a2333e6c6282c6e0fee5b2d50"
+    },
+    "experiments/reliability/s02-cleanup-order/evidence/lock.mjs": {
+      "sha256": "e00a681bc2abc1071c9ef1aad30a4671f1c4edf654913306fb26df64510ca96d"
+    },
+    "experiments/reliability/s02-cleanup-order/evidence/toolchain.mjs": {
+      "sha256": "f73ab614fad2c07a6519bd2608927525c68533b36541f25fbffa4d65f125f8e9"
+    },
+    "experiments/reliability/s02-cleanup-order/evidence/verify.py": {
+      "sha256": "65fcfd479e7de57ace1b9b6a977ec8d3f33ada5ace7c7eeb9822281e3ebf2b1b"
+    },
+    "experiments/verification/s04-who-may-write/evidence/README.md": {
+      "sha256": "117a9217ac5de4300bc49c543b3fcac38ee6dd09c15f7a137963c492094d8fa5"
+    },
+    "experiments/verification/s04-who-may-write/evidence/lock.mjs": {
+      "sha256": "6544974ef7bf173dbbe289630e1356ee419f22e27c9e5c11d2f8cff36e4d292f"
+    },
+    "experiments/verification/s04-who-may-write/evidence/toolchain.mjs": {
+      "sha256": "4b8cf2ab2ed22f592932ff3f537cf6a7319b050ec6e8b9f8783bbd10f51e5bc3"
+    },
+    "experiments/verification/s04-who-may-write/evidence/verify.py": {
+      "sha256": "d8c7a8c9391865192cdc5b002836709e96f0a39719b60e0fc23e52c5360c4208"
+    },
+    "experiments/verification/s06-3-distinct-decisions/evidence/README.md": {
+      "sha256": "8056d895fc41fdfe32ccd2aba47095562ed38d6b34647b54560d916abdea1839"
+    },
+    "experiments/verification/s06-3-distinct-decisions/evidence/lock.mjs": {
+      "sha256": "dcea9073eb9090d3af7d9178be22e4377c4df9bdb430678c572eb4b2097f0733"
+    },
+    "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs": {
+      "sha256": "85377d92b86c21519ef38f602259cea5d73c04c132e5a7e116784b7e2624d565"
+    },
+    "experiments/verification/s06-3-distinct-decisions/evidence/verify.py": {
+      "sha256": "93cc9635b7374235071ac84cd890880eddd9e357d5c102d00e4e2bf9f3f509e4"
+    },
+    "experiments/verification/s06-4-finding-evidence/evidence/README.md": {
+      "sha256": "3911e4d767a491c9d6fe868d256728a6560e46d3fa846b9d64dd897e321f5873"
+    },
+    "experiments/verification/s07-cost-of-operational-guarantees/evidence/README.md": {
+      "sha256": "d79b63cc121990b5d69dbba1061049af1b21b22d2cbe5dd701fc76ef4c05f46a"
+    },
+    "experiments/verification/s07-cost-of-operational-guarantees/evidence/audit.py": {
+      "sha256": "6c0252e6024063d6be265829ce917e8dc5a03e28e7a9d76aa8e1a2dfaeb011f9"
+    },
+    "experiments/verification/s07-cost-of-operational-guarantees/evidence/run.mjs": {
+      "sha256": "9f734c549842e3d0b462226a11545604caaed409199c87a39c33f50e52d4ae48"
+    },
+    "experiments/verification/s07-cost-of-operational-guarantees/evidence/runtime.mjs": {
+      "sha256": "9c59dece18da47e35c080ea53c0e806c5eae83d24faa2f531770a6afa0a8c2cc"
+    },
+    "experiments/verification/s07-cost-of-operational-guarantees/evidence/verify.py": {
+      "sha256": "28953ff1b33ec1bf4dffaa710a1ad5475f60c267aa3ae3adb7c21d6c8b826e60"
+    },
+    "experiments/verification/s12-local-change/evidence/README.md": {
+      "sha256": "9e8144f89061e9f407c3c52335ba1261414fc1f3fa9a554a674a8f750ab79b45"
+    },
+    "experiments/verification/s12-local-change/evidence/run.mjs": {
+      "sha256": "41ed7350dfb3f337cba3bd44a066102e9dee4927827b8bae0386e30f36621afe"
+    },
+    "experiments/verification/s12-local-change/evidence/verify.py": {
+      "sha256": "980c9f5b44793a91e0335441fdea90ee7f3772737a2d4202e46b0b1ab8416266"
+    },
+    "experiments/verification/s13-breaking-point/evidence/README.md": {
+      "sha256": "fa4f442fbbb5c43fdfc0bb1b9861f37d5c01721f8c82b012c7502763b5e208e6"
+    },
+    "experiments/verification/s13-breaking-point/evidence/run.mjs": {
+      "sha256": "2094f3c5e04a956aa52d34a5085fea5bbb135d9d03500460dded25e3fbc15eb4"
+    },
+    "experiments/verification/s13-breaking-point/evidence/verify.py": {
+      "sha256": "1dfb243af9b4b8de8afcb1e8edea79cae23673133d1981519d77888807587f33"
+    },
+    "experiments/verification/s14-containment/evidence/README.md": {
+      "sha256": "6df518c93551999df1f3bcb3037d5b64a207d97979604a9f3c23bafc46b6e931"
+    },
+    "experiments/verification/s14-containment/evidence/run.mjs": {
+      "sha256": "467d3b6e276ab1fb7f21f37acf3855d93802a155d4152b0e74318baf03f1cce6"
+    },
+    "experiments/verification/s14-containment/evidence/verify.py": {
+      "sha256": "19d8f0526951287bab5f7cd179eb6cb82904dc0ed5585ef5c7159816b80366df"
+    },
+    "scripts/extended.py": {
+      "sha256": "a4b61375f69ddfa83ce11a293d9b20f6ae6576967fbcdfdd44b92a88ee45c781"
+    }
+  },
+  "support": {
+    "scripts/reproduce.mjs": "b156655935996d3d8c666a47b03629bdd91c3ee5f106ee1a6daebb6f175f4fd5",
+    "scripts/edition.test.mjs": "3fe5f22e4c4036a15b7b7c46f730f24de22985e6ba6df3f7acefca2294dada5c",
+    "docs/ADAPTATIONS.md": "9a269aca7f616545ed387db447806ea57aa9449f0ae4621e2e87b05faee4f38f"
+  }
+}

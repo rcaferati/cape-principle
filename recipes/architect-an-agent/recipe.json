@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "slug": "architect-an-agent",
+  "objective": "Give an agent room to propose different solutions while keeping invalid drafts and unauthorized changes out of use.",
+  "searchTerms": [
+    "agent architecture",
+    "design an agent",
+    "agent harness",
+    "formula validation",
+    "hidden errors",
+    "approval before execution",
+    "agent architectures",
+    "agent harnesses",
+    "validate a proposal",
+    "proposal validation and approval",
+    "unapproved proposals"
+  ],
+  "conclusions": [
+    "01",
+    "05",
+    "12",
+    "15"
+  ],
+  "incompatibleWith": [],
+  "examples": []
+}

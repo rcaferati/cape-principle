@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "slug": "adapt-cape-to-a-project",
+  "objective": "Select the CAPE conclusions that change a project decision and draft guidance that preserves existing rules, exceptions and approval rights.",
+  "searchTerms": [
+    "adapt CAPE to your project",
+    "start a project",
+    "project instructions",
+    "CAPE.md",
+    "AGENTS.md",
+    "select conclusions",
+    "programming language",
+    "agentic workflow",
+    "write a project brief",
+    "starting a project",
+    "programming languages",
+    "existing project guidance",
+    "project briefs",
+    "new project brief"
+  ],
+  "conclusions": [
+    "09",
+    "06",
+    "03"
+  ],
+  "incompatibleWith": [],
+  "examples": []
+}

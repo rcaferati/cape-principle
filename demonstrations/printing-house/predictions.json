@@ -1,0 +1,9 @@
+{
+  "editions": [64,64,262144,262144],
+  "exception": [false,false,true,true],
+  "correction": {"supplied":[7,1,1],"bytes":[24,16,18],"copied":[0,0,7]},
+  "sweep": {"targets":90,"bothPalettesPass":true,"fullTies":12,"plate12":[4096,68719476736]},
+  "exhaustive":{"forms":7722,"distinctSum":3588,"rejected":1378,"allMinima":true},
+  "price":{"rows":504,"fullBreakEven":6,"fullWithFreeCopy":1,"atEight":[14,16]},
+  "controls":["wrong","wrong","incomplete","stale","range","order","field","source","pass","pass"]
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Containment · S14 · CAPE Field Studies</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+  <nav aria-label="Study sections">
+    <a class="brand" href="#top">
+      <svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+        <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+        <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+      </svg>
+      <span>CAPE <i>Field Studies</i></span>
+    </a>
+    <div><a href="#replay">Replay</a><a href="#inspection">Inspection</a><a href="#evidence">Evidence</a></div>
+  </nav>
+  <header>
+    <div>
+      <p class="eyebrow">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S14</p>
+      <h1>The <i>Containment</i></h1>
+    </div>
+    <p>One rule can be easier to inspect. <i>How far does a mistake travel when every writer relies on it?</i></p>
+  </header>
+  <noscript>Enable JavaScript to replay the recorded histories.</noscript>
+  <section id="replay" aria-label="Compare three placements">
+    <div class="controls">
+      <label>Experiment<select id="family">
+        <option value="0">The cascade</option><option value="1">The collision</option>
+        <option value="2">The feedback loop</option><option value="3">The amplification</option>
+      </select></label>
+      <label>Rule<select id="policy"></select></label>
+      <label><span id="sizeLabel">Depth</span><select id="size"></select></label>
+      <label><span id="varLabel">Branches</span><select id="variant"></select></label>
+      <label><span id="wordLabel">Reply</span><select id="word"></select></label>
+      <label><span id="maskLabel">Edges</span><select id="mask"></select></label>
+    </div>
+    <div class="between subtitle"><p id="question"></p><span class="micro" id="sample"></span></div>
+    <div id="comparison" aria-live="polite"></div>
+    <div class="legend"><span class="bad">Forbidden</span><span class="good">Allowed</span><span class="deny">Refused</span><span class="off">No action</span><span class="later">Ahead</span></div>
+    <div class="transport">
+      <button id="prev" aria-label="Previous tick">←</button>
+      <button id="next" aria-label="Next tick">→</button>
+      <label for="tick" id="position"></label>
+      <input type="range" id="tick" min="1" aria-label="Replay tick">
+      <button id="first">First breach</button><button id="last">End</button>
+    </div>
+    <p id="cause" aria-live="polite"></p>
+    <div class="guide"><p id="ruleNote"></p><button class="filled" id="contrast"></button></div>
+    <details id="work">
+      <summary><span>Compare work and all four conditions</span><span aria-hidden="true">+</span></summary>
+      <p class="note" id="maskNote"></p>
+      <table><thead><tr><th>Whole run</th><th>Local</th><th>Gate</th><th>Proposal</th></tr></thead><tbody id="measurements"></tbody></table>
+      <p class="note">Interaction counts the extra forbidden writes from combining A and B. Subtract each arm alone from both together and add the baseline. Work counts are separate operations, with no assumed time cost.</p>
+    </details>
+  </section>
+  <section id="inspection" class="section">
+    <p class="eyebrow">02 &nbsp; / &nbsp; The inspection budget</p>
+    <h2>What must you know <i>before a write?</i></h2>
+    <p class="intro">An old reply can arrive before the owner publishes a new revision. Can you guarantee that every possible order is safe? Each question reveals one fact about a route, a check or a bypass.</p>
+    <div class="controls">
+      <label>Writers<select id="writers"></select></label>
+      <label>Architecture<select id="architecture"><option value="0">Local checks</option><option value="1" selected>Shared gate</option><option value="2">Proposal + executor</option></select></label>
+      <label>What is known<select id="trust"></select></label>
+    </div>
+    <div class="audit">
+      <div>
+        <div class="between"><h3>Worst case</h3><span class="small">Questions required</span></div>
+        <div id="bars"></div>
+        <p id="trustNote" class="note"></p>
+      </div>
+      <div class="quiz">
+        <div class="between"><h3>Can you decide?</h3><span class="small">Bound &nbsp;<strong id="bound"></strong></span></div>
+        <div class="worldRow">
+          <label>World <span id="worldLimit"></span><input type="number" id="world" min="0" step="1"></label>
+          <button id="hard">Hardest case</button>
+        </div>
+        <div class="between"><label for="budget">Budget <output id="budgetNum"></output></label><span class="micro"><b id="unknown"></b> <span id="plural"></span></span></div>
+        <input type="range" id="budget" min="0" max="11" value="5">
+        <div id="facts"></div>
+        <div aria-live="polite" class="verdict">
+          <h3 id="decision"></h3>
+          <p><span id="passCount"></span> pass &nbsp; / &nbsp; <span id="failCount"></span> fail</p>
+        </div>
+        <p id="nextFact" class="note"></p>
+      </div>
+    </div>
+    <div id="witness" aria-live="polite"></div>
+    <a class="micro" id="share" href="#inspection">Link to this inspection ↗</a>
+    <details id="auditTrace"><summary><span>Reveal all schedules for this world</span><span aria-hidden="true">+</span></summary><div id="orders"></div></details>
+    <details id="rates">
+      <summary><span>Compare growth as writers are added</span><span aria-hidden="true">+</span></summary>
+      <table><thead><tr><th>Writers</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id="growth"></tbody></table>
+      <p class="note">After the first writer, each new writer adds two questions under independent local checks and one under a mandatory shared rule. Inspecting a separate bypass for each writer brings the increase back to two.</p>
+    </details>
+  </section>
+  <section class="section" id="evidence">
+    <p class="eyebrow">03 &nbsp; / &nbsp; The record</p>
+    <h2>Evidence <i>and limits</i></h2>
+    <p class="intro" id="evidenceNote"></p>
+    <details id="forecast">
+      <summary><span id="forecastTitle"></span><span aria-hidden="true">+</span></summary>
+      <p class="note">Triples follow local, gate, proposal order. Series run from one through five stores, or zero through five writers. Store comparisons use the maximum across orders. Runtime examples use both switches unless calculating interaction.</p>
+      <table><thead><tr><th>Prediction</th><th>Frozen</th><th>Observed</th></tr></thead><tbody id="predictions"></tbody></table>
+    </details>
+    <p class="note">Each result belongs to these finite schedules and fault models. No language ranking, failure probabilities or measurements of agent performance follow from agreement here.</p>
+    <div class="resources">
+      <a href="README.md">Report</a><a href="PROTOCOL.md">Protocol</a><a href="predictions.json">Predictions</a>
+      <a href="freeze.sha256">Input seal</a><a href="cases.txt">Cases</a><a href="traces/js.txt">JavaScript</a><a href="traces/ts.txt">TypeScript</a><a href="traces/kk.txt">Koka</a><a href="results.json">Results</a><a href="verify.py">Verifier</a>
+    </div>
+    <p class="micro" id="seal"></p>
+  </section>
+  <footer><a href="../../s13-breaking-point/evidence/index.html">← S13 · The Breaking Point</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

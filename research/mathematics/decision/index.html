@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before the write · The CAPE Principle</title>
+<style>
+:root{--paper:#fffbf4;--ink:#30221e;--red:#ae361f;--green:#086553;--muted:#69594f;--line:#d9c9bb;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 Georgia,serif}
+main{width:min(1000px,92%);margin:auto}
+nav,.controls,label,.pair{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+nav{padding:18px 0 12px;border-bottom:3px double var(--red);font-size:24px;letter-spacing:-.04em}
+a,em,.short{color:var(--red)}
+a{font:13px var(--mono);letter-spacing:0;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1,h2{font-weight:normal;line-height:1.05;letter-spacing:-.05em;margin:8px 0 14px}
+h1{font-size:clamp(40px,6.2vw,72px)}
+h2{font-size:clamp(29px,4vw,40px)}
+p{max-width:78ch;margin:10px 0;text-wrap:pretty}
+header{padding:25px 0 14px;font-size:clamp(18px,2vw,20px)}
+.tag,thead th,.status,#summary{font:12px/1.4 var(--mono)}
+.tag{letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.controls{border-block:1px solid var(--ink);padding:12px 0 6px;column-gap:6%}
+.controls div{flex:1 1 215px}
+output{font:italic 28px Georgia,serif;color:var(--red)}
+input{display:block;margin:0;width:100%;height:34px;accent-color:var(--red);cursor:pointer}
+#summary{margin:16px 0;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}
+th{font-weight:normal;text-align:left;padding-left:0}
+thead th{color:var(--muted);vertical-align:bottom}
+thead th:not(:first-child){text-align:center}
+th small{white-space:nowrap;color:var(--muted);font:italic 16px Georgia,serif;margin-left:6px}
+.plot{width:33%;padding-inline:14px}
+.track{position:relative;background:#efe6da;height:14px}
+.track::before,.track::after{content:"";position:absolute;inset:0}
+.track::before{width:var(--used);background:linear-gradient(to right,var(--green) var(--covered),var(--red) var(--covered))}
+.track::after{background:repeating-linear-gradient(to right,transparent 0 calc(100% / 11 - 2px),var(--paper) calc(100% / 11 - 2px) calc(100% / 11))}
+.track b{position:absolute;top:-4px;bottom:-4px;left:var(--limit);width:2px;transform:translateX(-2px);background:var(--ink);z-index:1}
+.fits{color:var(--green)}
+.status{white-space:nowrap}
+.note{color:var(--muted);font-size:15px}
+section{border-top:3px double var(--ink);margin-top:24px;padding:20px 0 32px}
+.pair{gap:12px;margin-block:18px;align-items:stretch}
+.pair p{flex:1 1 240px;margin:0;padding:2px 14px;border-left:2px solid currentColor}
+.pair strong{display:block;font:13px var(--mono);margin-bottom:6px}
+[hidden]{display:none}
+@media(max-width:760px){.plot{display:none}th small{display:block;margin:2px 0 0}}
+@media(max-width:520px){
+ nav,.controls{gap:8px}
+ table{font-size:15px;line-height:1.24}
+ th,td{padding:9px 3px}
+ thead th,.status{font-size:11px}
+ th:first-child{width:44%;padding-left:0}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><span>CAPE <em>Research</em></span><a href="../decision-cost.md">Read the derivation ↗</a></nav>
+<header>
+  <div class="tag">S14 · Worked illustration</div>
+  <h1>Before <em>the write</em></h1>
+  <p>Can an old reply reach the cache, even briefly? The owner publishes a fresh value and closes the old routes. Until then, a writer needs an open route and either a faulty check or a way around it to publish a stale value.</p>
+</header>
+<noscript>Enable JavaScript to compare inspection budgets, or follow the derivation above.</noscript>
+<div id="study" hidden>
+  <div class="controls">
+    <div>
+      <label for="writers">Cache writers (k) <output id="count" for="writers"></output></label>
+      <input id="writers" type="range" min="0" max="5" value="5">
+    </div>
+    <div>
+      <label for="budget">Yes or no questions available <output id="limit" for="budget"></output></label>
+      <input id="budget" type="range" min="0" max="11" value="6">
+    </div>
+  </div>
+  <p id="summary" role="status"></p>
+  <table aria-label="Worst-case questions to decide whether every owner placement avoids a stale write">
+    <thead><tr>
+      <th scope="col">What the reviewer knows</th>
+      <th scope="col" class="plot">Questions · line marks budget</th>
+      <th scope="col">Worst<br>case</th>
+      <th scope="col">Budget</th>
+      <th scope="col">Max<br>writers</th>
+    </tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+  <p><strong>Fits</strong> means the reviewer can always give the correct verdict. That verdict can be unsafe. A known faulty check makes the decision easy because any open route then exposes the cache.</p>
+  <p class="note">Each question reveals one unknown fact about a route, check or bypass. Routes start unknown. Checks are mandatory unless bypasses are listed. Formulas apply for k &gt; 0. With no writers every cost is zero. Max writers counts only sizes from 0 through 5.</p>
+  <section id="witness" aria-labelledby="heading">
+    <div class="tag">Unknown shared check · Unknown bypasses</div>
+    <h2 id="heading">The last <em>question</em></h2>
+    <p id="facts"></p>
+    <div class="pair" id="pair">
+      <p class="fits"><strong>Bypass off · Safe</strong>Every stale reply meets the check. The owner can publish at any point.</p>
+      <p class="short"><strong>Bypass on · Unsafe</strong>The last writer can publish a stale value just before the owner replaces it. The final cache looks identical.</p>
+    </div>
+    <p id="lesson" class="note"></p>
+  </section>
+</div>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const cases = [
+  ["trusted", "All checks trusted", "0", () => 0],
+  ["local", "Local checks unknown", "2k", k => 2*k],
+  ["shared", "Shared check unknown", "k + 1", k => k+1],
+  ["defective", "Shared check faulty", "k", k => k],
+  ["bypasses", "Shared check trusted, bypasses unknown", "2k", k => 2*k],
+  ["both", "Shared check and bypasses unknown", "2k + 1", k => 2*k+1]
+];
+function render() {
+  const k = Number(byId("writers").value);
+  const b = Number(byId("budget").value);
+  byId("count").value = k;
+  byId("limit").value = b;
+  byId("results").style.setProperty("--limit", 100*b/11 + "%");
+  let fits = 0;
+  byId("results").innerHTML = cases.map(([id, name, formula, cost]) => {
+    const n = k ? cost(k) : 0;
+    const enough = n <= b;
+    if (enough) fits++;
+    let max = 5;
+    while (max && cost(max) > b) max--;
+    return `<tr data-case="${id}">
+      <th scope="row">${name} <small>${formula}</small></th>
+      <td class="plot" aria-hidden="true"><div class="track" style="--used:${100*n/11}%;--covered:${n ? Math.min(100,100*b/n) : 0}%"><b></b></div></td>
+      <td class="cost">${n}</td>
+      <td class="status ${enough ? "fits" : "short"}">${enough ? "Fits" : (n-b)+" short"}</td>
+      <td class="max">${max}</td>
+    </tr>`;
+  }).join("");
+  byId("summary").textContent = `You can guarantee a verdict in ${fits} of 6 cases within budget.`;
+  byId("pair").hidden = !k;
+  const routes = k === 1 ? "the route is open" : `all ${k} routes are open`;
+  const earlier = k === 1 ? "" : k === 2 ? " The first bypass is off." : ` The first ${k-1} bypasses are off.`;
+  byId("facts").textContent = k
+    ? `After ${2*k} answers, ${routes} and the shared check works.${earlier} Can writer ${k} bypass it?`
+    : "With no writers, no stale reply can reach the cache. There is nothing to ask.";
+  byId("lesson").textContent = k
+    ? `Question ${2*k+1} ${b > 2*k ? "fits" : "exceeds"} your budget. This pair shows why the last answer matters in this order. The derivation covers every question order.`
+    : "Move the writer count above zero to compare two cases that differ by one answer.";
+}
+for (const id of ["writers", "budget"]) byId(id).addEventListener("input", render);
+render();
+byId("study").hidden = false;
+</script>
+</body>
+</html>

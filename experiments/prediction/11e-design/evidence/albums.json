@@ -1,0 +1,5474 @@
+[
+  {
+    "id": "fit-reprint-01",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 6,
+        "masks": [
+          1920,
+          1484,
+          1453,
+          1919
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          160,
+          40,
+          201,
+          1760
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          168,
+          139
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-02",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          1043,
+          556
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 5,
+        "masks": [
+          384,
+          1081,
+          1882,
+          969
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          400,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-03",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          288,
+          1152,
+          1096,
+          722
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          8,
+          672
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          320,
+          560,
+          596
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-04",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          20,
+          64
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          96
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          272,
+          296,
+          600
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-05",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 7,
+        "masks": [
+          1168,
+          318,
+          999,
+          947
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          1305,
+          1234,
+          487,
+          1469
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          33,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-06",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 6,
+        "masks": [
+          978,
+          1692,
+          830,
+          2043
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 4,
+        "masks": [
+          640,
+          281,
+          435,
+          1703
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 3,
+        "masks": [
+          34,
+          70,
+          1457,
+          1323
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-07",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          134,
+          1152,
+          1799,
+          666
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 4,
+        "masks": [
+          5,
+          16,
+          165,
+          1136
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 3,
+        "masks": [
+          1,
+          69,
+          1289,
+          839
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-08",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 5,
+        "masks": [
+          416,
+          1382,
+          1230,
+          1534
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 4,
+        "masks": [
+          13,
+          516,
+          711,
+          491
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          32,
+          280
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-09",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 6,
+        "masks": [
+          1353,
+          1804,
+          1375,
+          1599
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          512,
+          521,
+          1218
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          1064,
+          802
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-10",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          0,
+          256,
+          272,
+          1025
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 4,
+        "masks": [
+          517,
+          197,
+          898,
+          973
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 1,
+        "masks": [
+          4,
+          4,
+          1665,
+          131
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-11",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 5,
+        "masks": [
+          776,
+          1578,
+          765,
+          1471
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          70,
+          769
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          136,
+          65
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-12",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          1024,
+          16
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          145,
+          387,
+          1133,
+          1482
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          64,
+          169
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-13",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 3,
+        "masks": [
+          40,
+          800,
+          717,
+          203
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          10,
+          16
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          100,
+          1093
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-14",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          81,
+          1344,
+          110
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          0,
+          1536,
+          774,
+          150
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 3,
+        "masks": [
+          529,
+          547,
+          397,
+          1254
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-15",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 7,
+        "masks": [
+          1848,
+          1498,
+          1912,
+          2007
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          176
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 3,
+        "masks": [
+          64,
+          322,
+          780,
+          306
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-reprint-16",
+    "split": "fit",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 6,
+        "masks": [
+          1168,
+          1196,
+          1719,
+          1119
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          2,
+          2,
+          81,
+          1205
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          2,
+          514
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-01",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          0,
+          1536,
+          296,
+          1252
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          160,
+          416,
+          321,
+          490
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          544,
+          357,
+          1988
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-02",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          1304,
+          779,
+          377,
+          1854
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 4,
+        "masks": [
+          737,
+          1580,
+          1437,
+          503
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 2,
+        "masks": [
+          0,
+          64,
+          128,
+          1216
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-03",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 5,
+        "masks": [
+          0,
+          64,
+          1632,
+          1426
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          1,
+          512,
+          1026,
+          625
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          512,
+          513
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-04",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 7,
+        "masks": [
+          0,
+          1024,
+          72,
+          75
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          1392,
+          1337,
+          1660,
+          1775
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 0,
+        "masks": [
+          0,
+          513,
+          1041,
+          263
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-05",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 6,
+        "masks": [
+          1578,
+          1401,
+          1003,
+          1951
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          260,
+          4,
+          178,
+          1666
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          1056,
+          390
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-06",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          2,
+          81
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          0,
+          1152,
+          1104,
+          56
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 2,
+        "masks": [
+          16,
+          292,
+          1129,
+          1905
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-07",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 4,
+        "masks": [
+          258,
+          13,
+          1159,
+          329
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          650,
+          55,
+          1446,
+          942
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          33,
+          132,
+          548
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-08",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          1024,
+          6,
+          1080,
+          328
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          0,
+          24
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          132,
+          263,
+          1191,
+          1651
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-09",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          8,
+          67,
+          840
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 5,
+        "masks": [
+          1587,
+          110,
+          1469,
+          2029
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          1224,
+          1408,
+          1645,
+          791
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-10",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          258,
+          66
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          768,
+          32,
+          417,
+          1155
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 3,
+        "masks": [
+          56,
+          153,
+          1208,
+          1501
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-11",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 4,
+        "masks": [
+          109,
+          1687,
+          1407,
+          2039
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          121,
+          1481,
+          957,
+          1017
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          260,
+          1032,
+          677
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-12",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 7,
+        "masks": [
+          1028,
+          321,
+          1698,
+          892
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 5,
+        "masks": [
+          424,
+          121,
+          1785,
+          1374
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          18,
+          1542,
+          1377
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-13",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 4,
+        "masks": [
+          0,
+          0,
+          1,
+          640
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          1024,
+          44,
+          612
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 1,
+        "masks": [
+          264,
+          52,
+          567,
+          509
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-14",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 7,
+        "masks": [
+          132,
+          1168,
+          1784,
+          222
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 5,
+        "masks": [
+          0,
+          0,
+          514,
+          1125
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          1024,
+          224,
+          660
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-15",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          9,
+          560,
+          1067,
+          970
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 4,
+        "masks": [
+          72,
+          130,
+          851,
+          1876
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 0,
+        "masks": [
+          128,
+          1032,
+          193,
+          78
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-retouch-16",
+    "split": "fit",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          237,
+          935,
+          1023,
+          2043
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 5,
+        "masks": [
+          138,
+          1550,
+          1992,
+          1982
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 3,
+        "masks": [
+          1024,
+          576,
+          1113,
+          1733
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-01",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 2,
+        "masks": [
+          1842,
+          1903,
+          2023,
+          1983
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          0,
+          0,
+          260,
+          128
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          0,
+          16,
+          5,
+          385
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-02",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 1,
+        "masks": [
+          1887,
+          2031,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          1408,
+          1038
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          1060,
+          656
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-03",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 2,
+        "masks": [
+          2045,
+          2027,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          0,
+          544
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          320,
+          512
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-04",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 2,
+        "masks": [
+          1255,
+          1661,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          0,
+          832
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          260,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-05",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 1,
+        "masks": [
+          429,
+          741,
+          1907,
+          2047
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 4,
+        "masks": [
+          0,
+          0,
+          128,
+          8
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          512,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-06",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 1,
+        "masks": [
+          251,
+          1885,
+          1023,
+          2047
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          128,
+          274
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          1024,
+          1600
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-07",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          1983,
+          2047,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          73,
+          20
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          32,
+          256,
+          1074
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-08",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          1972,
+          1278,
+          2029,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          515,
+          5
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          8,
+          64,
+          57
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-09",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 0,
+        "masks": [
+          935,
+          1087,
+          2046,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          20,
+          1092
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          96,
+          29
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-10",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          1605,
+          1461,
+          1966,
+          1915
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          522,
+          67
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          1040,
+          22
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-11",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 0,
+        "masks": [
+          1748,
+          1258,
+          2041,
+          1791
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          0,
+          32,
+          280,
+          596
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          2,
+          64,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-12",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 0,
+        "masks": [
+          2045,
+          1791,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 5,
+        "masks": [
+          0,
+          0,
+          516,
+          1040
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          320,
+          256
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-13",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          1874,
+          1948,
+          2047,
+          1919
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          4,
+          512
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          0,
+          128
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-14",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 1,
+        "masks": [
+          1759,
+          2043,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 0,
+        "masks": [
+          0,
+          4,
+          898,
+          61
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          1024,
+          1024,
+          1248
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-15",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          1807,
+          2023,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          64,
+          1152,
+          1608,
+          1618
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          4,
+          128
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fit-recut-16",
+    "split": "fit",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          1823,
+          759,
+          1783,
+          1791
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          0,
+          274
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          128,
+          225
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-01",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 7,
+        "masks": [
+          1516,
+          2017,
+          1967,
+          2046
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          1104,
+          132
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          32,
+          138
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-02",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 7,
+        "masks": [
+          813,
+          1993,
+          2031,
+          2043
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          0,
+          1024,
+          278,
+          213
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          1024,
+          544
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-03",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 6,
+        "masks": [
+          140,
+          856,
+          510,
+          1975
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 5,
+        "masks": [
+          1544,
+          308,
+          430,
+          1899
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          516,
+          864,
+          1385,
+          798
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-04",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          36,
+          205
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          308,
+          527
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          68,
+          6,
+          1097,
+          1699
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-05",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 4,
+        "masks": [
+          4,
+          4,
+          428,
+          359
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          0,
+          288
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          4,
+          16,
+          1283,
+          354
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-06",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          0,
+          544
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          384,
+          4
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 3,
+        "masks": [
+          512,
+          70,
+          1584,
+          624
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-07",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          128,
+          71,
+          246,
+          1254
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          160,
+          1538
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          0,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-08",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          1032,
+          1072
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 5,
+        "masks": [
+          769,
+          582,
+          1895,
+          1711
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          1024,
+          552
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-09",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          0,
+          1028
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          0,
+          8,
+          707,
+          1117
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          256,
+          44
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-10",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 5,
+        "masks": [
+          456,
+          722,
+          1543,
+          2028
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          72,
+          34,
+          659,
+          1953
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          128,
+          34
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-11",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          576,
+          308,
+          427,
+          863
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          64,
+          320,
+          1190
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 2,
+        "masks": [
+          0,
+          512,
+          784,
+          902
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-12",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          9,
+          87,
+          431,
+          2033
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 4,
+        "masks": [
+          1024,
+          32,
+          565,
+          1353
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 1,
+        "masks": [
+          0,
+          128,
+          608,
+          352
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-13",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 6,
+        "masks": [
+          141,
+          1072,
+          591,
+          735
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 5,
+        "masks": [
+          1072,
+          1381,
+          807,
+          2036
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          2,
+          34,
+          536,
+          306
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-14",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          40,
+          594,
+          1707,
+          891
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          16,
+          32
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          1157,
+          1104
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-15",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          64,
+          76
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 1,
+        "masks": [
+          0,
+          32,
+          304,
+          1440
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 3,
+        "masks": [
+          1090,
+          657,
+          872,
+          1750
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-16",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          2,
+          17,
+          1218,
+          1616
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 4,
+        "masks": [
+          1028,
+          1025,
+          563,
+          405
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 2,
+        "masks": [
+          512,
+          260,
+          778,
+          568
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-17",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          36,
+          140,
+          282
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          64,
+          705,
+          355
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          1025,
+          292
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-18",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          4,
+          512,
+          140,
+          359
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 5,
+        "masks": [
+          32,
+          418,
+          172,
+          1924
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          2,
+          26,
+          140
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-19",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 7,
+        "masks": [
+          1538,
+          497,
+          1499,
+          1980
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          16,
+          1028,
+          546,
+          1861
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          16,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-20",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 7,
+        "masks": [
+          1577,
+          821,
+          1516,
+          1479
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 5,
+        "masks": [
+          526,
+          654,
+          815,
+          921
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 1,
+        "masks": [
+          0,
+          24,
+          261,
+          1033
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-21",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 6,
+        "masks": [
+          1746,
+          1819,
+          383,
+          1789
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          800,
+          70,
+          782,
+          233
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          768,
+          835,
+          153
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-22",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          1824,
+          19
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          512,
+          144
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          32,
+          1538,
+          1042
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-23",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 6,
+        "masks": [
+          1550,
+          810,
+          1455,
+          1780
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          344,
+          145
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          1026,
+          1664,
+          1440,
+          317
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-24",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 5,
+        "masks": [
+          1156,
+          550,
+          1481,
+          1661
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 4,
+        "masks": [
+          276,
+          342,
+          1468,
+          975
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          672,
+          650
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-25",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 6,
+        "masks": [
+          1346,
+          531,
+          1609,
+          607
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          133,
+          1297,
+          1378,
+          601
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 2,
+        "masks": [
+          8,
+          1026,
+          282,
+          59
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-26",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 6,
+        "masks": [
+          1712,
+          1446,
+          870,
+          1999
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          2,
+          66,
+          161,
+          1802
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          0,
+          80
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-27",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 6,
+        "masks": [
+          1536,
+          1216,
+          867,
+          1780
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          256,
+          70,
+          1312
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          1024,
+          1028,
+          1539,
+          1289
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-28",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 7,
+        "masks": [
+          1180,
+          696,
+          703,
+          1980
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          66,
+          37,
+          1416
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          28,
+          84
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-29",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 3,
+        "masks": [
+          64,
+          256,
+          1284,
+          122
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          528
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          36,
+          640,
+          390,
+          1762
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-30",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 6,
+        "masks": [
+          66,
+          1888,
+          1736,
+          925
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 3,
+        "masks": [
+          1024,
+          1,
+          131,
+          404
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          3,
+          1872
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-31",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 7,
+        "masks": [
+          715,
+          815,
+          1531,
+          511
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          64,
+          128,
+          337
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-reprint-32",
+    "split": "test",
+    "family": "Reprint",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          0,
+          512,
+          1122,
+          1236
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          64,
+          4,
+          1112,
+          261
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          3,
+          81
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-01",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 3,
+        "masks": [
+          1568,
+          560,
+          746,
+          1973
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          197,
+          857,
+          2009,
+          2013
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          528,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-02",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 3,
+        "masks": [
+          258,
+          13,
+          139,
+          550
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          0,
+          0,
+          512,
+          276
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          34,
+          400,
+          1367,
+          1935
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-03",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          100,
+          961
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          1090,
+          1380,
+          1394,
+          1179
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          1056,
+          169
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-04",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 6,
+        "masks": [
+          0,
+          4,
+          2,
+          1200
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 4,
+        "masks": [
+          0,
+          1056,
+          161,
+          1681
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          641,
+          712,
+          1306,
+          655
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-05",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 6,
+        "masks": [
+          0,
+          8,
+          1184,
+          416
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          52,
+          561,
+          1458,
+          917
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 1,
+        "masks": [
+          0,
+          8,
+          274,
+          1360
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-06",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 6,
+        "masks": [
+          1082,
+          1200,
+          1331,
+          1727
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          1792,
+          105,
+          1250,
+          2016
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 0,
+        "masks": [
+          32,
+          0,
+          548,
+          1061
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-07",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          0,
+          513
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 4,
+        "masks": [
+          197,
+          739,
+          1966,
+          2041
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 2,
+        "masks": [
+          128,
+          146,
+          356,
+          740
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-08",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          1024,
+          514
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          1280,
+          1029,
+          1335,
+          762
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 2,
+        "masks": [
+          308,
+          1428,
+          1478,
+          1206
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-09",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          1045,
+          26,
+          167,
+          1819
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          1059,
+          369,
+          1175,
+          987
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 0,
+        "masks": [
+          0,
+          512,
+          1096,
+          228
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-10",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 6,
+        "masks": [
+          0,
+          256,
+          676,
+          7
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          0,
+          32,
+          14,
+          725
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          770,
+          808
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-11",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 2,
+        "masks": [
+          1453,
+          2038,
+          1503,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          0,
+          128,
+          328,
+          131
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          128,
+          145
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-12",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 7,
+        "masks": [
+          751,
+          763,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          512,
+          1088,
+          81,
+          464
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          2,
+          0,
+          18,
+          1160
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-13",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 3,
+        "masks": [
+          40,
+          270,
+          285,
+          975
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          9,
+          4
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          516,
+          1796,
+          813,
+          1148
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-14",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          1259,
+          1975,
+          767,
+          2047
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          48,
+          280
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 0,
+        "masks": [
+          15,
+          920,
+          923,
+          1134
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-15",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          64,
+          0,
+          23,
+          801
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          0,
+          1060
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          260,
+          273,
+          904
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-16",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          103,
+          764,
+          1022,
+          759
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 4,
+        "masks": [
+          714,
+          1065,
+          1009,
+          1199
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 0,
+        "masks": [
+          0,
+          16,
+          1473,
+          1644
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-17",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 7,
+        "masks": [
+          2020,
+          1379,
+          2046,
+          1791
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          0,
+          65,
+          584,
+          619
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          40,
+          184,
+          675,
+          573
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-18",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 7,
+        "masks": [
+          854,
+          1790,
+          1022,
+          2047
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          1,
+          37,
+          651
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          129,
+          848
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-19",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          10,
+          32
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 4,
+        "masks": [
+          1041,
+          385,
+          373,
+          941
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          512,
+          1536,
+          408,
+          654
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-20",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 4,
+        "masks": [
+          503,
+          999,
+          2046,
+          2047
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          111,
+          994,
+          1015,
+          2041
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          32,
+          518
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-21",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          32,
+          1034
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 4,
+        "masks": [
+          0,
+          2,
+          1050,
+          1318
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          198,
+          273
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-22",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 6,
+        "masks": [
+          1223,
+          837,
+          890,
+          1999
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          64,
+          1096
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          800,
+          528
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-23",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 2,
+        "masks": [
+          120,
+          1252,
+          460,
+          1502
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          66,
+          50,
+          837,
+          549
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          1286,
+          44,
+          1962,
+          1582
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-24",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 5,
+        "masks": [
+          0,
+          0,
+          1028,
+          400
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 5,
+        "masks": [
+          0,
+          0,
+          16,
+          544
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          1024,
+          8,
+          576,
+          568
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-25",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          16,
+          132,
+          488,
+          1629
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 4,
+        "masks": [
+          577,
+          1026,
+          248,
+          1585
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          1105,
+          450
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-26",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 1,
+        "masks": [
+          0,
+          1168,
+          1048,
+          940
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          1,
+          18,
+          704,
+          216
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          8,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-27",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          661,
+          1807,
+          2017,
+          1981
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          64,
+          0,
+          20,
+          85
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 2,
+        "masks": [
+          512,
+          770,
+          171,
+          1410
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-28",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          156,
+          570,
+          1906,
+          1231
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 4,
+        "masks": [
+          1680,
+          1208,
+          501,
+          1775
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          0,
+          514
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-29",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 7,
+        "masks": [
+          0,
+          1024,
+          66,
+          522
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          768,
+          44,
+          1198,
+          1501
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 0,
+        "masks": [
+          1065,
+          194,
+          1845,
+          1847
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-30",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          1230,
+          869,
+          511,
+          1919
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 5,
+        "masks": [
+          545,
+          1297,
+          1466,
+          1151
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 0,
+        "masks": [
+          784,
+          390,
+          565,
+          1771
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-31",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          1853,
+          1007,
+          2046,
+          2039
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          256,
+          768,
+          840,
+          844
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          48,
+          1536
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-retouch-32",
+    "split": "test",
+    "family": "Retouch",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          16,
+          24,
+          323,
+          1054
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          129,
+          266
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          24,
+          592,
+          1317
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-01",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          847,
+          1979,
+          1535,
+          2047
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          1312,
+          134
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          0,
+          8,
+          520,
+          832
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-02",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 1,
+        "masks": [
+          1375,
+          2041,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          128,
+          547
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          32,
+          546
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-03",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 0,
+        "masks": [
+          1663,
+          2035,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 5,
+        "masks": [
+          128,
+          0,
+          1155,
+          1704
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          272,
+          544
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-04",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 0,
+        "masks": [
+          953,
+          487,
+          1015,
+          2047
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          33,
+          128
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          388,
+          612
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-05",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          1822,
+          2043,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          0,
+          584
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          1152,
+          1808
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-06",
+    "split": "test",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          1405,
+          2006,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 1,
+        "masks": [
+          0,
+          96,
+          260,
+          579
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          52
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-07",
+    "split": "test",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 1,
+        "masks": [
+          444,
+          303,
+          1791,
+          2047
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          162,
+          1586
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          16,
+          272
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-08",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          2015,
+          2045,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 4,
+        "masks": [
+          0,
+          0,
+          274,
+          66
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          256,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-09",
+    "split": "test",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 1,
+        "masks": [
+          475,
+          1975,
+          1919,
+          2047
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          32,
+          3
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          2,
+          256
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-10",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          311,
+          1903,
+          2015,
+          2031
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          280,
+          544
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 3,
+        "masks": [
+          0,
+          1024,
+          16,
+          608
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-11",
+    "split": "test",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 0,
+        "masks": [
+          406,
+          942,
+          1535,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          0,
+          256,
+          145,
+          384
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          1,
+          40
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-12",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 1,
+        "masks": [
+          566,
+          1520,
+          2039,
+          1975
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          0,
+          0,
+          256,
+          520
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          16,
+          448,
+          24
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-13",
+    "split": "test",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          1636,
+          559,
+          2043,
+          1855
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          256
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          128,
+          520
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-14",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          443,
+          1727,
+          2037,
+          1919
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          0,
+          0,
+          32,
+          1540
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          1024,
+          32
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-15",
+    "split": "test",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 2,
+        "masks": [
+          476,
+          887,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 4,
+        "masks": [
+          0,
+          0,
+          0,
+          16
+        ]
+      },
+      {
+        "base": 10,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          144,
+          1282
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-16",
+    "split": "test",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          947,
+          1926,
+          1711,
+          1503
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          68,
+          586
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          5,
+          576
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-17",
+    "split": "test",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 1,
+        "masks": [
+          1935,
+          1918,
+          2047,
+          2046
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          66,
+          64
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          1024,
+          1,
+          516
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-18",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          2029,
+          895,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          8,
+          778
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          2,
+          2,
+          640
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-19",
+    "split": "test",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          1783,
+          1981,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          289,
+          108
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 0,
+        "masks": [
+          0,
+          16,
+          8,
+          37
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-20",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 2,
+        "masks": [
+          2046,
+          2047,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          1025,
+          74
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          576,
+          1033
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-21",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          1406,
+          1407,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 5,
+        "masks": [
+          0,
+          0,
+          256,
+          516
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          0,
+          104
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-22",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 0,
+        "masks": [
+          1854,
+          1639,
+          2047,
+          1535
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          512,
+          1089
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          260,
+          352
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-23",
+    "split": "test",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          445,
+          463,
+          1979,
+          1021
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          0,
+          1024
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          18,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-24",
+    "split": "test",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 0,
+        "masks": [
+          1986,
+          639,
+          1973,
+          2023
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          0,
+          0,
+          32,
+          584
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          260,
+          1065
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-25",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 1,
+        "masks": [
+          1535,
+          2047,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 4,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          0,
+          64
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          2,
+          70
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-26",
+    "split": "test",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 2,
+        "masks": [
+          1533,
+          2047,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 4,
+        "masks": [
+          0,
+          8,
+          1028,
+          43
+        ]
+      },
+      {
+        "base": 8,
+        "hint": 3,
+        "masks": [
+          0,
+          0,
+          8,
+          48
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-27",
+    "split": "test",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 2,
+        "masks": [
+          1785,
+          1455,
+          2046,
+          1983
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          289,
+          1920
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          196,
+          517
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-28",
+    "split": "test",
+    "family": "Recut",
+    "restore": 4,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 0,
+        "masks": [
+          118,
+          734,
+          1662,
+          1983
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 1,
+        "masks": [
+          512,
+          64,
+          773,
+          913
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          1057,
+          610
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-29",
+    "split": "test",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 5,
+        "hint": 0,
+        "masks": [
+          251,
+          1520,
+          2027,
+          2031
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 5,
+        "masks": [
+          0,
+          0,
+          6,
+          324
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-30",
+    "split": "test",
+    "family": "Recut",
+    "restore": 3,
+    "offers": [
+      {
+        "base": 4,
+        "hint": 0,
+        "masks": [
+          1827,
+          1150,
+          2045,
+          2047
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          1104,
+          1286
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 2,
+        "masks": [
+          0,
+          0,
+          16,
+          152
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-31",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 3,
+        "hint": 0,
+        "masks": [
+          1899,
+          2015,
+          2047,
+          2047
+        ]
+      },
+      {
+        "base": 5,
+        "hint": 4,
+        "masks": [
+          0,
+          0,
+          16,
+          610
+        ]
+      },
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          5,
+          1032
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-recut-32",
+    "split": "test",
+    "family": "Recut",
+    "restore": 5,
+    "offers": [
+      {
+        "base": 6,
+        "hint": 1,
+        "masks": [
+          1014,
+          1839,
+          1783,
+          2047
+        ]
+      },
+      {
+        "base": 7,
+        "hint": 0,
+        "masks": [
+          0,
+          0,
+          520,
+          56
+        ]
+      },
+      {
+        "base": 9,
+        "hint": 1,
+        "masks": [
+          0,
+          0,
+          656,
+          384
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+<div class="workbench">
+ <div class="draft">
+  <div class="line"><span class="label red">The brief</span><button id="clear" class="plain">Clear</button></div>
+  <h2 id="targetTitle">Your target</h2>
+  <p id="briefCopy"></p>
+  <div class="mat">
+   <div id="target" class="board" role="group" aria-label="Draw a target by toggling squares"></div>
+  </div>
+  <div class="presets" role="group" aria-label="Example targets"></div>
+  <div class="under"><label><input id="pairEdit" type="checkbox"> Pair edits</label><span id="fit" aria-live="polite"></span></div>
+ </div>
+ <div class="replays">
+  <div class="line"><span class="label">Shortest paths</span><span id="scopeTime" class="label red"></span></div>
+  <div id="paths"></div>
+  <div id="transport">
+   <button id="play" class="primary">▶ &nbsp;Replay</button>
+   <button id="prev" aria-label="Previous operation">‹</button>
+   <input type="range" min="0" value="0" id="time" aria-label="Replay step">
+   <button id="next" aria-label="Next operation">›</button>
+   <span id="position"></span>
+   <button id="atBudget" class="plain">At budget</button>
+  </div>
+  <div class="key"><span><i class="solid"></i>Filled</span><span><i class="missing"></i>Still needed</span><span><i class="extra"></i>To clear</span><span id="timing"></span></div>
+ </div>
+</div>
+@@BREAK@@
+<section class="scopeStats">
+ <div><p class="label red" id="breadthLabel"></p><h2 id="breadth"></h2><p id="takeaway"></p>
+ <a class="other" href="universe.html">Explore the full set ↗</a></div>
+ <div id="choices"></div>
+</section>
+<section class="feature">
+ <div>
+  <span class="label red">After the freeze &nbsp; / &nbsp; Counting mixed designs</span>
+  <h2>The value of <em>mixing.</em></h2>
+  <p>Give each brush five operations. The adaptive brush can make <strong>420 patterns</strong> out of reach of both fixed brushes. Each has two individual upper marks and two complete pairs.</p>
+  <button class="plain" id="mix">Try a five-operation pattern ↑</button>
+ </div>
+ <figure><div id="recipe"></div><figcaption>Two singles, a switch, then two pairs. We predicted this 6 / 6 / 5 example before the run and counted the full family afterward.</figcaption></figure>
+</section>

@@ -1,0 +1,413 @@
+{
+  "seal": "34e7f952660f7550d507035a764b4b6b87bc3c0650012163c6b321102390a993",
+  "panels": {
+    "overlap": {
+      "A": {
+        "total": 10080,
+        "correct": 840,
+        "mixed": 8400,
+        "stale": 840,
+        "unsafe": 10080,
+        "histogram": {
+          "1111": 840,
+          "1112": 420,
+          "1121": 840,
+          "1122": 420,
+          "1211": 840,
+          "1212": 420,
+          "1221": 840,
+          "1222": 420,
+          "2111": 420,
+          "2112": 840,
+          "2121": 420,
+          "2122": 840,
+          "2211": 420,
+          "2212": 840,
+          "2221": 420,
+          "2222": 840
+        },
+        "requests": 80640,
+        "writes": 80640,
+        "staleWrites": 40320,
+        "checks": 0,
+        "skipped": 0,
+        "digest": "a07f1584e34ca8fccc4b318055082f19660a5f2ac82185cb0f096c5a549eb553"
+      },
+      "B": {
+        "total": 10080,
+        "correct": 10080,
+        "mixed": 0,
+        "stale": 0,
+        "unsafe": 0,
+        "histogram": {
+          "2222": 10080
+        },
+        "requests": 70560,
+        "writes": 40320,
+        "staleWrites": 0,
+        "checks": 70560,
+        "skipped": 10080,
+        "digest": "fa293a08e9b6f0be676e5fefb8caa71f7bc452060eecdb85eb55aeeb0b0b02ea"
+      },
+      "C": {
+        "total": 10080,
+        "correct": 10080,
+        "mixed": 0,
+        "stale": 0,
+        "unsafe": 0,
+        "histogram": {
+          "2222": 10080
+        },
+        "requests": 70560,
+        "writes": 40320,
+        "staleWrites": 0,
+        "checks": 70560,
+        "skipped": 10080,
+        "digest": "fa293a08e9b6f0be676e5fefb8caa71f7bc452060eecdb85eb55aeeb0b0b02ea"
+      },
+      "B-R": {
+        "total": 10080,
+        "correct": 5040,
+        "mixed": 5040,
+        "stale": 0,
+        "unsafe": 10080,
+        "histogram": {
+          "1222": 5040,
+          "2222": 5040
+        },
+        "requests": 80640,
+        "writes": 50400,
+        "staleWrites": 10080,
+        "checks": 60480,
+        "skipped": 0,
+        "digest": "2adae1dca8ca81211e96af2968498585dc3aa2e09479e911dd75231e535236b8"
+      },
+      "B-F": {
+        "total": 10080,
+        "correct": 5040,
+        "mixed": 5040,
+        "stale": 0,
+        "unsafe": 10080,
+        "histogram": {
+          "2122": 5040,
+          "2222": 5040
+        },
+        "requests": 70560,
+        "writes": 50400,
+        "staleWrites": 10080,
+        "checks": 50400,
+        "skipped": 10080,
+        "digest": "f788957179d713f120608bde6efaf652ac8726598ac7b8491eddbc320d12e891"
+      },
+      "B-C": {
+        "total": 10080,
+        "correct": 5040,
+        "mixed": 5040,
+        "stale": 0,
+        "unsafe": 10080,
+        "histogram": {
+          "2212": 5040,
+          "2222": 5040
+        },
+        "requests": 70560,
+        "writes": 50400,
+        "staleWrites": 10080,
+        "checks": 50400,
+        "skipped": 10080,
+        "digest": "77da9a687d6352055047a0c86a7dbf8a596158a38b7ed2d7d1deaaa2702bc2bb"
+      },
+      "B-P": {
+        "total": 10080,
+        "correct": 10080,
+        "mixed": 0,
+        "stale": 0,
+        "unsafe": 0,
+        "histogram": {
+          "2222": 10080
+        },
+        "requests": 70560,
+        "writes": 40320,
+        "staleWrites": 0,
+        "checks": 60480,
+        "skipped": 10080,
+        "digest": "fa293a08e9b6f0be676e5fefb8caa71f7bc452060eecdb85eb55aeeb0b0b02ea"
+      },
+      "C-off": {
+        "total": 10080,
+        "correct": 840,
+        "mixed": 8400,
+        "stale": 840,
+        "unsafe": 10080,
+        "histogram": {
+          "1111": 840,
+          "1112": 420,
+          "1121": 840,
+          "1122": 420,
+          "1211": 840,
+          "1212": 420,
+          "1221": 840,
+          "1222": 420,
+          "2111": 420,
+          "2112": 840,
+          "2121": 420,
+          "2122": 840,
+          "2211": 420,
+          "2212": 840,
+          "2221": 420,
+          "2222": 840
+        },
+        "requests": 80640,
+        "writes": 80640,
+        "staleWrites": 40320,
+        "checks": 0,
+        "skipped": 0,
+        "digest": "a07f1584e34ca8fccc4b318055082f19660a5f2ac82185cb0f096c5a549eb553"
+      }
+    },
+    "preview": {
+      "A": {
+        "total": 2520,
+        "correct": 420,
+        "mixed": 2100,
+        "stale": 0,
+        "unsafe": 2520,
+        "histogram": {
+          "2111": 210,
+          "2112": 420,
+          "2121": 210,
+          "2122": 420,
+          "2211": 210,
+          "2212": 420,
+          "2221": 210,
+          "2222": 420
+        },
+        "requests": 20160,
+        "writes": 20160,
+        "staleWrites": 7560,
+        "checks": 0,
+        "skipped": 0,
+        "digest": "ef26bfaf4e767e5f2ac0be1661696d0985f34de8c637227a02b0e0583c4a30a5"
+      },
+      "B": {
+        "total": 2520,
+        "correct": 2520,
+        "mixed": 0,
+        "stale": 0,
+        "unsafe": 0,
+        "histogram": {
+          "2222": 2520
+        },
+        "requests": 20160,
+        "writes": 12600,
+        "staleWrites": 0,
+        "checks": 20160,
+        "skipped": 0,
+        "digest": "46dba92bf3b1c80822724f87b7e6382e7b473b27dd9f2b5bd5e1e32a5cd55fb0"
+      },
+      "C": {
+        "total": 2520,
+        "correct": 2520,
+        "mixed": 0,
+        "stale": 0,
+        "unsafe": 0,
+        "histogram": {
+          "2222": 2520
+        },
+        "requests": 20160,
+        "writes": 12600,
+        "staleWrites": 0,
+        "checks": 20160,
+        "skipped": 0,
+        "digest": "46dba92bf3b1c80822724f87b7e6382e7b473b27dd9f2b5bd5e1e32a5cd55fb0"
+      },
+      "B-R": {
+        "total": 2520,
+        "correct": 2520,
+        "mixed": 0,
+        "stale": 0,
+        "unsafe": 0,
+        "histogram": {
+          "2222": 2520
+        },
+        "requests": 20160,
+        "writes": 12600,
+        "staleWrites": 0,
+        "checks": 15120,
+        "skipped": 0,
+        "digest": "46dba92bf3b1c80822724f87b7e6382e7b473b27dd9f2b5bd5e1e32a5cd55fb0"
+      },
+      "B-F": {
+        "total": 2520,
+        "correct": 1260,
+        "mixed": 1260,
+        "stale": 0,
+        "unsafe": 2520,
+        "histogram": {
+          "2122": 1260,
+          "2222": 1260
+        },
+        "requests": 20160,
+        "writes": 15120,
+        "staleWrites": 2520,
+        "checks": 15120,
+        "skipped": 0,
+        "digest": "96e5c073540587cdb78c55024ee93088d6551b215e16978a5a687cab4d821ecc"
+      },
+      "B-C": {
+        "total": 2520,
+        "correct": 1260,
+        "mixed": 1260,
+        "stale": 0,
+        "unsafe": 2520,
+        "histogram": {
+          "2212": 1260,
+          "2222": 1260
+        },
+        "requests": 20160,
+        "writes": 15120,
+        "staleWrites": 2520,
+        "checks": 15120,
+        "skipped": 0,
+        "digest": "9ad813a2ea5d265f8bd17e81eba400070467462a01f8f1fbb4deb24ae743a07c"
+      },
+      "B-P": {
+        "total": 2520,
+        "correct": 1680,
+        "mixed": 840,
+        "stale": 0,
+        "unsafe": 2520,
+        "histogram": {
+          "2221": 840,
+          "2222": 1680
+        },
+        "requests": 20160,
+        "writes": 15120,
+        "staleWrites": 2520,
+        "checks": 15120,
+        "skipped": 0,
+        "digest": "06f863d41de8c6188d77215dde3e1dfb1c9281592deb2ab225cfda59a2a5458c"
+      },
+      "C-off": {
+        "total": 2520,
+        "correct": 420,
+        "mixed": 2100,
+        "stale": 0,
+        "unsafe": 2520,
+        "histogram": {
+          "2111": 210,
+          "2112": 420,
+          "2121": 210,
+          "2122": 420,
+          "2211": 210,
+          "2212": 420,
+          "2221": 210,
+          "2222": 420
+        },
+        "requests": 20160,
+        "writes": 20160,
+        "staleWrites": 7560,
+        "checks": 0,
+        "skipped": 0,
+        "digest": "ef26bfaf4e767e5f2ac0be1661696d0985f34de8c637227a02b0e0583c4a30a5"
+      }
+    },
+    "extension": {
+      "A": {
+        "total": 907200,
+        "correct": 37800,
+        "mixed": 831600,
+        "stale": 37800,
+        "unsafe": 907200,
+        "histogram": {
+          "11111": 37800,
+          "11112": 37800,
+          "11121": 18900,
+          "11122": 18900,
+          "11211": 37800,
+          "11212": 37800,
+          "11221": 18900,
+          "11222": 18900,
+          "12111": 37800,
+          "12112": 37800,
+          "12121": 18900,
+          "12122": 18900,
+          "12211": 37800,
+          "12212": 37800,
+          "12221": 18900,
+          "12222": 18900,
+          "21111": 18900,
+          "21112": 18900,
+          "21121": 37800,
+          "21122": 37800,
+          "21211": 18900,
+          "21212": 18900,
+          "21221": 37800,
+          "21222": 37800,
+          "22111": 18900,
+          "22112": 18900,
+          "22121": 37800,
+          "22122": 37800,
+          "22211": 18900,
+          "22212": 18900,
+          "22221": 37800,
+          "22222": 37800
+        },
+        "requests": 9072000,
+        "writes": 9072000,
+        "staleWrites": 4536000,
+        "checks": 0,
+        "skipped": 0,
+        "digest": "980d83030fdb27dfd566f49ac003ff6f18f2cb325ec138e674a90a7c115fd286"
+      },
+      "B": {
+        "total": 907200,
+        "correct": 907200,
+        "mixed": 0,
+        "stale": 0,
+        "unsafe": 0,
+        "histogram": {
+          "22222": 907200
+        },
+        "requests": 8164800,
+        "writes": 4536000,
+        "staleWrites": 0,
+        "checks": 8164800,
+        "skipped": 907200,
+        "digest": "e084fd54a11091a430bfcdb2facabad5c68305a990a6199493beff58d7b1cd4d"
+      },
+      "C": {
+        "total": 907200,
+        "correct": 907200,
+        "mixed": 0,
+        "stale": 0,
+        "unsafe": 0,
+        "histogram": {
+          "22222": 907200
+        },
+        "requests": 8164800,
+        "writes": 4536000,
+        "staleWrites": 0,
+        "checks": 8164800,
+        "skipped": 907200,
+        "digest": "e084fd54a11091a430bfcdb2facabad5c68305a990a6199493beff58d7b1cd4d"
+      },
+      "B-S": {
+        "total": 907200,
+        "correct": 453600,
+        "mixed": 453600,
+        "stale": 0,
+        "unsafe": 907200,
+        "histogram": {
+          "22221": 453600,
+          "22222": 453600
+        },
+        "requests": 8164800,
+        "writes": 5443200,
+        "staleWrites": 907200,
+        "checks": 6350400,
+        "skipped": 907200,
+        "digest": "d3993d55d709c528ec4e1082c359b782793498c27ef39cfd8cd5a44a1b468d3a"
+      }
+    }
+  }
+}

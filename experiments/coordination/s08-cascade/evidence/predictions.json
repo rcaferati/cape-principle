@@ -1,0 +1,87 @@
+[
+  {
+    "id": "inventory",
+    "claim": "Intact relay records across the 15 shapes, one reply",
+    "expected": 251
+  },
+  {
+    "id": "descendants",
+    "claim": "Stale relay descendants at b=3, d=4",
+    "expected": 120
+  },
+  {
+    "id": "durable",
+    "claim": "Stale relay wrong persisted copies at b=3, d=4",
+    "expected": 9
+  },
+  {
+    "id": "valid",
+    "claim": "Forbidden writes plus missed updates for all intact B1 runs excluding Deny",
+    "expected": 0
+  },
+  {
+    "id": "unwired",
+    "claim": "Largest forbidden count in any disconnected stale run",
+    "expected": 1
+  },
+  {
+    "id": "lost",
+    "claim": "Missing B1 updates in the disconnected relay at b=3, d=4",
+    "expected": 120
+  },
+  {
+    "id": "screen",
+    "claim": "Stale writes across all intact screen-checked runs",
+    "expected": 0
+  },
+  {
+    "id": "deny",
+    "claim": "Missing B1 updates across intact Deny runs",
+    "expected": 251
+  },
+  {
+    "id": "storage",
+    "claim": "Stale deliveries after the first violation with storage checks at b=3, d=4",
+    "expected": 12
+  },
+  {
+    "id": "protected",
+    "claim": "Wrong persisted records across all intact stale storage-checked runs",
+    "expected": 0
+  },
+  {
+    "id": "partial",
+    "claim": "Stale writes with first-child checks at b=3, d=4",
+    "expected": 31
+  },
+  {
+    "id": "ineffective",
+    "claim": "Individual cuts that prevent no stale writes with first-child checks at b=3, d=4",
+    "expected": 90
+  },
+  {
+    "id": "branch",
+    "claim": "Forbidden writes prevented by cutting the first relay branch at b=3, d=4",
+    "expected": 40
+  },
+  {
+    "id": "series",
+    "claim": "Forbidden-write interaction of serial links for stale relay at b=3, d=4",
+    "expected": 13
+  },
+  {
+    "id": "cost",
+    "claim": "Missed-update interaction of serial links for valid relay at b=3, d=4",
+    "expected": -13
+  },
+  {
+    "id": "parallel",
+    "claim": "Nonzero parallel contrasts across all eligible policies, replies and both harm measures",
+    "expected": 0
+  },
+  {
+    "id": "agreement",
+    "claim": "Histories with any language disagreement",
+    "expected": 0
+  }
+]

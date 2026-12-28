@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Make the better interface lose · A4</title>
+  <link rel="stylesheet" href="../journal.css"><link rel="stylesheet" href="style.css">
+  <script defer src="../journal.js"></script><script defer src="model.js"></script><script defer src="display.js"></script>
+</head>
+<body data-study="A4"><main>
+  <h1>Can more control <em>cost us?</em></h1>
+  <p class="intro">Give the same planner more transformations, a truthful preview and the choice to skip paperwork. Can it still deliver as often? Switch from Sprint to Dispatch to see the ranking reverse.</p>
+  <div class="controls">
+    <label>Task <select id="family"><option value="export">Record export</option><option value="print">Bookbinding</option></select></label>
+    <label>Planner <select id="agent"><option value="sprint">Sprint</option><option value="dispatch">Dispatch</option><option value="optimal">Optimal control</option></select></label>
+    <label>Call limit <select id="budget"><option>5</option><option selected>7</option><option>8</option></select></label>
+    <label>Score <select id="metric"><option value="wins">Weighted success</option><option value="guaranteed">Guaranteed</option></select></label>
+    <button id="reset">Reset</button>
+  </div>
+  <p class="rule" id="rule"></p>
+  <div class="plate">
+    <section>
+      <h2>Eight configurations</h2>
+      <div id="matrix" aria-label="Eight success rates"></div>
+      <p id="spread" class="small"></p>
+    </section>
+    <section>
+      <h2>Change one condition</h2>
+      <p id="bits">Read each code from left to right. Each digit turns one feature on or off. Choose a comparison below to isolate its effect.</p>
+      <table id="key"><thead><tr><th>Feature</th><th>0</th><th>1</th></tr></thead>
+        <tbody><tr><th>Format</th><td>Plain only</td><td>Extended too</td></tr>
+          <tr><th>Forecast</th><td>Delayed</td><td>Before choice</td></tr>
+          <tr><th>Manifest</th><td>Required</td><td>Optional</td></tr></tbody>
+      </table>
+      <label>Compare <select id="contrast"></select></label>
+      <div id="pair" aria-live="polite"></div>
+    </section>
+  </div>
+  <p class="insight" id="answer" aria-live="polite"></p>
+  <div class="row"><h2>Replay a <em>single job</em></h2><div class="examples"><button id="left"></button><button id="right"></button><button id="retry">Find a rejection</button></div></div>
+  <div class="row" id="scrub">
+    <label for="job">Job <span id="num"></span> / 648</label><input type="range" min="1" max="648" id="job" value="1">
+  </div>
+  <p id="brief"></p>
+  <div class="plate" id="trace"></div>
+  <details>
+    <summary>How the controllers make a choice</summary>
+    <p>Steady S and variable V produce plain work. Transformation X makes an extended version that can be converted to plain in two calls. Plain work can never become extended. The stage call shows initial progress. Settlement then processes the batch and may invalidate progress. Each remaining repair costs a call.</p>
+    <p>Sprint awards one point for each correct unit at staging and one for an initially correct format. Dispatch puts format first, then aligned units after settlement. The optimal comparator counts the fraction of possible worlds it can finish in. A sealed forecast means the controller averages over clear and disrupted conditions. Earlier slots win ties.</p>
+    <p>Submitting the routing table costs one call and three inspections. Sprint skips it when optional and trusts the old destination. Dispatch and the optimal controller inspect the relevant binding privately. Delivery and audit cost one call each. A stale address is rejected safely and reveals the new address. Another delivery and audit must fit to recover.</p>
+  </details>
+  <details>
+    <summary>How to interpret the scores</summary>
+    <p>The two families test different repair rules. An export fills unchecked records. A binder swaps inverted neighbors until the plates are ordered. A correctly placed plate does not tell you how many swaps remain.</p>
+    <p>There are 648 jobs per panel. Each plain job has four times the weight of an extended job. Both interfaces get the same jobs including those they cannot finish. Guaranteed success requires passing all three address shifts and both batch conditions together. Replays always show one realized job.</p>
+    <p>The comparison of 000 and 111 at seven calls was fixed before measurement. The other twelve comparisons each flip one feature. A shared winning case contributes to both scores. A missing result in one configuration never removes the case from the comparison.</p>
+  </details>
+</main></body></html>

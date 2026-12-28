@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "slug": "restore-creative-freedom",
+  "objective": "Recover a meaningful design choice while preserving approved content and behavior.",
+  "searchTerms": [
+    "repetitive output",
+    "drafts look the same",
+    "only color changes",
+    "creative freedom",
+    "layout variation",
+    "visual hierarchy",
+    "component overrides",
+    "button variants",
+    "diagnose a limitation",
+    "repetitive drafts",
+    "drafts all look alike",
+    "only colors change",
+    "posters differ only in color",
+    "button variations"
+  ],
+  "conclusions": [
+    "04",
+    "09",
+    "10",
+    "13",
+    "14"
+  ],
+  "incompatibleWith": [],
+  "examples": []
+}

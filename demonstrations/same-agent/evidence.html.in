@@ -1,0 +1,28 @@
+<section class="arc" aria-label="Three historical studies">
+  <div id="archiveTabs" role="group" aria-label="Recorded study">
+    <button type="button" data-study="10D"><span>10D · Luna</span>Another tool</button>
+    <button type="button" data-study="12D"><span>12D · Qwen &amp; SmolLM2</span>Another order</button>
+    <button type="button" data-study="13E.2"><span>13E.2 · Qwen</span>Two shortcuts</button>
+  </div>
+  <div class="arc-head">
+    <div id="arcIntro"></div>
+    <div id="arcSelect" hidden>
+      <label>Worker<select id="archiveModel"><option value="qwen">Qwen</option><option value="smol">SmolLM2</option></select></label>
+      <label>Report allowance<select id="archiveCap"><option value="0">Direct</option><option value="128">128 tokens</option><option value="512">512 tokens</option></select></label>
+    </div>
+  </div>
+  <div class="arc-panels">
+    <div id="arcChart"></div>
+    <div id="arcEffect" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div id="arcNotes"></div>
+  <details id="archiveTests">
+    <summary></summary>
+    <div id="arcChecks"></div>
+  </details>
+  <details id="archiveSources">
+    <summary>Source records and interval method</summary>
+    <div id="arcRefs"></div>
+  </details>
+  <p class="arc-limit">These studies changed different things and used different measures. Each stands on its own. None contributes to the score in the paired simulation.</p>
+</section>

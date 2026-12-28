@@ -1,0 +1,56 @@
+[
+  {
+    "name": "growth",
+    "label": "Change in mean minimum, one to five policies (previews)",
+    "lo": 0.79,
+    "hi": 0.81
+  },
+  {
+    "name": "three",
+    "label": "Mean minimum for three policies (previews)",
+    "lo": 2.61,
+    "hi": 2.68
+  },
+  {
+    "name": "sensitive",
+    "label": "Three-policy multisets where placement changes the minimum",
+    "lo": 4,
+    "hi": 6
+  },
+  {
+    "name": "guard",
+    "label": "Mean previews saved by trusting the shared guard",
+    "lo": 3,
+    "hi": 3
+  },
+  {
+    "name": "audit",
+    "label": "Assignments retaining a saving when the guard is audited",
+    "lo": 0,
+    "hi": 0
+  },
+  {
+    "name": "one",
+    "label": "Policy substitutions exposed by one optimal preview (%)",
+    "lo": 50,
+    "hi": 63
+  },
+  {
+    "name": "spread",
+    "label": "Largest spread in mean explicit patch size by policy count (tokens)",
+    "lo": 0,
+    "hi": 0
+  },
+  {
+    "name": "grouped",
+    "label": "Shared grouped patch growth from one to five policies (×)",
+    "lo": 3.9,
+    "hi": 4.9
+  },
+  {
+    "name": "impact",
+    "label": "Expiry fault in shared guard vs mean local reach (×)",
+    "lo": 1.1,
+    "hi": 2.4
+  }
+]

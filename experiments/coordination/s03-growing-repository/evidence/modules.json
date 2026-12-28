@@ -1,0 +1,1082 @@
+{
+  "helper-1": {
+    "ts": "export const id = 1\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-1=' + String(value)\n}\n",
+    "js": "export const id = 1\nexport const role = '.'\nexport function format(value) {\n  return 'field-1=' + String(value)\n}\n"
+  },
+  "helper-2": {
+    "ts": "export const id = 2\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-2=' + String(value)\n}\n",
+    "js": "export const id = 2\nexport const role = '.'\nexport function format(value) {\n  return 'field-2=' + String(value)\n}\n"
+  },
+  "helper-3": {
+    "ts": "export const id = 3\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-3=' + String(value)\n}\n",
+    "js": "export const id = 3\nexport const role = '.'\nexport function format(value) {\n  return 'field-3=' + String(value)\n}\n"
+  },
+  "helper-4": {
+    "ts": "export const id = 4\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-4=' + String(value)\n}\n",
+    "js": "export const id = 4\nexport const role = '.'\nexport function format(value) {\n  return 'field-4=' + String(value)\n}\n"
+  },
+  "helper-5": {
+    "ts": "export const id = 5\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-5=' + String(value)\n}\n",
+    "js": "export const id = 5\nexport const role = '.'\nexport function format(value) {\n  return 'field-5=' + String(value)\n}\n"
+  },
+  "helper-6": {
+    "ts": "export const id = 6\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-6=' + String(value)\n}\n",
+    "js": "export const id = 6\nexport const role = '.'\nexport function format(value) {\n  return 'field-6=' + String(value)\n}\n"
+  },
+  "helper-7": {
+    "ts": "export const id = 7\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-7=' + String(value)\n}\n",
+    "js": "export const id = 7\nexport const role = '.'\nexport function format(value) {\n  return 'field-7=' + String(value)\n}\n"
+  },
+  "helper-8": {
+    "ts": "export const id = 8\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-8=' + String(value)\n}\n",
+    "js": "export const id = 8\nexport const role = '.'\nexport function format(value) {\n  return 'field-8=' + String(value)\n}\n"
+  },
+  "helper-9": {
+    "ts": "export const id = 9\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-9=' + String(value)\n}\n",
+    "js": "export const id = 9\nexport const role = '.'\nexport function format(value) {\n  return 'field-9=' + String(value)\n}\n"
+  },
+  "helper-10": {
+    "ts": "export const id = 10\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-10=' + String(value)\n}\n",
+    "js": "export const id = 10\nexport const role = '.'\nexport function format(value) {\n  return 'field-10=' + String(value)\n}\n"
+  },
+  "helper-11": {
+    "ts": "export const id = 11\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-11=' + String(value)\n}\n",
+    "js": "export const id = 11\nexport const role = '.'\nexport function format(value) {\n  return 'field-11=' + String(value)\n}\n"
+  },
+  "helper-12": {
+    "ts": "export const id = 12\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-12=' + String(value)\n}\n",
+    "js": "export const id = 12\nexport const role = '.'\nexport function format(value) {\n  return 'field-12=' + String(value)\n}\n"
+  },
+  "helper-13": {
+    "ts": "export const id = 13\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-13=' + String(value)\n}\n",
+    "js": "export const id = 13\nexport const role = '.'\nexport function format(value) {\n  return 'field-13=' + String(value)\n}\n"
+  },
+  "helper-14": {
+    "ts": "export const id = 14\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-14=' + String(value)\n}\n",
+    "js": "export const id = 14\nexport const role = '.'\nexport function format(value) {\n  return 'field-14=' + String(value)\n}\n"
+  },
+  "helper-15": {
+    "ts": "export const id = 15\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-15=' + String(value)\n}\n",
+    "js": "export const id = 15\nexport const role = '.'\nexport function format(value) {\n  return 'field-15=' + String(value)\n}\n"
+  },
+  "helper-16": {
+    "ts": "export const id = 16\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-16=' + String(value)\n}\n",
+    "js": "export const id = 16\nexport const role = '.'\nexport function format(value) {\n  return 'field-16=' + String(value)\n}\n"
+  },
+  "helper-17": {
+    "ts": "export const id = 17\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-17=' + String(value)\n}\n",
+    "js": "export const id = 17\nexport const role = '.'\nexport function format(value) {\n  return 'field-17=' + String(value)\n}\n"
+  },
+  "helper-18": {
+    "ts": "export const id = 18\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-18=' + String(value)\n}\n",
+    "js": "export const id = 18\nexport const role = '.'\nexport function format(value) {\n  return 'field-18=' + String(value)\n}\n"
+  },
+  "helper-19": {
+    "ts": "export const id = 19\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-19=' + String(value)\n}\n",
+    "js": "export const id = 19\nexport const role = '.'\nexport function format(value) {\n  return 'field-19=' + String(value)\n}\n"
+  },
+  "helper-20": {
+    "ts": "export const id = 20\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-20=' + String(value)\n}\n",
+    "js": "export const id = 20\nexport const role = '.'\nexport function format(value) {\n  return 'field-20=' + String(value)\n}\n"
+  },
+  "helper-21": {
+    "ts": "export const id = 21\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-21=' + String(value)\n}\n",
+    "js": "export const id = 21\nexport const role = '.'\nexport function format(value) {\n  return 'field-21=' + String(value)\n}\n"
+  },
+  "helper-22": {
+    "ts": "export const id = 22\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-22=' + String(value)\n}\n",
+    "js": "export const id = 22\nexport const role = '.'\nexport function format(value) {\n  return 'field-22=' + String(value)\n}\n"
+  },
+  "helper-23": {
+    "ts": "export const id = 23\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-23=' + String(value)\n}\n",
+    "js": "export const id = 23\nexport const role = '.'\nexport function format(value) {\n  return 'field-23=' + String(value)\n}\n"
+  },
+  "helper-24": {
+    "ts": "export const id = 24\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-24=' + String(value)\n}\n",
+    "js": "export const id = 24\nexport const role = '.'\nexport function format(value) {\n  return 'field-24=' + String(value)\n}\n"
+  },
+  "helper-25": {
+    "ts": "export const id = 25\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-25=' + String(value)\n}\n",
+    "js": "export const id = 25\nexport const role = '.'\nexport function format(value) {\n  return 'field-25=' + String(value)\n}\n"
+  },
+  "helper-26": {
+    "ts": "export const id = 26\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-26=' + String(value)\n}\n",
+    "js": "export const id = 26\nexport const role = '.'\nexport function format(value) {\n  return 'field-26=' + String(value)\n}\n"
+  },
+  "helper-27": {
+    "ts": "export const id = 27\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-27=' + String(value)\n}\n",
+    "js": "export const id = 27\nexport const role = '.'\nexport function format(value) {\n  return 'field-27=' + String(value)\n}\n"
+  },
+  "helper-28": {
+    "ts": "export const id = 28\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-28=' + String(value)\n}\n",
+    "js": "export const id = 28\nexport const role = '.'\nexport function format(value) {\n  return 'field-28=' + String(value)\n}\n"
+  },
+  "helper-29": {
+    "ts": "export const id = 29\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-29=' + String(value)\n}\n",
+    "js": "export const id = 29\nexport const role = '.'\nexport function format(value) {\n  return 'field-29=' + String(value)\n}\n"
+  },
+  "helper-30": {
+    "ts": "export const id = 30\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-30=' + String(value)\n}\n",
+    "js": "export const id = 30\nexport const role = '.'\nexport function format(value) {\n  return 'field-30=' + String(value)\n}\n"
+  },
+  "helper-31": {
+    "ts": "export const id = 31\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-31=' + String(value)\n}\n",
+    "js": "export const id = 31\nexport const role = '.'\nexport function format(value) {\n  return 'field-31=' + String(value)\n}\n"
+  },
+  "helper-32": {
+    "ts": "export const id = 32\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-32=' + String(value)\n}\n",
+    "js": "export const id = 32\nexport const role = '.'\nexport function format(value) {\n  return 'field-32=' + String(value)\n}\n"
+  },
+  "helper-33": {
+    "ts": "export const id = 33\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-33=' + String(value)\n}\n",
+    "js": "export const id = 33\nexport const role = '.'\nexport function format(value) {\n  return 'field-33=' + String(value)\n}\n"
+  },
+  "helper-34": {
+    "ts": "export const id = 34\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-34=' + String(value)\n}\n",
+    "js": "export const id = 34\nexport const role = '.'\nexport function format(value) {\n  return 'field-34=' + String(value)\n}\n"
+  },
+  "helper-35": {
+    "ts": "export const id = 35\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-35=' + String(value)\n}\n",
+    "js": "export const id = 35\nexport const role = '.'\nexport function format(value) {\n  return 'field-35=' + String(value)\n}\n"
+  },
+  "helper-36": {
+    "ts": "export const id = 36\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-36=' + String(value)\n}\n",
+    "js": "export const id = 36\nexport const role = '.'\nexport function format(value) {\n  return 'field-36=' + String(value)\n}\n"
+  },
+  "helper-37": {
+    "ts": "export const id = 37\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-37=' + String(value)\n}\n",
+    "js": "export const id = 37\nexport const role = '.'\nexport function format(value) {\n  return 'field-37=' + String(value)\n}\n"
+  },
+  "helper-38": {
+    "ts": "export const id = 38\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-38=' + String(value)\n}\n",
+    "js": "export const id = 38\nexport const role = '.'\nexport function format(value) {\n  return 'field-38=' + String(value)\n}\n"
+  },
+  "helper-39": {
+    "ts": "export const id = 39\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-39=' + String(value)\n}\n",
+    "js": "export const id = 39\nexport const role = '.'\nexport function format(value) {\n  return 'field-39=' + String(value)\n}\n"
+  },
+  "helper-40": {
+    "ts": "export const id = 40\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-40=' + String(value)\n}\n",
+    "js": "export const id = 40\nexport const role = '.'\nexport function format(value) {\n  return 'field-40=' + String(value)\n}\n"
+  },
+  "helper-41": {
+    "ts": "export const id = 41\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-41=' + String(value)\n}\n",
+    "js": "export const id = 41\nexport const role = '.'\nexport function format(value) {\n  return 'field-41=' + String(value)\n}\n"
+  },
+  "helper-42": {
+    "ts": "export const id = 42\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-42=' + String(value)\n}\n",
+    "js": "export const id = 42\nexport const role = '.'\nexport function format(value) {\n  return 'field-42=' + String(value)\n}\n"
+  },
+  "helper-43": {
+    "ts": "export const id = 43\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-43=' + String(value)\n}\n",
+    "js": "export const id = 43\nexport const role = '.'\nexport function format(value) {\n  return 'field-43=' + String(value)\n}\n"
+  },
+  "helper-44": {
+    "ts": "export const id = 44\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-44=' + String(value)\n}\n",
+    "js": "export const id = 44\nexport const role = '.'\nexport function format(value) {\n  return 'field-44=' + String(value)\n}\n"
+  },
+  "helper-45": {
+    "ts": "export const id = 45\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-45=' + String(value)\n}\n",
+    "js": "export const id = 45\nexport const role = '.'\nexport function format(value) {\n  return 'field-45=' + String(value)\n}\n"
+  },
+  "helper-46": {
+    "ts": "export const id = 46\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-46=' + String(value)\n}\n",
+    "js": "export const id = 46\nexport const role = '.'\nexport function format(value) {\n  return 'field-46=' + String(value)\n}\n"
+  },
+  "helper-47": {
+    "ts": "export const id = 47\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-47=' + String(value)\n}\n",
+    "js": "export const id = 47\nexport const role = '.'\nexport function format(value) {\n  return 'field-47=' + String(value)\n}\n"
+  },
+  "helper-48": {
+    "ts": "export const id = 48\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-48=' + String(value)\n}\n",
+    "js": "export const id = 48\nexport const role = '.'\nexport function format(value) {\n  return 'field-48=' + String(value)\n}\n"
+  },
+  "helper-49": {
+    "ts": "export const id = 49\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-49=' + String(value)\n}\n",
+    "js": "export const id = 49\nexport const role = '.'\nexport function format(value) {\n  return 'field-49=' + String(value)\n}\n"
+  },
+  "helper-50": {
+    "ts": "export const id = 50\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-50=' + String(value)\n}\n",
+    "js": "export const id = 50\nexport const role = '.'\nexport function format(value) {\n  return 'field-50=' + String(value)\n}\n"
+  },
+  "helper-51": {
+    "ts": "export const id = 51\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-51=' + String(value)\n}\n",
+    "js": "export const id = 51\nexport const role = '.'\nexport function format(value) {\n  return 'field-51=' + String(value)\n}\n"
+  },
+  "helper-52": {
+    "ts": "export const id = 52\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-52=' + String(value)\n}\n",
+    "js": "export const id = 52\nexport const role = '.'\nexport function format(value) {\n  return 'field-52=' + String(value)\n}\n"
+  },
+  "helper-53": {
+    "ts": "export const id = 53\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-53=' + String(value)\n}\n",
+    "js": "export const id = 53\nexport const role = '.'\nexport function format(value) {\n  return 'field-53=' + String(value)\n}\n"
+  },
+  "helper-54": {
+    "ts": "export const id = 54\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-54=' + String(value)\n}\n",
+    "js": "export const id = 54\nexport const role = '.'\nexport function format(value) {\n  return 'field-54=' + String(value)\n}\n"
+  },
+  "helper-55": {
+    "ts": "export const id = 55\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-55=' + String(value)\n}\n",
+    "js": "export const id = 55\nexport const role = '.'\nexport function format(value) {\n  return 'field-55=' + String(value)\n}\n"
+  },
+  "helper-56": {
+    "ts": "export const id = 56\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-56=' + String(value)\n}\n",
+    "js": "export const id = 56\nexport const role = '.'\nexport function format(value) {\n  return 'field-56=' + String(value)\n}\n"
+  },
+  "helper-57": {
+    "ts": "export const id = 57\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-57=' + String(value)\n}\n",
+    "js": "export const id = 57\nexport const role = '.'\nexport function format(value) {\n  return 'field-57=' + String(value)\n}\n"
+  },
+  "helper-58": {
+    "ts": "export const id = 58\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-58=' + String(value)\n}\n",
+    "js": "export const id = 58\nexport const role = '.'\nexport function format(value) {\n  return 'field-58=' + String(value)\n}\n"
+  },
+  "helper-59": {
+    "ts": "export const id = 59\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-59=' + String(value)\n}\n",
+    "js": "export const id = 59\nexport const role = '.'\nexport function format(value) {\n  return 'field-59=' + String(value)\n}\n"
+  },
+  "helper-60": {
+    "ts": "export const id = 60\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-60=' + String(value)\n}\n",
+    "js": "export const id = 60\nexport const role = '.'\nexport function format(value) {\n  return 'field-60=' + String(value)\n}\n"
+  },
+  "helper-61": {
+    "ts": "export const id = 61\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-61=' + String(value)\n}\n",
+    "js": "export const id = 61\nexport const role = '.'\nexport function format(value) {\n  return 'field-61=' + String(value)\n}\n"
+  },
+  "helper-62": {
+    "ts": "export const id = 62\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-62=' + String(value)\n}\n",
+    "js": "export const id = 62\nexport const role = '.'\nexport function format(value) {\n  return 'field-62=' + String(value)\n}\n"
+  },
+  "helper-63": {
+    "ts": "export const id = 63\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-63=' + String(value)\n}\n",
+    "js": "export const id = 63\nexport const role = '.'\nexport function format(value) {\n  return 'field-63=' + String(value)\n}\n"
+  },
+  "helper-64": {
+    "ts": "export const id = 64\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-64=' + String(value)\n}\n",
+    "js": "export const id = 64\nexport const role = '.'\nexport function format(value) {\n  return 'field-64=' + String(value)\n}\n"
+  },
+  "helper-65": {
+    "ts": "export const id = 65\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-65=' + String(value)\n}\n",
+    "js": "export const id = 65\nexport const role = '.'\nexport function format(value) {\n  return 'field-65=' + String(value)\n}\n"
+  },
+  "helper-66": {
+    "ts": "export const id = 66\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-66=' + String(value)\n}\n",
+    "js": "export const id = 66\nexport const role = '.'\nexport function format(value) {\n  return 'field-66=' + String(value)\n}\n"
+  },
+  "helper-67": {
+    "ts": "export const id = 67\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-67=' + String(value)\n}\n",
+    "js": "export const id = 67\nexport const role = '.'\nexport function format(value) {\n  return 'field-67=' + String(value)\n}\n"
+  },
+  "helper-68": {
+    "ts": "export const id = 68\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-68=' + String(value)\n}\n",
+    "js": "export const id = 68\nexport const role = '.'\nexport function format(value) {\n  return 'field-68=' + String(value)\n}\n"
+  },
+  "helper-69": {
+    "ts": "export const id = 69\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-69=' + String(value)\n}\n",
+    "js": "export const id = 69\nexport const role = '.'\nexport function format(value) {\n  return 'field-69=' + String(value)\n}\n"
+  },
+  "helper-70": {
+    "ts": "export const id = 70\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-70=' + String(value)\n}\n",
+    "js": "export const id = 70\nexport const role = '.'\nexport function format(value) {\n  return 'field-70=' + String(value)\n}\n"
+  },
+  "helper-71": {
+    "ts": "export const id = 71\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-71=' + String(value)\n}\n",
+    "js": "export const id = 71\nexport const role = '.'\nexport function format(value) {\n  return 'field-71=' + String(value)\n}\n"
+  },
+  "helper-72": {
+    "ts": "export const id = 72\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-72=' + String(value)\n}\n",
+    "js": "export const id = 72\nexport const role = '.'\nexport function format(value) {\n  return 'field-72=' + String(value)\n}\n"
+  },
+  "helper-73": {
+    "ts": "export const id = 73\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-73=' + String(value)\n}\n",
+    "js": "export const id = 73\nexport const role = '.'\nexport function format(value) {\n  return 'field-73=' + String(value)\n}\n"
+  },
+  "helper-74": {
+    "ts": "export const id = 74\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-74=' + String(value)\n}\n",
+    "js": "export const id = 74\nexport const role = '.'\nexport function format(value) {\n  return 'field-74=' + String(value)\n}\n"
+  },
+  "helper-75": {
+    "ts": "export const id = 75\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-75=' + String(value)\n}\n",
+    "js": "export const id = 75\nexport const role = '.'\nexport function format(value) {\n  return 'field-75=' + String(value)\n}\n"
+  },
+  "helper-76": {
+    "ts": "export const id = 76\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-76=' + String(value)\n}\n",
+    "js": "export const id = 76\nexport const role = '.'\nexport function format(value) {\n  return 'field-76=' + String(value)\n}\n"
+  },
+  "helper-77": {
+    "ts": "export const id = 77\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-77=' + String(value)\n}\n",
+    "js": "export const id = 77\nexport const role = '.'\nexport function format(value) {\n  return 'field-77=' + String(value)\n}\n"
+  },
+  "helper-78": {
+    "ts": "export const id = 78\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-78=' + String(value)\n}\n",
+    "js": "export const id = 78\nexport const role = '.'\nexport function format(value) {\n  return 'field-78=' + String(value)\n}\n"
+  },
+  "helper-79": {
+    "ts": "export const id = 79\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-79=' + String(value)\n}\n",
+    "js": "export const id = 79\nexport const role = '.'\nexport function format(value) {\n  return 'field-79=' + String(value)\n}\n"
+  },
+  "helper-80": {
+    "ts": "export const id = 80\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-80=' + String(value)\n}\n",
+    "js": "export const id = 80\nexport const role = '.'\nexport function format(value) {\n  return 'field-80=' + String(value)\n}\n"
+  },
+  "helper-81": {
+    "ts": "export const id = 81\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-81=' + String(value)\n}\n",
+    "js": "export const id = 81\nexport const role = '.'\nexport function format(value) {\n  return 'field-81=' + String(value)\n}\n"
+  },
+  "helper-82": {
+    "ts": "export const id = 82\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-82=' + String(value)\n}\n",
+    "js": "export const id = 82\nexport const role = '.'\nexport function format(value) {\n  return 'field-82=' + String(value)\n}\n"
+  },
+  "helper-83": {
+    "ts": "export const id = 83\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-83=' + String(value)\n}\n",
+    "js": "export const id = 83\nexport const role = '.'\nexport function format(value) {\n  return 'field-83=' + String(value)\n}\n"
+  },
+  "helper-84": {
+    "ts": "export const id = 84\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-84=' + String(value)\n}\n",
+    "js": "export const id = 84\nexport const role = '.'\nexport function format(value) {\n  return 'field-84=' + String(value)\n}\n"
+  },
+  "helper-85": {
+    "ts": "export const id = 85\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-85=' + String(value)\n}\n",
+    "js": "export const id = 85\nexport const role = '.'\nexport function format(value) {\n  return 'field-85=' + String(value)\n}\n"
+  },
+  "helper-86": {
+    "ts": "export const id = 86\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-86=' + String(value)\n}\n",
+    "js": "export const id = 86\nexport const role = '.'\nexport function format(value) {\n  return 'field-86=' + String(value)\n}\n"
+  },
+  "helper-87": {
+    "ts": "export const id = 87\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-87=' + String(value)\n}\n",
+    "js": "export const id = 87\nexport const role = '.'\nexport function format(value) {\n  return 'field-87=' + String(value)\n}\n"
+  },
+  "helper-88": {
+    "ts": "export const id = 88\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-88=' + String(value)\n}\n",
+    "js": "export const id = 88\nexport const role = '.'\nexport function format(value) {\n  return 'field-88=' + String(value)\n}\n"
+  },
+  "helper-89": {
+    "ts": "export const id = 89\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-89=' + String(value)\n}\n",
+    "js": "export const id = 89\nexport const role = '.'\nexport function format(value) {\n  return 'field-89=' + String(value)\n}\n"
+  },
+  "helper-90": {
+    "ts": "export const id = 90\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-90=' + String(value)\n}\n",
+    "js": "export const id = 90\nexport const role = '.'\nexport function format(value) {\n  return 'field-90=' + String(value)\n}\n"
+  },
+  "helper-91": {
+    "ts": "export const id = 91\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-91=' + String(value)\n}\n",
+    "js": "export const id = 91\nexport const role = '.'\nexport function format(value) {\n  return 'field-91=' + String(value)\n}\n"
+  },
+  "helper-92": {
+    "ts": "export const id = 92\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-92=' + String(value)\n}\n",
+    "js": "export const id = 92\nexport const role = '.'\nexport function format(value) {\n  return 'field-92=' + String(value)\n}\n"
+  },
+  "helper-93": {
+    "ts": "export const id = 93\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-93=' + String(value)\n}\n",
+    "js": "export const id = 93\nexport const role = '.'\nexport function format(value) {\n  return 'field-93=' + String(value)\n}\n"
+  },
+  "helper-94": {
+    "ts": "export const id = 94\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-94=' + String(value)\n}\n",
+    "js": "export const id = 94\nexport const role = '.'\nexport function format(value) {\n  return 'field-94=' + String(value)\n}\n"
+  },
+  "helper-95": {
+    "ts": "export const id = 95\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-95=' + String(value)\n}\n",
+    "js": "export const id = 95\nexport const role = '.'\nexport function format(value) {\n  return 'field-95=' + String(value)\n}\n"
+  },
+  "helper-96": {
+    "ts": "export const id = 96\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-96=' + String(value)\n}\n",
+    "js": "export const id = 96\nexport const role = '.'\nexport function format(value) {\n  return 'field-96=' + String(value)\n}\n"
+  },
+  "helper-97": {
+    "ts": "export const id = 97\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-97=' + String(value)\n}\n",
+    "js": "export const id = 97\nexport const role = '.'\nexport function format(value) {\n  return 'field-97=' + String(value)\n}\n"
+  },
+  "helper-98": {
+    "ts": "export const id = 98\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-98=' + String(value)\n}\n",
+    "js": "export const id = 98\nexport const role = '.'\nexport function format(value) {\n  return 'field-98=' + String(value)\n}\n"
+  },
+  "helper-99": {
+    "ts": "export const id = 99\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-99=' + String(value)\n}\n",
+    "js": "export const id = 99\nexport const role = '.'\nexport function format(value) {\n  return 'field-99=' + String(value)\n}\n"
+  },
+  "helper-100": {
+    "ts": "export const id = 100\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-100=' + String(value)\n}\n",
+    "js": "export const id = 100\nexport const role = '.'\nexport function format(value) {\n  return 'field-100=' + String(value)\n}\n"
+  },
+  "helper-101": {
+    "ts": "export const id = 101\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-101=' + String(value)\n}\n",
+    "js": "export const id = 101\nexport const role = '.'\nexport function format(value) {\n  return 'field-101=' + String(value)\n}\n"
+  },
+  "helper-102": {
+    "ts": "export const id = 102\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-102=' + String(value)\n}\n",
+    "js": "export const id = 102\nexport const role = '.'\nexport function format(value) {\n  return 'field-102=' + String(value)\n}\n"
+  },
+  "helper-103": {
+    "ts": "export const id = 103\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-103=' + String(value)\n}\n",
+    "js": "export const id = 103\nexport const role = '.'\nexport function format(value) {\n  return 'field-103=' + String(value)\n}\n"
+  },
+  "helper-104": {
+    "ts": "export const id = 104\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-104=' + String(value)\n}\n",
+    "js": "export const id = 104\nexport const role = '.'\nexport function format(value) {\n  return 'field-104=' + String(value)\n}\n"
+  },
+  "helper-105": {
+    "ts": "export const id = 105\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-105=' + String(value)\n}\n",
+    "js": "export const id = 105\nexport const role = '.'\nexport function format(value) {\n  return 'field-105=' + String(value)\n}\n"
+  },
+  "helper-106": {
+    "ts": "export const id = 106\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-106=' + String(value)\n}\n",
+    "js": "export const id = 106\nexport const role = '.'\nexport function format(value) {\n  return 'field-106=' + String(value)\n}\n"
+  },
+  "helper-107": {
+    "ts": "export const id = 107\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-107=' + String(value)\n}\n",
+    "js": "export const id = 107\nexport const role = '.'\nexport function format(value) {\n  return 'field-107=' + String(value)\n}\n"
+  },
+  "helper-108": {
+    "ts": "export const id = 108\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-108=' + String(value)\n}\n",
+    "js": "export const id = 108\nexport const role = '.'\nexport function format(value) {\n  return 'field-108=' + String(value)\n}\n"
+  },
+  "helper-109": {
+    "ts": "export const id = 109\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-109=' + String(value)\n}\n",
+    "js": "export const id = 109\nexport const role = '.'\nexport function format(value) {\n  return 'field-109=' + String(value)\n}\n"
+  },
+  "helper-110": {
+    "ts": "export const id = 110\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-110=' + String(value)\n}\n",
+    "js": "export const id = 110\nexport const role = '.'\nexport function format(value) {\n  return 'field-110=' + String(value)\n}\n"
+  },
+  "helper-111": {
+    "ts": "export const id = 111\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-111=' + String(value)\n}\n",
+    "js": "export const id = 111\nexport const role = '.'\nexport function format(value) {\n  return 'field-111=' + String(value)\n}\n"
+  },
+  "helper-112": {
+    "ts": "export const id = 112\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-112=' + String(value)\n}\n",
+    "js": "export const id = 112\nexport const role = '.'\nexport function format(value) {\n  return 'field-112=' + String(value)\n}\n"
+  },
+  "helper-113": {
+    "ts": "export const id = 113\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-113=' + String(value)\n}\n",
+    "js": "export const id = 113\nexport const role = '.'\nexport function format(value) {\n  return 'field-113=' + String(value)\n}\n"
+  },
+  "helper-114": {
+    "ts": "export const id = 114\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-114=' + String(value)\n}\n",
+    "js": "export const id = 114\nexport const role = '.'\nexport function format(value) {\n  return 'field-114=' + String(value)\n}\n"
+  },
+  "helper-115": {
+    "ts": "export const id = 115\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-115=' + String(value)\n}\n",
+    "js": "export const id = 115\nexport const role = '.'\nexport function format(value) {\n  return 'field-115=' + String(value)\n}\n"
+  },
+  "helper-116": {
+    "ts": "export const id = 116\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-116=' + String(value)\n}\n",
+    "js": "export const id = 116\nexport const role = '.'\nexport function format(value) {\n  return 'field-116=' + String(value)\n}\n"
+  },
+  "helper-117": {
+    "ts": "export const id = 117\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-117=' + String(value)\n}\n",
+    "js": "export const id = 117\nexport const role = '.'\nexport function format(value) {\n  return 'field-117=' + String(value)\n}\n"
+  },
+  "helper-118": {
+    "ts": "export const id = 118\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-118=' + String(value)\n}\n",
+    "js": "export const id = 118\nexport const role = '.'\nexport function format(value) {\n  return 'field-118=' + String(value)\n}\n"
+  },
+  "helper-119": {
+    "ts": "export const id = 119\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-119=' + String(value)\n}\n",
+    "js": "export const id = 119\nexport const role = '.'\nexport function format(value) {\n  return 'field-119=' + String(value)\n}\n"
+  },
+  "helper-120": {
+    "ts": "export const id = 120\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-120=' + String(value)\n}\n",
+    "js": "export const id = 120\nexport const role = '.'\nexport function format(value) {\n  return 'field-120=' + String(value)\n}\n"
+  },
+  "helper-121": {
+    "ts": "export const id = 121\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-121=' + String(value)\n}\n",
+    "js": "export const id = 121\nexport const role = '.'\nexport function format(value) {\n  return 'field-121=' + String(value)\n}\n"
+  },
+  "helper-122": {
+    "ts": "export const id = 122\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-122=' + String(value)\n}\n",
+    "js": "export const id = 122\nexport const role = '.'\nexport function format(value) {\n  return 'field-122=' + String(value)\n}\n"
+  },
+  "helper-123": {
+    "ts": "export const id = 123\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-123=' + String(value)\n}\n",
+    "js": "export const id = 123\nexport const role = '.'\nexport function format(value) {\n  return 'field-123=' + String(value)\n}\n"
+  },
+  "helper-124": {
+    "ts": "export const id = 124\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-124=' + String(value)\n}\n",
+    "js": "export const id = 124\nexport const role = '.'\nexport function format(value) {\n  return 'field-124=' + String(value)\n}\n"
+  },
+  "helper-125": {
+    "ts": "export const id = 125\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-125=' + String(value)\n}\n",
+    "js": "export const id = 125\nexport const role = '.'\nexport function format(value) {\n  return 'field-125=' + String(value)\n}\n"
+  },
+  "helper-126": {
+    "ts": "export const id = 126\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-126=' + String(value)\n}\n",
+    "js": "export const id = 126\nexport const role = '.'\nexport function format(value) {\n  return 'field-126=' + String(value)\n}\n"
+  },
+  "helper-127": {
+    "ts": "export const id = 127\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-127=' + String(value)\n}\n",
+    "js": "export const id = 127\nexport const role = '.'\nexport function format(value) {\n  return 'field-127=' + String(value)\n}\n"
+  },
+  "helper-128": {
+    "ts": "export const id = 128\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-128=' + String(value)\n}\n",
+    "js": "export const id = 128\nexport const role = '.'\nexport function format(value) {\n  return 'field-128=' + String(value)\n}\n"
+  },
+  "helper-129": {
+    "ts": "export const id = 129\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-129=' + String(value)\n}\n",
+    "js": "export const id = 129\nexport const role = '.'\nexport function format(value) {\n  return 'field-129=' + String(value)\n}\n"
+  },
+  "helper-130": {
+    "ts": "export const id = 130\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-130=' + String(value)\n}\n",
+    "js": "export const id = 130\nexport const role = '.'\nexport function format(value) {\n  return 'field-130=' + String(value)\n}\n"
+  },
+  "helper-131": {
+    "ts": "export const id = 131\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-131=' + String(value)\n}\n",
+    "js": "export const id = 131\nexport const role = '.'\nexport function format(value) {\n  return 'field-131=' + String(value)\n}\n"
+  },
+  "helper-132": {
+    "ts": "export const id = 132\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-132=' + String(value)\n}\n",
+    "js": "export const id = 132\nexport const role = '.'\nexport function format(value) {\n  return 'field-132=' + String(value)\n}\n"
+  },
+  "helper-133": {
+    "ts": "export const id = 133\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-133=' + String(value)\n}\n",
+    "js": "export const id = 133\nexport const role = '.'\nexport function format(value) {\n  return 'field-133=' + String(value)\n}\n"
+  },
+  "helper-134": {
+    "ts": "export const id = 134\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-134=' + String(value)\n}\n",
+    "js": "export const id = 134\nexport const role = '.'\nexport function format(value) {\n  return 'field-134=' + String(value)\n}\n"
+  },
+  "helper-135": {
+    "ts": "export const id = 135\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-135=' + String(value)\n}\n",
+    "js": "export const id = 135\nexport const role = '.'\nexport function format(value) {\n  return 'field-135=' + String(value)\n}\n"
+  },
+  "helper-136": {
+    "ts": "export const id = 136\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-136=' + String(value)\n}\n",
+    "js": "export const id = 136\nexport const role = '.'\nexport function format(value) {\n  return 'field-136=' + String(value)\n}\n"
+  },
+  "helper-137": {
+    "ts": "export const id = 137\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-137=' + String(value)\n}\n",
+    "js": "export const id = 137\nexport const role = '.'\nexport function format(value) {\n  return 'field-137=' + String(value)\n}\n"
+  },
+  "helper-138": {
+    "ts": "export const id = 138\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-138=' + String(value)\n}\n",
+    "js": "export const id = 138\nexport const role = '.'\nexport function format(value) {\n  return 'field-138=' + String(value)\n}\n"
+  },
+  "helper-139": {
+    "ts": "export const id = 139\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-139=' + String(value)\n}\n",
+    "js": "export const id = 139\nexport const role = '.'\nexport function format(value) {\n  return 'field-139=' + String(value)\n}\n"
+  },
+  "helper-140": {
+    "ts": "export const id = 140\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-140=' + String(value)\n}\n",
+    "js": "export const id = 140\nexport const role = '.'\nexport function format(value) {\n  return 'field-140=' + String(value)\n}\n"
+  },
+  "helper-141": {
+    "ts": "export const id = 141\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-141=' + String(value)\n}\n",
+    "js": "export const id = 141\nexport const role = '.'\nexport function format(value) {\n  return 'field-141=' + String(value)\n}\n"
+  },
+  "helper-142": {
+    "ts": "export const id = 142\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-142=' + String(value)\n}\n",
+    "js": "export const id = 142\nexport const role = '.'\nexport function format(value) {\n  return 'field-142=' + String(value)\n}\n"
+  },
+  "helper-143": {
+    "ts": "export const id = 143\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-143=' + String(value)\n}\n",
+    "js": "export const id = 143\nexport const role = '.'\nexport function format(value) {\n  return 'field-143=' + String(value)\n}\n"
+  },
+  "helper-144": {
+    "ts": "export const id = 144\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-144=' + String(value)\n}\n",
+    "js": "export const id = 144\nexport const role = '.'\nexport function format(value) {\n  return 'field-144=' + String(value)\n}\n"
+  },
+  "helper-145": {
+    "ts": "export const id = 145\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-145=' + String(value)\n}\n",
+    "js": "export const id = 145\nexport const role = '.'\nexport function format(value) {\n  return 'field-145=' + String(value)\n}\n"
+  },
+  "helper-146": {
+    "ts": "export const id = 146\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-146=' + String(value)\n}\n",
+    "js": "export const id = 146\nexport const role = '.'\nexport function format(value) {\n  return 'field-146=' + String(value)\n}\n"
+  },
+  "helper-147": {
+    "ts": "export const id = 147\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-147=' + String(value)\n}\n",
+    "js": "export const id = 147\nexport const role = '.'\nexport function format(value) {\n  return 'field-147=' + String(value)\n}\n"
+  },
+  "helper-148": {
+    "ts": "export const id = 148\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-148=' + String(value)\n}\n",
+    "js": "export const id = 148\nexport const role = '.'\nexport function format(value) {\n  return 'field-148=' + String(value)\n}\n"
+  },
+  "helper-149": {
+    "ts": "export const id = 149\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-149=' + String(value)\n}\n",
+    "js": "export const id = 149\nexport const role = '.'\nexport function format(value) {\n  return 'field-149=' + String(value)\n}\n"
+  },
+  "helper-150": {
+    "ts": "export const id = 150\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-150=' + String(value)\n}\n",
+    "js": "export const id = 150\nexport const role = '.'\nexport function format(value) {\n  return 'field-150=' + String(value)\n}\n"
+  },
+  "helper-151": {
+    "ts": "export const id = 151\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-151=' + String(value)\n}\n",
+    "js": "export const id = 151\nexport const role = '.'\nexport function format(value) {\n  return 'field-151=' + String(value)\n}\n"
+  },
+  "helper-152": {
+    "ts": "export const id = 152\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-152=' + String(value)\n}\n",
+    "js": "export const id = 152\nexport const role = '.'\nexport function format(value) {\n  return 'field-152=' + String(value)\n}\n"
+  },
+  "helper-153": {
+    "ts": "export const id = 153\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-153=' + String(value)\n}\n",
+    "js": "export const id = 153\nexport const role = '.'\nexport function format(value) {\n  return 'field-153=' + String(value)\n}\n"
+  },
+  "helper-154": {
+    "ts": "export const id = 154\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-154=' + String(value)\n}\n",
+    "js": "export const id = 154\nexport const role = '.'\nexport function format(value) {\n  return 'field-154=' + String(value)\n}\n"
+  },
+  "helper-155": {
+    "ts": "export const id = 155\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-155=' + String(value)\n}\n",
+    "js": "export const id = 155\nexport const role = '.'\nexport function format(value) {\n  return 'field-155=' + String(value)\n}\n"
+  },
+  "helper-156": {
+    "ts": "export const id = 156\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-156=' + String(value)\n}\n",
+    "js": "export const id = 156\nexport const role = '.'\nexport function format(value) {\n  return 'field-156=' + String(value)\n}\n"
+  },
+  "helper-157": {
+    "ts": "export const id = 157\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-157=' + String(value)\n}\n",
+    "js": "export const id = 157\nexport const role = '.'\nexport function format(value) {\n  return 'field-157=' + String(value)\n}\n"
+  },
+  "helper-158": {
+    "ts": "export const id = 158\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-158=' + String(value)\n}\n",
+    "js": "export const id = 158\nexport const role = '.'\nexport function format(value) {\n  return 'field-158=' + String(value)\n}\n"
+  },
+  "helper-159": {
+    "ts": "export const id = 159\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-159=' + String(value)\n}\n",
+    "js": "export const id = 159\nexport const role = '.'\nexport function format(value) {\n  return 'field-159=' + String(value)\n}\n"
+  },
+  "helper-160": {
+    "ts": "export const id = 160\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-160=' + String(value)\n}\n",
+    "js": "export const id = 160\nexport const role = '.'\nexport function format(value) {\n  return 'field-160=' + String(value)\n}\n"
+  },
+  "helper-161": {
+    "ts": "export const id = 161\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-161=' + String(value)\n}\n",
+    "js": "export const id = 161\nexport const role = '.'\nexport function format(value) {\n  return 'field-161=' + String(value)\n}\n"
+  },
+  "helper-162": {
+    "ts": "export const id = 162\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-162=' + String(value)\n}\n",
+    "js": "export const id = 162\nexport const role = '.'\nexport function format(value) {\n  return 'field-162=' + String(value)\n}\n"
+  },
+  "helper-163": {
+    "ts": "export const id = 163\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-163=' + String(value)\n}\n",
+    "js": "export const id = 163\nexport const role = '.'\nexport function format(value) {\n  return 'field-163=' + String(value)\n}\n"
+  },
+  "helper-164": {
+    "ts": "export const id = 164\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-164=' + String(value)\n}\n",
+    "js": "export const id = 164\nexport const role = '.'\nexport function format(value) {\n  return 'field-164=' + String(value)\n}\n"
+  },
+  "helper-165": {
+    "ts": "export const id = 165\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-165=' + String(value)\n}\n",
+    "js": "export const id = 165\nexport const role = '.'\nexport function format(value) {\n  return 'field-165=' + String(value)\n}\n"
+  },
+  "helper-166": {
+    "ts": "export const id = 166\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-166=' + String(value)\n}\n",
+    "js": "export const id = 166\nexport const role = '.'\nexport function format(value) {\n  return 'field-166=' + String(value)\n}\n"
+  },
+  "helper-167": {
+    "ts": "export const id = 167\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-167=' + String(value)\n}\n",
+    "js": "export const id = 167\nexport const role = '.'\nexport function format(value) {\n  return 'field-167=' + String(value)\n}\n"
+  },
+  "helper-168": {
+    "ts": "export const id = 168\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-168=' + String(value)\n}\n",
+    "js": "export const id = 168\nexport const role = '.'\nexport function format(value) {\n  return 'field-168=' + String(value)\n}\n"
+  },
+  "helper-169": {
+    "ts": "export const id = 169\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-169=' + String(value)\n}\n",
+    "js": "export const id = 169\nexport const role = '.'\nexport function format(value) {\n  return 'field-169=' + String(value)\n}\n"
+  },
+  "helper-170": {
+    "ts": "export const id = 170\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-170=' + String(value)\n}\n",
+    "js": "export const id = 170\nexport const role = '.'\nexport function format(value) {\n  return 'field-170=' + String(value)\n}\n"
+  },
+  "helper-171": {
+    "ts": "export const id = 171\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-171=' + String(value)\n}\n",
+    "js": "export const id = 171\nexport const role = '.'\nexport function format(value) {\n  return 'field-171=' + String(value)\n}\n"
+  },
+  "helper-172": {
+    "ts": "export const id = 172\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-172=' + String(value)\n}\n",
+    "js": "export const id = 172\nexport const role = '.'\nexport function format(value) {\n  return 'field-172=' + String(value)\n}\n"
+  },
+  "helper-173": {
+    "ts": "export const id = 173\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-173=' + String(value)\n}\n",
+    "js": "export const id = 173\nexport const role = '.'\nexport function format(value) {\n  return 'field-173=' + String(value)\n}\n"
+  },
+  "helper-174": {
+    "ts": "export const id = 174\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-174=' + String(value)\n}\n",
+    "js": "export const id = 174\nexport const role = '.'\nexport function format(value) {\n  return 'field-174=' + String(value)\n}\n"
+  },
+  "helper-175": {
+    "ts": "export const id = 175\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-175=' + String(value)\n}\n",
+    "js": "export const id = 175\nexport const role = '.'\nexport function format(value) {\n  return 'field-175=' + String(value)\n}\n"
+  },
+  "helper-176": {
+    "ts": "export const id = 176\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-176=' + String(value)\n}\n",
+    "js": "export const id = 176\nexport const role = '.'\nexport function format(value) {\n  return 'field-176=' + String(value)\n}\n"
+  },
+  "helper-177": {
+    "ts": "export const id = 177\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-177=' + String(value)\n}\n",
+    "js": "export const id = 177\nexport const role = '.'\nexport function format(value) {\n  return 'field-177=' + String(value)\n}\n"
+  },
+  "helper-178": {
+    "ts": "export const id = 178\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-178=' + String(value)\n}\n",
+    "js": "export const id = 178\nexport const role = '.'\nexport function format(value) {\n  return 'field-178=' + String(value)\n}\n"
+  },
+  "helper-179": {
+    "ts": "export const id = 179\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-179=' + String(value)\n}\n",
+    "js": "export const id = 179\nexport const role = '.'\nexport function format(value) {\n  return 'field-179=' + String(value)\n}\n"
+  },
+  "helper-180": {
+    "ts": "export const id = 180\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-180=' + String(value)\n}\n",
+    "js": "export const id = 180\nexport const role = '.'\nexport function format(value) {\n  return 'field-180=' + String(value)\n}\n"
+  },
+  "helper-181": {
+    "ts": "export const id = 181\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-181=' + String(value)\n}\n",
+    "js": "export const id = 181\nexport const role = '.'\nexport function format(value) {\n  return 'field-181=' + String(value)\n}\n"
+  },
+  "helper-182": {
+    "ts": "export const id = 182\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-182=' + String(value)\n}\n",
+    "js": "export const id = 182\nexport const role = '.'\nexport function format(value) {\n  return 'field-182=' + String(value)\n}\n"
+  },
+  "helper-183": {
+    "ts": "export const id = 183\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-183=' + String(value)\n}\n",
+    "js": "export const id = 183\nexport const role = '.'\nexport function format(value) {\n  return 'field-183=' + String(value)\n}\n"
+  },
+  "helper-184": {
+    "ts": "export const id = 184\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-184=' + String(value)\n}\n",
+    "js": "export const id = 184\nexport const role = '.'\nexport function format(value) {\n  return 'field-184=' + String(value)\n}\n"
+  },
+  "helper-185": {
+    "ts": "export const id = 185\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-185=' + String(value)\n}\n",
+    "js": "export const id = 185\nexport const role = '.'\nexport function format(value) {\n  return 'field-185=' + String(value)\n}\n"
+  },
+  "helper-186": {
+    "ts": "export const id = 186\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-186=' + String(value)\n}\n",
+    "js": "export const id = 186\nexport const role = '.'\nexport function format(value) {\n  return 'field-186=' + String(value)\n}\n"
+  },
+  "helper-187": {
+    "ts": "export const id = 187\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-187=' + String(value)\n}\n",
+    "js": "export const id = 187\nexport const role = '.'\nexport function format(value) {\n  return 'field-187=' + String(value)\n}\n"
+  },
+  "helper-188": {
+    "ts": "export const id = 188\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-188=' + String(value)\n}\n",
+    "js": "export const id = 188\nexport const role = '.'\nexport function format(value) {\n  return 'field-188=' + String(value)\n}\n"
+  },
+  "helper-189": {
+    "ts": "export const id = 189\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-189=' + String(value)\n}\n",
+    "js": "export const id = 189\nexport const role = '.'\nexport function format(value) {\n  return 'field-189=' + String(value)\n}\n"
+  },
+  "helper-190": {
+    "ts": "export const id = 190\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-190=' + String(value)\n}\n",
+    "js": "export const id = 190\nexport const role = '.'\nexport function format(value) {\n  return 'field-190=' + String(value)\n}\n"
+  },
+  "helper-191": {
+    "ts": "export const id = 191\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-191=' + String(value)\n}\n",
+    "js": "export const id = 191\nexport const role = '.'\nexport function format(value) {\n  return 'field-191=' + String(value)\n}\n"
+  },
+  "helper-192": {
+    "ts": "export const id = 192\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-192=' + String(value)\n}\n",
+    "js": "export const id = 192\nexport const role = '.'\nexport function format(value) {\n  return 'field-192=' + String(value)\n}\n"
+  },
+  "helper-193": {
+    "ts": "export const id = 193\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-193=' + String(value)\n}\n",
+    "js": "export const id = 193\nexport const role = '.'\nexport function format(value) {\n  return 'field-193=' + String(value)\n}\n"
+  },
+  "helper-194": {
+    "ts": "export const id = 194\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-194=' + String(value)\n}\n",
+    "js": "export const id = 194\nexport const role = '.'\nexport function format(value) {\n  return 'field-194=' + String(value)\n}\n"
+  },
+  "helper-195": {
+    "ts": "export const id = 195\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-195=' + String(value)\n}\n",
+    "js": "export const id = 195\nexport const role = '.'\nexport function format(value) {\n  return 'field-195=' + String(value)\n}\n"
+  },
+  "helper-196": {
+    "ts": "export const id = 196\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-196=' + String(value)\n}\n",
+    "js": "export const id = 196\nexport const role = '.'\nexport function format(value) {\n  return 'field-196=' + String(value)\n}\n"
+  },
+  "helper-197": {
+    "ts": "export const id = 197\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-197=' + String(value)\n}\n",
+    "js": "export const id = 197\nexport const role = '.'\nexport function format(value) {\n  return 'field-197=' + String(value)\n}\n"
+  },
+  "helper-198": {
+    "ts": "export const id = 198\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-198=' + String(value)\n}\n",
+    "js": "export const id = 198\nexport const role = '.'\nexport function format(value) {\n  return 'field-198=' + String(value)\n}\n"
+  },
+  "helper-199": {
+    "ts": "export const id = 199\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-199=' + String(value)\n}\n",
+    "js": "export const id = 199\nexport const role = '.'\nexport function format(value) {\n  return 'field-199=' + String(value)\n}\n"
+  },
+  "helper-200": {
+    "ts": "export const id = 200\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-200=' + String(value)\n}\n",
+    "js": "export const id = 200\nexport const role = '.'\nexport function format(value) {\n  return 'field-200=' + String(value)\n}\n"
+  },
+  "helper-201": {
+    "ts": "export const id = 201\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-201=' + String(value)\n}\n",
+    "js": "export const id = 201\nexport const role = '.'\nexport function format(value) {\n  return 'field-201=' + String(value)\n}\n"
+  },
+  "helper-202": {
+    "ts": "export const id = 202\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-202=' + String(value)\n}\n",
+    "js": "export const id = 202\nexport const role = '.'\nexport function format(value) {\n  return 'field-202=' + String(value)\n}\n"
+  },
+  "helper-203": {
+    "ts": "export const id = 203\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-203=' + String(value)\n}\n",
+    "js": "export const id = 203\nexport const role = '.'\nexport function format(value) {\n  return 'field-203=' + String(value)\n}\n"
+  },
+  "helper-204": {
+    "ts": "export const id = 204\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-204=' + String(value)\n}\n",
+    "js": "export const id = 204\nexport const role = '.'\nexport function format(value) {\n  return 'field-204=' + String(value)\n}\n"
+  },
+  "helper-205": {
+    "ts": "export const id = 205\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-205=' + String(value)\n}\n",
+    "js": "export const id = 205\nexport const role = '.'\nexport function format(value) {\n  return 'field-205=' + String(value)\n}\n"
+  },
+  "helper-206": {
+    "ts": "export const id = 206\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-206=' + String(value)\n}\n",
+    "js": "export const id = 206\nexport const role = '.'\nexport function format(value) {\n  return 'field-206=' + String(value)\n}\n"
+  },
+  "helper-207": {
+    "ts": "export const id = 207\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-207=' + String(value)\n}\n",
+    "js": "export const id = 207\nexport const role = '.'\nexport function format(value) {\n  return 'field-207=' + String(value)\n}\n"
+  },
+  "helper-208": {
+    "ts": "export const id = 208\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-208=' + String(value)\n}\n",
+    "js": "export const id = 208\nexport const role = '.'\nexport function format(value) {\n  return 'field-208=' + String(value)\n}\n"
+  },
+  "helper-209": {
+    "ts": "export const id = 209\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-209=' + String(value)\n}\n",
+    "js": "export const id = 209\nexport const role = '.'\nexport function format(value) {\n  return 'field-209=' + String(value)\n}\n"
+  },
+  "helper-210": {
+    "ts": "export const id = 210\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-210=' + String(value)\n}\n",
+    "js": "export const id = 210\nexport const role = '.'\nexport function format(value) {\n  return 'field-210=' + String(value)\n}\n"
+  },
+  "helper-211": {
+    "ts": "export const id = 211\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-211=' + String(value)\n}\n",
+    "js": "export const id = 211\nexport const role = '.'\nexport function format(value) {\n  return 'field-211=' + String(value)\n}\n"
+  },
+  "helper-212": {
+    "ts": "export const id = 212\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-212=' + String(value)\n}\n",
+    "js": "export const id = 212\nexport const role = '.'\nexport function format(value) {\n  return 'field-212=' + String(value)\n}\n"
+  },
+  "helper-213": {
+    "ts": "export const id = 213\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-213=' + String(value)\n}\n",
+    "js": "export const id = 213\nexport const role = '.'\nexport function format(value) {\n  return 'field-213=' + String(value)\n}\n"
+  },
+  "helper-214": {
+    "ts": "export const id = 214\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-214=' + String(value)\n}\n",
+    "js": "export const id = 214\nexport const role = '.'\nexport function format(value) {\n  return 'field-214=' + String(value)\n}\n"
+  },
+  "helper-215": {
+    "ts": "export const id = 215\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-215=' + String(value)\n}\n",
+    "js": "export const id = 215\nexport const role = '.'\nexport function format(value) {\n  return 'field-215=' + String(value)\n}\n"
+  },
+  "helper-216": {
+    "ts": "export const id = 216\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-216=' + String(value)\n}\n",
+    "js": "export const id = 216\nexport const role = '.'\nexport function format(value) {\n  return 'field-216=' + String(value)\n}\n"
+  },
+  "helper-217": {
+    "ts": "export const id = 217\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-217=' + String(value)\n}\n",
+    "js": "export const id = 217\nexport const role = '.'\nexport function format(value) {\n  return 'field-217=' + String(value)\n}\n"
+  },
+  "helper-218": {
+    "ts": "export const id = 218\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-218=' + String(value)\n}\n",
+    "js": "export const id = 218\nexport const role = '.'\nexport function format(value) {\n  return 'field-218=' + String(value)\n}\n"
+  },
+  "helper-219": {
+    "ts": "export const id = 219\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-219=' + String(value)\n}\n",
+    "js": "export const id = 219\nexport const role = '.'\nexport function format(value) {\n  return 'field-219=' + String(value)\n}\n"
+  },
+  "helper-220": {
+    "ts": "export const id = 220\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-220=' + String(value)\n}\n",
+    "js": "export const id = 220\nexport const role = '.'\nexport function format(value) {\n  return 'field-220=' + String(value)\n}\n"
+  },
+  "helper-221": {
+    "ts": "export const id = 221\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-221=' + String(value)\n}\n",
+    "js": "export const id = 221\nexport const role = '.'\nexport function format(value) {\n  return 'field-221=' + String(value)\n}\n"
+  },
+  "helper-222": {
+    "ts": "export const id = 222\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-222=' + String(value)\n}\n",
+    "js": "export const id = 222\nexport const role = '.'\nexport function format(value) {\n  return 'field-222=' + String(value)\n}\n"
+  },
+  "helper-223": {
+    "ts": "export const id = 223\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-223=' + String(value)\n}\n",
+    "js": "export const id = 223\nexport const role = '.'\nexport function format(value) {\n  return 'field-223=' + String(value)\n}\n"
+  },
+  "helper-224": {
+    "ts": "export const id = 224\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-224=' + String(value)\n}\n",
+    "js": "export const id = 224\nexport const role = '.'\nexport function format(value) {\n  return 'field-224=' + String(value)\n}\n"
+  },
+  "helper-225": {
+    "ts": "export const id = 225\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-225=' + String(value)\n}\n",
+    "js": "export const id = 225\nexport const role = '.'\nexport function format(value) {\n  return 'field-225=' + String(value)\n}\n"
+  },
+  "helper-226": {
+    "ts": "export const id = 226\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-226=' + String(value)\n}\n",
+    "js": "export const id = 226\nexport const role = '.'\nexport function format(value) {\n  return 'field-226=' + String(value)\n}\n"
+  },
+  "helper-227": {
+    "ts": "export const id = 227\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-227=' + String(value)\n}\n",
+    "js": "export const id = 227\nexport const role = '.'\nexport function format(value) {\n  return 'field-227=' + String(value)\n}\n"
+  },
+  "helper-228": {
+    "ts": "export const id = 228\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-228=' + String(value)\n}\n",
+    "js": "export const id = 228\nexport const role = '.'\nexport function format(value) {\n  return 'field-228=' + String(value)\n}\n"
+  },
+  "helper-229": {
+    "ts": "export const id = 229\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-229=' + String(value)\n}\n",
+    "js": "export const id = 229\nexport const role = '.'\nexport function format(value) {\n  return 'field-229=' + String(value)\n}\n"
+  },
+  "helper-230": {
+    "ts": "export const id = 230\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-230=' + String(value)\n}\n",
+    "js": "export const id = 230\nexport const role = '.'\nexport function format(value) {\n  return 'field-230=' + String(value)\n}\n"
+  },
+  "helper-231": {
+    "ts": "export const id = 231\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-231=' + String(value)\n}\n",
+    "js": "export const id = 231\nexport const role = '.'\nexport function format(value) {\n  return 'field-231=' + String(value)\n}\n"
+  },
+  "helper-232": {
+    "ts": "export const id = 232\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-232=' + String(value)\n}\n",
+    "js": "export const id = 232\nexport const role = '.'\nexport function format(value) {\n  return 'field-232=' + String(value)\n}\n"
+  },
+  "helper-233": {
+    "ts": "export const id = 233\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-233=' + String(value)\n}\n",
+    "js": "export const id = 233\nexport const role = '.'\nexport function format(value) {\n  return 'field-233=' + String(value)\n}\n"
+  },
+  "helper-234": {
+    "ts": "export const id = 234\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-234=' + String(value)\n}\n",
+    "js": "export const id = 234\nexport const role = '.'\nexport function format(value) {\n  return 'field-234=' + String(value)\n}\n"
+  },
+  "helper-235": {
+    "ts": "export const id = 235\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-235=' + String(value)\n}\n",
+    "js": "export const id = 235\nexport const role = '.'\nexport function format(value) {\n  return 'field-235=' + String(value)\n}\n"
+  },
+  "helper-236": {
+    "ts": "export const id = 236\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-236=' + String(value)\n}\n",
+    "js": "export const id = 236\nexport const role = '.'\nexport function format(value) {\n  return 'field-236=' + String(value)\n}\n"
+  },
+  "helper-237": {
+    "ts": "export const id = 237\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-237=' + String(value)\n}\n",
+    "js": "export const id = 237\nexport const role = '.'\nexport function format(value) {\n  return 'field-237=' + String(value)\n}\n"
+  },
+  "helper-238": {
+    "ts": "export const id = 238\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-238=' + String(value)\n}\n",
+    "js": "export const id = 238\nexport const role = '.'\nexport function format(value) {\n  return 'field-238=' + String(value)\n}\n"
+  },
+  "helper-239": {
+    "ts": "export const id = 239\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-239=' + String(value)\n}\n",
+    "js": "export const id = 239\nexport const role = '.'\nexport function format(value) {\n  return 'field-239=' + String(value)\n}\n"
+  },
+  "helper-240": {
+    "ts": "export const id = 240\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-240=' + String(value)\n}\n",
+    "js": "export const id = 240\nexport const role = '.'\nexport function format(value) {\n  return 'field-240=' + String(value)\n}\n"
+  },
+  "helper-241": {
+    "ts": "export const id = 241\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-241=' + String(value)\n}\n",
+    "js": "export const id = 241\nexport const role = '.'\nexport function format(value) {\n  return 'field-241=' + String(value)\n}\n"
+  },
+  "helper-242": {
+    "ts": "export const id = 242\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-242=' + String(value)\n}\n",
+    "js": "export const id = 242\nexport const role = '.'\nexport function format(value) {\n  return 'field-242=' + String(value)\n}\n"
+  },
+  "helper-243": {
+    "ts": "export const id = 243\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-243=' + String(value)\n}\n",
+    "js": "export const id = 243\nexport const role = '.'\nexport function format(value) {\n  return 'field-243=' + String(value)\n}\n"
+  },
+  "helper-244": {
+    "ts": "export const id = 244\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-244=' + String(value)\n}\n",
+    "js": "export const id = 244\nexport const role = '.'\nexport function format(value) {\n  return 'field-244=' + String(value)\n}\n"
+  },
+  "helper-245": {
+    "ts": "export const id = 245\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-245=' + String(value)\n}\n",
+    "js": "export const id = 245\nexport const role = '.'\nexport function format(value) {\n  return 'field-245=' + String(value)\n}\n"
+  },
+  "helper-246": {
+    "ts": "export const id = 246\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-246=' + String(value)\n}\n",
+    "js": "export const id = 246\nexport const role = '.'\nexport function format(value) {\n  return 'field-246=' + String(value)\n}\n"
+  },
+  "helper-247": {
+    "ts": "export const id = 247\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-247=' + String(value)\n}\n",
+    "js": "export const id = 247\nexport const role = '.'\nexport function format(value) {\n  return 'field-247=' + String(value)\n}\n"
+  },
+  "helper-248": {
+    "ts": "export const id = 248\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-248=' + String(value)\n}\n",
+    "js": "export const id = 248\nexport const role = '.'\nexport function format(value) {\n  return 'field-248=' + String(value)\n}\n"
+  },
+  "helper-249": {
+    "ts": "export const id = 249\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-249=' + String(value)\n}\n",
+    "js": "export const id = 249\nexport const role = '.'\nexport function format(value) {\n  return 'field-249=' + String(value)\n}\n"
+  },
+  "helper-250": {
+    "ts": "export const id = 250\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-250=' + String(value)\n}\n",
+    "js": "export const id = 250\nexport const role = '.'\nexport function format(value) {\n  return 'field-250=' + String(value)\n}\n"
+  },
+  "helper-251": {
+    "ts": "export const id = 251\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-251=' + String(value)\n}\n",
+    "js": "export const id = 251\nexport const role = '.'\nexport function format(value) {\n  return 'field-251=' + String(value)\n}\n"
+  },
+  "helper-252": {
+    "ts": "export const id = 252\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-252=' + String(value)\n}\n",
+    "js": "export const id = 252\nexport const role = '.'\nexport function format(value) {\n  return 'field-252=' + String(value)\n}\n"
+  },
+  "helper-253": {
+    "ts": "export const id = 253\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-253=' + String(value)\n}\n",
+    "js": "export const id = 253\nexport const role = '.'\nexport function format(value) {\n  return 'field-253=' + String(value)\n}\n"
+  },
+  "helper-254": {
+    "ts": "export const id = 254\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-254=' + String(value)\n}\n",
+    "js": "export const id = 254\nexport const role = '.'\nexport function format(value) {\n  return 'field-254=' + String(value)\n}\n"
+  },
+  "helper-255": {
+    "ts": "export const id = 255\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-255=' + String(value)\n}\n",
+    "js": "export const id = 255\nexport const role = '.'\nexport function format(value) {\n  return 'field-255=' + String(value)\n}\n"
+  },
+  "helper-256": {
+    "ts": "export const id = 256\nexport const role = '.'\nexport function format(value: number) {\n  return 'field-256=' + String(value)\n}\n",
+    "js": "export const id = 256\nexport const role = '.'\nexport function format(value) {\n  return 'field-256=' + String(value)\n}\n"
+  },
+  "display-1": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 1\nexport const role = 'P'\nexport function deliver(port: Port) {\n  port.propose(id)\n}\n",
+    "js": "\nexport const id = 1\nexport const role = 'P'\nexport function deliver(port) {\n  port.propose(id)\n}\n"
+  },
+  "display-2": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 2\nexport const role = 'P'\nexport function deliver(port: Port) {\n  port.propose(id)\n}\n",
+    "js": "\nexport const id = 2\nexport const role = 'P'\nexport function deliver(port) {\n  port.propose(id)\n}\n"
+  },
+  "display-3": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 3\nexport const role = 'P'\nexport function deliver(port: Port) {\n  port.propose(id)\n}\n",
+    "js": "\nexport const id = 3\nexport const role = 'P'\nexport function deliver(port) {\n  port.propose(id)\n}\n"
+  },
+  "display-4": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 4\nexport const role = 'P'\nexport function deliver(port: Port) {\n  port.propose(id)\n}\n",
+    "js": "\nexport const id = 4\nexport const role = 'P'\nexport function deliver(port) {\n  port.propose(id)\n}\n"
+  },
+  "display-5": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 5\nexport const role = 'P'\nexport function deliver(port: Port) {\n  port.propose(id)\n}\n",
+    "js": "\nexport const id = 5\nexport const role = 'P'\nexport function deliver(port) {\n  port.propose(id)\n}\n"
+  },
+  "display-6": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 6\nexport const role = 'P'\nexport function deliver(port: Port) {\n  port.propose(id)\n}\n",
+    "js": "\nexport const id = 6\nexport const role = 'P'\nexport function deliver(port) {\n  port.propose(id)\n}\n"
+  },
+  "display-7": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 7\nexport const role = 'P'\nexport function deliver(port: Port) {\n  port.propose(id)\n}\n",
+    "js": "\nexport const id = 7\nexport const role = 'P'\nexport function deliver(port) {\n  port.propose(id)\n}\n"
+  },
+  "cache-1": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 1\nexport const role = 'C'\nexport function deliver(port: Port) {\n  port.save(id)\n}\n",
+    "js": "\nexport const id = 1\nexport const role = 'C'\nexport function deliver(port) {\n  port.save(id)\n}\n"
+  },
+  "cache-2": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 2\nexport const role = 'C'\nexport function deliver(port: Port) {\n  port.save(id)\n}\n",
+    "js": "\nexport const id = 2\nexport const role = 'C'\nexport function deliver(port) {\n  port.save(id)\n}\n"
+  },
+  "cache-3": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 3\nexport const role = 'C'\nexport function deliver(port: Port) {\n  port.save(id)\n}\n",
+    "js": "\nexport const id = 3\nexport const role = 'C'\nexport function deliver(port) {\n  port.save(id)\n}\n"
+  },
+  "cache-4": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 4\nexport const role = 'C'\nexport function deliver(port: Port) {\n  port.save(id)\n}\n",
+    "js": "\nexport const id = 4\nexport const role = 'C'\nexport function deliver(port) {\n  port.save(id)\n}\n"
+  },
+  "cache-5": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 5\nexport const role = 'C'\nexport function deliver(port: Port) {\n  port.save(id)\n}\n",
+    "js": "\nexport const id = 5\nexport const role = 'C'\nexport function deliver(port) {\n  port.save(id)\n}\n"
+  },
+  "cache-6": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 6\nexport const role = 'C'\nexport function deliver(port: Port) {\n  port.save(id)\n}\n",
+    "js": "\nexport const id = 6\nexport const role = 'C'\nexport function deliver(port) {\n  port.save(id)\n}\n"
+  },
+  "cache-7": {
+    "ts": "type Port = {propose: (id:number) => void, save: (id:number) => void}\nexport const id = 7\nexport const role = 'C'\nexport function deliver(port: Port) {\n  port.save(id)\n}\n",
+    "js": "\nexport const id = 7\nexport const role = 'C'\nexport function deliver(port) {\n  port.save(id)\n}\n"
+  }
+}

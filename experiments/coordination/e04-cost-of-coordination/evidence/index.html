@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cost of Coordination · CAPE E04</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="readings.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body id="top">
+<main>
+<nav>
+ <a class="brand" href="#top"><svg viewBox="-21 -21 42 42" aria-hidden="true"><g id="rosette"></g><circle r="3" fill="currentColor"/></svg>CAPE <i>Field Studies</i></a>
+ <div class="links"><a href="#replay">Replay</a><a href="#work">Work</a><a href="#faults">Faults</a><a href="#audit">Evidence</a></div>
+</nav>
+<header>
+ <div><div class="kicker">Case study 03 &nbsp; / &nbsp; The energy cost of intelligence &nbsp; / &nbsp; E04</div>
+ <h1>The Cost <i>of Coordination</i></h1>
+ <p>If the screen stays the same, can we still trust an earlier decision?</p></div>
+ <svg id="seal" viewBox="0 0 216 112" aria-hidden="true"></svg>
+</header>
+<noscript>Enable JavaScript to explore the offline trials.</noscript>
+<p role="alert" id="problem" hidden></p>
+<section id="replay">
+ <div class="examples" role="group" aria-label="Load a recorded comparison">
+  <button data-case="0"><span>01</span> The hidden departure</button>
+  <button data-case="1"><span>02</span> The duplicate</button>
+  <button data-case="2"><span>03</span> The old account</button>
+  <button data-case="3"><span>04</span> The extra check</button>
+ </div>
+ <div class="settings">
+  <label>Sharing<select id="layout"><option value="private">Private</option><option value="pairs">Pairs</option><option value="shared">One setting</option></select></label>
+  <label>Event pattern<select id="mode"></select></label>
+  <label>Order<select id="order"></select></label>
+  <label>Position<select id="pos"></select></label>
+  <label>Compare with slot version<select id="policy"></select></label>
+ </div>
+ <div class="rule"><span id="scenario"></span><button id="twin" class="textlink">Remove interruption →</button></div>
+ <div class="transport">
+  <button id="back" aria-label="Previous step">‹</button>
+  <div id="steps" role="group" aria-label="Step through the committed events"></div>
+  <button id="next" aria-label="Next step">›</button>
+ </div>
+ <div class="head" id="stepHead"><h2 id="event"></h2><span id="required" class="mono"></span></div>
+ <div class="twins" id="twins" aria-live="polite"></div>
+ <div id="lesson"></div>
+ <div class="actions"><button id="jump" class="textlink"></button><button class="textlink" id="reset">Opening example ↺</button></div>
+ <details id="inspect"><summary>Inspect every response and the protected settings</summary>
+   <div id="history"></div><p class="small">The required response includes acceptance, the exact publication, the entire live set and every display slot. A dash indicates no visible owner. A1–A4 are claims from account A. B1–B4 use the same positions in account B.</p>
+ </details>
+ <details><summary>How the four writers share a setting</summary>
+  <p>Four panels open in order. Each panel claims a setting until it closes. The highest live number wins. Closing a hidden panel removes its claim even when the screen stays the same. A setting is cleared when no one remains. Pairs share in groups of 1–2 and 3–4.</p>
+  <p>A switch starts account B with four fresh claims. Old A retirements and repeated commands must be refused. Positions count from 1 in these controls. For a duplicate the position identifies the original. For a switch it identifies the first old command after the switch. For another departure it identifies the command planned early.</p>
+  <p>When a command is planned early, one event occurs between planning and execution. The slot version checks account and membership changes to the target setting. A global version notices changes anywhere. A screen check sees the account and visible owner only. Local and Guard decide at commit.</p>
+ </details>
+</section>
+<section class="chapter" id="work">
+ <div class="kicker">02 &nbsp; / &nbsp; Five correct implementations</div>
+ <h2>Who has to <i>check again?</i></h2>
+ <p>All five delivered the same required effects. Change which writers share a setting and see how much repeated work each design performs.</p>
+ <div class="settings">
+  <label>Sharing<select id="scope"><option value="all">All layouts</option><option value="private">Private</option><option value="pairs">Pairs</option><option value="shared">One setting</option></select></label>
+  <label>Event pattern<select id="subset"></select></label>
+  <label>Resource<select id="metric"></select></label>
+ </div>
+ <div class="head"><h3 id="measure"></h3><span id="workN" class="mono"></span></div>
+ <div id="bars"></div><p class="overview" id="workNote" aria-live="polite"></p>
+ <details><summary>Open the full resource ledger</summary><div id="ledger"></div>
+ <p>Commands count deliveries, including duplicates. A fresh decision packet carries the flags in one setting, an account and a stamp. Each explicit plan has four fields. A replan pays both costs again. The table reports peak records and peak pending plans. Other operations are totals. Rule sites count separately replaceable policies.</p>
+ <p>The model uses one authoritative registry and serialized commits. Network traffic, locks, elapsed time and physical energy are outside the meter. Comparing fields, validations and records separately avoids adding unlike quantities.</p></details>
+</section>
+<section id="faults" class="chapter">
+ <div class="kicker">03 &nbsp; / &nbsp; Omit a single check</div>
+ <h2>How far does one <i>mistake travel?</i></h2>
+ <p>Each row changes one rule in an otherwise complete implementation. Select a row to replay a failure. Count the damaged histories, the correct-looking endings and every incorrect setting after each event.</p>
+ <div class="settings">
+  <label>Omitted rule<select id="fault"><option value="account">Account match</option><option value="live">Live claim</option><option value="stamp">Stale plan check</option></select></label>
+  <label>Sharing<select id="spread"><option value="all">All layouts</option><option value="private">Private</option><option value="pairs">Pairs</option><option value="shared">One setting</option></select></label>
+ </div>
+ <div class="head"><h3 id="damage"></h3><span class="mono" id="damageN"></span></div>
+ <div id="faultTable"></div>
+ <div class="overview" id="impact" aria-live="polite"></div>
+ <p class="small">Each failure is counted once per row. Several local omissions can damage the same history in separate runs. Wrong slot-steps count persistence as well as the initial error.</p>
+ <div class="essays">
+  <article><div class="kicker">P10 &nbsp; / &nbsp; Miss</div><h3>The errors added up exactly</h3>
+   <p>With everyone sharing a setting, we expected the common account omission to cause more visible damage than the four individual omissions combined. Both totals were 480 wrong slot-steps.</p>
+   <p>The shared fault can remove several claims, yet a setting is wrong precisely when the owner that should be visible has been removed. Only that owner’s individual omission can produce a wrong value in that slot at that instant.</p>
+   <p>In 280 of those 480 steps, the two faults showed different wrong values. Compare a missing check at writer 4 with one at the shared guard on the same sequence.</p>
+   <button id="showSum" class="textlink">Compare the wrong values ↑</button></article>
+  <article><div class="kicker">P11 &nbsp; / &nbsp; Miss</div><h3>A correct ending can hide damage</h3>
+   <p>Of 576 histories broken by the shared account omission, 136 finished with the correct display. Only 96 of those also had the correct set of live claims.</p>
+   <p>In 20 histories every displayed value was correct and the final membership was wrong. Inspect the old-account example to find the missing claim.</p>
+   <button id="showOld" class="textlink">Replay the hidden loss ↑</button></article>
+ </div>
+</section>
+<section class="chapter" id="audit">
+ <div class="kicker">04 &nbsp; / &nbsp; Independent verification</div>
+ <div class="head"><h2>The frozen <i>record</i></h2><button class="textlink" id="download">Save results.json ↓</button></div>
+ <p>Four controls, four structural predictions and three of five estimates held. These tests share mathematical dependencies. This pass count is descriptive.</p>
+ <div id="scores"></div>
+ <details><summary>Inspect the commitment and verification</summary>
+ <p>Frozen locally on 21 December 2026 at 23:11:48 UTC. SHA-256 of the six-file manifest</p><code id="hash"></code>
+ <p>The runner maintains live flags, version counters and pending plans. The independent Python verifier reconstructs membership and versions from accepted events. It checked 1,440 schedules, 27,360 runs and 153,216 committed steps, including every unaffected setting.</p>
+ <p>The silent control passed no histories. A forbidden zero write before a correct trace passed every ending check and failed every complete trace.</p>
+ </details>
+</section>
+<footer><span>CAPE &nbsp; / &nbsp; E04 &nbsp; · &nbsp; The Cost of Coordination</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body></html>

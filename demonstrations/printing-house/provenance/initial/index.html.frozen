@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Proof Table · The Printing House · CAPE</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#faf7ed;--ink:#2a2922;--soft:#625e51;--hair:#c9c2ac;--red:#a43b23;--dark:#233e37;--green:#166452;--tan:#e7dfc9;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.page{width:min(1220px,92%);margin:auto}
+nav,.brand,.links,.row,header,footer,.seg,.pressbar,.primary,.footnotes,.below,.test,.ranges,.control,.legend{display:flex;align-items:center}
+nav,header,footer,.row,.primary,.below{justify-content:space-between}
+nav{min-height:72px;border-bottom:1px solid var(--ink)}
+a{color:inherit;text-underline-offset:4px}
+a:hover,.link:hover,.links a:hover,.next:hover{color:var(--red);text-decoration:underline}
+.brand,.links a,.primary,.next{text-decoration:none}
+.brand{font:25px var(--serif);gap:9px;letter-spacing:.075em}
+.brand svg,.red,h1 em,h2 em,button.link,.links a[aria-current],.next,.link{color:var(--red)}
+.brand:hover{text-decoration:none}
+.brand small,.label,.links span,.smallcap,caption,.fieldnote,.tick,.mono{font:11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.105em}
+.brand small{border-left:1px solid var(--hair);padding-left:17px;margin-left:9px;color:var(--soft)}
+.links{gap:32px;font-size:14px}
+.links a{padding:24px 0 22px;border-bottom:2px solid transparent}
+.links a[aria-current]{border-color:var(--red)}
+.links span{margin-right:9px;font-size:10px}
+header{gap:4%;align-items:flex-end;padding:31px 0 28px}
+header p{max-width:400px;margin:0 0 2px;color:var(--soft);font:19px/1.42 var(--serif)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 32px/1.12 var(--serif);letter-spacing:-.034em}
+h1{font-size:clamp(49px,5.7vw,81px);letter-spacing:-.055em;margin-top:7px;line-height:1.04}
+body:not(.index) h1{font-size:clamp(43px,5vw,70px)}
+h2{font-size:clamp(25px,2.25vw,33px);text-wrap:balance}
+h3{font-size:25px}
+p{color:var(--soft);line-height:1.55}
+button,select,input{font:inherit;accent-color:var(--red);min-width:0;color:inherit;cursor:pointer}
+button,select{background:transparent;border:1px solid var(--hair);border-radius:3px;line-height:1.25;font-size:14px;padding:9px 12px}
+select{padding-right:6px;max-width:100%;background-color:var(--paper)}
+button:hover:not(:disabled),select:hover{border-color:var(--red);color:var(--red)}
+:focus-visible{outline:3px solid #236999;outline-offset:3px;z-index:2}
+button:disabled{cursor:default;opacity:.48}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){background:var(--dark);color:white;border-color:var(--dark)}
+button.link{border:none;padding:5px 0;background:transparent;border-radius:0}
+button.link[aria-pressed=true],button.link[aria-pressed=true]:hover:not(:disabled){background:none;color:var(--ink)}
+.row{gap:12px}
+button.primary,a.primary{width:100%;background:var(--red);color:#fff9ea!important;border:none;border-radius:3px;min-height:48px;padding:10px 18px;font:17px/1.25 var(--serif)}
+.primary span:last-child{font-size:22px}
+.primary:hover{background:#852b15;text-decoration:none}
+.primary:active{transform:translateY(1px)}
+.workspace,.cab,.charts{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(335px,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);align-items:start}
+.bench,.portfolio,.plots{min-width:0;padding:0 28px 0 0}
+.headrow{min-height:65px}
+.seg,.pressbar{gap:0}
+.seg button,.pressbar button{border-radius:0;line-height:1.2}
+.seg button+button,.pressbar button+button{margin-left:-1px}
+.seg button:first-child,.pressbar button:first-child{border-radius:3px 0 0 3px}
+.seg button:last-child,.pressbar button:last-child{border-radius:0 3px 3px 0}
+.seg button{font-size:12px;padding:9px 12px}
+.pressbar button{min-width:39px;font:17px/1 var(--serif)}
+.mat{position:relative;background:radial-gradient(ellipse at 50% 35%,#ede7d7,#ded5bc),var(--tan);padding:clamp(18px,2vw,32px);border:1px solid #ccc2aa;box-shadow:inset 0 0 20px #6752280b}
+.mat:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(112deg,#b5a58218 0 1px,transparent 1px 3px),repeating-linear-gradient(28deg,#9886610f 0 1px,transparent 1px 4px);pointer-events:none}
+#mat{display:grid;grid-template-columns:32% 1fr;gap:4%;min-height:390px;align-items:center}
+.volume,.sheet{position:relative;min-width:0;text-align:center}
+.volume{container-type:inline-size}
+.book,.engraving{position:relative;isolation:isolate;background:linear-gradient(122deg,#fffdf4,#f8f0d9);color:var(--ink);box-shadow:0 2px 2px #5f513327,0 6px 12px #6253321e}
+.book{height:150cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:13% 9%;border:1px solid #bdae8f;box-shadow:0 1px 0 #eee4cd,0 2px 0 #a69676,0 3px 0 #eee4cd,0 4px 0 #a69676,0 5px 0 #eee4cd,0 7px 0 #634130,2px 11px 21px #44271842;background:linear-gradient(90deg,#d1be95,#fff7dc 3%,#ecdfbf 5%,#f8eed1 8%,#f9f1da 60%,#f3e4c2)}
+.corners,.corners:before,.corners:after{position:absolute;inset:5.4% 7%;border:1px solid #856d48;pointer-events:none}
+.corners:before,.corners:after{content:"";inset:2px}
+.corners:after{inset:5px;border:.5px solid #856d48aa;border-radius:10% 10% 10% 10%/7% 7% 7% 7%}
+.bookname{font:10.4cqw/.97 var(--serif);letter-spacing:-.05em}
+.bookname i{font-size:7cqw;display:block;margin:3.4cqw auto}
+.bookname span{display:block;font-style:italic;color:#883b23;font-size:14cqw}
+.book .smallcap,.imprint{font:4.1cqw/1.4 var(--serif);text-transform:uppercase;letter-spacing:.15em}
+.book .seal{line-height:1;color:#755426}
+.seal svg{width:23cqw;height:23cqw}
+.date{font-size:12cqw;line-height:1.04;margin-top:3cqw;color:var(--ink);letter-spacing:.04em}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-items:center}
+.sheets.many{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sheets.few{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheet{border:0;padding:0;display:block;cursor:zoom-in;width:100%;background:transparent}
+.engraving{width:100%;aspect-ratio:.839;container-type:inline-size;display:grid;place-items:center}
+.spec{width:77%;aspect-ratio:1;margin-top:-9%;display:grid;place-items:center}
+.spec svg,.thumb svg{display:block;max-height:100%;max-width:100%}
+.caption{font:italic 8.4cqw/1 var(--serif);position:absolute;bottom:12%;letter-spacing:.005em}
+.frame{position:absolute;inset:5% 6%;border:1px solid #a89a79;pointer-events:none}
+.frame i{position:absolute;display:grid;place-items:center;font:normal clamp(7px,7cqw,30px)/1 var(--serif);color:inherit}
+.frame i:nth-child(1){left:0;top:0;transform:translate(-50%,-50%)}
+.frame i:nth-child(2){right:0;top:0;transform:translate(50%,-50%)}
+.frame i:nth-child(3){left:0;bottom:0;transform:translate(-50%,50%)}
+.frame i:nth-child(4){right:0;bottom:0;transform:translate(50%,50%)}
+.f1{border:3px double;color:#a06623;outline:1px solid #af7a30;outline-offset:2px}
+.f2{border:4px double;color:var(--dark)}
+.f3{border:1px solid;color:#6c5673;border-radius:18%;outline:dotted 2px;outline-offset:2px}
+.f4{border:2px dotted;color:#a83c2a}
+.f5{border:2px solid;color:#353858;box-shadow:inset 0 0 0 2px #f8efd6,inset 0 0 0 3px}
+.f6{border:2px solid;color:#49602e;border-radius:23% 0}
+.f6 i,.f7 i{font-size:clamp(10px,10cqw,37px)}
+.f7{border:4px double;color:#96351e;border-radius:8%;outline:1px dashed;outline-offset:2px}
+.f7 i{background:#fdf5df;border-radius:50%}
+.sheet:hover .engraving{box-shadow:0 0 0 2px var(--red),0 9px 15px #624b3833}
+.fieldnote:empty{display:none}
+.fieldnote{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font-size:10px;background:var(--tag);color:white;padding:3px 6px;white-space:nowrap;z-index:1}
+.kept{--tag:#42665c}.repeat{--tag:#625845}.error{--tag:#a52913}.edit{--tag:#205a75}
+.error .engraving,.edit .engraving,.error .book,.edit .book{outline:2px solid var(--tag);outline-offset:1px}
+.error .date,.edit .date{color:var(--tag);text-decoration:underline;text-decoration-thickness:1px}
+.below{padding:11px 0;font-size:13px;color:var(--soft)}
+.order{border-left:1px solid var(--hair);padding:25px 0 23px 27px;align-self:stretch;min-width:0}
+.order h2{margin:14px 0 20px}
+.presspick{padding:17px 0;margin:19px 0 15px;border-block:1px solid var(--hair)}
+.presspick h3{margin:12px 0 3px}
+.presspick p,.small,.test,.below button{font-size:13px}
+.test{margin:0 0 16px}
+.test select{font-size:13px}
+#verdict:empty{display:none}
+#verdict{margin-top:13px}
+.success,.warning{font-size:14px;line-height:1.5;padding:3px 0 3px 12px;border-left:2px solid;color:var(--green)}
+.warning{color:#9c341b}
+.under{margin:29px 0 37px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+.two>div{min-width:0}
+.under h2{margin:10px 0}
+details{margin-top:14px;color:var(--soft);font-size:14px}
+summary{cursor:pointer;color:var(--red)}
+code{font:13px/1.5 var(--mono);overflow-wrap:anywhere;display:block;padding:10px 0;color:var(--ink)}
+table{width:100%;border-collapse:collapse;line-height:1.3;font-size:14px;text-align:right}
+th,td{border-bottom:1px solid var(--hair);padding:6px 8px}
+thead th{color:var(--soft);border-top:1px solid var(--ink);font-size:13px;font-weight:500}
+th:first-child,caption{text-align:left}
+th{font-weight:400}
+caption{padding-bottom:11px}
+tr.current{background:#eee8d6}
+table+.small{margin-top:9px}
+footer{border-top:1px solid var(--ink);padding:22px 0 35px;gap:15px}
+.footnotes{gap:15px;flex-wrap:wrap;color:var(--soft);font-size:13px}
+.next{font:italic 20px var(--serif);white-space:nowrap}
+.next span{margin-left:8px}
+dialog{background:var(--paper);border:1px solid var(--ink);padding:21px;color:var(--ink);width:min(94vw,550px)}
+dialog::backdrop{background:#201c14a3}
+#enlarged{max-width:min(100%,51vh);margin:20px auto}
+#loupe p{text-align:center}
+#exhibit{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:12px}
+#display{width:min(100%,315px);margin:auto;position:relative}
+#exhibit button{font:21px var(--serif);padding:8px;background:var(--paper);position:relative}
+#strip{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+#strip button{font:12px var(--serif);padding:5px 4px;flex:1 0 46px;max-width:84px;position:relative}
+#strip .thumb{display:block;margin:auto auto 3px;width:min(100%,40px);aspect-ratio:1}
+#strip .altered:before,#strip .unavailable:before{content:"✓";position:absolute;right:2px;top:1px;background:var(--dark);color:white;font:bold 12px system-ui;width:16px;height:16px;border-radius:50%}
+#strip .unavailable:before{content:"!";background:var(--red)}
+#strip button[aria-pressed=true]{background:#efe9d5;color:var(--ink);outline:1px solid var(--dark)}
+#swatch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#swatch button{font-size:11px;line-height:1.2;display:grid;gap:7px;justify-items:center;padding:9px 1px;align-items:start;border:1px solid var(--hair)}
+#swatch button[aria-pressed=true]{color:var(--ink);background:#efe9d5;outline:2px solid var(--dark)}
+#swatch button:hover{border-color:var(--red)}
+.sample{position:relative;display:block;background:#fff9e6;width:80%;height:45px;container-type:inline-size}
+.sample .frame{inset:12% 14%}
+#swatch .outside{border-style:dashed}
+#swatch .outside .sample:before{content:"×";position:absolute;inset:0;display:grid;place-items:center;color:var(--red);font-size:21px}
+input[type=range]{width:100%;margin:9px 0 16px;min-height:24px}
+output{font:24px var(--serif)}
+.cab .primary{margin-top:14px}
+.ranges{gap:5%;margin:14px 0}
+.ranges>div{flex:1;min-width:0;border-block:1px solid var(--hair);padding:14px 0 20px}
+.ranges strong{display:block;font:clamp(33px,5vw,64px)/1.3 var(--serif);letter-spacing:-.045em}
+.ranges .chosen,.ranges .chosen strong{color:var(--red);border-color:var(--red)}
+#ratio{font:italic 20px var(--serif)}
+.legend{gap:12px 27px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:13px}
+.legend span:before{content:"";width:20px;border-top:2px solid var(--tone)}
+.legend span:nth-child(2):before{border-top-style:dashed}
+.legend span:nth-child(3):before{border-top-style:dotted}
+.legend strong{font:22px var(--serif);color:var(--tone)}
+.plot{position:relative;text-align:center;margin:4px 0 3px}
+.plot svg{display:block;width:100%;cursor:crosshair}
+.plot text{font:11px var(--mono);fill:var(--soft)}
+.plot>.label{margin:3px 0 9px;color:var(--soft);font-size:10px}
+.axis{height:25px;position:relative}
+.axis button{transform:translateX(-50%);position:absolute;padding:3px 0;font:12px var(--mono);width:clamp(16px,4%,27px);border:0}
+.headrow.secondary{border-top:1px solid var(--hair);min-height:57px}
+#metrics button{min-width:65px}
+.charts .order .control{gap:9px;font-size:14px;cursor:pointer;margin:10px 0}
+.control input{margin:0;width:17px;height:17px}
+.control:has(:disabled){color:var(--soft)}
+#brief.small{margin-top:9px}
+.shortcuts{margin-top:-15px}
+#result h3{color:var(--red)}
+#result p{font-size:14px;margin:9px 0}
+.costRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:22px;margin:23px 0}
+.costRows section{min-width:0;border-top:1px solid var(--ink);padding-top:12px}
+dl{font-size:14px;margin:10px 0}
+dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--hair);padding:4px 0}
+dl div:last-child{font-weight:600}
+dd{margin:0}
+.charts+.under details{overflow:auto}
+details p,details table{margin:12px 0}
+@media(max-width:1050px){
+ .links{gap:18px}.brand small{display:none}
+ .bench,.portfolio,.plots{padding-right:17px}
+ .workspace,.cab,.charts{grid-template-columns:minmax(0,1.8fr) minmax(311px,1fr)}
+ .order{padding-left:17px}.sheets{gap:18px 9px}
+ #mat{min-height:355px;padding:19px 14px}
+ .pressbar button{min-width:34px;padding:9px 8px}
+ header p{max-width:310px;font-size:17px}
+ .legend{gap:9px}.legend strong{font-size:19px}
+ .headrow{gap:6px}.headrow .label{font-size:10px}
+ .seg button{padding:8px}
+}
+@media(max-width:840px){
+ .workspace,.cab,.charts{grid-template-columns:100%}
+ .bench,.portfolio,.plots{padding-right:0}
+ .order{padding:18px 0 23px;border-left:none;border-top:1px solid var(--hair)}
+ .pressbar button{min-width:48px}
+ .order h2{margin:10px 0 13px}
+ .presspick{padding:12px 0;margin:13px 0}
+ .cab .order{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto;gap:8px 25px}
+ .cab .order>*{grid-column:1}
+ .cab .presspick,.cab #canPrint,.cab .primary{grid-column:2}
+ .cab .presspick{grid-row:1/4;margin:0;border-top:none;align-self:start}
+ .cab #canPrint{grid-row:4;align-self:center}
+ .cab .primary{grid-row:5;align-self:end}
+ .cab #swatch{margin:0}
+ #display{width:min(100%,255px)}
+ .links{gap:14px;font-size:13px}
+ header{display:block;padding:22px 0}
+ header p{margin-top:13px;max-width:610px}
+ .two{grid-template-columns:1fr;gap:25px}
+ .links span{margin-right:4px}
+ .charts .order{display:block}
+ .next{white-space:normal}
+ .footnotes{gap:11px}
+ .headrow{min-height:55px}
+}
+@media(max-width:650px){
+ .page{width:92%}
+ nav,footer{flex-direction:column;align-items:stretch}
+ .brand small{display:block;font-size:10px}
+ .brand{font-size:22px;padding:12px 0 6px}
+ .brand svg{width:28px;height:28px}
+ .links{gap:12px;justify-content:space-between}
+ .links a{padding:6px 0 11px;font-size:12px;line-height:1.2;min-width:0}
+ .links span{display:block;font-size:10px}
+ .headrow{min-height:0;margin:12px 0;flex-wrap:wrap}
+ .headrow.secondary{padding-top:12px}
+ .cab .order{display:block}
+ .cab .presspick{margin:12px 0;border-top:1px solid var(--hair)}
+ #swatch{padding:8px 0}.sample{width:47px}
+ .ranges strong{font-size:clamp(28px,7vw,44px)}
+ .ranges .label{display:block}
+ .ranges{display:block}.ranges>div{padding:10px 0}.ranges>div+div{border-top:0}
+ #ratio{font-size:18px}
+ .under .row{flex-wrap:wrap}
+ footer{gap:20px}.next{font-size:22px}
+ .footnotes{gap:9px;font-size:12px}
+ .bench .below{font-size:12px;gap:9px}.below .link{flex:none}
+ #mat{grid-template-columns:32% 1fr;gap:5%;padding:17px 12px;min-height:0}
+ .sheets{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 9px}
+ .sheets.many{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fieldnote{font-size:8px;letter-spacing:0;padding:2px 3px;bottom:-5px}
+ .f1{outline-offset:0}.caption{bottom:12%;font-size:9cqw}
+ .corners:after{display:none}
+ #exhibit{grid-template-columns:33px 1fr 33px;padding:14px 11px;gap:9px}
+ #exhibit button{font-size:18px;padding:6px 0}
+ #strip button{max-width:65px;flex-basis:36px}
+ .under{margin:21px 0 27px}
+ .two table th,.two table td{padding:5px 2px;font-size:12px}
+ .two table button{font-size:13px}
+ .plot text{font-size:10px}.axis button{font-size:11px}
+ .legend span{gap:4px;font-size:12px}
+ .legend span:before{width:13px}.legend strong{font-size:17px}
+ .pressbar button{min-width:38px}
+ .costRows{display:block}.costRows section+section{margin-top:15px}
+ header p{font-size:16px;margin-top:9px}
+ h1,body:not(.index) h1{font-size:clamp(37px,9vw,52px)}
+}
+@media(max-width:385px){
+ .brand small{margin-left:3px;padding-left:10px}
+ .label{font-size:10px}.pressbar button{min-width:34px}
+ .links{gap:6px}.links a{font-size:11px}
+ .test{flex-wrap:wrap;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.sheets.many .fieldnote{font-size:8px;letter-spacing:0;padding:2px 3px;bottom:-7px}
+.sheets.many .caption{font-size:7.8cqw}
+@media(max-width:385px){
+ .sheets.many .fieldnote{font-size:7px;padding:2px}
+}
+</style>
+</head>
+<body class="index">
+<div class="page">
+<nav aria-label="The Printing House">
+  <a class="brand" href="index.html"><svg width="36" height="36" viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path transform="rotate(0)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(30)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(60)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(90)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(120)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(150)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(180)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(210)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(240)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(270)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(300)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(330)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><circle r="8" fill="currentColor"/></svg>CAPE <small>Demonstration 06</small></a>
+  <div class="links"><a aria-current="page" data-page="index" href="index.html"><span>01</span>Proof table</a><a data-page="cabinet" href="cabinet.html"><span>02</span>Cabinet of plates</a><a data-page="cost" href="cost.html"><span>03</span>Cost of a correction</a></div>
+</nav>
+<header><div><div class="label red">01 &nbsp; / &nbsp; The Proof Table</div><h1>The <em>Printing House</em></h1></div>
+  <p>One date needs correcting. How much of an illustrated atlas must you send back to the press?</p>
+</header>
+<noscript>Open the <a href="README.md">derivation</a> or enable JavaScript to work at the press.</noscript>
+<main><div class="workspace">
+ <section class="bench" aria-label="Atlas proof">
+  <div class="row headrow"><span class="label" id="proofLabel">Approved edition</span>
+   <div class="seg"><button id="before">Original</button><button id="after">Proof</button><button id="overlay" aria-pressed="false">Mark changes</button></div>
+  </div>
+  <div class="mat" id="mat">
+   <div class="volume" id="volume">
+    <div class="book">
+     <div class="corners"></div>
+     <span class="smallcap">First edition</span>
+     <div class="bookname">An Atlas <i>of</i><span>Natural<br>History</span></div>
+     <div class="seal" id="seal"></div>
+     <div class="imprint">The Field Society<div class="date" id="year">1896</div></div>
+    </div>
+    <span class="fieldnote" id="yearNote"></span>
+   </div>
+   <div class="sheets" id="sheets"></div>
+  </div>
+  <div class="row below"><span id="inspection"></span><button class="link" id="reset">↺ Start over</button></div>
+ </section>
+ <aside class="order">
+  <div class="row"><span class="label red">The editor’s slip</span><span class="label" id="rev">Rev. 01</span></div>
+  <h2 id="brief"></h2>
+  <div class="row"><label class="label" for="date">Proposed year</label>
+   <select id="date"><option value="1896">1896</option><option value="1897">1897</option></select>
+  </div>
+  <div class="presspick">
+   <div class="row"><span class="label" id="choose">Choose a press</span><div class="pressbar" role="group" aria-labelledby="choose" id="pressBar"></div></div>
+   <h3 id="pressName"></h3><p id="pressRule"></p>
+  </div>
+  <div class="row test"><label for="fault">Test a submission</label>
+   <select id="fault"><option value="ok">As specified</option><option value="lost">Reset border IV</option><option value="omit">Omit a field</option><option value="stale">Outdated revision</option></select>
+  </div>
+  <button class="primary" id="print"><span>Print a proof</span><span aria-hidden="true">→</span></button>
+  <div id="verdict" aria-live="polite"></div>
+ </aside>
+</div>
+<section class="under">
+ <div class="two"><div><span class="label red">The submission</span><h2 id="requestHeading"></h2><p id="requestBody"></p>
+ <details><summary>Inspect the exact request</summary><code id="wire"></code><p id="bytes"></p></details></div>
+ <div>
+ <table><caption>Same brief on four presses</caption><thead><tr><th>Press</th><th>Borders</th><th>Values</th><th>Restated</th></tr></thead><tbody id="matrix"></tbody></table>
+ <p class="small">Minimum valid submissions, without the test error. Choose a row to compare.</p>
+ </div></div>
+</section>
+<dialog id="loupe"><div class="row"><span id="zoomTitle" class="label"></span><button id="close" aria-label="Close enlargement">Close ×</button></div><div id="enlarged"></div><p id="zoomNote"></p></dialog>
+</main>
+<footer>
+ <div class="footnotes"><a href="README.md">Derivation</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Audit</a></div>
+ <a class="next" data-page="cabinet" href="cabinet.html">The Cabinet of Plates <span aria-hidden="true">→</span></a>
+</footer>
+</div>
+<script>
+'use strict'
+// Pure simulation. A submission can pass the press and fail the editor's brief.
+const presses = Object.freeze({
+  A:{q:2,route:'R',name:'Restricted replacement'},
+  B:{q:2,route:'P',name:'Restricted editing'},
+  C:{q:8,route:'R',name:'Complete replacement'},
+  D:{q:8,route:'P',name:'Selective editing'}
+})
+const seq=(n,start=0)=>Array.from({length:n},(_,i)=>i+start)
+function approved(n){
+  if (!Number.isInteger(n)||n<1||n>12) throw RangeError('Plate count')
+  return Object.freeze({
+    revision:1,
+    plates:Object.freeze(seq(n,1).map(i=>Object.freeze({number:i,art:'drawing-'+i,caption:'caption-'+i}))),
+    fields:Object.freeze([1896,...seq(n,1).map(i=>Number(i===4))])
+  })
+}
+function correction(base,k=1){
+  if(!Number.isInteger(k)||k<1||k>base.fields.length)throw RangeError('Edit size')
+  return base.fields.map((v,i)=>!i?1897:i<k?1-v:v)
+}
+function submit(base,target,route){
+  if(target.length!==base.fields.length)throw RangeError('Field count')
+  if(route==='R')return ['R',base.revision,...target]
+  const edits=target.flatMap((v,i)=>v===base.fields[i]?[]:[[i,v]])
+  return route==='P'?['P',base.revision,...edits]:['X',base.revision,base.revision,...edits]
+}
+function execute(base,press,wire,extension=false){
+  const {q,route}=presses[press]
+  const reject=code=>({code,book:base})
+  if(!Array.isArray(wire))return reject('format')
+  const [method,guard,...body]=wire
+  if(guard!==base.revision)return reject('stale')
+  if(method!==route&&!(method==='X'&&route==='R'&&extension))return reject('method')
+  const m=base.fields.length
+  if(method==='R'&&body.length!==m)return reject('incomplete')
+  if(method==='X'&&body.shift()!==base.revision)return reject('source')
+  const entries=method==='R'?body.map((v,i)=>[i,v]):body
+  let previous=-1
+  for(const pair of entries){
+    if(!Array.isArray(pair)||pair.length!==2)return reject('format')
+    const [i,v]=pair
+    if(!Number.isInteger(i)||i<0||i>=m)return reject('field')
+    if(i<=previous)return reject('order')
+    if(!Number.isInteger(v)||(i===0 ? v!==1896&&v!==1897 : v<0||v>=q))return reject('range')
+    previous=i
+  }
+  // Immutable JS snapshots represent a logical in-place patch, a fresh replacement
+  // or a paid copy. Allocation by the simulator is outside the logical cost model.
+  const next=method==='R'?body.slice():base.fields.slice()
+  if(method!=='R')for(const [i,v] of entries)next[i]=v
+  const values=entries.length,copied=method==='X'?m:0
+  const fields=Object.freeze(next)
+  return {
+    code:'accepted',book:Object.freeze({revision:guard+1,plates:base.plates,fields}),
+    detail:{wire,values,bytes:new TextEncoder().encode(JSON.stringify(wire)).length,copied,
+      writes:values+copied,retained:m-values,restated:entries.filter(([i,v])=>base.fields[i]===v).length,final:fields}
+  }
+}
+function judge(base,target,result){
+  if(result.code!=='accepted')return result.code
+  const {book}=result
+  const intact=book.revision===base.revision+1&&book.plates.length===base.plates.length&&
+    base.plates.every(({art,number,caption},i)=>art===book.plates[i].art&&number===book.plates[i].number&&caption===book.plates[i].caption)
+  return intact&&book.fields.length===target.length&&target.every((v,i)=>book.fields[i]===v)?'pass':'wrong'
+}
+function charge(m,k,route,fee=0,full=false,copyPrice=0){
+  const values=route==='R'?m:k,reference=Number(route==='X'),copied=m*reference
+  const checks=full?m:values,reads=checks+copied,setup=route==='P'?fee:0
+  const total=values+reference+checks+setup+copyPrice*copied
+  return {route,values,reference,copied,checks,reads,writes:values+copied,setup,total}
+}
+function compare(m,k,fee,full,extension,copyPrice){
+  const [r,p,x]=['R','P','X'].map(t=>charge(m,k,t,fee,full,copyPrice))
+  return {r,p,x,best:extension&&x.total<r.total?x:r}
+}
+
+;
+// Original plate drawings. The press controls the frame, never the specimen.
+function species(i) {
+  return ['Fern','Scallop','Stag beetle','Butterfly','Poppy','Dragonfly',
+    'Autumn fern','Bay scallop','Bronze beetle','Blue butterfly','Pink poppy','Red darter'][(i-1)%12]
+}
+
+function specimen(i) {
+  const index=(i-1)%12, alt=index>=6
+  const ink='#372e21', paper='#fff0c9'
+  // Scope fragments to this instance so the proof can sit beside its source.
+  const prefix='ph'+(specimen.serial=(specimen.serial||0)+1)+'-'
+  const defs=[]
+  const r=x=>Math.round(x*10)/10
+  const seq=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
+  const path=(d,fill='none',w=.65,line=ink,alpha=1)=>
+    '<path d="'+d+'" fill="'+fill+'" stroke="'+(w?line:'none')+'" stroke-width="'+w+'" opacity="'+alpha+'"/>'
+  const oval=(x,y,a,b,fill=ink,angle=0,w=0)=>
+    '<ellipse cx="'+r(x)+'" cy="'+r(y)+'" rx="'+r(a)+'" ry="'+r(b)+'" transform="rotate('+r(angle)+' '+r(x)+' '+r(y)+')" fill="'+fill+'" stroke="'+(w?ink:'none')+'" stroke-width="'+w+'"/>'
+  const group=(t,s)=>'<g transform="'+t+'">'+s+'</g>'
+  const ref=id=>'url(#'+prefix+id+')'
+  const save=(id,s)=>defs.push('<g id="'+prefix+id+'">'+s+'</g>')
+  const use=(id,t='translate(0)')=>'<use href ="#'+prefix+id+'" transform="'+t+'"/>'
+  const pair=s=>{save('pair',s);return use('pair')+use('pair','translate(200 0) scale(-1 1)')}
+  const grad=(id,colors,angle=0)=>{
+    defs.push('<linearGradient id="'+prefix+id+'" gradientTransform="rotate('+angle+' .5 .5)">'+
+      colors.map((c,j)=>'<stop offset="'+(j/(colors.length-1))+'" stop-color="'+c+'"/>').join('')+'</linearGradient>')
+    return ref(id)
+  }
+  function hatch(d,angle=35,gap=2.6,alpha=.32){
+    const id='etch'+defs.length
+    defs.push('<pattern id="'+prefix+id+'" patternUnits="userSpaceOnUse" width="10" height="'+gap+'" patternTransform="rotate('+angle+')">'+
+      path('M0 .5h10','none',.53)+'</pattern>')
+    return path(d,ref(id),0,ink,alpha)
+  }
+
+  function butterfly(){
+    const edge='#302821', tip=alt?'#bddcd8':'#f5b540'
+    const wash=grad('glaze',alt?['#4b3730','#4289a1','#74cad1','#25769a']:['#7e3c17','#cb5019','#ed8b23','#e3a142'],-33)
+    const hind='M102 92C126 83 160 89 172 108Q178 116 173 123Q176 132 168 135Q169 147 161 147Q159 157 150 156Q145 164 137 161Q130 168 123 163C111 157 106 134 102 122Z'
+    const inner='M104 100L156 94Q166 108 165 117Q166 123 161 126Q164 133 157 135Q156 140 150 143Q145 150 139 148Q131 154 123 149Q114 146 104 119Z'
+    const fore='M102 92Q108 70 133 48C150 33 185 22 193 30C199 36 191 61 184 72Q186 76 180 80Q181 84 175 88Q174 94 169 95Q166 102 161 101Q157 108 150 106L103 101Z'
+    const cells='M104 92C115 70 137 46 161 41L147 57L152 62L145 68L155 69L150 77Q162 76 169 82L159 91Q153 97 145 97L106 98Z'
+    const wings=path(hind,edge,1.1)+path(inner,wash,1.1)+hatch(inner,-60)+
+      path('M103 101Q120 102 130 112L130 119L120 125L112 120M130 111L143 109L163 116M129 115L143 114L162 127M129 120Q146 126 157 136M126 122Q138 132 146 147M121 124Q126 138 135 151M116 123Q119 138 121 149M139 108L152 100','none',1.7,edge)+
+      path('M107 108L121 113M110 111L119 116M113 112L120 119M116 117L117 120M125 130L129 143M134 127L144 141M148 120L157 126M140 134L146 141M142 116L156 124','none',.6,edge,.7)+
+      [[170,118],[166,128],[162,138],[155,145],[147,151],[137,156],[126,157]].map(([x,y],j)=>
+        oval(x,y,1.65,2.1,paper,20*j)+oval(x-4,y-3,1,1,tip)).join('')+
+      path(fore,edge,1.1)+path(cells,wash,1.25)+hatch(cells,29)+
+      path('M103 96L134 69L146 58M134 69L136 77L127 84L104 97M136 77L149 68M136 77L153 77M127 84L147 82L164 87M124 85L141 88L154 95M133 90L150 99M119 77Q136 59 151 52','none',1.85,edge)+
+      path('M111 90L128 73M110 93L134 68M115 91L130 80M122 80L132 71M126 95L148 96M128 93L144 94M131 91L142 92M140 81L150 79','none',.55)+
+      path('M152 57L167 40L173 41L164 53ZM156 65L178 50Q178 55 175 58L163 65ZM156 71L170 65L176 67L166 73Z',tip,0)+
+      [[182,34,2.3,3.1],[188,37,1.5,2],[186,45,1.7,2.4],[182,54,1.8,2.7],[178,63,1.5,2.1],[174,71,1.5,2.7],[175,79,2.5,3.3],[169,86,1.8,2.8],[164,92,1.5,2.6],[156,100,1.7,2],[172,35,1,2],[165,37,1,2]].map(([x,y,a,b])=>oval(x,y,a,b,paper,38)).join('')+
+      path('M104 90Q124 48 165 37M108 107C111 146 126 179 161 141M107 98L146 103','none',.6,tip,.65)+
+      path('M102 86Q107 61 119 40','none',1,edge)+oval(120,38,1.2,4.5,edge,24)
+    return group('translate(0 4)',pair(wings)+path('M95 93Q93 118 100 149Q107 118 105 93Z',edge,1)+
+      seq(10,j=>path('M'+(96+j*.25)+' '+(110+j*3.4)+'q'+(4-j*.25)+' 1 '+(8-j*.5)+' 0','none',.8,tip,.8))+
+      oval(100,96,6.2,13,edge,0,1)+oval(100,84,5,4,edge)+
+      path('M98 87Q94 95 98 105M102 87Q106 95 102 105M100 91L100 110','none',.9,'#d5aa68',.9)+
+      oval(97,83,1,1,paper)+oval(103,83,1,1,paper))
+  }
+
+  function fern(){
+    const colors=alt?['#784323','#b96a2d','#e1b548']:['#30442a','#668042','#acac5b']
+    const shade=grad('wash',colors,-71)
+    // One pair of serrated leaflets per joint of each pinna.
+    const leaf='M0 0Q1 -8 4 -11L4 -9L8 -16L8 -13L13 -18L13 -15L18 -19L20 -18Q19 -15 15 -11L17 -11L13 -7L15 -7L8 -3L10 -3Q5 0 0 0Z'
+    save('pinna',path(leaf,shade,.85)+path('M1 -1Q10 -7 18 -17M6 -5L8 -11M8 -7L12 -13M9 -8L13 -9M3 -3L5 -8M11 -10L15 -12','none',.7)+
+      path('M3 -4L8 -8M12 -12L17 -16','none',.65,'#eadb96'))
+    save('blade',seq(10,j=>{
+      const x=74-j*7.6, k=r(.38+j*.095)
+      return use('pinna','translate('+r(x)+' 0) scale('+k+')')+use('pinna','translate('+r(x+3)+' 0) scale('+k+' -'+k+')')
+    })+use('pinna','translate(79 0) rotate(46) scale(.58)')+path('M-3 1Q40 0 90 0Q42 -1 -2 -1Z','#bda75b',.65))
+    const main='M36 193Q75.56 85.36 141.36 16.82'
+    let art=path(main,'none',3)+path(main,'none',1.6,'#be9c51')
+    for(let j=0;j<11;j++){
+      const t=.17+j*.069
+      const x=r(36+86*t+31*t*t), y=r(193-234*t+46*t*t)
+      const k=(1-.94*(j/11)**1.54)*(j===0?.75:j===1?.93:1)
+      art+=use('blade','translate('+x+' '+y+') rotate('+(-1-j*3)+') scale('+k.toFixed(2)+' '+(.81*k).toFixed(2)+')')+
+        use('blade','translate('+r(x+4)+' '+r(y-7)+') rotate('+(-126+j*5)+') scale('+(k*.91).toFixed(2)+' '+(.84*k).toFixed(2)+')')
+    }
+    return group('translate(12 2) rotate(6 100 100)',art)
+  }
+
+  function scallop(){
+    const colors=alt?['#5b4934','#bb8740','#edcb83','#fff2bc']:['#753727','#b56242','#df9c78','#ffe1ae']
+    const fan=grad('fan',colors,-94)
+    const polar=(a,dist)=>[r(100+dist*Math.sin(a)),r(157-dist*Math.cos(a))].join(' ')
+    const ribs=19, step=2.84/ribs
+    const ray=(j,t=1)=>{const a=(j-ribs/2)*step;return polar(a,t*(144-60*(Math.abs(a)/1.42)**2))}
+    const fringe=t=>'M'+ray(0,t)+seq(ribs,j=>'Q'+ray(j+.5,t*1.05)+' '+ray(j+1,t))
+    const body=fringe(1)+'L100 157Z'
+    const ear='M95 154L164 123L156 164L123 161L108 169L95 160Z'
+    const ears=pair(path(ear,fan,1)+hatch(ear,-55,2,.76)+path('M115 158L158 139M119 158L156 144M124 159L156 149M126 161L156 154','none',.8))
+    return group('translate(3 15) scale(.96) rotate(-10 100 100)',ears+path(body,fan,1.2)+hatch(body,20,2.8,.25)+
+      seq(ribs,j=>{
+        const arc=(a,b,t)=>'M'+ray(j+a,t)+'L100 157L'+ray(j+b,t)+'Z'
+        return path(arc(0,.27,1),colors[0],0,ink,.54)+path(arc(.32,.64,.982),paper,0,ink,.74)+
+          path('M100 157L'+ray(j+.12,.995)+'M100 157L'+ray(j+.92,.99),'none',.55,ink,.84)+
+          path('M'+ray(j+.5,.45)+'L'+ray(j+.51,.986),'none',.75,paper)+
+          seq(4,k=>{const t=.95-.159*k+Math.sin(j*1.3+k*8)*.035
+            return path('M'+ray(j+.13,t-.03)+'Q'+ray(j+.55,t+.06)+' '+ray(j+.9,t-.01)+'L'+ray(j+.85,t-.056)+'Q'+ray(j+.5,t-.004)+' '+ray(j+.13,t-.05)+'Z',colors[k%2],0,ink,.7)})
+      })+
+      seq(32,j=>path(fringe(.26+j*.023),'none',j%8===0?.95:.38,j%2?ink:paper,j%8===0?.6:.54))+
+      path(fringe(.997),'none',1)+path('M83 150Q97 164 116 150Q98 177 83 150Z',colors[3],.88)+
+      path('M92 155Q100 159 108 155M93 157Q100 161 107 157','none',.6))
+  }
+
+  function beetle(){
+    const shell=grad('shell',alt?['#31251a','#ac642b','#ca974a','#362919']:['#142926','#225348','#548273','#1c3329'])
+    const horn=grad('horn',['#201a14','#85452a','#2b1e14'])
+    const sheen=alt?'#f9c674':'#bcdbab'
+    const arm='M114 62Q138 53 145 25L141 23L145 20Q144 9 135 4Q139 13 132 24L127 19L125 32L118 37L116 33Q112 43 106 44L104 56Z'
+    const wing='M101 101L128 94Q144 95 143 120Q143 164 119 189Q111 194 101 190Z'
+    const thorax='M100 71Q122 66 135 74L141 95Q126 104 100 104Z'
+    function limb(root,elbow,foot,toe,barbs){
+      const form='M'+root+'L'+elbow+'L'+foot
+      return path(form,'none',5.5)+path(form,'none',2.8,'#77523b')+path(form,'none',.7,'#d4b573')+
+      path('M'+foot+'L'+toe,'none',2)+path(barbs,'none',1)
+    }
+    const legs=limb('120 86','153 75','173 40','180 24','M159 64L165 62M165 53L172 51M171 43L177 38M178 28L185 26M179 25L177 21')+
+      limb('131 111','160 94','183 114','193 130','M169 102L175 103M175 108L184 109M183 114L190 115M191 127L189 131M192 128L196 129')+
+      limb('132 128','153 141','167 175','182 188','M157 149L158 155M163 160L169 163M165 169L173 172M178 185L178 191M181 187L187 187')
+    return pair(legs+path(arm,horn,.85)+hatch(arm,26,1.6,.64)+path('M113 50Q139 34 141 12M116 50Q136 38 142 25','none',.75,'#d7a25a')+
+      path('M127 54Q153 55 156 36L149 30','none',2)+path('M148 31l-4 -7M151 31l-1 -9M154 34l2 -9','none',2.6)+
+      path('M99 79L99 46L125 42Q136 48 133 68L122 79Z',shell,.9)+
+      oval(131,60,4.5,6,ink,8,.8)+oval(131,58,1.1,1,paper)+
+      path('M108 48L121 46L114 51M126 51L126 64L118 67','none',.8,sheen)+
+      path(wing,shell,1.6)+hatch(wing,13,2.2,.6)+
+      seq(10,j=>path('M'+(103+3.85*j).toFixed(1)+' 105Q'+(107+4.3*j).toFixed(1)+' 153 '+(103+1.88*j).toFixed(1)+' '+(189-j*.86).toFixed(1),'none',.75,j%2?sheen:'#110f0e',.63))+
+      path('M134 109Q137 132 127 154M118 110Q112 157 108 172','none',1.6,sheen,.78)+
+      path(thorax,shell,1.25)+hatch(thorax,-35,2,.65)+path('M103 75Q123 69 131 76M107 99Q121 98 135 94','none',1,sheen)+
+      path('M119 78Q136 72 135 89Q132 79 119 78Z',sheen,0,ink,.6)+
+      path('M100 102L109 104L100 113Z',ink,.6))
+  }
+
+  function poppy(){
+    const green=grad('sage',['#526738','#889452','#bac17d'],30)
+    const colors=alt?['#7b3527','#bd6559','#efb496','#fae3ba']:['#4b1d16','#b2391c','#db5831','#f28d56']
+    const red=grad('madder',colors,-93)
+    const leaf='M0 0Q5 -16 17 -23L13 -14L31 -28L26 -16L40 -27L41 -24L66 -32L50 -17L53 -16L35 -10L40 -6L21 -3L26 -1Q12 4 0 0Z'
+    save('foliage',path(leaf,green,.68)+hatch(leaf,55,2,.62)+path('M0 0Q36 -11 62 -30M12 -4L17 -10M21 -8L26 -16M31 -13L40 -20M41 -18L47 -19M11 -3L17 0M21 -7L32 -7M32 -13L42 -13','none',.72))
+    const bud='M170 69Q158 62 156 77Q153 99 177 110Q193 82 170 69Z'
+    const petal='M0 2C-8 -2 -31 -3 -41 -30Q-53 -52 -33 -57Q-27 -66 -17 -62Q-10 -72 -3 -66Q3 -73 10 -66Q19 -70 25 -60C43 -63 49 -41 32 -27C23 -11 7 -4 0 2Z'
+    save('petal',path(petal,red,1,'#6a281d')+hatch(petal,-86,2.4,.32)+
+      seq(22,j=>{const x=j*3.5-37
+        return path('M0 0Q'+r(x*.85+4*Math.sin(j))+' -19 '+x+' '+r(-60+Math.cos(j)*5+x*x*.011),'none',.65,j%4===0?paper:'#722918',.64)})+
+      path('M-36 -54Q-21 -72 -10 -47Q-10 -67 -1 -65Q-12 -71 -18 -61Q-27 -65 -36 -54Z',paper,0,ink,.48))
+    const stems='M73 192C104 145 84 125 81 76M89 152Q136 129 137 83Q149 18 169 72'
+    return path(stems,'none',3.8)+path(stems,'none',2,green)+
+      use('foliage','translate(83 174) scale(-1 .87)')+use('foliage','translate(81 177) rotate(5) scale(1.38 .83)')+
+      use('foliage','translate(120 125) rotate(2) scale(.8 .65)')+path(bud,green,1)+hatch(bud,-39,1.7,.78)+
+      path('M166 69Q174 86 177 108M163 72Q160 88 176 105M169 69Q186 88 177 108','none',.9)+
+      group('translate(80 75)',seq(5,j=>use('petal','rotate('+(j*72+14)+') scale('+(1-j*.055)+' '+(1-j*.026)+')'))+
+      oval(0,0,21,20,'#401f13')+seq(37,j=>group('rotate('+r(360*j/37)+')',path('M0 0L2 -21','none',.8,'#f2b939')+oval(1,-19-(j%3)*2,1.1,2.5,j%3?'#281e13':'#dfad44',21,.46)))+
+      oval(0,0,11,11,'#d9b65b',0,1)+seq(10,j=>group('rotate('+j*36+')',path('M0 -2L1 -10','none',1.6)))+oval(0,0,3,3,'#6a4c28'))
+  }
+
+  function dragonfly(){
+    const color=alt?'#b94425':'#38797a', light=alt?'#ef9852':'#78b6a4'
+    const body=grad('blue',[ink,color,light,color,ink])
+    const front='M104 71Q160 23 192 32C205 51 155 61 104 74Z'
+    const back='M105 76Q171 54 190 70C197 83 169 98 140 92Q118 101 105 76Z'
+    const wingwash=grad('glass',['#b88b42','#f9e8bf','#d3d9c6','#ffecca'],15)
+    let wings=path(back,wingwash,1,ink,.65)+path(front,wingwash,1,ink,.65)+hatch(front,55,2,.52)+hatch(back,56,2,.5)
+    wings+=path('M106 70Q150 36 188 36M109 71Q142 50 190 40M111 71Q153 54 182 47M115 70Q145 63 170 51M110 77Q164 63 187 73M109 78Q165 74 186 79M108 79Q156 88 180 84M110 81Q126 94 161 90M111 79L146 91M128 70L139 79M153 77L177 85','none',.77)+
+      path('M176 31L188 32L186 36L174 36ZM176 65L185 68L184 71L175 69Z',ink,.7)+
+      seq(20,j=>{const x=115+j*3.7
+        return path('M'+r(x)+' '+r(63-j*2.92+j*j*.073)+'l'+r((j-7)*.5)+' '+r(7+j*.32)+'M'+r(x)+' '+r(73-j*1.42+j*j*.057)+'l'+r((j-8)*.56)+' '+r(12+j*1.46-.092*j*j),'none',.42)})
+    return group('translate(-10 0) rotate(11 100 100)',pair(wings+path('M105 60L115 42L122 49M105 66L119 54L131 54M107 77L121 97L129 97','none',1.5))+
+      seq(10,j=>{const x=j* .12,y=77+j*10.6,w=4.6-x
+        return path('M'+r(100-w)+' '+r(y)+'h'+r(2*w)+'l.5 11h-'+r(2*w+1)+'Z',body,.9)+path('M98 '+r(y+1)+'h4','none',.8,paper)})+
+      path('M97 180L96 188L100 185L104 188L103 180Z',ink,.8)+
+      oval(100,66,9,20,body,0,1.25)+path('M94 64L105 76M94 71L106 78M95 77L104 81','none',1)+
+      oval(100,45,8,6,ink)+oval(94,46,6.6,7,color,-19,1)+oval(106,46,6.6,7,color,19,1)+
+      oval(93,44,2.8,2,light)+oval(105,44,2.8,2,light)+path('M99 40L95 33M101 40L105 33','none',1))
+  }
+
+  const image=[fern,scallop,beetle,butterfly,poppy,dragonfly][index%6]()
+  return '<svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs.join('')+'</defs>'+image+'</svg>'
+}
+
+;
+const record={"seal":"e6761c01ec60c094d1e0b9605c7ed6c978688ae45755f2a9ddf3431d546d4438","scope":[[1,"A",2,false],[1,"B",2,false],[1,"C",8,true],[1,"D",8,true],[2,"A",4,false],[2,"B",4,false],[2,"C",64,true],[2,"D",64,true],[3,"A",8,false],[3,"B",8,false],[3,"C",512,true],[3,"D",512,true],[4,"A",16,false],[4,"B",16,false],[4,"C",4096,true],[4,"D",4096,true],[5,"A",32,false],[5,"B",32,false],[5,"C",32768,true],[5,"D",32768,true],[6,"A",64,false],[6,"B",64,false],[6,"C",262144,true],[6,"D",262144,true],[7,"A",128,false],[7,"B",128,false],[7,"C",2097152,true],[7,"D",2097152,true],[8,"A",256,false],[8,"B",256,false],[8,"C",16777216,true],[8,"D",16777216,true],[9,"A",512,false],[9,"B",512,false],[9,"C",134217728,true],[9,"D",134217728,true],[10,"A",1024,false],[10,"B",1024,false],[10,"C",1073741824,true],[10,"D",1073741824,true],[11,"A",2048,false],[11,"B",2048,false],[11,"C",8589934592,true],[11,"D",8589934592,true],[12,"A",4096,false],[12,"B",4096,false],[12,"C",68719476736,true],[12,"D",68719476736,true]],"sweep":[[1,1,{"wire":["R",1,1897,0],"values":2,"bytes":14,"copied":0,"writes":2,"retained":0,"restated":1,"final":[1897,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":1,"restated":0,"final":[1897,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":2,"writes":3,"retained":1,"restated":0,"final":[1897,0]}],[1,2,{"wire":["R",1,1897,1],"values":2,"bytes":14,"copied":0,"writes":2,"retained":0,"restated":0,"final":[1897,1]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":0,"restated":0,"final":[1897,1]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":2,"writes":4,"retained":0,"restated":0,"final":[1897,1]}],[2,1,{"wire":["R",1,1897,0,0],"values":3,"bytes":16,"copied":0,"writes":3,"retained":0,"restated":2,"final":[1897,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":2,"restated":0,"final":[1897,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":3,"writes":4,"retained":2,"restated":0,"final":[1897,0,0]}],[2,2,{"wire":["R",1,1897,1,0],"values":3,"bytes":16,"copied":0,"writes":3,"retained":0,"restated":1,"final":[1897,1,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":1,"restated":0,"final":[1897,1,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":3,"writes":5,"retained":1,"restated":0,"final":[1897,1,0]}],[2,3,{"wire":["R",1,1897,1,1],"values":3,"bytes":16,"copied":0,"writes":3,"retained":0,"restated":0,"final":[1897,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":0,"restated":0,"final":[1897,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":3,"writes":6,"retained":0,"restated":0,"final":[1897,1,1]}],[3,1,{"wire":["R",1,1897,0,0,0],"values":4,"bytes":18,"copied":0,"writes":4,"retained":0,"restated":3,"final":[1897,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":3,"restated":0,"final":[1897,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":4,"writes":5,"retained":3,"restated":0,"final":[1897,0,0,0]}],[3,2,{"wire":["R",1,1897,1,0,0],"values":4,"bytes":18,"copied":0,"writes":4,"retained":0,"restated":2,"final":[1897,1,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":2,"restated":0,"final":[1897,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":4,"writes":6,"retained":2,"restated":0,"final":[1897,1,0,0]}],[3,3,{"wire":["R",1,1897,1,1,0],"values":4,"bytes":18,"copied":0,"writes":4,"retained":0,"restated":1,"final":[1897,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":1,"restated":0,"final":[1897,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":4,"writes":7,"retained":1,"restated":0,"final":[1897,1,1,0]}],[3,4,{"wire":["R",1,1897,1,1,1],"values":4,"bytes":18,"copied":0,"writes":4,"retained":0,"restated":0,"final":[1897,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":0,"restated":0,"final":[1897,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":4,"writes":8,"retained":0,"restated":0,"final":[1897,1,1,1]}],[4,1,{"wire":["R",1,1897,0,0,0,1],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":4,"final":[1897,0,0,0,1]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":4,"restated":0,"final":[1897,0,0,0,1]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":5,"writes":6,"retained":4,"restated":0,"final":[1897,0,0,0,1]}],[4,2,{"wire":["R",1,1897,1,0,0,1],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":3,"final":[1897,1,0,0,1]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":3,"restated":0,"final":[1897,1,0,0,1]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":5,"writes":7,"retained":3,"restated":0,"final":[1897,1,0,0,1]}],[4,3,{"wire":["R",1,1897,1,1,0,1],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":2,"final":[1897,1,1,0,1]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":2,"restated":0,"final":[1897,1,1,0,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":5,"writes":8,"retained":2,"restated":0,"final":[1897,1,1,0,1]}],[4,4,{"wire":["R",1,1897,1,1,1,1],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":1,"final":[1897,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":1,"restated":0,"final":[1897,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":5,"writes":9,"retained":1,"restated":0,"final":[1897,1,1,1,1]}],[4,5,{"wire":["R",1,1897,1,1,1,0],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":0,"final":[1897,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":0,"restated":0,"final":[1897,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":5,"writes":10,"retained":0,"restated":0,"final":[1897,1,1,1,0]}],[5,1,{"wire":["R",1,1897,0,0,0,1,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":5,"final":[1897,0,0,0,1,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":5,"restated":0,"final":[1897,0,0,0,1,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":6,"writes":7,"retained":5,"restated":0,"final":[1897,0,0,0,1,0]}],[5,2,{"wire":["R",1,1897,1,0,0,1,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":4,"final":[1897,1,0,0,1,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":4,"restated":0,"final":[1897,1,0,0,1,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":6,"writes":8,"retained":4,"restated":0,"final":[1897,1,0,0,1,0]}],[5,3,{"wire":["R",1,1897,1,1,0,1,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":3,"final":[1897,1,1,0,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":3,"restated":0,"final":[1897,1,1,0,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":6,"writes":9,"retained":3,"restated":0,"final":[1897,1,1,0,1,0]}],[5,4,{"wire":["R",1,1897,1,1,1,1,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":2,"final":[1897,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":2,"restated":0,"final":[1897,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":6,"writes":10,"retained":2,"restated":0,"final":[1897,1,1,1,1,0]}],[5,5,{"wire":["R",1,1897,1,1,1,0,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":1,"final":[1897,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":1,"restated":0,"final":[1897,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":6,"writes":11,"retained":1,"restated":0,"final":[1897,1,1,1,0,0]}],[5,6,{"wire":["R",1,1897,1,1,1,0,1],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":0,"final":[1897,1,1,1,0,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":0,"restated":0,"final":[1897,1,1,1,0,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":6,"writes":12,"retained":0,"restated":0,"final":[1897,1,1,1,0,1]}],[6,1,{"wire":["R",1,1897,0,0,0,1,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":6,"final":[1897,0,0,0,1,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":6,"restated":0,"final":[1897,0,0,0,1,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":7,"writes":8,"retained":6,"restated":0,"final":[1897,0,0,0,1,0,0]}],[6,2,{"wire":["R",1,1897,1,0,0,1,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":5,"final":[1897,1,0,0,1,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":5,"restated":0,"final":[1897,1,0,0,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":7,"writes":9,"retained":5,"restated":0,"final":[1897,1,0,0,1,0,0]}],[6,3,{"wire":["R",1,1897,1,1,0,1,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":4,"final":[1897,1,1,0,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":4,"restated":0,"final":[1897,1,1,0,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":7,"writes":10,"retained":4,"restated":0,"final":[1897,1,1,0,1,0,0]}],[6,4,{"wire":["R",1,1897,1,1,1,1,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":3,"final":[1897,1,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":3,"restated":0,"final":[1897,1,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":7,"writes":11,"retained":3,"restated":0,"final":[1897,1,1,1,1,0,0]}],[6,5,{"wire":["R",1,1897,1,1,1,0,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":2,"final":[1897,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":2,"restated":0,"final":[1897,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":7,"writes":12,"retained":2,"restated":0,"final":[1897,1,1,1,0,0,0]}],[6,6,{"wire":["R",1,1897,1,1,1,0,1,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":7,"writes":13,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,0]}],[6,7,{"wire":["R",1,1897,1,1,1,0,1,1],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":7,"writes":14,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1]}],[7,1,{"wire":["R",1,1897,0,0,0,1,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":7,"final":[1897,0,0,0,1,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":7,"restated":0,"final":[1897,0,0,0,1,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":8,"writes":9,"retained":7,"restated":0,"final":[1897,0,0,0,1,0,0,0]}],[7,2,{"wire":["R",1,1897,1,0,0,1,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":6,"final":[1897,1,0,0,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":6,"restated":0,"final":[1897,1,0,0,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":8,"writes":10,"retained":6,"restated":0,"final":[1897,1,0,0,1,0,0,0]}],[7,3,{"wire":["R",1,1897,1,1,0,1,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":5,"final":[1897,1,1,0,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":5,"restated":0,"final":[1897,1,1,0,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":8,"writes":11,"retained":5,"restated":0,"final":[1897,1,1,0,1,0,0,0]}],[7,4,{"wire":["R",1,1897,1,1,1,1,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":4,"final":[1897,1,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":4,"restated":0,"final":[1897,1,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":8,"writes":12,"retained":4,"restated":0,"final":[1897,1,1,1,1,0,0,0]}],[7,5,{"wire":["R",1,1897,1,1,1,0,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":3,"final":[1897,1,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":3,"restated":0,"final":[1897,1,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":8,"writes":13,"retained":3,"restated":0,"final":[1897,1,1,1,0,0,0,0]}],[7,6,{"wire":["R",1,1897,1,1,1,0,1,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":8,"writes":14,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,0,0]}],[7,7,{"wire":["R",1,1897,1,1,1,0,1,1,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":8,"writes":15,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,0]}],[7,8,{"wire":["R",1,1897,1,1,1,0,1,1,1],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":8,"writes":16,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1]}],[8,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":8,"final":[1897,0,0,0,1,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":8,"restated":0,"final":[1897,0,0,0,1,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":9,"writes":10,"retained":8,"restated":0,"final":[1897,0,0,0,1,0,0,0,0]}],[8,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":7,"final":[1897,1,0,0,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":7,"restated":0,"final":[1897,1,0,0,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":9,"writes":11,"retained":7,"restated":0,"final":[1897,1,0,0,1,0,0,0,0]}],[8,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":6,"final":[1897,1,1,0,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":6,"restated":0,"final":[1897,1,1,0,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":9,"writes":12,"retained":6,"restated":0,"final":[1897,1,1,0,1,0,0,0,0]}],[8,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":5,"final":[1897,1,1,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":5,"restated":0,"final":[1897,1,1,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":9,"writes":13,"retained":5,"restated":0,"final":[1897,1,1,1,1,0,0,0,0]}],[8,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":4,"final":[1897,1,1,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":4,"restated":0,"final":[1897,1,1,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":9,"writes":14,"retained":4,"restated":0,"final":[1897,1,1,1,0,0,0,0,0]}],[8,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":9,"writes":15,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,0,0,0]}],[8,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":9,"writes":16,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,0,0]}],[8,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":9,"writes":17,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,0]}],[8,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":9,"writes":18,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1]}],[9,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":9,"final":[1897,0,0,0,1,0,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":9,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":10,"writes":11,"retained":9,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0]}],[9,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":8,"final":[1897,1,0,0,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":8,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":10,"writes":12,"retained":8,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0]}],[9,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":7,"final":[1897,1,1,0,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":7,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":10,"writes":13,"retained":7,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0]}],[9,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":6,"final":[1897,1,1,1,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":6,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":10,"writes":14,"retained":6,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0]}],[9,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":5,"final":[1897,1,1,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":5,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":10,"writes":15,"retained":5,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0]}],[9,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":4,"final":[1897,1,1,1,0,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":10,"writes":16,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0]}],[9,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":10,"writes":17,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0]}],[9,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":10,"writes":18,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0]}],[9,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":10,"writes":19,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0]}],[9,10,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":70,"copied":0,"writes":10,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":72,"copied":10,"writes":20,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1]}],[10,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":10,"final":[1897,0,0,0,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":10,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":11,"writes":12,"retained":10,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0]}],[10,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":9,"final":[1897,1,0,0,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":9,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":11,"writes":13,"retained":9,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0]}],[10,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":8,"final":[1897,1,1,0,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":8,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":11,"writes":14,"retained":8,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0]}],[10,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":7,"final":[1897,1,1,1,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":7,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":11,"writes":15,"retained":7,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0]}],[10,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":6,"final":[1897,1,1,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":6,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":11,"writes":16,"retained":6,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0]}],[10,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":5,"final":[1897,1,1,1,0,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":11,"writes":17,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0]}],[10,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":4,"final":[1897,1,1,1,0,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":11,"writes":18,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0]}],[10,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":11,"writes":19,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0]}],[10,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":11,"writes":20,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0]}],[10,10,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":70,"copied":0,"writes":10,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":72,"copied":11,"writes":21,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0]}],[10,11,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":77,"copied":0,"writes":11,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":79,"copied":11,"writes":22,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1]}],[11,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":11,"final":[1897,0,0,0,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":11,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":12,"writes":13,"retained":11,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0,0]}],[11,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":10,"final":[1897,1,0,0,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":10,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":12,"writes":14,"retained":10,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0,0]}],[11,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":9,"final":[1897,1,1,0,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":9,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":12,"writes":15,"retained":9,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0,0]}],[11,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":8,"final":[1897,1,1,1,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":8,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":12,"writes":16,"retained":8,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0,0]}],[11,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":7,"final":[1897,1,1,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":7,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":12,"writes":17,"retained":7,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0,0]}],[11,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":6,"final":[1897,1,1,1,0,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":6,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":12,"writes":18,"retained":6,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0,0]}],[11,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":5,"final":[1897,1,1,1,0,1,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":12,"writes":19,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0,0]}],[11,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":4,"final":[1897,1,1,1,0,1,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":12,"writes":20,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0,0]}],[11,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":12,"writes":21,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0,0]}],[11,10,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":70,"copied":0,"writes":10,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":72,"copied":12,"writes":22,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0,0]}],[11,11,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":77,"copied":0,"writes":11,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":79,"copied":12,"writes":23,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,0]}],[11,12,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,1],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1]],"values":12,"bytes":84,"copied":0,"writes":12,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1]],"values":12,"bytes":86,"copied":12,"writes":24,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1]}],[12,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":12,"final":[1897,0,0,0,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":12,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":13,"writes":14,"retained":12,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0,0,0]}],[12,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":11,"final":[1897,1,0,0,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":11,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":13,"writes":15,"retained":11,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0,0,0]}],[12,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":10,"final":[1897,1,1,0,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":10,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":13,"writes":16,"retained":10,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0,0,0]}],[12,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":9,"final":[1897,1,1,1,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":9,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":13,"writes":17,"retained":9,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0,0,0]}],[12,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":8,"final":[1897,1,1,1,0,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":8,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":13,"writes":18,"retained":8,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0,0,0]}],[12,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":7,"final":[1897,1,1,1,0,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":7,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":13,"writes":19,"retained":7,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0,0,0]}],[12,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":6,"final":[1897,1,1,1,0,1,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":6,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":13,"writes":20,"retained":6,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0,0,0]}],[12,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":5,"final":[1897,1,1,1,0,1,1,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":13,"writes":21,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0,0,0]}],[12,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":4,"final":[1897,1,1,1,0,1,1,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":13,"writes":22,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0,0,0]}],[12,10,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,1,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":70,"copied":0,"writes":10,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":72,"copied":13,"writes":23,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0,0,0]}],[12,11,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,1,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":77,"copied":0,"writes":11,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":79,"copied":13,"writes":24,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,0,0]}],[12,12,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,1,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1]],"values":12,"bytes":84,"copied":0,"writes":12,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1]],"values":12,"bytes":86,"copied":13,"writes":25,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,0]}],[12,13,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,1,1],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1],[12,1]],"values":13,"bytes":91,"copied":0,"writes":13,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1],[12,1]],"values":13,"bytes":93,"copied":13,"writes":26,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,1]}]],"exhaustive":[[2,1,"R",9,4,4,[0,0,4]],[2,1,"P",9,9,4,[1,2,1]],[2,1,"X",9,9,4,[1,2,1]],[2,2,"R",27,8,8,[0,0,0,8]],[2,2,"P",27,27,8,[1,3,3,1]],[2,2,"X",27,27,8,[1,3,3,1]],[2,3,"R",81,16,16,[0,0,0,0,16]],[2,3,"P",81,81,16,[1,4,6,4,1]],[2,3,"X",81,81,16,[1,4,6,4,1]],[8,1,"R",27,16,16,[0,0,16]],[8,1,"P",27,27,16,[1,8,7]],[8,1,"X",27,27,16,[1,8,7]],[8,2,"R",243,128,128,[0,0,0,128]],[8,2,"P",243,243,128,[1,15,63,49]],[8,2,"X",243,243,128,[1,15,63,49]],[8,3,"R",2187,1024,1024,[0,0,0,0,1024]],[8,3,"P",2187,2187,1024,[1,22,168,490,343]],[8,3,"X",2187,2187,1024,[1,22,168,490,343]]],"price":[[1,0,0,0,0,"R",14,2],[1,0,0,0,1,"R",14,2],[1,0,0,1,0,"X",3,2],[1,0,0,1,1,"X",10,2],[1,0,1,0,0,"R",14,8],[1,0,1,0,1,"R",14,8],[1,0,1,1,0,"X",9,8],[1,0,1,1,1,"R",14,8],[1,1,0,0,0,"R",14,3],[1,1,0,0,1,"R",14,3],[1,1,0,1,0,"X",3,3],[1,1,0,1,1,"X",10,3],[1,1,1,0,0,"R",14,9],[1,1,1,0,1,"R",14,9],[1,1,1,1,0,"X",9,9],[1,1,1,1,1,"R",14,9],[1,2,0,0,0,"R",14,4],[1,2,0,0,1,"R",14,4],[1,2,0,1,0,"X",3,4],[1,2,0,1,1,"X",10,4],[1,2,1,0,0,"R",14,10],[1,2,1,0,1,"R",14,10],[1,2,1,1,0,"X",9,10],[1,2,1,1,1,"R",14,10],[1,3,0,0,0,"R",14,5],[1,3,0,0,1,"R",14,5],[1,3,0,1,0,"X",3,5],[1,3,0,1,1,"X",10,5],[1,3,1,0,0,"R",14,11],[1,3,1,0,1,"R",14,11],[1,3,1,1,0,"X",9,11],[1,3,1,1,1,"R",14,11],[1,4,0,0,0,"R",14,6],[1,4,0,0,1,"R",14,6],[1,4,0,1,0,"X",3,6],[1,4,0,1,1,"X",10,6],[1,4,1,0,0,"R",14,12],[1,4,1,0,1,"R",14,12],[1,4,1,1,0,"X",9,12],[1,4,1,1,1,"R",14,12],[1,5,0,0,0,"R",14,7],[1,5,0,0,1,"R",14,7],[1,5,0,1,0,"X",3,7],[1,5,0,1,1,"X",10,7],[1,5,1,0,0,"R",14,13],[1,5,1,0,1,"R",14,13],[1,5,1,1,0,"X",9,13],[1,5,1,1,1,"R",14,13],[1,6,0,0,0,"R",14,8],[1,6,0,0,1,"R",14,8],[1,6,0,1,0,"X",3,8],[1,6,0,1,1,"X",10,8],[1,6,1,0,0,"R",14,14],[1,6,1,0,1,"R",14,14],[1,6,1,1,0,"X",9,14],[1,6,1,1,1,"R",14,14],[1,7,0,0,0,"R",14,9],[1,7,0,0,1,"R",14,9],[1,7,0,1,0,"X",3,9],[1,7,0,1,1,"X",10,9],[1,7,1,0,0,"R",14,15],[1,7,1,0,1,"R",14,15],[1,7,1,1,0,"X",9,15],[1,7,1,1,1,"R",14,15],[1,8,0,0,0,"R",14,10],[1,8,0,0,1,"R",14,10],[1,8,0,1,0,"X",3,10],[1,8,0,1,1,"X",10,10],[1,8,1,0,0,"R",14,16],[1,8,1,0,1,"R",14,16],[1,8,1,1,0,"X",9,16],[1,8,1,1,1,"R",14,16],[2,0,0,0,0,"R",14,4],[2,0,0,0,1,"R",14,4],[2,0,0,1,0,"X",5,4],[2,0,0,1,1,"X",12,4],[2,0,1,0,0,"R",14,9],[2,0,1,0,1,"R",14,9],[2,0,1,1,0,"X",10,9],[2,0,1,1,1,"R",14,9],[2,1,0,0,0,"R",14,5],[2,1,0,0,1,"R",14,5],[2,1,0,1,0,"X",5,5],[2,1,0,1,1,"X",12,5],[2,1,1,0,0,"R",14,10],[2,1,1,0,1,"R",14,10],[2,1,1,1,0,"X",10,10],[2,1,1,1,1,"R",14,10],[2,2,0,0,0,"R",14,6],[2,2,0,0,1,"R",14,6],[2,2,0,1,0,"X",5,6],[2,2,0,1,1,"X",12,6],[2,2,1,0,0,"R",14,11],[2,2,1,0,1,"R",14,11],[2,2,1,1,0,"X",10,11],[2,2,1,1,1,"R",14,11],[2,3,0,0,0,"R",14,7],[2,3,0,0,1,"R",14,7],[2,3,0,1,0,"X",5,7],[2,3,0,1,1,"X",12,7],[2,3,1,0,0,"R",14,12],[2,3,1,0,1,"R",14,12],[2,3,1,1,0,"X",10,12],[2,3,1,1,1,"R",14,12],[2,4,0,0,0,"R",14,8],[2,4,0,0,1,"R",14,8],[2,4,0,1,0,"X",5,8],[2,4,0,1,1,"X",12,8],[2,4,1,0,0,"R",14,13],[2,4,1,0,1,"R",14,13],[2,4,1,1,0,"X",10,13],[2,4,1,1,1,"R",14,13],[2,5,0,0,0,"R",14,9],[2,5,0,0,1,"R",14,9],[2,5,0,1,0,"X",5,9],[2,5,0,1,1,"X",12,9],[2,5,1,0,0,"R",14,14],[2,5,1,0,1,"R",14,14],[2,5,1,1,0,"X",10,14],[2,5,1,1,1,"R",14,14],[2,6,0,0,0,"R",14,10],[2,6,0,0,1,"R",14,10],[2,6,0,1,0,"X",5,10],[2,6,0,1,1,"X",12,10],[2,6,1,0,0,"R",14,15],[2,6,1,0,1,"R",14,15],[2,6,1,1,0,"X",10,15],[2,6,1,1,1,"R",14,15],[2,7,0,0,0,"R",14,11],[2,7,0,0,1,"R",14,11],[2,7,0,1,0,"X",5,11],[2,7,0,1,1,"X",12,11],[2,7,1,0,0,"R",14,16],[2,7,1,0,1,"R",14,16],[2,7,1,1,0,"X",10,16],[2,7,1,1,1,"R",14,16],[2,8,0,0,0,"R",14,12],[2,8,0,0,1,"R",14,12],[2,8,0,1,0,"X",5,12],[2,8,0,1,1,"X",12,12],[2,8,1,0,0,"R",14,17],[2,8,1,0,1,"R",14,17],[2,8,1,1,0,"X",10,17],[2,8,1,1,1,"R",14,17],[3,0,0,0,0,"R",14,6],[3,0,0,0,1,"R",14,6],[3,0,0,1,0,"X",7,6],[3,0,0,1,1,"R",14,6],[3,0,1,0,0,"R",14,10],[3,0,1,0,1,"R",14,10],[3,0,1,1,0,"X",11,10],[3,0,1,1,1,"R",14,10],[3,1,0,0,0,"R",14,7],[3,1,0,0,1,"R",14,7],[3,1,0,1,0,"X",7,7],[3,1,0,1,1,"R",14,7],[3,1,1,0,0,"R",14,11],[3,1,1,0,1,"R",14,11],[3,1,1,1,0,"X",11,11],[3,1,1,1,1,"R",14,11],[3,2,0,0,0,"R",14,8],[3,2,0,0,1,"R",14,8],[3,2,0,1,0,"X",7,8],[3,2,0,1,1,"R",14,8],[3,2,1,0,0,"R",14,12],[3,2,1,0,1,"R",14,12],[3,2,1,1,0,"X",11,12],[3,2,1,1,1,"R",14,12],[3,3,0,0,0,"R",14,9],[3,3,0,0,1,"R",14,9],[3,3,0,1,0,"X",7,9],[3,3,0,1,1,"R",14,9],[3,3,1,0,0,"R",14,13],[3,3,1,0,1,"R",14,13],[3,3,1,1,0,"X",11,13],[3,3,1,1,1,"R",14,13],[3,4,0,0,0,"R",14,10],[3,4,0,0,1,"R",14,10],[3,4,0,1,0,"X",7,10],[3,4,0,1,1,"R",14,10],[3,4,1,0,0,"R",14,14],[3,4,1,0,1,"R",14,14],[3,4,1,1,0,"X",11,14],[3,4,1,1,1,"R",14,14],[3,5,0,0,0,"R",14,11],[3,5,0,0,1,"R",14,11],[3,5,0,1,0,"X",7,11],[3,5,0,1,1,"R",14,11],[3,5,1,0,0,"R",14,15],[3,5,1,0,1,"R",14,15],[3,5,1,1,0,"X",11,15],[3,5,1,1,1,"R",14,15],[3,6,0,0,0,"R",14,12],[3,6,0,0,1,"R",14,12],[3,6,0,1,0,"X",7,12],[3,6,0,1,1,"R",14,12],[3,6,1,0,0,"R",14,16],[3,6,1,0,1,"R",14,16],[3,6,1,1,0,"X",11,16],[3,6,1,1,1,"R",14,16],[3,7,0,0,0,"R",14,13],[3,7,0,0,1,"R",14,13],[3,7,0,1,0,"X",7,13],[3,7,0,1,1,"R",14,13],[3,7,1,0,0,"R",14,17],[3,7,1,0,1,"R",14,17],[3,7,1,1,0,"X",11,17],[3,7,1,1,1,"R",14,17],[3,8,0,0,0,"R",14,14],[3,8,0,0,1,"R",14,14],[3,8,0,1,0,"X",7,14],[3,8,0,1,1,"R",14,14],[3,8,1,0,0,"R",14,18],[3,8,1,0,1,"R",14,18],[3,8,1,1,0,"X",11,18],[3,8,1,1,1,"R",14,18],[4,0,0,0,0,"R",14,8],[4,0,0,0,1,"R",14,8],[4,0,0,1,0,"X",9,8],[4,0,0,1,1,"R",14,8],[4,0,1,0,0,"R",14,11],[4,0,1,0,1,"R",14,11],[4,0,1,1,0,"X",12,11],[4,0,1,1,1,"R",14,11],[4,1,0,0,0,"R",14,9],[4,1,0,0,1,"R",14,9],[4,1,0,1,0,"X",9,9],[4,1,0,1,1,"R",14,9],[4,1,1,0,0,"R",14,12],[4,1,1,0,1,"R",14,12],[4,1,1,1,0,"X",12,12],[4,1,1,1,1,"R",14,12],[4,2,0,0,0,"R",14,10],[4,2,0,0,1,"R",14,10],[4,2,0,1,0,"X",9,10],[4,2,0,1,1,"R",14,10],[4,2,1,0,0,"R",14,13],[4,2,1,0,1,"R",14,13],[4,2,1,1,0,"X",12,13],[4,2,1,1,1,"R",14,13],[4,3,0,0,0,"R",14,11],[4,3,0,0,1,"R",14,11],[4,3,0,1,0,"X",9,11],[4,3,0,1,1,"R",14,11],[4,3,1,0,0,"R",14,14],[4,3,1,0,1,"R",14,14],[4,3,1,1,0,"X",12,14],[4,3,1,1,1,"R",14,14],[4,4,0,0,0,"R",14,12],[4,4,0,0,1,"R",14,12],[4,4,0,1,0,"X",9,12],[4,4,0,1,1,"R",14,12],[4,4,1,0,0,"R",14,15],[4,4,1,0,1,"R",14,15],[4,4,1,1,0,"X",12,15],[4,4,1,1,1,"R",14,15],[4,5,0,0,0,"R",14,13],[4,5,0,0,1,"R",14,13],[4,5,0,1,0,"X",9,13],[4,5,0,1,1,"R",14,13],[4,5,1,0,0,"R",14,16],[4,5,1,0,1,"R",14,16],[4,5,1,1,0,"X",12,16],[4,5,1,1,1,"R",14,16],[4,6,0,0,0,"R",14,14],[4,6,0,0,1,"R",14,14],[4,6,0,1,0,"X",9,14],[4,6,0,1,1,"R",14,14],[4,6,1,0,0,"R",14,17],[4,6,1,0,1,"R",14,17],[4,6,1,1,0,"X",12,17],[4,6,1,1,1,"R",14,17],[4,7,0,0,0,"R",14,15],[4,7,0,0,1,"R",14,15],[4,7,0,1,0,"X",9,15],[4,7,0,1,1,"R",14,15],[4,7,1,0,0,"R",14,18],[4,7,1,0,1,"R",14,18],[4,7,1,1,0,"X",12,18],[4,7,1,1,1,"R",14,18],[4,8,0,0,0,"R",14,16],[4,8,0,0,1,"R",14,16],[4,8,0,1,0,"X",9,16],[4,8,0,1,1,"R",14,16],[4,8,1,0,0,"R",14,19],[4,8,1,0,1,"R",14,19],[4,8,1,1,0,"X",12,19],[4,8,1,1,1,"R",14,19],[5,0,0,0,0,"R",14,10],[5,0,0,0,1,"R",14,10],[5,0,0,1,0,"X",11,10],[5,0,0,1,1,"R",14,10],[5,0,1,0,0,"R",14,12],[5,0,1,0,1,"R",14,12],[5,0,1,1,0,"X",13,12],[5,0,1,1,1,"R",14,12],[5,1,0,0,0,"R",14,11],[5,1,0,0,1,"R",14,11],[5,1,0,1,0,"X",11,11],[5,1,0,1,1,"R",14,11],[5,1,1,0,0,"R",14,13],[5,1,1,0,1,"R",14,13],[5,1,1,1,0,"X",13,13],[5,1,1,1,1,"R",14,13],[5,2,0,0,0,"R",14,12],[5,2,0,0,1,"R",14,12],[5,2,0,1,0,"X",11,12],[5,2,0,1,1,"R",14,12],[5,2,1,0,0,"R",14,14],[5,2,1,0,1,"R",14,14],[5,2,1,1,0,"X",13,14],[5,2,1,1,1,"R",14,14],[5,3,0,0,0,"R",14,13],[5,3,0,0,1,"R",14,13],[5,3,0,1,0,"X",11,13],[5,3,0,1,1,"R",14,13],[5,3,1,0,0,"R",14,15],[5,3,1,0,1,"R",14,15],[5,3,1,1,0,"X",13,15],[5,3,1,1,1,"R",14,15],[5,4,0,0,0,"R",14,14],[5,4,0,0,1,"R",14,14],[5,4,0,1,0,"X",11,14],[5,4,0,1,1,"R",14,14],[5,4,1,0,0,"R",14,16],[5,4,1,0,1,"R",14,16],[5,4,1,1,0,"X",13,16],[5,4,1,1,1,"R",14,16],[5,5,0,0,0,"R",14,15],[5,5,0,0,1,"R",14,15],[5,5,0,1,0,"X",11,15],[5,5,0,1,1,"R",14,15],[5,5,1,0,0,"R",14,17],[5,5,1,0,1,"R",14,17],[5,5,1,1,0,"X",13,17],[5,5,1,1,1,"R",14,17],[5,6,0,0,0,"R",14,16],[5,6,0,0,1,"R",14,16],[5,6,0,1,0,"X",11,16],[5,6,0,1,1,"R",14,16],[5,6,1,0,0,"R",14,18],[5,6,1,0,1,"R",14,18],[5,6,1,1,0,"X",13,18],[5,6,1,1,1,"R",14,18],[5,7,0,0,0,"R",14,17],[5,7,0,0,1,"R",14,17],[5,7,0,1,0,"X",11,17],[5,7,0,1,1,"R",14,17],[5,7,1,0,0,"R",14,19],[5,7,1,0,1,"R",14,19],[5,7,1,1,0,"X",13,19],[5,7,1,1,1,"R",14,19],[5,8,0,0,0,"R",14,18],[5,8,0,0,1,"R",14,18],[5,8,0,1,0,"X",11,18],[5,8,0,1,1,"R",14,18],[5,8,1,0,0,"R",14,20],[5,8,1,0,1,"R",14,20],[5,8,1,1,0,"X",13,20],[5,8,1,1,1,"R",14,20],[6,0,0,0,0,"R",14,12],[6,0,0,0,1,"R",14,12],[6,0,0,1,0,"X",13,12],[6,0,0,1,1,"R",14,12],[6,0,1,0,0,"R",14,13],[6,0,1,0,1,"R",14,13],[6,0,1,1,0,"R",14,13],[6,0,1,1,1,"R",14,13],[6,1,0,0,0,"R",14,13],[6,1,0,0,1,"R",14,13],[6,1,0,1,0,"X",13,13],[6,1,0,1,1,"R",14,13],[6,1,1,0,0,"R",14,14],[6,1,1,0,1,"R",14,14],[6,1,1,1,0,"R",14,14],[6,1,1,1,1,"R",14,14],[6,2,0,0,0,"R",14,14],[6,2,0,0,1,"R",14,14],[6,2,0,1,0,"X",13,14],[6,2,0,1,1,"R",14,14],[6,2,1,0,0,"R",14,15],[6,2,1,0,1,"R",14,15],[6,2,1,1,0,"R",14,15],[6,2,1,1,1,"R",14,15],[6,3,0,0,0,"R",14,15],[6,3,0,0,1,"R",14,15],[6,3,0,1,0,"X",13,15],[6,3,0,1,1,"R",14,15],[6,3,1,0,0,"R",14,16],[6,3,1,0,1,"R",14,16],[6,3,1,1,0,"R",14,16],[6,3,1,1,1,"R",14,16],[6,4,0,0,0,"R",14,16],[6,4,0,0,1,"R",14,16],[6,4,0,1,0,"X",13,16],[6,4,0,1,1,"R",14,16],[6,4,1,0,0,"R",14,17],[6,4,1,0,1,"R",14,17],[6,4,1,1,0,"R",14,17],[6,4,1,1,1,"R",14,17],[6,5,0,0,0,"R",14,17],[6,5,0,0,1,"R",14,17],[6,5,0,1,0,"X",13,17],[6,5,0,1,1,"R",14,17],[6,5,1,0,0,"R",14,18],[6,5,1,0,1,"R",14,18],[6,5,1,1,0,"R",14,18],[6,5,1,1,1,"R",14,18],[6,6,0,0,0,"R",14,18],[6,6,0,0,1,"R",14,18],[6,6,0,1,0,"X",13,18],[6,6,0,1,1,"R",14,18],[6,6,1,0,0,"R",14,19],[6,6,1,0,1,"R",14,19],[6,6,1,1,0,"R",14,19],[6,6,1,1,1,"R",14,19],[6,7,0,0,0,"R",14,19],[6,7,0,0,1,"R",14,19],[6,7,0,1,0,"X",13,19],[6,7,0,1,1,"R",14,19],[6,7,1,0,0,"R",14,20],[6,7,1,0,1,"R",14,20],[6,7,1,1,0,"R",14,20],[6,7,1,1,1,"R",14,20],[6,8,0,0,0,"R",14,20],[6,8,0,0,1,"R",14,20],[6,8,0,1,0,"X",13,20],[6,8,0,1,1,"R",14,20],[6,8,1,0,0,"R",14,21],[6,8,1,0,1,"R",14,21],[6,8,1,1,0,"R",14,21],[6,8,1,1,1,"R",14,21],[7,0,0,0,0,"R",14,14],[7,0,0,0,1,"R",14,14],[7,0,0,1,0,"R",14,14],[7,0,0,1,1,"R",14,14],[7,0,1,0,0,"R",14,14],[7,0,1,0,1,"R",14,14],[7,0,1,1,0,"R",14,14],[7,0,1,1,1,"R",14,14],[7,1,0,0,0,"R",14,15],[7,1,0,0,1,"R",14,15],[7,1,0,1,0,"R",14,15],[7,1,0,1,1,"R",14,15],[7,1,1,0,0,"R",14,15],[7,1,1,0,1,"R",14,15],[7,1,1,1,0,"R",14,15],[7,1,1,1,1,"R",14,15],[7,2,0,0,0,"R",14,16],[7,2,0,0,1,"R",14,16],[7,2,0,1,0,"R",14,16],[7,2,0,1,1,"R",14,16],[7,2,1,0,0,"R",14,16],[7,2,1,0,1,"R",14,16],[7,2,1,1,0,"R",14,16],[7,2,1,1,1,"R",14,16],[7,3,0,0,0,"R",14,17],[7,3,0,0,1,"R",14,17],[7,3,0,1,0,"R",14,17],[7,3,0,1,1,"R",14,17],[7,3,1,0,0,"R",14,17],[7,3,1,0,1,"R",14,17],[7,3,1,1,0,"R",14,17],[7,3,1,1,1,"R",14,17],[7,4,0,0,0,"R",14,18],[7,4,0,0,1,"R",14,18],[7,4,0,1,0,"R",14,18],[7,4,0,1,1,"R",14,18],[7,4,1,0,0,"R",14,18],[7,4,1,0,1,"R",14,18],[7,4,1,1,0,"R",14,18],[7,4,1,1,1,"R",14,18],[7,5,0,0,0,"R",14,19],[7,5,0,0,1,"R",14,19],[7,5,0,1,0,"R",14,19],[7,5,0,1,1,"R",14,19],[7,5,1,0,0,"R",14,19],[7,5,1,0,1,"R",14,19],[7,5,1,1,0,"R",14,19],[7,5,1,1,1,"R",14,19],[7,6,0,0,0,"R",14,20],[7,6,0,0,1,"R",14,20],[7,6,0,1,0,"R",14,20],[7,6,0,1,1,"R",14,20],[7,6,1,0,0,"R",14,20],[7,6,1,0,1,"R",14,20],[7,6,1,1,0,"R",14,20],[7,6,1,1,1,"R",14,20],[7,7,0,0,0,"R",14,21],[7,7,0,0,1,"R",14,21],[7,7,0,1,0,"R",14,21],[7,7,0,1,1,"R",14,21],[7,7,1,0,0,"R",14,21],[7,7,1,0,1,"R",14,21],[7,7,1,1,0,"R",14,21],[7,7,1,1,1,"R",14,21],[7,8,0,0,0,"R",14,22],[7,8,0,0,1,"R",14,22],[7,8,0,1,0,"R",14,22],[7,8,0,1,1,"R",14,22],[7,8,1,0,0,"R",14,22],[7,8,1,0,1,"R",14,22],[7,8,1,1,0,"R",14,22],[7,8,1,1,1,"R",14,22]],"controls":[[["R",1,1897,0,0,0,0,0,0],"wrong",[1897,0,0,0,0,0,0]],[["P",1,[0,1897],[4,0]],"wrong",[1897,0,0,0,0,0,0]],[["R",1,1897],"incomplete",[1896,0,0,0,1,0,0]],[["P",0,[0,1897]],"stale",[1896,0,0,0,1,0,0]],[["P",1,[4,7]],"range",[1896,0,0,0,1,0,0]],[["P",1,[0,1897],[0,1897]],"order",[1896,0,0,0,1,0,0]],[["P",1,[7,1]],"field",[1896,0,0,0,1,0,0]],[["X",1,0,[0,1897]],"source",[1896,0,0,0,1,0,0]],[["X",1,1],"pass",[1896,0,0,0,1,0,0]],[["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"pass",[1897,1,1,1,0,1,1]]],"observed":{"editions":[64,64,262144,262144],"exception":[false,false,true,true],"correction":{"supplied":[7,1,1],"bytes":[24,16,18],"copied":[0,0,7]},"sweep":{"targets":90,"bothPalettesPass":true,"fullTies":12,"plate12":[4096,68719476736]},"exhaustive":{"forms":7722,"distinctSum":3588,"rejected":1378,"allMinima":true},"price":{"rows":504,"fullBreakEven":6,"fullWithFreeCopy":1,"atEight":[14,16]},"controls":["wrong","wrong","incomplete","stale","range","order","field","source","pass","pass"]}}
+const pageId="index"
+;
+const $=id=>document.getElementById(id)
+const all=s=>Array.from(document.querySelectorAll(s))
+const roman=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII']
+const names=['Hairline','Gilt diamond','Double rule','Scallop','Dotted','Keyline','Laurel','Rosette']
+const count=v=>Number(v).toLocaleString('en-US')
+const plural=(n,word)=>count(n)+' '+word+(n===1?'':'s')
+const param=new URLSearchParams(location.hash.slice(1))
+function int(key,lo,hi,def){
+ const raw=param.get(key)
+ return raw && /^\d{1,4}$/.test(raw)&&+raw>=lo&&+raw<=hi?+raw:def
+}
+let n=int('n',1,12,6),k=int('k',1,n+1,1),p=Object.hasOwn(presses,param.get('p'))?param.get('p'):'C'
+let base=approved(n),target=correction(base,k),sel=int('i',1,n,Math.min(n,4))
+let fee=int('fee',0,8,0),full=int('full',0,1,1),ext=int('ext',0,1,0),unit=int('unit',0,1,0)
+const artParam=param.get('art')||''
+if(artParam.length===n&&/^[0-7]+$/.test(artParam))target=[int('y',1896,1897,1897),...Array.from(artParam,Number)]
+function writeState(extra={}){
+ const common={n,k,p,i:sel,fee,full,ext,unit,art:target.slice(1).join(''),y:target[0]}
+ const q=new URLSearchParams({...common,...extra})
+ const hash='#'+q
+ if(location.hash!==hash)history.replaceState(null,'',hash)
+ all('[data-page]').forEach(a=>a.setAttribute('href',a.dataset.page+'.html#'+(a.dataset.page===pageId?q:new URLSearchParams(common))))
+}
+function reset(){history.replaceState(null,"",location.pathname);location.reload()}
+function difference(a,b){return a.reduce((v,x,i)=>v+Number(x!==b[i]),0)}
+function selected(id,yes){$(id).setAttribute('aria-pressed',yes?'true':'false')}
+function showPress(){
+ all('[data-press]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.press===p))
+ const obj=presses[p]
+ $('pressName').textContent=obj.name
+ $('pressRule').textContent=obj.q+' borders per plate · '+(obj.route==='R'?'Submit all fields':'Name only your edits')
+}
+function initPress(onSelect){
+ $('pressBar').innerHTML=Object.entries(presses).map(([id,x])=>'<button data-press="'+id+'" title="'+x.name+'" aria-label="Press '+id+' · '+x.name+'">'+id+'</button>').join('')
+ all('[data-press]').forEach(b=>b.onclick=()=>{p=b.dataset.press;onSelect()})
+}
+const frameMark=['','◆','','✣','','◇','❧','✥']
+function frame(id){
+ return '<div aria-hidden="true" class="frame f'+id+'">'+(frameMark[id]?('<i>'+frameMark[id]+'</i>').repeat(4):'')+'</div>'
+}
+function plate(i,border){
+ return '<div class="engraving">'+frame(border)+'<div class="spec">'+specimen(i)+'</div><span class="caption">'+roman[i]+' &nbsp;·&nbsp; '+species(i)+'</span></div>'
+}
+function lineItem(label,value){return '<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'}
+function guardText(status){
+ return ({stale:'The approved revision has changed.',incomplete:'Replacement requires every field.',range:'This press cannot print the requested border.',source:'The copy refers to an older revision.',order:'A field was submitted twice.',field:'The submission names a protected or unknown field.'})[status]||'The submission was invalid.'
+}
+
+;
+let year=int('set',1896,1897,target[0])
+let fault=['ok','lost','omit','stale'].includes(param.get('fault'))?param.get('fault'):'ok'
+let printed=int('done',0,1,0)===1,proof=printed&&int('view',0,1,1)===1,overlay=int('marks',0,1,0)===1
+const special=Math.min(n,4), initial=target.slice(1).every((b,i)=>b===base.fields[i+1])&&target[0]===1897
+$('seal').innerHTML=document.querySelector('.brand svg').outerHTML
+$('fault').options[1].text=(target[special]?'Reset':'Change')+' border '+roman[special]
+$('date').value=year
+$('fault').value=fault
+function prepare(){
+ const goal=[year,...target.slice(1)]
+ if(fault==='lost')goal[special]=target[special]?0:1
+ const wire=submit(base,goal,presses[p].route)
+ if(fault==='stale')wire[1]=0
+ if(fault==='omit'){
+  if(wire.length>2)wire.pop()
+  else{fault='ok';$('fault').value='ok'}
+ }
+ return wire
+}
+function comparePresses(){
+ const html=Object.entries(presses).map(([id,{route,q}])=>{
+   const res=execute(base,id,submit(base,target,route))
+   const cells=res.detail?'<td>'+res.detail.values+'</td><td>'+res.detail.restated+'</td>':'<td colspan="2">Unavailable</td>'
+   return '<tr class="'+(id===p?'current':'')+'"><th><button class="link" data-matrix="'+id+'" aria-pressed="'+(id===p)+'">'+id+' · '+(route==='R'?'Replace':'Patch')+'</button></th><td>'+q+'</td>'+cells+'</tr>'
+ }).join('')
+ if($('matrix').innerHTML!==html)$('matrix').innerHTML=html
+ all('[data-matrix]').forEach(b=>b.onclick=()=>{
+   p=b.dataset.matrix; draw()
+   document.querySelector('[data-matrix="'+p+'"]').focus({preventScroll:true})
+ })
+}
+function draw(){
+ showPress()
+ const wire=prepare(),out=execute(base,p,wire),status=judge(base,target,out)
+ const done=printed&&!!out.detail
+ if(!done)proof=overlay=false
+ const shown=proof?out.book.fields:base.fields
+ const accepted=!!out.detail
+ const submitted=i=>wire[0]==='R'?wire.length>i+2:wire.slice(2).some(pair=>pair[0]===i)
+ const kind=i=>!accepted?'blocked':out.book.fields[i]!==target[i]?'error':!submitted(i)?'kept':base.fields[i]===out.book.fields[i]?'repeat':'edit'
+ const legend={error:'Off brief',kept:'Retained',repeat:'Restated',edit:'Changed',blocked:'Rejected'}
+ const marked=overlay&&done
+ const note=i=>marked?legend[kind(i)]:''
+ $('brief').innerHTML=initial?'Change the year to <em>1897</em>. Leave every plate exactly as approved.':'Print the requested <em>'+target[0]+'</em> edition. Match the borders listed below.'
+ $('proofLabel').textContent=proof?(done?'Printed proof · Press '+p:'No write · Approved edition'):'Approved edition'
+ $('after').disabled=!printed||!accepted
+ $('overlay').disabled=!printed||!accepted
+ $('overlay').textContent=marked?'Hide marks':'Mark changes'
+ selected('before',!proof);selected('after',proof);selected('overlay',marked)
+ $('year').textContent=shown[0]
+ $('volume').className='volume '+(marked?kind(0):'')
+ $('yearNote').textContent=note(0)
+ $('sheets').className='sheets '+(n>6?'many':n<=2?'few':'')
+ $('sheets').innerHTML=seq(n,1).map(i=>'<button class="sheet '+(marked?kind(i):'')+'" data-zoom="'+i+'" aria-label="Enlarge '+species(i)+', border '+names[shown[i]]+' '+note(i)+'">'+plate(i,shown[i])+'<span class="fieldnote">'+note(i)+'</span></button>').join('')
+ all('[data-zoom]').forEach(b=>b.onclick=()=>{
+   const i=Number(b.dataset.zoom)
+   $('zoomTitle').textContent='Plate '+roman[i]+' · '+species(i)
+   $('enlarged').innerHTML=plate(i,shown[i])
+   $('zoomNote').textContent=names[shown[i]]+' border. The editor requested '+names[target[i]].toLowerCase()+'.'+(done?' '+legend[kind(i)]+'.':'')
+   $('loupe').showModal()
+ })
+ $('fault').options[2].disabled=presses[p].route==='P'&&difference([year,...target.slice(1)],base.fields)===0
+ $('inspection').textContent=marked?'Marks describe the submission. Select a plate to inspect it.':(n>=4?'Plate IV has a special border. ':'')+'Select any plate to enlarge.'
+ $('print').firstElementChild.textContent=printed?'Print again':'Print a proof'
+ $('verdict').className=printed?(status==='pass'?'success':'warning'):''
+ const errors=out.book.fields.flatMap((v,i)=>v===target[i]?[]:[i?'Plate '+roman[i]:'Year'])
+ const d=out.detail
+ const extra=out.code==='range'?' Try C or D.':''
+ $('verdict').textContent=!printed?'':status==='pass'?'Verified. '+plural(d.values,'value')+' supplied, '+d.restated+' restated, '+d.retained+' retained.':accepted?'Printed, but off brief. '+errors.join(', ')+(errors.length===1?' differs':' differ')+' from the request.':'Rejected. '+guardText(status)+' Nothing changed.'+extra
+ $('requestHeading').textContent=accepted?plural(d.values,'value')+' supplied, '+d.restated+' restated':'The press would reject this request'
+ $('requestBody').textContent=(initial?'':('Target borders in order are '+target.slice(1).map(v=>names[v]).join(', ')+'. '))+(accepted?(wire[0]==='R'?'Replacement requires the date and every border, even when only one value changes.':'A patch lists changed fields by index. All omitted fields retain their approved values.'):guardText(status))
+ $('wire').textContent=JSON.stringify(wire)
+ $('bytes').textContent=new TextEncoder().encode(JSON.stringify(wire)).length+' bytes in UTF-8. '+(wire[0]==='R'?'R replaces fields in order.':'P addresses the year at 0 and plates from 1.')+' The second entry guards the approved revision.'
+ comparePresses()
+ writeState({set:year,fault,done:Number(printed),view:Number(proof),marks:Number(overlay)})
+}
+function edit(){printed=proof=overlay=false;draw()}
+initPress(()=>{if(printed)proof=overlay=true;draw()})
+$('date').onchange=e=>{year=+e.target.value;edit()}
+$('fault').onchange=e=>{fault=e.target.value;edit()}
+$('print').onclick=()=>{printed=true;proof=overlay=true;draw()}
+$('reset').onclick=reset
+$('after').onclick=()=>{proof=true;draw()}
+$('before').onclick=()=>{proof=false;overlay=false;draw()}
+$('overlay').onclick=()=>{overlay=!overlay;if(overlay)proof=true;draw()}
+$('close').onclick=()=>$('loupe').close()
+draw()
+
+</script>
+</body>
+</html>

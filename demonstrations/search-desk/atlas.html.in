@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Outcome Atlas · Search Desk 02 · CAPE</title>
+<style>
+/* STYLE */
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="Search Desk visualizations">
+  <div class="mark">
+    <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M19 19C19 11 4 13 8 3C18 1 17 11 19 19M21 19Q22 2 32 3Q36 12 21 19M19 21Q18 36 8 37Q4 28 19 21M21 21Q37 23 32 37Q22 36 21 21M1 20Q9 12 18 20Q9 28 1 20M39 20Q31 12 22 20Q31 28 39 20M20 1Q17 11 20 16Q23 11 20 1M20 39Q17 29 20 24Q23 29 20 39"/></svg>
+    CAPE <span>The Search Desk</span>
+  </div>
+  <div class="navlinks"><a href="index.html">01 &nbsp; Replay ↗</a><span aria-current="page">02 &nbsp; Outcome atlas</span></div>
+</nav>
+<header>
+ <div><p class="label red">Predictable execution &nbsp; / &nbsp; Full overlap</p><h1>The Outcome <em>Atlas</em></h1></div>
+ <p>One person searches for <i>Eye</i>, then <i>Eye color</i>. Both searches start before any reply arrives. What can timing alone change?</p>
+</header>
+<noscript>Enable JavaScript for this interactive atlas. The <a href="README.md">written results</a> are also available.</noscript>
+<main>
+ <section id="atlas" aria-label="Compare the three architectures">
+  <div class="bar">
+   <div id="architecture" class="switch" role="group" aria-label="Execution policy">
+    <button data-policy="A"><i>A</i> No guards</button>
+    <button data-policy="B"><i>B</i> Local guards</button>
+    <button data-policy="C"><i>C</i> Shared gate</button>
+   </div>
+   <div class="tools">
+     <span id="noCheck">All replies can write</span>
+     <label id="faultB" hidden>Local check <select id="omit"><option value="B">All enabled</option><option value="B-R">Omit results</option><option value="B-F">Omit filters</option><option value="B-C">Omit count</option><option value="B-P">Omit preview</option></select></label>
+     <label id="faultC" hidden><input type="checkbox" id="off"> Disable shared gate</label>
+     <button class="plain" id="reset">Reset ↺</button>
+   </div>
+  </div>
+  <div class="stage">
+   <figure>
+    <div class="figuretop label"><span>Each dot is one order</span><span id="dotCount">10,080 orders</span></div>
+    <div class="wheel" id="wheel">
+      <canvas width="1400" height="1400" id="plot" aria-label="One point per response order, grouped by its unguarded ending. Select a numbered sector to inspect it." role="img"></canvas>
+      <div id="pin" hidden></div>
+      <div id="ring" role="group" aria-label="Choose an unguarded ending"></div>
+      <div id="hub"><span class="label" id="hubTitle">Policy A</span><b id="distinct">16</b><span id="hubText">final states</span></div>
+      <div id="tip" hidden></div>
+    </div>
+    <figcaption>Select a dot or a sector number. Positions stay fixed across policies. The 16 sectors group orders by the screen they produce without guards. <a href="#trace" id="inspect"></a></figcaption>
+   </figure>
+   <div class="analysis">
+    <div id="lens" class="switch" role="group" aria-label="What to measure">
+      <button data-lens="end">Final screen</button><button data-lens="path">Whole history</button>
+    </div>
+    <div class="scope"><span class="label" id="scope"></span><button id="clear" class="plain" hidden>Show all ×</button></div>
+    <div id="summary" aria-live="polite">
+      <h2 id="headline"></h2>
+      <p id="copy"></p>
+    </div>
+    <div id="key"></div>
+    <div id="profile">
+     <div class="label">Orders showing stale data after each slot</div>
+     <div id="bars"></div>
+     <p id="slotNote"></p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="discovery" id="discover">
+  <div class="caption"><span class="label red">An ending can hide its history</span><span>Policy A &nbsp; / &nbsp; 840 correct endings</span></div>
+  <div class="recovered">
+    <div>
+      <h2><em>534</em> looked right<br>only at the end.</h2>
+      <p>Of the 840 orders that finish correctly without guards, 534 show old data after <strong>each of the first seven slots</strong>. The eighth reply overwrites the last stale field.</p>
+      <div class="actions"><button id="isolate" class="primary">Isolate the 534 ↑</button><button id="protect" class="plain">Apply the shared gate ↑</button></div>
+    </div>
+    <div class="matrixBox">
+      <div class="matrixLabels"><span>840 orders</span><span>Response slots 01–08</span></div>
+      <canvas id="matrix" width="840" height="336" role="img" aria-label="Each column follows one of the 840 correct endings without guards. Each row is one response slot."></canvas>
+      <div class="bracket"><span>306</span><span>534</span></div>
+      <div class="matrixKey"><span><i></i> No stale field</span><span><i></i> Stale field visible</span></div>
+    </div>
+  </div>
+  <details><summary>Why do all 840 show old data at slots 1, 3, 5 and 7?</summary>
+   <p>To finish correctly without guards, each old reply must arrive before its new counterpart. After any odd number of replies, at least one pair has started but has yet to finish. Its old value is still visible. At an even slot, all started pairs might be complete.</p>
+   <p>Columns are ordered by how many slots show obsolete data and then by the order number. The 534 columns on the right have seven such slots. Slots count steps in a model. They do not measure wall time or browser paints.</p>
+  </details>
+ </section>
+ <section id="trace">
+  <div class="caption"><span class="label red">Inside a point</span><span id="traceGroup"></span></div>
+  <div class="picker">
+    <h2>Order <em id="orderID"></em></h2>
+    <form id="seek"><button type="button" id="before" aria-label="Previous in selection">←</button><button type="button" id="after" aria-label="Next in selection">→</button><label>Go to <input aria-label="Order number" type="number" id="ordinal" min="1" max="10080" required></label><button type="submit">Find</button></form>
+  </div>
+  <p id="orderNote"></p>
+  <div id="tape"></div>
+  <p class="meta" id="choice"></p>
+  <div class="explain">
+    <div><h3>Which query filled each field?</h3><div id="fields"></div></div>
+    <div><h3 id="compareTitle"></h3><p id="compareNote"></p>
+    <p>To follow this order in <a href="index.html#replay">Visualization 01 ↗</a>, choose Full overlap and enter <strong id="handoff"></strong> in the Order box.</p></div>
+  </div>
+ </section>
+ <section id="reading">
+   <div class="caption"><span class="label red">Reading the atlas</span><span>Constructed example &nbsp; / &nbsp; Offline</span></div>
+   <div class="notes">
+    <div><h3>Why 10,080?</h3><p>Each query has results, filters, count and preview. A preview must follow its own results. Those two constraints leave 8! / 4 legal orders. Every order gets one dot. Actual networks may favor some timings.</p></div>
+    <div><h3>Why keep every dot?</h3><p>Every point represents the same potential order across the three policies. If old results are rejected, their preview request never starts. Its slot becomes a no-op. A no-op still occupies a position in this comparison.</p></div>
+    <div><h3>What is held fixed?</h3><p>The person chose the latest search once. Sixteen possible endings under A reflect variation caused by timing. B and C let fresh replies appear progressively and prevent obsolete writes. This model measures the screen, not an agent’s intelligence.</p></div>
+   </div>
+   <details><summary>Source and verification</summary>
+   <p>The original <a href="PLAN.md">Search Desk plan</a> and <a href="results.json">verified counts</a> supply the full-overlap scenario. This retrospective view groups the same orders by their unguarded ending. It measures visible stale fields after each slot, including any skipped slot. Loading fields are neither old nor current.</p>
+   <p>The original forecast covered final screens and obsolete writes. The timing profiles and the group of 534 were derived afterward. An <a href="atlas.test.mjs">independent check</a> reconstructs the data from event positions and verifies the placement of every dot. See the <a href="README.md">derivation and reproduction steps</a>.</p>
+   </details>
+ </section>
+</main>
+<footer><span>Creative Agency, Predictable Execution</span><a href="#atlas">Return to atlas ↑</a></footer>
+</div>
+<script>
+/* MODEL */
+/* PROJECTIONS */
+/* INSPECTOR */
+</script>
+</body></html>

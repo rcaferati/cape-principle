@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>@@TITLE@@ · The Observatory · CAPE</title>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body class="@@ID@@">
+<div class="wrap">
+<nav aria-label="Demonstration pages">
+ <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="14"/><ellipse rx="20" ry="6" cx="20" cy="20" transform="rotate(-32 20 20)"/><path fill="currentColor" stroke="none" d="M20 1 Q21 19 31 20 Q21 21 20 39 Q19 21 9 20 Q19 19 20 1"/><circle cx="31.7" cy="12.5" r="2.3" fill="currentColor"/></svg>CAPE <small>Study &nbsp;04</small></a>
+ <div class="routes">@@NAV@@</div>
+</nav>
+<header>
+ <div><div class="kicker">@@KICKER@@</div><h1>@@HEAD@@</h1></div>
+ <p>@@DECK@@</p>
+</header>
+<noscript>This interactive study requires JavaScript. <a href="README.md">Read the mathematical derivation</a>.</noscript>
+<main>
+@@CONTENT@@
+</main>
+<footer>
+ <div><a href="README.md">Mathematics</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Forecast</a><a href="results.json">Results</a></div>
+ <a class="next" href="@@NEXT@@">@@UP@@ &nbsp; →</a>
+</footer>
+</div>
+<script>
+'use strict'
+@@JS@@
+</script>
+</body>
+</html>

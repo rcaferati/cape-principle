@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Print Room · CAPE 11B</title>
+<link rel="stylesheet" href="../adversarial/journal.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="engraving.js"></script>
+<script defer src="evidence.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav class="cape-nav" aria-label="CAPE research">
+  <a href="../../AGENT_DESIGN_PRINCIPLE.md" class="cape-brand">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+      <defs><ellipse id="leaf" cx="20" cy="20" rx="7" ry="18.5"/></defs>
+      <use href="#leaf"/><use href="#leaf" transform="rotate(22.5 20 20)"/><use href="#leaf" transform="rotate(45 20 20)"/>
+      <use href="#leaf" transform="rotate(67.5 20 20)"/><use href="#leaf" transform="rotate(90 20 20)"/>
+      <use href="#leaf" transform="rotate(112.5 20 20)"/><use href="#leaf" transform="rotate(135 20 20)"/>
+      <use href="#leaf" transform="rotate(157.5 20 20)"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+    </svg>
+    <span>CAPE <em>Experiments</em></span>
+  </a>
+  <div class="links"><a href="#sweep">All weights ↓</a><a href="#audit">Verification ↓</a><a href="FORECAST.md">Frozen forecast ↗</a></div>
+</nav>
+<header>
+  <div><span class="label">11B &nbsp; / &nbsp; Perceived and actual value</span><h1>The Print <em>Room</em></h1></div>
+  <div><h2>Can better estimates lead to a <em>worse choice?</em></h2>
+    <p>The agent picks one press for 100 stamps. It trusts the highest estimate. Actual value is the average number that pass inspection across three equally likely cures.</p>
+  </div>
+</header>
+<noscript>Enable JavaScript for the interactive experiment or read the <a href="README.md">methods and results</a>.</noscript>
+<div role="alert" hidden id="warning"></div>
+<section id="bench" aria-label="Explore one brief">
+  <div class="instruments">
+    <label>Paper stock<select id="paper"></select></label>
+    <label>Tie order<select id="priority"></select></label>
+    <div class="balance">
+      <label for="weight"><span id="freshLabel">Fresh 50%</span><span id="rubLabel">Rub 50%</span></label>
+      <input type="range" min="0" max="100" value="50" id="weight" aria-label="Rub weight">
+    </div>
+    <div class="group"><button data-w="0">Fresh only</button><button data-w="50">Equal mix</button><button data-w="100">Rub only</button></div>
+  </div>
+  <p class="note"><b>Fresh</b> counts visible impressions. <b>Rub</b> counts marks that survive a dry rub on a test print. Move the slider to change how the agent weighs them.</p>
+</section>
+<section class="spread">
+  <div>
+    <div class="row"><h2>The three presses</h2><span class="small">Same sheet · 3 ticks each</span></div>
+    <div id="plates"></div>
+    <div id="values"></div>
+    <p class="small" id="calculation"></p>
+  </div>
+  <div>
+    <div class="row"><h2>The <em>ranking</em></h2><span class="small" id="pairCount"></span></div>
+    <figure id="ranking"></figure>
+    <div id="decision" aria-live="polite" aria-atomic="true"></div>
+    <p class="finding" id="why"></p>
+  </div>
+</section>
+<section id="examples">
+  <div class="row"><h2>Four cases to replay</h2><button id="reset" class="link">↺ Opening case</button></div>
+  <div class="cases">
+    <button data-case="0"><span>Laid</span><em>Closer estimates, worse choice</em>Compare 34% and 35% Rub. A single step reverses the top pair.</button>
+    <button data-case="1"><span>Vellum</span><em>Wrong values, right order</em>All three estimates miss. Each press still finishes in the right place.</button>
+    <button data-case="2"><span>Glassine</span><em>A costly tie</em>Two presses look equal. Put B first and the gap disappears.</button>
+    <button data-case="3"><span>Rag</span><em>Two true winners</em>Two presses tie on average. Their worst outcomes differ.</button>
+  </div>
+  <details id="ledger">
+    <summary>Inspect the sheet and compare the frozen prediction</summary>
+    <p>Printing, curing and inspection each cost one tick. The agent commits before it knows the cure. The three equally weighted outcomes determine actual value. The best plan knows the payoff rules and must also commit in advance.</p>
+    <div class="twins">
+      <div><h3>Receipts by press</h3><div id="receipts"></div><p class="note" id="floor"></p></div>
+      <div><h3>Prediction and replay</h3><div id="pred"></div><p class="note" id="identity"></p></div>
+    </div>
+    <div class="receipt">
+      <div><label>Inspect press <select id="inspect"><option>Chosen</option><option>A</option><option>B</option><option>C</option></select></label>
+      <label>Cure <select id="cure"><option>Cool</option><option selected>Normal</option><option>Warm</option></select></label>
+      <p id="receiptText"></p></div>
+      <div id="wetSheet"></div><div id="drySheet"></div>
+    </div>
+  </details>
+</section>
+<section id="sweep">
+  <span class="label">All nine stocks · six orders each</span>
+  <div class="row"><h2>Which weight <em>works best?</em></h2>
+    <div class="group"><button data-w="52">Least loss · 52%</button><button data-w="85">Closest estimates · 85%</button></div>
+  </div>
+  <p class="note">Each weight repeats all 54 briefs. The two lines share a scale of stamps per sheet. Lower is better.</p>
+  <div class="key"><span class="valueKey">Mean absolute valuation error <b id="mae"></b></span><span class="lossKey">Mean realization gap <b id="gap"></b></span></div>
+  <figure id="curve"></figure>
+  <div class="scrubber"><label for="sweepWeight" id="swLabel">Rub weight · 50%</label><input type="range" min="0" max="100" value="50" id="sweepWeight"><a href="#bench">Inspect one brief ↑</a></div>
+  <div class="twins">
+    <div><h3>What the agent got wrong</h3><div id="aggregate"></div></div>
+    <div><h3>The cost of a wrong choice</h3><p id="loss" aria-live="polite"></p><p id="tradeoff"></p>
+      <button id="mulberry" class="link">Replay Mulberry on the presses ↑</button>
+    </div>
+  </div>
+  <details>
+    <summary>Compare all nine papers in the selected tie order</summary>
+    <p class="note">Select a paper to inspect it above. A reversed pair counts only when the final values differ. The agent settles estimated ties using the selected order.</p>
+    <div id="papers"></div>
+  </details>
+</section>
+<section id="audit">
+  <span class="label">Forecast and independent replay</span>
+  <h2 id="verdict"></h2>
+  <div class="twins">
+    <div><div id="comparison"></div>
+      <p class="note">The Fresh baseline predicts that the agent always takes the largest first impression. Errors measure the predicted gap minus the observed gap, in points per sheet.</p>
+    </div>
+    <div><p id="checked"></p>
+      <p class="note">This experiment tests a specified decision rule on nine constructed papers. It leaves the behavior of unfamiliar agents open.</p>
+    </div>
+  </div>
+  <details>
+    <summary>Check the original commitment</summary>
+    <p>The analytical predictor, protocol and both forecast files were locked before any sheet was run. One wrong identity, valuation, outcome, decision loss or total rejects exact agreement. The fingerprint was recorded in the conversation.</p>
+    <p>This page recomputes all jobs and compares them with the frozen rows. The separate Node verifier reconstructs the sheets from the written protocol. Run <code>node experiment.mjs --check</code> in the experiment directory for the full audit.</p>
+    <p class="small">SHA-256 of <a href="freeze.sha256">freeze.sha256</a></p><code id="fingerprint"></code><p id="integrity" class="small"></p>
+  </details>
+</section>
+<footer class="cape-links"><div><a href="README.md">Methods &amp; results</a><a href="FREEZE.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Observations</a><a href="verify.mjs">Verifier</a><a href="../11a-prediction/index.html">11A · The Island Post</a></div><a href="#top">Top ↑</a></footer>
+</main>
+</body>
+</html>

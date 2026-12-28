@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Search Desk · The CAPE Principle</title>
+<style>
+/* STYLES */
+</style>
+</head>
+<body>
+<a href="#replay" class="skip">Skip to the replay</a>
+<div class="page">
+<nav aria-label="Contents">
+  <div class="mast"><svg aria-hidden="true" viewBox="0 0 40 40"><g fill="currentColor">
+    <path d="M19 19C19 11 4 13 8 3C18 1 17 11 19 19M21 19Q22 2 32 3Q36 12 21 19M19 21Q18 36 8 37Q4 28 19 21M21 21Q37 23 32 37Q22 36 21 21"/>
+    <path d="M1 20Q9 12 18 20Q9 28 1 20M39 20Q31 12 22 20Q31 28 39 20M20 1Q17 11 20 16Q23 11 20 1M20 39Q17 29 20 24Q23 29 20 39"/></g></svg>
+    CAPE <span>Demonstrations / 01</span>
+  </div>
+  <div class="links"><a href="#replay">Replay</a><a href="#evidence">Results</a><a href="#math">Mathematics</a><a href="#proof">Verify ↘</a></div>
+</nav>
+<header>
+ <div><div class="eyebrow red">Creative Agency, Predictable Execution</div>
+ <h1>The Search <em>Desk</em></h1>
+ <p>You search for <strong>Eye</strong>, then <strong>Eye color</strong>. The replies arrive out of order. Which search ends up on screen?</p></div>
+ <figure>
+   <svg id="iris" role="img" aria-label="One in twelve orders leaves all fields current without guards under full overlap" viewBox="-100 -100 200 200"></svg>
+   <figcaption><div class="eyebrow">Without guards · full overlap</div><div id="key"></div></figcaption>
+ </figure>
+</header>
+<noscript>This local replay uses JavaScript. The derivation and recorded counts are also in README.md.</noscript>
+<main>
+<section id="replay">
+  <div class="rubric"><span class="eyebrow red">01 &nbsp; / &nbsp; Replay</span><span>Two searches · Three implementations</span></div>
+  <div class="row space">
+    <h2>Same replies, <em>different effects</em></h2>
+    <div id="tabs" role="group" aria-label="Timing and workload">
+      <button data-panel="overlap">Full overlap</button><button data-panel="preview">Preview in flight</button><button data-panel="extension">Add suggestions</button>
+    </div>
+  </div>
+  <p class="muted" id="scenario"></p>
+  <div class="strip">
+    <div class="row controls">
+      <div class="buttons">
+        <button id="play" class="solid">▶ Replay</button>
+        <button id="reset" title="Rewind" aria-label="Rewind">↤</button>
+        <button id="prev" aria-label="Previous reply">←</button>
+        <button id="next" aria-label="Next reply">→</button>
+        <output id="counter"></output>
+      </div>
+      <div class="row orders">
+        <select id="example" aria-label="Example response order"></select>
+        <form id="address" class="row">
+          <label for="rank">Order</label><input type="number" min="1" required id="rank" value="1"><span id="maxOrder"></span><button type="submit">Go</button>
+        </form>
+        <button id="shuffle" title="Load another deterministic order">Another order ↻</button>
+      </div>
+    </div>
+    <div id="track" role="group" aria-label="Click a response slot to inspect that moment"></div>
+    <div class="row note"><span id="explain" aria-live="polite"></span><span class="legend"><i class="old"></i>Eye <i class="fresh"></i>Eye color</span></div>
+  </div>
+  <div id="desks"></div>
+  <div class="fault">
+    <div><div class="eyebrow">Remove one check</div><div class="small">Replay the same order with an omission.</div></div>
+    <label>B · Local <select id="omit"></select></label>
+    <label id="toggle"><input type="checkbox" id="unguard"> C · Disable shared gate</label>
+    <button class="text" id="restore">Restore guards ↺</button>
+  </div>
+  <div class="callout" id="insight" aria-live="polite"></div>
+  <details><summary>What is each implementation doing?</summary>
+   <div class="three explainer">
+    <article><h3>A · Uncoordinated</h3><p>Every callback writes. A results reply selects its first item and launches that item’s preview, even if the query has changed.</p><pre>onResults(reply) {
+  show(reply)
+  requestPreview(reply.first)
+}</pre></article>
+    <article><h3>B · Local guards</h3><p>Each callback must check the current revision before it writes or starts another request. Forgetting one check leaves that path exposed.</p><pre>onResults(reply) {
+  if (reply.rev !== active) return
+  show(reply)
+  requestPreview(reply.first)
+}</pre></article>
+    <article><h3>C · Shared gate</h3><p>One transition checks every incoming reply. It returns the next state and any follow-up request. A mistake at the gate can affect all fields.</p><pre>transition(state, reply) {
+  if (reply.rev !== state.rev)
+    return unchanged(state)
+  return reduce(state, reply)
+}</pre></article>
+   </div><p class="small">These sketches show the policy. The <a href="desk.mjs">executable component</a> also models the selected result, loading and empty states, request identities and a local URL. All data is illustrative. No network requests leave the page.</p>
+  </details>
+</section>
+<section id="evidence">
+  <div class="rubric"><span class="eyebrow red">02 &nbsp; / &nbsp; All orders</span><span id="population"></span></div>
+  <h2>Did the screen <em>recover?</em></h2>
+  <p class="intro" id="readout"></p>
+  <div class="legend chartkey"><i class="fresh"></i>Current at end <i class="mix"></i>Mixed <i class="old"></i>All old</div>
+  <div id="chart"></div>
+  <p class="small">The bars describe the final screen. “Ever stale” counts orders with at least one obsolete write, including those that later recovered. Each legal order counts once. Real network timings need not be equally likely.</p>
+  <div class="line row space"><h3>Every final screen of A</h3><span class="small">Select a pattern to replay a matching order ↑</span></div>
+  <p class="small" id="originKey"></p>
+  <div id="patterns" aria-label="Final revision patterns"></div>
+  <div class="line"><h3>Where does the work go?</h3></div>
+  <div id="ledger"></div>
+  <p class="small">Each number covers one complete order under the selected rules. A write is one accepted response, including any selection change. A policy site is one place in the source that decides freshness. Checks count executions of that decision. Fixed submission work is excluded.</p>
+  <p id="costNote" class="intro"></p>
+  <p class="small">The count of policy sites describes these implementations. It cannot tell us how long a developer or an agent would spend reasoning, or which version runs faster on a CPU.</p>
+  <div class="weights">
+    <h3>When do the checks pay for themselves?</h3>
+    <p class="small">Assign hypothetical costs to the measured operations. These weights are illustrative and were added after the run. A cheaper policy can still violate freshness.</p>
+    <div class="costgrid">
+      <div>
+        <label>Request <input id="requestCost" type="range" min="0" max="20" value="8"><output for="requestCost"></output></label>
+        <label>Write <input id="writeCost" type="range" min="0" max="10" value="2"><output for="writeCost"></output></label>
+        <label>Check <input id="checkCost" type="range" min="0" max="8" value="1"><output for="checkCost"></output></label>
+      </div>
+      <div id="costBars"></div>
+    </div>
+    <p id="balance" aria-live="polite"></p>
+    <button class="text" id="resetWeights">Reset weights ↺</button>
+  </div>
+</section>
+<section id="math">
+  <div class="rubric"><span class="eyebrow red">03 &nbsp; / &nbsp; Derivation</span><span>Full overlap · Two revisions</span></div>
+  <h2>Why <em>one in twelve?</em></h2>
+  <div class="mathgrid">
+   <div><p>There are 8! ways to arrange eight replies. Each preview must follow its own results. The two independent constraints halve the count twice, leaving <strong>10,080 orders</strong>.</p>
+    <p>Focus on the two results and their previews. Of six ways to interleave the chains, just two put both new replies last in their respective fields.</p>
+    <p>Filters and count each contribute another factor of ½. The fraction ending fully current is <strong>⅓ × ½ × ½ = 1/12</strong>. So 840 screens look right at the end, even though obsolete data reached all 10,080.</p>
+   </div>
+   <div class="chains"><div class="eyebrow">Results and preview · six orders</div><div id="chains"></div><p class="small">R = results, P = preview. Subscripts identify the search. The last R and the last P determine these two fields in A.</p></div>
+  </div>
+  <div class="scale">
+   <div class="row space"><h3>Add independent fields</h3><label for="n" class="row">Fields <input id="n" type="range" min="2" max="10" value="4"><output id="size" for="n">4</output></label></div>
+   <div class="three" id="totals"></div>
+   <p id="scaleNote" class="small"></p>
+  </div>
+  <details><summary>How do we know B and C stay correct?</summary>
+  <p>After a submission every field is empty or belongs to the current revision. An old reply is ignored before it can change a field or request a preview. A new reply can write only its own field and select an item from that revision. Its follow-up request carries the same revision. By induction every step preserves the rule. Once all successful responses arrive, all fields are populated and current.</p>
+  <p>If the old preview already launched before the second search, its response still needs a check. Try <button id="trap" class="text">the missing preview guard ↗</button> to see why the original timing case alone would miss the defect.</p></details>
+</section>
+<section id="proof">
+  <div class="rubric"><span class="eyebrow red">04 &nbsp; / &nbsp; Verification</span><span>Deterministic · offline</span></div>
+  <h2>Can you <em>reproduce it?</em></h2>
+  <p class="intro">The JavaScript component played each legal order. A separate Python verifier computed the winning fields directly from event positions. Both agreed on every distribution, operation count and ordered trace digest.</p>
+  <div id="stats" class="three"></div>
+  <p class="small" id="seal"></p>
+  <p>Both protected designs allow the current search to fill in progressively. They constrain which replies can change the screen while leaving the user free to choose a new query. The comparison isolates that mechanism. It does not establish a general increase in agent intelligence.</p>
+  <p class="row footlinks"><a href="README.md">Read the derivation</a><a href="PLAN.md">Frozen plan</a><a href="predictions.json">Predictions</a><a href="results.json">Observed counts</a><a href="verify.py">Independent verifier</a></p>
+</section>
+</main>
+<footer><span>CAPE &nbsp; / &nbsp; Creative Agency, Predictable Execution</span><a href="#replay">Back to replay ↑</a></footer>
+</div>
+<script>
+/* COMPONENT */
+/* ARCHIVE */
+/* CONTROLS */
+</script>
+</body>
+</html>

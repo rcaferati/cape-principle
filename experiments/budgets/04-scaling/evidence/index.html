@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CAPE 04 · One agent, four interfaces</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main>
+  <header><span>CAPE &nbsp; / &nbsp; Experiment 04</span><span>Creative Agency, Predictable Execution</span></header>
+  <h1>One agent, <em>four interfaces.</em></h1>
+  <p class="intro">How much more can the same agent achieve with a larger budget? It faces the same 120 objectives every time. Only the work required to manage the interface changes.</p>
+  <noscript>Enable JavaScript to run this offline experiment.</noscript>
+  <section class="controls" aria-label="Computational budget">
+    <div class="allowance">
+      <label for="budget" class="label">Budget per attempt</label>
+      <div class="value"><output id="b" for="budget">120</output> units</div>
+    </div>
+    <div class="scale">
+      <input id="budget" type="range" min="0" max="240" step="1" value="120">
+      <div class="ends"><span>0</span><span id="limit">240</span></div>
+    </div>
+    <div class="actions">
+      <button id="play" type="button" aria-pressed="false">▶ Play</button>
+      <button data-b="20" type="button">Tie · 20</button>
+      <button data-b="120" type="button">120</button>
+      <button data-b="1560" type="button">All · 1,560</button>
+    </div>
+  </section>
+  <section class="study">
+    <figure>
+      <div class="row">
+        <h2>Effective intelligence</h2>
+        <div class="switch" role="group" aria-label="Budget range">
+          <button data-range="240" type="button" aria-pressed="true">0–240</button>
+          <button data-range="1560" type="button" aria-pressed="false">0–1,560</button>
+        </div>
+      </div>
+      <p class="hint">Share of objectives the agent can guarantee</p>
+      <svg id="curve" role="img" aria-labelledby="chartTitle chartDesc"></svg>
+      <figcaption>Each objective gets a fresh budget. The curves stop rising when all 120 fit.</figcaption>
+    </figure>
+    <aside aria-label="Current results">
+      <div class="row top"><h3>Objectives in reach</h3><span class="label" id="at"></span></div>
+      <div id="scores"></div>
+      <p class="hint">D is the work an objective requires before overhead. Each formula gives the extra cost.</p>
+      <span class="sr" id="accessible" aria-live="polite"></span>
+    </aside>
+  </section>
+  <div id="insight"><span class="label">Observation</span><p id="note"></p></div>
+  <section class="comparison">
+    <div class="section-title">
+      <div>
+        <span class="label">A closer look</span>
+        <h2>What does one objective cost?</h2>
+      </div>
+      <div class="target">
+        <label for="demand">Reference demand <output for="demand" id="d">60</output></label>
+        <input type="range" id="demand" min="1" max="120" value="60">
+      </div>
+    </div>
+    <div class="row legend">
+      <div><i class="work"></i>Objective <i class="extra"></i>Overhead</div>
+      <span id="budgetKey"></span>
+    </div>
+    <div id="bars"></div>
+    <p id="sentence"></p>
+  </section>
+  <details>
+    <summary>How the experiment works</summary>
+    <p>The same agent reviews a packet of D records. Each record has ten independent yes-or-no checks. To approve the packet, every check must pass. All unrelated settings must survive. Each interface preserves some settings automatically and requires the agent to copy the others.</p>
+    <p>One unit buys ten inspections. Only inspections consume budget. A packet with every check passing forces the agent to inspect all checks and all required settings. That input sets the guarantee for each objective.</p>
+    <div class="math">
+      <table>
+        <thead><tr><th>Interface</th><th>Settings to preserve</th><th>First budget for all 120</th></tr></thead>
+        <tbody>
+          <tr><td>Constant</td><td>100 per packet</td><td>130</td></tr>
+          <tr><td>Affine</td><td>50 per packet plus 5 per record</td><td>185</td></tr>
+          <tr><td>Proportional</td><td>10 per record</td><td>240</td></tr>
+          <tr><td>Quadratic</td><td>1 per ordered pair of records, including self-pairs</td><td>1,560</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The 120 objectives have demands 1 through 120 and count equally. The agent can eventually achieve them all. Its effective intelligence here is the fraction whose objective work and overhead together fit the budget. The largest affordable demand equals the number covered only because this collection contains every integer demand once.</p>
+    <p id="verified"></p>
+    <p>These are illustrative protocols. They isolate one mechanism that could affect performance. Measuring a language model’s reasoning or creative quality would require a separate study.</p>
+  </details>
+  <footer>
+    <a href="../../../../research/field-notes/studies.md#cape-03">← CAPE 03 · Does overhead grow?</a>
+    <div><a href="README.md">Derivation</a> · <a href="model.js">Model</a> · <a href="model.test.mjs">Tests</a></div>
+  </footer>
+</main>
+</body>
+</html>

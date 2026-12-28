@@ -1,0 +1,182 @@
+# The Observatory
+
+*The CAPE Principle · Demonstration 04 · Eight exposures before dawn*
+
+**[01 · The Night Shift](index.html)** · **[02 · The Allocation Experiment](allocation.html)** · **[03 · The Architecture of Intelligence](intelligence.html)**
+
+[Protocol](PLAN.md) · [Frozen predictions](predictions.json) · [Recorded results](results.json) · [Receipt](receipt.json) · [Independent verification](verify.py)
+
+Four objects share a night sky. Two come into focus after one exposure. The other two need three each. You have exactly eight exposures. After the first sweep, can you tell where to point the telescope next? Can you still change its schedule?
+
+**The same worker resolved two objects with either capability alone and all four with both.** Across six possible skies, one object of that gain came from a higher attainable average. The other came from closing the gap between what the worker achieved and what it could have achieved by allocating its time differently.
+
+One prediction failed. In a harder sky we gave the worker enough time to finish every field and predicted a perfect score. We overlooked the cost of finding out which field needed which share of that time. [The result was three instead of four.](#the-prediction-we-missed)
+
+## Try it
+
+Open the three HTML files locally in a browser. Each works offline. Keep them together for navigation.
+
+1. **[The Night Shift](index.html)** opens at dawn. Select **Begin observation** and pause after the fourth exposure. Look at B and D. Both receive the same report. Only one can use it. Switch from Cycle to Finish and try another pair of faint fields.
+2. **[The Allocation Experiment](allocation.html)** puts you behind the telescope. Try a locked schedule with an early report. Give two more exposures to each of two fields. At dawn compare the result on this night with your average on every night consistent with the evidence you had when you committed. The game draws a hidden assignment for practice. The study exhausts every assignment.
+3. **[The Architecture of Intelligence](intelligence.html)** lets you inspect four experiments. Try charging one tick for feedback. Then look at the mixed sky with four ticks after the survey. Would you spend a second tick on analysis if the first reading had already revealed the easiest target?
+
+## The four architectures
+
+One tick buys one exposure. Each telescope surveys the four fields once in order. It then executes a single schedule of follow-ups. A locked telescope requires an unconditional schedule before the survey. An open one accepts it after the survey. No further feedback arrives during the follow-ups.
+
+The **Cycle** worker visits fields in order, skipping any it knows to be complete. The first comparison uses a free report identifying every field complete after the survey. Each of the six ways to place the two faint objects has equal weight.
+
+| Architecture | Report arrives | Schedule | Cycle mean | Best mean | Allocation gap |
+| --- | --- | --- | ---: | ---: | ---: |
+| A · Blind | At dawn | Locked | 2 | 3 | 1 |
+| B · Informed | After survey | Locked | 2 | 3 | 1 |
+| C · Flexible | At dawn | Open | 2 | 3 | 1 |
+| D · Adaptive | After survey | Open | 4 | 4 | 0 |
+
+In A, B and C the worker gives each field one more exposure. The bright objects were already finished and the faint ones still need another exposure each. D skips the bright objects and gives two follow-ups to each faint one.
+
+The interaction on mean objects resolved is $(D-C)-(B-A)=(4-2)-(2-2)=2$. It describes this worker, budget and objective. Allowing a locked schedule to branch on the report would change the comparison.
+
+## Mathematical derivation
+
+Let $h_i$ be the total exposures required for field $i$. After the initial sweep it needs $r_i=h_i-1$ more. Write $k$ for ticks left after the sweep and $m$ for the number still available for exposures after any fees or analysis. With $x_i$ follow-ups on field $i$, the dawn score and redundant exposures are
+
+$$
+R(h,x)=\sum_{i=1}^4 \mathbf{1}\{x_i\ge r_i\},
+\qquad
+W(h,x)=\sum_{i=1}^4 \max(0,x_i-r_i).
+$$
+
+An exposure on a field that remains incomplete counts as partial work. Only exposures beyond completion enter $W$. All fields count equally. Extra exposures cannot lower $R$, so it suffices to consider schedules spending all $m$ ticks. There are $\binom{m+3}{3}$ ways to divide them among four fields, including 35 at $m=4$.
+
+### What could the worker have achieved?
+
+Let $\Omega$ contain all equally weighted skies. Group together those that look identical when the worker must decide. Call this partition $\mathcal P$. The worker must use **the same schedule across all skies in a group** $H$. The best attainable mean is
+
+$$
+U(H,m)=\max_{\substack{x\in\mathbb N_0^4\\\sum_i x_i=m}}
+\frac{1}{|H|}\sum_{h\in H} R(h,x),
+\qquad
+V_{\mathrm{alloc}}=\sum_{H\in\mathcal P}\frac{|H|}{|\Omega|}U(H,m).
+$$
+
+Choosing a different schedule for each hidden sky would give the planner access to the answer. The model breaks ties by minimizing total redundant exposures and then choosing the lexicographically largest vector.
+
+**Blind optimum.** Each field has a one-half chance of being faint. Giving it at least two follow-ups earns half an object in expectation beyond the two already complete. Four follow-ups can cover at most two fields this way. The best mean is therefore $2+2(1/2)=3$. The plan $(2,2,0,0)$ resolves two objects on one night, three on four nights and four on one night.
+
+**Adaptive optimum.** The report singles out the faint pair. Spending two exposures on each achieves the upper bound of four every night.
+
+For a worker with mean $S$, the [allocation gap](../../FORMALISM.md#8-allocating-effort) is $G_{\mathrm{alloc}}=V_{\mathrm{alloc}}-S$. Moving Cycle from A to D gives
+
+$$
+\Delta S=\Delta V_{\mathrm{alloc}}-\Delta G_{\mathrm{alloc}}
+=(4-3)-(0-1)=2.
+$$
+
+The arithmetic separates two changes. It does not imply the same split for another worker.
+
+## Experiment A · What is the report worth?
+
+An early identity report costs $f$ ticks once, even on a locked telescope. With an open schedule, $4-f$ exposures remain. Each pair of exposures completes one faint object. Thus $V_D(f)=2+\lfloor(4-f)/2\rfloor$. B also pays the fee but cannot use the report, so its best mean is $2+\tfrac12\lfloor(4-f)/2\rfloor$. A and C keep all four follow-ups and average three with the best blind plan.
+
+| Fee | Required early report, D | Decline report | Optional report, best mean | Worst night under the optional choice |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 4 | 3 | 4 | 4 |
+| 1 | 3 | 3 | 3 | 3 |
+| 2 | 3 | 3 | 3 | 3 |
+| 3 | 2 | 3 | 3 | 2 |
+| 4 | 2 | 3 | 3 | 2 |
+
+Choose whether to pay before seeing the sky. At fees one and two the means tie. The early report guarantees three, while every best blind plan has a night with only two. The optional policy prefers the better floor on a tie.
+
+## Experiment B · How much information suffices?
+
+The mixed sky has total requirements $(1,3,5,7)$ in all 24 orders. The first exposure completes one field and leaves the other three needing two, four and six more. Compare reports on D at zero fee.
+
+| Evidence | Distinguishable groups, paired | Groups, mixed | Best mixed mean with two follow-ups |
+| --- | ---: | ---: | ---: |
+| None | 1 | 1 | $5/4$ |
+| Total complete | 1 | 1 | $5/4$ |
+| Completed identities | 6 | 4 | $4/3$ |
+| Exact remaining needs | 6 | 24 | $2$ |
+| Full survey history | 6 | 24 | $2$ |
+
+Two follow-ups can finish only the shortest outstanding task. Its location is one of four without a report, one of three with identities and certain with exact needs. The count was already public. The full survey log contains no extra decision-relevant distinction beyond exact needs. On the paired sky, identities alone reveal everything required. These equivalences held for all five workers across all 13 budgets.
+
+## Experiment C · When should analysis stop?
+
+Start with identities on the mixed sky. One diagnostic reading consumes a tick to uncover the remaining need of an unfinished field. The worker can take up to two readings before allocating exposures. The third need follows by elimination. Unexamined fields are exchangeable, so the next reading always takes the first one in field order.
+
+Write $F(H,k,c)$ for the best mean with $k$ ticks left and allowance for $c$ more readings. A reading splits $H$ into groups $H_v$ by the revealed value $v$. With both resources available,
+
+$$
+F(H,k,c)=\max\left\{
+U(H,k),\quad
+\sum_v\frac{|H_v|}{|H|}F(H_v,k-1,c-1)
+\right\}.
+$$
+
+At zero ticks or zero allowance, use $U(H,k)$. Stop on a tie. To force a fixed number of readings, remove the stop option until that count is spent. A forced count exceeding $k$ is infeasible.
+
+| Ticks after survey | No readings | Exactly one | Exactly two | Best with up to two | Mean readings used |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | $4/3$ | 1 | 1 | $4/3$ | 0 |
+| 3 | $4/3$ | $5/3$ | 1 | $5/3$ | 1 |
+| 4 | $5/3$ | $5/3$ | 2 | 2 | $5/3$ |
+| 12 | 3 | 3 | 3 | 3 | 0 |
+
+At four ticks, stop if the first reading reveals the two-exposure field. Otherwise a second reading pinpoints it with just enough time left. The worker takes $1+2/3$ readings on average. Across 24 skies it saves eight readings compared with always taking two, while matching the score.
+
+### The prediction we missed
+
+**The frozen forecast predicted 96 completions over 24 skies at 12 ticks. We recorded 72.** The same wrong value appears twice, for zero readings and for the optional policy with allowance two. The prediction of zero readings under the tie rule held. The [receipt](receipt.json) preserves both differences.
+
+Here is the explanation derived after collection. The three outstanding needs sum to twelve, but their positions are unknown. Each unfinished field has a uniform marginal need in $\{2,4,6\}$. A fixed assignment of $x_i$ extra exposures completes it with probability $\min(3,\lfloor x_i/2\rfloor)/3\le x_i/6$. Summing over the three unfinished fields gives
+
+$$
+\mathbb E[R]\le 1+\frac{12}{6}=3.
+$$
+
+Giving four to each guarantees three. Guessing a particular order of $(2,4,6)$ also averages three, with two, three and four completions on respectively one, four and one of the six remaining permutations. An occasional perfect night conceals a lower floor.
+
+Any paid reading leaves fewer than twelve exposures, making four completions impossible. A **free exact report** does permit four. We had treated sufficient time to execute a known schedule as sufficient time to discover and execute it.
+
+## Experiment D · Who uses the opportunity?
+
+Each worker sees the same group of possible skies for a given setting. Finish stays on one field until completion is certain. Greedy buys the block with the highest expected gain per tick. Lookahead scores the next two ticks, commits one and repeats. Optimal compares every allocation. The [protocol](PLAN.md) fixes the tie rules.
+
+| Mean resolved | Cycle | Finish | Greedy | Lookahead | Optimal |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Paired, blind, four follow-ups | 2 | 3 | 3 | 3 | 3 |
+| Paired, adaptive identities, four follow-ups | 4 | 4 | 4 | 4 | 4 |
+| Mixed, adaptive exact, six follow-ups | 2 | $7/3$ | 3 | 2 | 3 |
+
+In the last row, Greedy spends two ticks on the shortest task and four on the next. Finish completes both only when those two come first, in either order. That happens in two of six orders, yielding $2+2/6=7/3$. Even with exact information, a short planning horizon can miss the benefit of committing four ticks to a single field.
+
+## What this tests
+
+[The Conductor](../conductor/README.md) asks which intentions a planner can reliably realize. Here the worker must decide where to spend effort while some needs remain hidden. The comparison gives a concrete instance of CAPE's [operational synthesis](../../PRINCIPLES.md#the-operational-synthesis).
+
+> Preserve the information necessary to choose. Preserve the freedom necessary to act. Minimize the cost of both.
+
+The scores describe finite scheduling rules under constructed deadlines, priors and reports. The synthetic plates illustrate state. The evaluator uses integer thresholds. A diagnostic tick prices a specific information operation. Search and computation outside the stated charges are free, including the work of finding the optimum. These results leave open the cost of reasoning in real agents, the quality of human decisions and the magnitude of effects in other environments.
+
+## Reproduce and audit
+
+The [freeze manifest](freeze.sha256) covers the plan, predictions, [engine](observatory.mjs), [collector](run.mjs) and seal utility. The [local seal](lock.json) records 2026-12-23 17:47:53.222 UTC. [Collection began](run-start.json) at 17:47:57.602 UTC. These times establish the order in the local record without external timestamp attestation.
+
+The [record](results.json) stores $2\times5\times13=130$ sky, report and budget combinations, each with five worker summaries, plus 13 diagnostic rows. A, B and C reuse the no-report decision group at the applicable price. The [Python audit](verify.py) independently computes optimal allocations by combining field-level scores under the budget and enumerates diagnostic stopping rules. It checks the observations, hashes, chronology and recorded disagreement. [Negative controls](test_verify.py) challenge altered records. [Model tests](observatory.test.mjs) check schedules, budgets and the bound derived after the run.
+
+From this folder, run the checks with Node and Python 3. They require no paid calls, inference services or network access.
+
+```sh
+node lock.mjs
+python3 -B verify.py
+python3 -B -m unittest test_verify.py
+node --test observatory.test.mjs
+node pack.mjs --check
+```
+
+Run `node run.mjs --check` separately. **The original collector exits with status 1** because the replay reproduces the frozen prediction miss. The independent audit passes when the record is intact and includes exactly the observed discrepancy. Keep both outcomes visible.
+
+Use `node pack.mjs --build` to regenerate the offline pages. Optional [browser checks](check-pages.mjs) use local Chromium and Playwright. If necessary, set `PLAYWRIGHT_ENTRY` to the absolute path of the Playwright module entry and `CHROME_PATH` to the browser executable before running `node check-pages.mjs`.

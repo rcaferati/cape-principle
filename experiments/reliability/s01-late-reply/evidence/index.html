@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Late Reply · CAPE Field Studies</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="sources.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav aria-label="Sections">
+  <a class="brand" href="#top"><svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+  <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+  <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+  </svg><span>CAPE <i>Field Studies</i></span></a>
+  <div><a href="#replay">Replay</a><a href="#results">Results</a><a href="#method">Method</a></div>
+</nav>
+<noscript>Enable JavaScript to explore this offline replay.</noscript>
+<header>
+  <div>
+    <p class="kicker">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S01</p>
+    <h1>The <i>Late Reply</i></h1>
+    <p class="lede">A screen asks for A, then switches to B. What happens when the first reply arrives last?</p>
+  </div>
+  <figure id="crossing" aria-label="Request order and reply order"></figure>
+</header>
+<section id="replay" aria-label="Interactive comparison">
+  <div class="controls">
+    <label>Scenario<select id="scene"><option value="route">Change genome</option><option value="account">Switch accounts</option><option value="refresh">Refresh in place</option><option value="unmount">Close screen</option></select></label>
+    <div><span>Arrival order</span><div class="pair" role="group" aria-label="Arrival order"><button data-order="AB">A → B</button><button data-order="BA">B → A</button></div></div>
+    <div><span>Language</span><div class="pair" role="group" aria-label="Recording language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div></div>
+    <div class="options"><span>Disturbances</span><div class="checks">
+      <label><input type="checkbox" id="failA">A fails</label>
+      <label><input type="checkbox" id="failB">B fails</label>
+      <label><input type="checkbox" id="repeat">Repeat B</label>
+    </div></div>
+  </div>
+  <div class="context"><span id="prompt"></span><span class="micro" id="runLabel" aria-live="polite"></span><button id="reset">Reset</button></div>
+  <div id="compare">
+    <article id="left"></article>
+    <article id="right"></article>
+  </div>
+  <div class="scrubber">
+    <button id="play" class="primary">▶ &nbsp; Play</button>
+    <div id="stages" role="group" aria-label="Jump to a recorded event"></div>
+    <div class="arrows"><button id="prev" aria-label="Previous event">←</button><button id="next" aria-label="Next event">→</button></div>
+  </div>
+  <p id="insight" aria-live="polite"></p>
+  <div class="presets"><span class="kicker">Try a case</span>
+    <button data-case="hidden">A hidden stale write</button>
+    <button data-case="error">An old error</button>
+    <button data-case="double">A duplicate result</button>
+    <button data-case="user">A new account</button>
+  </div>
+  <details id="trace"><summary>Inspect the recorded writes</summary>
+    <p id="traceNote"></p><div id="log"></div>
+    <p class="fine">A and B identify requests. Each reply carries either data or an error. A repeat comes from a second notification of B, after the two promises have settled.</p>
+  </details>
+  <details id="code"><summary>Compare the handlers</summary>
+    <div class="codehead"><p>Extracted from the two frozen fixtures. Try switching languages.</p>
+      <div class="pair" role="group" aria-label="Source language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div>
+    </div>
+    <div class="textcols" id="cases"></div>
+    <div id="source"></div>
+  </details>
+</section>
+
+<section id="results">
+  <p class="kicker">01 &nbsp; / &nbsp; Evidence</p>
+  <div class="section-title"><h2>What the last frame <i>hides</i></h2>
+    <label>Schedules<select id="slice"><option value="all">All 64</option><option value="scene">Selected scenario</option><option value="single">No repeat</option><option value="double">With repeat</option><option value="base">Original pair</option></select></label>
+  </div>
+  <p class="explain">A final check asks what the store holds at the end. A history check asks whether it received exactly the permitted writes. Choose a policy to compare it with a guarded commit above.</p>
+  <div class="key"><span>History passes</span><span>Only final state passes</span><span>Final state fails</span></div>
+  <div class="grid cap"><span id="denominator"></span><span></span><span>Final</span><span>History</span></div>
+  <div id="chart"></div>
+  <p class="fine" id="readout"></p>
+</section>
+<section id="method">
+  <p class="kicker">02 &nbsp; / &nbsp; Controls</p>
+  <h2>Two languages. <i>One runtime.</i></h2>
+  <div class="textcols"><div>
+    <p>Each policy ran against 64 schedules in JavaScript and again in strict TypeScript. Every paired history matched. The JavaScript source came from erasing annotations. The normalized programs matched before any trials ran.</p>
+    <p>TypeScript rejected a string in a numeric field with TS2322. A late reply still has the right shape. To decide whether it may write, the code needs the current request’s identity.</p>
+    </div>
+    <div><p>Two full checks tied. One lives in both success and error handlers, the other at a shared commit point. Both require an open screen, the current request and an unused right to publish.</p>
+    <p>These are synthetic store updates under controlled delivery. Each schedule has equal weight. This tests execution guarantees. It estimates neither the frequency of real failures nor coding-agent performance.</p></div>
+  </div>
+  <details><summary id="auditTitle">Frozen predictions</summary><div id="audit"></div></details>
+  <details><summary>How verification works</summary>
+    <p>A separate Python program reconstructed all permitted write positions from the event sequence. It checked 576 language pairs, 2,880 snapshots, every metric and verdict, and the data used on this page. A separate Node replay checked the compiler and reproduced both files byte for byte.</p>
+    <p>The first compiler check stopped before execution because the TypeScript printer omitted a leading comment. We removed that comment from both fixtures and froze the correction. All ten predictions remained byte-identical.</p>
+    <p class="fine">First commitment<br><code id="original"></code></p>
+    <p class="fine">Corrected commitment<br><code id="seal"></code></p>
+    <button id="download">Download all recorded traces ↓</button>
+  </details>
+</section>
+<footer><span>CAPE &nbsp; / &nbsp; S01 &nbsp; · &nbsp; Offline study</span><a href="#top">Back to the replay ↑</a></footer>
+</main>
+</body>
+</html>

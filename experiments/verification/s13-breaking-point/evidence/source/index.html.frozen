@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Breaking Point · S13 · CAPE Field Studies</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="coverage.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+  <nav aria-label="Study sections">
+    <a class="brand" href="#top">
+      <svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+        <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+        <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+      </svg>
+      <span>CAPE <i>Field Studies</i></span>
+    </a>
+    <div><a href="#overview">Budget</a><a href="#tree">Decision tree</a><a href="#challenge">Your turn</a><a href="#evidence">Evidence</a></div>
+  </nav>
+  <header>
+    <div>
+      <p class="eyebrow">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S13</p>
+      <h1>The <i>Breaking Point</i></h1>
+    </div>
+    <p>Five facts can explain every verdict. <i>How many questions does it take to find the right facts?</i></p>
+  </header>
+  <noscript>Enable JavaScript to explore the local decision trees.</noscript>
+  <section id="overview" aria-label="Budget and coverage">
+    <div class="controls">
+      <label>Modules<select id="n"></select></label>
+      <label>Added modules<select id="kind"></select></label>
+      <label>Cache rule<select id="version"><option value="0">Original · immediate</option><option value="1">Proposed · delayed</option></select></label>
+      <label class="slider">Questions allowed <output id="limit" for="budget"></output>
+        <input id="budget" type="range" min="0" max="10" step="1" value="5">
+      </label>
+    </div>
+    <div class="split">
+      <div>
+        <p class="eyebrow">I &nbsp; / &nbsp; The cost of finding a proof</p>
+        <h3>How many cases can we decide?</h3>
+        <p id="intro"></p>
+        <div class="legend"><span>Proof fits the budget</span><span>Verdict found</span></div>
+        <div id="curve"></div>
+        <div class="between"><span class="micro">Questions asked</span><span class="micro" id="difference"></span></div>
+      </div>
+      <aside>
+        <p class="eyebrow">Questions needed in the worst case</p>
+        <div class="requirement"><span id="depth"></span><p id="guarantee"></p></div>
+        <dl aria-live="polite">
+          <div><dt>Proof fits</dt><dd id="fit"></dd></div>
+          <div><dt>Pass established</dt><dd id="pass"></dd></div>
+          <div><dt>Failure established</dt><dd id="fail"></dd></div>
+          <div><dt>Still open</dt><dd id="open"></dd></div>
+        </dl>
+        <p id="reading"></p>
+        <a class="link" href="#tree">Inspect the questions ↓</a>
+      </aside>
+    </div>
+    <div class="guide">
+      <p>Try five coupled writers. A route can send an old reply to the cache. Its guard can stop it. Each question reveals one setting.</p>
+      <div class="buttons"><button id="five">5 · Short proofs</button><button id="nine">9 · Last two cases</button><button id="ten">10 · Guarantee</button></div>
+    </div>
+  </section>
+
+  <section id="tree" class="section">
+    <p class="eyebrow">II &nbsp; / &nbsp; Decision tree</p>
+    <div class="between"><h2>What do the answers <i>settle?</i></h2>
+      <label>Recorded case<select id="world"></select></label>
+    </div>
+    <p class="intro" id="treeScope"></p>
+    <div class="pair">
+      <p id="pairNote"></p>
+      <div class="buttons"><button id="pairPass"></button><button id="pairFail"></button></div>
+    </div>
+    <div class="transport">
+      <button id="back" aria-label="Previous question">←</button>
+      <button id="step" class="filled">Next question</button>
+      <input type="range" id="tick" min="0" max="10" aria-label="Questions answered">
+      <span class="micro"><strong id="known"></strong> / <span id="total"></span></span>
+      <button id="atBudget">At budget</button>
+      <button id="end">Finish path</button>
+    </div>
+    <div id="facts"></div>
+    <div class="between readout" aria-live="polite">
+      <p>Can pass &nbsp;<span id="yes"></span> &nbsp; · &nbsp; Can fail &nbsp;<span id="no"></span></p>
+      <p id="budgetNote" class="micro"></p>
+    </div>
+    <div id="fork"></div>
+    <div class="between"><p id="caseNote"></p><div class="buttons"><a id="source" class="link" href="../S12-the-local-change/index.html">See S12 cache replay</a><a id="permalink" class="link" href="#tree">Link to case</a></div></div>
+    <details id="allTree">
+      <summary><span id="treeTitle"></span><span aria-hidden="true">＋</span></summary>
+      <p class="intro">Read from top to bottom. Each branch adds one answer. Choose a leaf to replay a configuration that reaches it.</p>
+      <div id="nodes"></div>
+    </details>
+  </section>
+
+  <section id="challenge" class="section">
+    <p class="eyebrow">III &nbsp; / &nbsp; Try another order</p>
+    <div class="between">
+      <h2>Can you <i>beat the bound?</i></h2>
+      <label class="slider">Budget <output id="allow" for="gameBudget"></output><input id="gameBudget" type="range" min="0" max="10" step="1" value="5"></label>
+    </div>
+    <p class="intro" id="gameScope"></p>
+    <div class="split">
+      <div>
+        <div id="queries"></div>
+        <div class="between"><p class="micro">Questions asked · <span id="asked"></span></p><button id="reset">Start over</button></div>
+      </div>
+      <aside>
+        <p class="small">Still possible after your answers</p>
+        <div class="counts" aria-live="polite"><p><span id="possiblePass"></span>Pass</p><p><span id="possibleFail"></span>Fail</p></div>
+        <h3 id="gameTitle"></h3>
+        <p id="gameNote"></p>
+        <p class="micro" id="gamePair"></p>
+      </aside>
+    </div>
+  </section>
+  <section id="boundary" class="section">
+    <p class="eyebrow">IV &nbsp; / &nbsp; From zero to five coupled writers</p>
+    <h2>Where does the guarantee <i>break?</i></h2>
+    <p class="intro" id="bounds"></p>
+    <div id="map"></div>
+    <p class="micro">Choose a cell to inspect that budget and number of coupled writers. A check means every verdict is guaranteed. A dash means at least one case can remain undecided.</p>
+    <div class="follow">
+      <div class="between">
+        <div><p class="eyebrow">Follow-up · Five coupled writers · Proposed rule</p>
+        <h3>What does adapting <i>buy us?</i></h3></div>
+        <label>Questions <output id="buyLabel" for="buy"></output><input type="range" id="buy" min="0" max="10" value="9"></label>
+      </div>
+      <p class="micro">Maximum cases decided out of 1,024</p>
+      <div id="bars"></div>
+      <div class="between"><p id="buyNote"></p><button id="lastTwo">Inspect the last two cases ↑</button></div>
+    </div>
+  </section>
+  <section id="evidence" class="section">
+    <p class="eyebrow">V &nbsp; / &nbsp; Independent verification</p>
+    <h2>How do we know it’s <i>minimal?</i></h2>
+    <p class="intro" id="record"></p>
+    <p class="intro">The solvers compare both possible answers to every available question. The Python verifier uses the structure of the cache rule to establish a lower bound. It also checks every order of questions against the answering strategy in section III.</p>
+    <p class="intro">The reviewer can only ask about individual routes and guards. Running the cache or asking an aggregate question changes the problem. These counts measure information under that restriction.</p>
+    <details id="forecast">
+      <summary><span id="tally"></span><span aria-hidden="true">＋</span></summary>
+      <table><thead><tr><th>Prediction</th><th>Expected</th><th>Observed</th></tr></thead><tbody id="forecasts"></tbody></table>
+    </details>
+    <div class="resources"><button id="export" class="link">Save selected tree ↓</button><a href="README.md">Report</a><a href="PROTOCOL.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Verifier</a><a href="analysis.py">Follow-up</a><a href="../S12-the-local-change/index.html">S12 replay</a></div>
+    <p class="micro">Execution manifest · SHA-256 <span id="seal"></span></p>
+  </section>
+  <footer><a href="../README.md">Case Study 2 &nbsp; / &nbsp; The Cost of Side Effects</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

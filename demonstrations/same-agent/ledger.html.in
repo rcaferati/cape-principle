@@ -1,0 +1,14 @@
+<div class="flex ledgerHead">
+ <div><div class="label" id="lens"></div><h2 id="score" aria-live="polite"></h2></div>
+ <div id="net"></div>
+</div>
+<div class="summary" id="summary" role="group" aria-label="Filter the grid by outcome"></div>
+<div class="flex legend">
+ <p id="hint"></p><button id="showAll" class="plain">Show all pairs</button>
+</div>
+<section class="matrix" id="matrix" aria-label="Matched cases"></section>
+<div class="flex reveal">
+ <div><h3>A tie that hides 52 changes</h3><p>Restrict the primary test to single-object briefs. Count the gains and losses separately.</p></div>
+ <button class="solid" id="local">Show local briefs ↗</button>
+</div>
+<details open><summary>Feasibility, failures and protections</summary><div id="account" class="notes"></div></details>

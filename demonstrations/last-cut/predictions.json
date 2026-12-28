@@ -1,0 +1,33 @@
+{
+  "cuts": {
+    "settings": 36,
+    "firstStarts": 468,
+    "allRoutesConserveSilk": true,
+    "successfulCutCounts": [3],
+    "atTwoCuts": 0,
+    "headlineEndCounts": [5,5,5]
+  },
+  "choice": {
+    "headlineStaged": [2,2,2],
+    "headlineDeferred": [1,2,2],
+    "balancedWitnesses": [[2,6],[4,4]],
+    "allMenusOpen": true
+  },
+  "planning": {
+    "trials": 315,
+    "feasibleByParts": [14,75,169],
+    "feasible": 258,
+    "intactByFive": [63,63,63,63],
+    "threeFiveOn1133": [false,true,false,true],
+    "fullSearchWithin31": true
+  },
+  "price": {
+    "settings": 128,
+    "free": [3,3,3],
+    "storageOnly": [3,3,9],
+    "mixed": [8,8,9],
+    "closedFree": [3,3,null],
+    "closedNeverDeferred": true,
+    "noForesightPremium": true
+  }
+}

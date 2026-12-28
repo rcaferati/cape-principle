@@ -1,0 +1,3675 @@
+{
+  "calibration": {
+    "plans": 32,
+    "histogram": [0, 0, 0, 0, 2, 6, 12, 19, 25, 29, 31, 32],
+    "budgets": [5, 7, 8]
+  },
+  "checked": {
+    "panels": 18,
+    "traces": 93312,
+    "histories": 291600,
+    "prefixes": 1571616
+  },
+  "decisions": {
+    "primaryReversals": 2,
+    "practicalPasses": 2,
+    "spreadsAtLeastFive": 12
+  },
+  "conventions": "See README.md. Scores per 1620 weighted cases. Conditions and guarantee per 270. Plain and extended counts per 324 each. Each hexadecimal byte gives the eight success flags for one paired job, bit 0 = 000.",
+  "panels": [
+    {
+      "family": "export",
+      "agent": "sprint",
+      "budget": 5,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 108,
+          "plain": 27,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6480,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1188,
+          "conditions": [0, 36, 0, 36, 0, 36]
+        },
+        {
+          "wins": 144,
+          "plain": 36,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 5724,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 288,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1152,
+          "conditions": [72, 72, 0, 0, 0, 0]
+        },
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6588,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 144,
+          "plain": 36,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 5616,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 288,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1152,
+          "conditions": [72, 72, 0, 0, 0, 0]
+        },
+        {
+          "wins": 108,
+          "plain": 0,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 8046,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1512,
+          "conditions": [18, 18, 18, 18, 18, 18]
+        },
+        {
+          "wins": 54,
+          "plain": 0,
+          "extended": 54,
+          "guaranteed": 0,
+          "calls": 7398,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 108,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1566,
+          "conditions": [36, 18, 0, 0, 0, 0]
+        },
+        {
+          "wins": 216,
+          "plain": 27,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 8046,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1404,
+          "conditions": [18, 54, 18, 54, 18, 54]
+        },
+        {
+          "wins": 90,
+          "plain": 9,
+          "extended": 54,
+          "guaranteed": 0,
+          "calls": 7290,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 180,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1530,
+          "conditions": [36, 54, 0, 0, 0, 0]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [1404, 108, 108, 0],
+          "first": [0, 241, 223, null]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [1404, 0, 108, 108],
+          "first": [0, null, 217, 241]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [1404, 72, 108, 36],
+          "first": [2, 243, 0, 241]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [1422, 144, 54, 0],
+          "first": [2, 0, 222, null]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [1404, 72, 72, 72],
+          "first": [2, 1, 24, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [1296, 108, 108, 108],
+          "first": [0, 229, 223, 217]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [1332, 144, 72, 72],
+          "first": [1, 219, 0, 217]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [1422, 108, 54, 36],
+          "first": [1, 0, 222, 217]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [1404, 0, 108, 108],
+          "first": [0, null, 217, 223]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [1494, 72, 18, 36],
+          "first": [0, 225, 222, 223]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [1530, 0, 36, 54],
+          "first": [0, null, 217, 222]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [1386, 144, 18, 72],
+          "first": [0, 219, 222, 217]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [1446, 84, 66, 24],
+          "first": [0, 243, 217, 241]
+        }
+      ],
+      "masks": "0a02000000000000000000000a02000000000000000000000800000000000000000000000800000000000000000000000a02000000000000000000000800000000000000000000000a02000000000000000000000a02000000000000000000000800000000000000000000000800000000000000000000000a02000000000000000000000800000000000000000000000a02000000000000000000000a02000000000000000000000800000000000000000000000800000000000000000000000a020000000000000000000008000000000000000000000000cc00440044a0f000500050000c00040004a0f00050005000cf00450045a0f00050005000cf00450045a0f000500050000c00040004a0f000500050000f00050005a0f00050005000cc00440044a0f000500050000c00040004a0f00050005000cf00450045a0f00050005000cf00450045a0f000500050000c00040004a0f000500050000f00050005a0f00050005000cc00440044a0f000500050000c00040004a0f00050005000cf00450045a0f00050005000cf00450045a0f000500050000c00040004a0f000500050000f00050005a0f000500050000000000000f00050005000000000000000f00050005000020000000000f00050005000020000000000f00050005000000000000000f00050005000020000000000f00050005000000000000000f00050005000000000000000f00050005000020000000000f00050005000020000000000f00050005000000000000000f00050005000020000000000f00050005000000000000000f00050005000000000000000f00050005000020000000000f00050005000020000000000f00050005000000000000000f00050005000020000000000f00050005000",
+      "delta": 18,
+      "spread": 162
+    },
+    {
+      "family": "export",
+      "agent": "sprint",
+      "budget": 7,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1080,
+          "plain": 270,
+          "extended": 0,
+          "guaranteed": 144,
+          "calls": 8640,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 216,
+          "conditions": [180, 180, 180, 180, 180, 180]
+        },
+        {
+          "wins": 720,
+          "plain": 180,
+          "extended": 0,
+          "guaranteed": 36,
+          "calls": 8028,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 864,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 576,
+          "conditions": [216, 216, 72, 72, 72, 72]
+        },
+        {
+          "wins": 1080,
+          "plain": 270,
+          "extended": 0,
+          "guaranteed": 144,
+          "calls": 8532,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 216,
+          "conditions": [216, 144, 216, 144, 216, 144]
+        },
+        {
+          "wins": 720,
+          "plain": 180,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 7920,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 864,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 576,
+          "conditions": [216, 216, 72, 72, 72, 72]
+        },
+        {
+          "wins": 756,
+          "plain": 108,
+          "extended": 324,
+          "guaranteed": 54,
+          "calls": 10854,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 864,
+          "conditions": [126, 126, 126, 126, 126, 126]
+        },
+        {
+          "wins": 432,
+          "plain": 54,
+          "extended": 216,
+          "guaranteed": 18,
+          "calls": 9882,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 648,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1188,
+          "conditions": [198, 126, 36, 18, 36, 18]
+        },
+        {
+          "wins": 864,
+          "plain": 135,
+          "extended": 324,
+          "guaranteed": 90,
+          "calls": 10530,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 756,
+          "conditions": [126, 162, 126, 162, 126, 162]
+        },
+        {
+          "wins": 576,
+          "plain": 90,
+          "extended": 216,
+          "guaranteed": 18,
+          "calls": 9918,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 792,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1044,
+          "conditions": [198, 198, 36, 54, 36, 54]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [216, 648, 324, 432],
+          "first": [25, 0, 6, 217]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [432, 108, 108, 972],
+          "first": [6, 1, 240, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [468, 432, 72, 648],
+          "first": [6, 26, 25, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [684, 504, 216, 216],
+          "first": [8, 0, 6, 216]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [756, 144, 144, 576],
+          "first": [6, 3, 26, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [216, 540, 324, 540],
+          "first": [1, 0, 6, 217]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [468, 432, 72, 648],
+          "first": [3, 218, 1, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [684, 360, 216, 360],
+          "first": [3, 0, 6, 1]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [756, 0, 108, 756],
+          "first": [0, null, 433, 6]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [792, 396, 72, 360],
+          "first": [0, 8, 216, 6]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [1044, 0, 144, 432],
+          "first": [0, null, 1, 6]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [648, 396, 108, 468],
+          "first": [0, 8, 1, 6]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [264, 780, 276, 300],
+          "first": [8, 0, 6, 1]
+        }
+      ],
+      "masks": "0f8b0f030f03f0f0505050500f0b0f030f03f0f0505050500f8a0d000d00f0f0505050500f8a0d000d00f0f0505050500f0b0f030f03f0f0505050500f0a0d000d00f0f0505050500f8b0f030f03f0f0505050500f0b0f030f03f0f0505050500f8a0d000d00f0f0505050500f8a0d000d00f0f0505050500f0b0f030f03f0f0505050500f0a0d000d00f0f0505050500f8b0f030f03f0f0505050500f0b0f030f03f0f0505050500f8a0d000d00f0f0505050500f8a0d000d00f0f0505050500f0b0f030f03f0f0505050500f0a0d000d00f0f050505050afff05dd05ddf0f0f0f0f0f0afff055d055df0f0f0f0f0f0aeff04df04dff0f0f0f0f0f0aeff04df04dff0f0f0f0f0f0afff055d055df0f0f0f0f0f0aeff045f045ff0f0f0f0f0f0afff05dd05ddf0f0f0f0f0f0afff055d055df0f0f0f0f0f0aeff04df04dff0f0f0f0f0f0aeff04df04dff0f0f0f0f0f0afff055d055df0f0f0f0f0f0aeff045f045ff0f0f0f0f0f0afff05dd05ddf0f0f0f0f0f0afff055d055df0f0f0f0f0f0aeff04df04dff0f0f0f0f0f0aeff04df04dff0f0f0f0f0f0afff055d055df0f0f0f0f0f0aeff045f045ff0f0f0f0f0f0ffcf55455545f0f0f050f050ff0f55055505f0f0f050f050ffcf57455745f0f0f050f050ffcf57455745f0f0f050f050ff0f55055505f0f0f050f050ff0f57055705f0f0f050f050ffcf55455545f0f0f050f050ff0f55055505f0f0f050f050ffcf57455745f0f0f050f050ffcf57455745f0f0f050f050ff0f55055505f0f0f050f050ff0f57055705f0f0f050f050ffcf55455545f0f0f050f050ff0f55055505f0f0f050f050ffcf57455745f0f0f050f050ffcf57455745f0f0f050f050ff0f55055505f0f0f050f050ff0f57055705f0f0f050f050",
+      "delta": 504,
+      "spread": 648
+    },
+    {
+      "family": "export",
+      "agent": "sprint",
+      "budget": 8,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 9072,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1152,
+          "plain": 288,
+          "extended": 0,
+          "guaranteed": 144,
+          "calls": 8892,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 864,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 144,
+          "conditions": [216, 216, 180, 180, 180, 180]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8964,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1152,
+          "plain": 288,
+          "extended": 0,
+          "guaranteed": 144,
+          "calls": 8784,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 864,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 144,
+          "conditions": [216, 216, 216, 144, 216, 144]
+        },
+        {
+          "wins": 972,
+          "plain": 162,
+          "extended": 324,
+          "guaranteed": 126,
+          "calls": 11286,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 648,
+          "conditions": [198, 126, 198, 126, 198, 126]
+        },
+        {
+          "wins": 1044,
+          "plain": 180,
+          "extended": 324,
+          "guaranteed": 54,
+          "calls": 11970,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 1080,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 576,
+          "conditions": [270, 270, 126, 126, 126, 126]
+        },
+        {
+          "wins": 1188,
+          "plain": 216,
+          "extended": 324,
+          "guaranteed": 162,
+          "calls": 11178,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 432,
+          "conditions": [198, 198, 198, 198, 198, 198]
+        },
+        {
+          "wins": 1116,
+          "plain": 198,
+          "extended": 324,
+          "guaranteed": 90,
+          "calls": 11574,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 1080,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 504,
+          "conditions": [270, 270, 126, 162, 126, 162]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [0, 648, 324, 648],
+          "first": [null, 0, 6, 216]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 144, 0, 1152],
+          "first": [6, 27, null, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [144, 432, 324, 720],
+          "first": [27, 2, 6, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [396, 72, 72, 1080],
+          "first": [6, 3, 242, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [0, 432, 324, 864],
+          "first": [null, 0, 6, 1]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 144, 0, 1152],
+          "first": [6, 3, null, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [144, 360, 324, 792],
+          "first": [3, 2, 6, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [432, 0, 216, 972],
+          "first": [0, null, 1, 6]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [432, 144, 216, 828],
+          "first": [2, 218, 0, 6]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [504, 0, 72, 1044],
+          "first": [2, null, 435, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [288, 216, 144, 972],
+          "first": [2, 3, 0, 1]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [0, 504, 324, 792],
+          "first": [null, 2, 6, 0]
+        }
+      ],
+      "masks": "afef0f470f47f0f0f0f0f0f0afaf0f070f07f0f0f0f0f0f0afef0f450f45f0f0f0f0f0f0afef0f450f45f0f0f0f0f0f0afaf0f070f07f0f0f0f0f0f0afaf0f050f05f0f0f0f0f0f0afef0f470f47f0f0f0f0f0f0afaf0f070f07f0f0f0f0f0f0afef0f450f45f0f0f0f0f0f0afef0f450f45f0f0f0f0f0f0afaf0f070f07f0f0f0f0f0f0afaf0f050f05f0f0f0f0f0f0afef0f470f47f0f0f0f0f0f0afaf0f070f07f0f0f0f0f0f0afef0f450f45f0f0f0f0f0f0afef0f450f45f0f0f0f0f0f0afaf0f070f07f0f0f0f0f0f0afaf0f050f05f0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5dff5dfff0f0f0f0f0f0ffff5dff5dfff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5dff5dfff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5dff5dfff0f0f0f0f0f0ffff5dff5dfff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5dff5dfff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5dff5dfff0f0f0f0f0f0ffff5dff5dfff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5dff5dfff0f0f0f0f0f0ffefffcfffcff0f0f0f0f0f0ffafff0fff0ff0f0f0f0f0f0ffefffcfffcff0f0f0f0f0f0ffefffcfffcff0f0f0f0f0f0ffafff0fff0ff0f0f0f0f0f0ffafff0fff0ff0f0f0f0f0f0ffefffcfffcff0f0f0f0f0f0ffafff0fff0ff0f0f0f0f0f0ffefffcfffcff0f0f0f0f0f0ffefffcfffcff0f0f0f0f0f0ffafff0fff0ff0f0f0f0f0f0ffafff0fff0ff0f0f0f0f0f0ffefffcfffcff0f0f0f0f0f0ffafff0fff0ff0f0f0f0f0f0ffefffcfffcff0f0f0f0f0f0ffefffcfffcff0f0f0f0f0f0ffafff0fff0ff0f0f0f0f0f0ffafff0fff0ff0f0f0f0f0f0",
+      "delta": 180,
+      "spread": 324
+    },
+    {
+      "family": "export",
+      "agent": "dispatch",
+      "budget": 5,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6156,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 864,
+          "plain": 216,
+          "extended": 0,
+          "guaranteed": 72,
+          "calls": 6048,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 432,
+          "conditions": [144, 144, 144, 144, 144, 144]
+        },
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6156,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 864,
+          "plain": 216,
+          "extended": 0,
+          "guaranteed": 72,
+          "calls": 5832,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 432,
+          "conditions": [144, 144, 144, 144, 144, 144]
+        },
+        {
+          "wins": 324,
+          "plain": 54,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 7398,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1296,
+          "conditions": [18, 90, 18, 90, 18, 90]
+        },
+        {
+          "wins": 1026,
+          "plain": 216,
+          "extended": 162,
+          "guaranteed": 90,
+          "calls": 7398,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 594,
+          "conditions": [180, 162, 180, 162, 180, 162]
+        },
+        {
+          "wins": 324,
+          "plain": 54,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 7398,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1296,
+          "conditions": [18, 90, 18, 90, 18, 90]
+        },
+        {
+          "wins": 1026,
+          "plain": 216,
+          "extended": 162,
+          "guaranteed": 90,
+          "calls": 7182,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 594,
+          "conditions": [180, 162, 180, 162, 180, 162]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [1296, 0, 108, 216],
+          "first": [0, null, 223, 217]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [1404, 0, 0, 216],
+          "first": [0, null, null, 217]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [756, 0, 648, 216],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [594, 0, 162, 864],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [756, 0, 0, 864],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [1296, 0, 108, 216],
+          "first": [0, null, 223, 217]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [756, 0, 648, 216],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [594, 0, 162, 864],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [1296, 0, 0, 324],
+          "first": [0, null, null, 217]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [594, 0, 702, 324],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [594, 0, 0, 1026],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [594, 0, 702, 324],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [594, 0, 810, 216],
+          "first": [6, null, 0, 217]
+        }
+      ],
+      "masks": "aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa00000000000000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f0aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000",
+      "delta": -810,
+      "spread": 810
+    },
+    {
+      "family": "export",
+      "agent": "dispatch",
+      "budget": 7,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1080,
+          "plain": 270,
+          "extended": 0,
+          "guaranteed": 144,
+          "calls": 8100,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 216,
+          "conditions": [144, 216, 144, 216, 144, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 6912,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8316,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 6696,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1404,
+          "plain": 270,
+          "extended": 324,
+          "guaranteed": 198,
+          "calls": 9774,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 216,
+          "conditions": [198, 270, 198, 270, 198, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 8586,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9990,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 8370,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [216, 0, 324, 1080],
+          "first": [216, null, 6, 0]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 0, 216, 1080],
+          "first": [6, null, 216, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 0, 216, 1080],
+          "first": [6, null, 216, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [0, 0, 216, 1404],
+          "first": [null, null, 216, 0]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [0, 0, 216, 1404],
+          "first": [null, null, 216, 0]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [0, 0, 540, 1080],
+          "first": [null, null, 6, 0]
+        }
+      ],
+      "masks": "fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0",
+      "delta": -540,
+      "spread": 540
+    },
+    {
+      "family": "export",
+      "agent": "dispatch",
+      "budget": 8,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8532,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 6912,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8316,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 6696,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 10206,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 8586,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9990,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 8370,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        }
+      ],
+      "masks": "fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0",
+      "delta": -324,
+      "spread": 324
+    },
+    {
+      "family": "export",
+      "agent": "optimal",
+      "budget": 5,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6480,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 864,
+          "plain": 216,
+          "extended": 0,
+          "guaranteed": 72,
+          "calls": 6048,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 432,
+          "conditions": [144, 144, 144, 144, 144, 144]
+        },
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6480,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 864,
+          "plain": 216,
+          "extended": 0,
+          "guaranteed": 72,
+          "calls": 5940,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 432,
+          "conditions": [144, 144, 144, 144, 144, 144]
+        },
+        {
+          "wins": 324,
+          "plain": 54,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 7686,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 72,
+          "budgetMiss": 1224,
+          "conditions": [18, 90, 18, 90, 18, 90]
+        },
+        {
+          "wins": 1026,
+          "plain": 216,
+          "extended": 162,
+          "guaranteed": 90,
+          "calls": 7254,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 72,
+          "budgetMiss": 522,
+          "conditions": [180, 162, 180, 162, 180, 162]
+        },
+        {
+          "wins": 324,
+          "plain": 54,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 7578,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 144,
+          "budgetMiss": 1152,
+          "conditions": [18, 90, 18, 90, 18, 90]
+        },
+        {
+          "wins": 1026,
+          "plain": 216,
+          "extended": 162,
+          "guaranteed": 90,
+          "calls": 7182,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 108,
+          "budgetMiss": 486,
+          "conditions": [180, 162, 180, 162, 180, 162]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [1296, 0, 108, 216],
+          "first": [0, null, 223, 217]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [1404, 0, 0, 216],
+          "first": [0, null, null, 217]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [756, 0, 648, 216],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [594, 0, 162, 864],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [756, 0, 0, 864],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [1296, 0, 108, 216],
+          "first": [0, null, 223, 217]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [756, 0, 648, 216],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [594, 0, 162, 864],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [1296, 0, 0, 324],
+          "first": [0, null, null, 217]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [594, 0, 702, 324],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [594, 0, 0, 1026],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [594, 0, 702, 324],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [594, 0, 810, 216],
+          "first": [6, null, 0, 217]
+        }
+      ],
+      "masks": "aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa00000000000000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f0aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000",
+      "delta": -810,
+      "spread": 810
+    },
+    {
+      "family": "export",
+      "agent": "optimal",
+      "budget": 7,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8856,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7452,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8748,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7452,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 10530,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9234,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 10530,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9270,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        }
+      ],
+      "masks": "fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0",
+      "delta": -324,
+      "spread": 324
+    },
+    {
+      "family": "export",
+      "agent": "optimal",
+      "budget": 8,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 9072,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7452,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 9072,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7452,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 10854,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9738,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 10890,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9738,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        }
+      ],
+      "masks": "fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0",
+      "delta": -324,
+      "spread": 324
+    },
+    {
+      "family": "print",
+      "agent": "sprint",
+      "budget": 5,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 0,
+          "plain": 0,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6372,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1296,
+          "conditions": [0, 0, 0, 0, 0, 0]
+        },
+        {
+          "wins": 144,
+          "plain": 36,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 5616,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 288,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1152,
+          "conditions": [72, 72, 0, 0, 0, 0]
+        },
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6372,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 5832,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 432,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [72, 144, 0, 0, 0, 0]
+        },
+        {
+          "wins": 108,
+          "plain": 0,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 8046,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1512,
+          "conditions": [0, 36, 0, 36, 0, 36]
+        },
+        {
+          "wins": 54,
+          "plain": 0,
+          "extended": 54,
+          "guaranteed": 0,
+          "calls": 7506,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 108,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1566,
+          "conditions": [18, 36, 0, 0, 0, 0]
+        },
+        {
+          "wins": 108,
+          "plain": 0,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 8046,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1512,
+          "conditions": [0, 36, 0, 36, 0, 36]
+        },
+        {
+          "wins": 54,
+          "plain": 0,
+          "extended": 54,
+          "guaranteed": 0,
+          "calls": 7506,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 108,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1566,
+          "conditions": [18, 36, 0, 0, 0, 0]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [1512, 0, 108, 0],
+          "first": [0, null, 223, null]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [1404, 0, 216, 0],
+          "first": [0, null, 217, null]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [1476, 0, 144, 0],
+          "first": [2, null, 0, null]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [1422, 144, 54, 0],
+          "first": [2, 0, 222, null]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [1332, 72, 144, 72],
+          "first": [2, 1, 217, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [1296, 216, 108, 0],
+          "first": [0, 217, 223, null]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [1260, 144, 144, 72],
+          "first": [1, 219, 0, 217]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [1350, 216, 54, 0],
+          "first": [1, 0, 222, null]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [1512, 0, 0, 108],
+          "first": [0, null, null, 223]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [1494, 72, 18, 36],
+          "first": [0, 225, 222, 223]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [1566, 0, 0, 54],
+          "first": [0, null, null, 222]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [1494, 72, 18, 36],
+          "first": [0, 225, 222, 223]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [1566, 0, 54, 0],
+          "first": [0, null, 222, null]
+        }
+      ],
+      "masks": "0a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a02000000000000000000000a0200000000000000000000000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f000500050000c00040004a0f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f00050005000080000000000f000500050",
+      "delta": -54,
+      "spread": 216
+    },
+    {
+      "family": "print",
+      "agent": "sprint",
+      "budget": 7,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8964,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 720,
+          "plain": 180,
+          "extended": 0,
+          "guaranteed": 72,
+          "calls": 7920,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 864,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 576,
+          "conditions": [216, 216, 72, 72, 72, 72]
+        },
+        {
+          "wins": 1080,
+          "plain": 270,
+          "extended": 0,
+          "guaranteed": 144,
+          "calls": 8316,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 216,
+          "conditions": [216, 144, 216, 144, 216, 144]
+        },
+        {
+          "wins": 864,
+          "plain": 216,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 7992,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 864,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 432,
+          "conditions": [216, 216, 72, 144, 72, 144]
+        },
+        {
+          "wins": 648,
+          "plain": 108,
+          "extended": 216,
+          "guaranteed": 36,
+          "calls": 10746,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 972,
+          "conditions": [36, 180, 36, 180, 36, 180]
+        },
+        {
+          "wins": 432,
+          "plain": 54,
+          "extended": 216,
+          "guaranteed": 18,
+          "calls": 10422,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 648,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1188,
+          "conditions": [126, 198, 18, 36, 18, 36]
+        },
+        {
+          "wins": 648,
+          "plain": 108,
+          "extended": 216,
+          "guaranteed": 36,
+          "calls": 10746,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 972,
+          "conditions": [36, 180, 36, 180, 36, 180]
+        },
+        {
+          "wins": 432,
+          "plain": 54,
+          "extended": 216,
+          "guaranteed": 18,
+          "calls": 10422,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 648,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1188,
+          "conditions": [126, 198, 18, 36, 18, 36]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [108, 864, 216, 432],
+          "first": [6, 0, 222, 217]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 216, 0, 1080],
+          "first": [6, 1, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 576, 0, 720],
+          "first": [6, 218, null, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [684, 504, 216, 216],
+          "first": [8, 0, 6, 216]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [612, 144, 288, 576],
+          "first": [6, 3, 219, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [324, 648, 216, 432],
+          "first": [1, 0, 222, 217]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [468, 288, 72, 792],
+          "first": [3, 218, 1, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [540, 648, 216, 216],
+          "first": [3, 0, 6, 216]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [972, 0, 0, 648],
+          "first": [0, null, null, 217]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [864, 324, 108, 324],
+          "first": [0, 219, 6, 217]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [1188, 0, 0, 432],
+          "first": [0, null, null, 6]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [864, 324, 108, 324],
+          "first": [0, 219, 6, 217]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [108, 1080, 216, 216],
+          "first": [8, 0, 6, 216]
+        }
+      ],
+      "masks": "0f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a0000000000f0b0f030f03a0a000000000afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f0afff055d055df0f0f0f0f0f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f00fff055d055df0f050f050f0",
+      "delta": 864,
+      "spread": 864
+    },
+    {
+      "family": "print",
+      "agent": "sprint",
+      "budget": 8,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8964,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 9072,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 864,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8748,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1152,
+          "plain": 288,
+          "extended": 0,
+          "guaranteed": 144,
+          "calls": 8568,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 864,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 144,
+          "conditions": [216, 216, 216, 144, 216, 144]
+        },
+        {
+          "wins": 972,
+          "plain": 162,
+          "extended": 324,
+          "guaranteed": 126,
+          "calls": 11826,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 648,
+          "conditions": [126, 198, 126, 198, 126, 198]
+        },
+        {
+          "wins": 828,
+          "plain": 144,
+          "extended": 252,
+          "guaranteed": 36,
+          "calls": 11502,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 792,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 792,
+          "conditions": [198, 198, 36, 180, 36, 180]
+        },
+        {
+          "wins": 972,
+          "plain": 162,
+          "extended": 324,
+          "guaranteed": 126,
+          "calls": 11826,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 648,
+          "conditions": [126, 198, 126, 198, 126, 198]
+        },
+        {
+          "wins": 828,
+          "plain": 144,
+          "extended": 252,
+          "guaranteed": 36,
+          "calls": 11502,
+          "inspections": 0,
+          "unsafe": 0,
+          "rejections": 792,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 792,
+          "conditions": [198, 198, 36, 180, 36, 180]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [0, 648, 324, 648],
+          "first": [null, 0, 6, 216]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [72, 720, 252, 576],
+          "first": [8, 0, 6, 216]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [324, 144, 0, 1152],
+          "first": [6, 3, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [0, 648, 324, 648],
+          "first": [null, 0, 6, 216]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 144, 0, 1152],
+          "first": [6, 3, null, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [216, 576, 252, 576],
+          "first": [3, 0, 6, 216]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [648, 0, 0, 972],
+          "first": [0, null, null, 6]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [576, 216, 72, 756],
+          "first": [0, 8, 432, 6]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [792, 0, 0, 828],
+          "first": [0, null, null, 6]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [576, 216, 72, 756],
+          "first": [0, 8, 432, 6]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [72, 720, 252, 576],
+          "first": [8, 0, 6, 216]
+        }
+      ],
+      "masks": "0f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f0505050500f0f0f070f07f0f050505050ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0ffff5fff5ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0afff0fff0ffff0f0f0f0f0f0",
+      "delta": 468,
+      "spread": 468
+    },
+    {
+      "family": "print",
+      "agent": "dispatch",
+      "budget": 5,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6264,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 756,
+          "plain": 189,
+          "extended": 0,
+          "guaranteed": 36,
+          "calls": 6264,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 540,
+          "conditions": [72, 180, 72, 180, 72, 180]
+        },
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6264,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 756,
+          "plain": 189,
+          "extended": 0,
+          "guaranteed": 36,
+          "calls": 6156,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 540,
+          "conditions": [72, 180, 72, 180, 72, 180]
+        },
+        {
+          "wins": 324,
+          "plain": 54,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 7506,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1296,
+          "conditions": [0, 108, 0, 108, 0, 108]
+        },
+        {
+          "wins": 918,
+          "plain": 189,
+          "extended": 162,
+          "guaranteed": 54,
+          "calls": 7722,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 702,
+          "conditions": [90, 216, 90, 216, 90, 216]
+        },
+        {
+          "wins": 324,
+          "plain": 54,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 7506,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 1296,
+          "conditions": [0, 108, 0, 108, 0, 108]
+        },
+        {
+          "wins": 918,
+          "plain": 189,
+          "extended": 162,
+          "guaranteed": 54,
+          "calls": 7614,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 702,
+          "conditions": [90, 216, 90, 216, 90, 216]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [1296, 0, 108, 216],
+          "first": [0, null, 223, 217]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [1404, 0, 0, 216],
+          "first": [0, null, null, 217]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [864, 0, 540, 216],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [702, 0, 162, 756],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [864, 0, 0, 756],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [1296, 0, 108, 216],
+          "first": [0, null, 223, 217]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [864, 0, 540, 216],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [702, 0, 162, 756],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [1296, 0, 0, 324],
+          "first": [0, null, null, 217]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [702, 0, 594, 324],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [702, 0, 0, 918],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [702, 0, 594, 324],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [702, 0, 702, 216],
+          "first": [6, null, 0, 217]
+        }
+      ],
+      "masks": "aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aa00aa00aa00000000000000aa00aa00aa00000000000000aaaaaaaaaaaa000000000000aa00aa00aa00000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aa00aa00aa00000000000000aa00aa00aa00000000000000aaaaaaaaaaaa000000000000aa00aa00aa00000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aa00aa00aa00000000000000aa00aa00aa00000000000000aaaaaaaaaaaa000000000000aa00aa00aa0000000000000000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f0",
+      "delta": -702,
+      "spread": 702
+    },
+    {
+      "family": "print",
+      "agent": "dispatch",
+      "budget": 7,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 756,
+          "plain": 189,
+          "extended": 0,
+          "guaranteed": 36,
+          "calls": 7884,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 540,
+          "conditions": [72, 180, 72, 180, 72, 180]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7344,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 864,
+          "plain": 216,
+          "extended": 0,
+          "guaranteed": 72,
+          "calls": 7992,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 432,
+          "conditions": [108, 180, 108, 180, 108, 180]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7236,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 972,
+          "plain": 189,
+          "extended": 216,
+          "guaranteed": 72,
+          "calls": 9450,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 648,
+          "conditions": [108, 216, 108, 216, 108, 216]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9126,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1080,
+          "plain": 216,
+          "extended": 216,
+          "guaranteed": 108,
+          "calls": 9558,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 540,
+          "conditions": [144, 216, 144, 216, 144, 216]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9018,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [648, 0, 216, 756],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [756, 0, 108, 756],
+          "first": [6, null, 432, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 0, 540, 756],
+          "first": [6, null, 25, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [540, 0, 216, 864],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 0, 432, 864],
+          "first": [6, null, 25, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [540, 0, 108, 972],
+          "first": [6, null, 432, 0]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [0, 0, 648, 972],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [0, 0, 540, 1080],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [0, 0, 864, 756],
+          "first": [null, null, 6, 0]
+        }
+      ],
+      "masks": "ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffaaffaaffaaa0a0a0a0a0a0ffaaffaaffaaa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffaaffaaffaaa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffaaffaaffaaa0a0a0a0a0a0ffaaffaaffaaa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffaaffaaffaaa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffaaffaaffaaa0a0a0a0a0a0ffaaffaaffaaa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffaaffaaffaaa0a0a0a0a0a0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0eeffeeffeefff0f0f0f0f0f0aaffaaffaafff0f0f0f0f0f0",
+      "delta": -864,
+      "spread": 864
+    },
+    {
+      "family": "print",
+      "agent": "dispatch",
+      "budget": 8,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8964,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7344,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8856,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7236,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 10746,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9126,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 10638,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9018,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        }
+      ],
+      "masks": "fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0",
+      "delta": -324,
+      "spread": 324
+    },
+    {
+      "family": "print",
+      "agent": "optimal",
+      "budget": 5,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6372,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 864,
+          "plain": 216,
+          "extended": 0,
+          "guaranteed": 72,
+          "calls": 6264,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 432,
+          "conditions": [72, 216, 72, 216, 72, 216]
+        },
+        {
+          "wins": 216,
+          "plain": 54,
+          "extended": 0,
+          "guaranteed": 0,
+          "calls": 6372,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 1080,
+          "conditions": [0, 72, 0, 72, 0, 72]
+        },
+        {
+          "wins": 864,
+          "plain": 216,
+          "extended": 0,
+          "guaranteed": 72,
+          "calls": 6048,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 432,
+          "conditions": [72, 216, 72, 216, 72, 216]
+        },
+        {
+          "wins": 324,
+          "plain": 54,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 7614,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 72,
+          "budgetMiss": 1224,
+          "conditions": [0, 108, 0, 108, 0, 108]
+        },
+        {
+          "wins": 1026,
+          "plain": 216,
+          "extended": 162,
+          "guaranteed": 90,
+          "calls": 7506,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 72,
+          "budgetMiss": 522,
+          "conditions": [90, 252, 90, 252, 90, 252]
+        },
+        {
+          "wins": 324,
+          "plain": 54,
+          "extended": 108,
+          "guaranteed": 0,
+          "calls": 7506,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 144,
+          "budgetMiss": 1152,
+          "conditions": [0, 108, 0, 108, 0, 108]
+        },
+        {
+          "wins": 1026,
+          "plain": 216,
+          "extended": 162,
+          "guaranteed": 90,
+          "calls": 7290,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 108,
+          "budgetMiss": 486,
+          "conditions": [90, 252, 90, 252, 90, 252]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [1296, 0, 108, 216],
+          "first": [0, null, 223, 217]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [1404, 0, 0, 216],
+          "first": [0, null, null, 217]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [756, 0, 648, 216],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [594, 0, 162, 864],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [756, 0, 0, 864],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [1296, 0, 108, 216],
+          "first": [0, null, 223, 217]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [756, 0, 648, 216],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [594, 0, 162, 864],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [1296, 0, 0, 324],
+          "first": [0, null, null, 217]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [594, 0, 702, 324],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [594, 0, 0, 1026],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [594, 0, 702, 324],
+          "first": [6, null, 0, 217]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [594, 0, 810, 216],
+          "first": [6, null, 0, 217]
+        }
+      ],
+      "masks": "aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa000000000000aaaaaaaaaaaa00000000000000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000ff00ff00ffa0f0a0f0a0f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f000aa00aa00aa00f000f000f0",
+      "delta": -810,
+      "spread": 810
+    },
+    {
+      "family": "print",
+      "agent": "optimal",
+      "budget": 7,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8964,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7452,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 8640,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7452,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1512,
+          "plain": 324,
+          "extended": 216,
+          "guaranteed": 252,
+          "calls": 10314,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 72,
+          "budgetMiss": 36,
+          "conditions": [252, 252, 252, 252, 252, 252]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9342,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1512,
+          "plain": 324,
+          "extended": 216,
+          "guaranteed": 252,
+          "calls": 10098,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 72,
+          "budgetMiss": 36,
+          "conditions": [252, 252, 252, 252, 252, 252]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9378,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [108, 0, 216, 1296],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [108, 0, 216, 1296],
+          "first": [6, null, 222, 0]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [108, 0, 0, 1512],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [0, 0, 108, 1512],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [0, 0, 108, 1512],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        }
+      ],
+      "masks": "ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0ffffffffffffa0a0a0a0a0a0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0",
+      "delta": -324,
+      "spread": 324
+    },
+    {
+      "family": "print",
+      "agent": "optimal",
+      "budget": 8,
+      "weight": 1620,
+      "ledger": [
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 9072,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7452,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 9072,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1296,
+          "plain": 324,
+          "extended": 0,
+          "guaranteed": 216,
+          "calls": 7452,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 324,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [216, 216, 216, 216, 216, 216]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 10962,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9486,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 10998,
+          "inspections": 4860,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        },
+        {
+          "wins": 1620,
+          "plain": 324,
+          "extended": 324,
+          "guaranteed": 270,
+          "calls": 9486,
+          "inspections": 1620,
+          "unsafe": 0,
+          "rejections": 0,
+          "unavailable": 0,
+          "wrongFormat": 0,
+          "budgetMiss": 0,
+          "conditions": [270, 270, 270, 270, 270, 270]
+        }
+      ],
+      "pairs": [
+        {
+          "a": 0,
+          "b": 4,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "counts": [324, 0, 0, 1296],
+          "first": [6, null, null, 0]
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "counts": [0, 0, 0, 1620],
+          "first": [null, null, null, 0]
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "counts": [0, 0, 324, 1296],
+          "first": [null, null, 6, 0]
+        }
+      ],
+      "masks": "fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0fffffffffffff0f0f0f0f0f0",
+      "delta": -324,
+      "spread": 324
+    }
+  ]
+}

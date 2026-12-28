@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cutting Table · The Last Cut · CAPE</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#faf6ec;--card:#fffcf5;--ink:#2e2022;--muted:#6e6056;--hair:#d8caba;--rule:#9c8267;--wine:#821f3c;--blue:#373964;--gold:#99611a;--green:#256256;--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,monospace}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.page{width:min(1216px,92%);margin:auto}
+a{color:var(--wine);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input,select{color:inherit;font:inherit;cursor:pointer;min-width:0}
+button,select{font-size:14px;background:#fffcf5;border:1px solid #c8b4a1;padding:9px 15px;line-height:1.35;border-radius:4px}
+button:hover:not(:disabled),select:hover{border-color:var(--wine);color:var(--wine)}
+button[aria-pressed=true]{border-color:var(--wine);background:#f4e6df;color:var(--wine)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ae772a;outline-offset:3px}
+.textlink{background:none;padding:3px 0;border:none;color:var(--wine);text-decoration:underline;text-underline-offset:4px;font-size:13px}
+.primary{background:var(--wine);color:#fff8e8;min-height:48px;border:0;font-weight:550;letter-spacing:.01em}
+button.primary:hover:not(:disabled){background:#571127;color:white}
+label{font-size:12px;color:var(--muted);display:grid;gap:5px}
+select{color:var(--ink);padding-right:13px}
+nav,.brand,.routes,.routes a,header,footer,footer div,.between,.rail,.range,.choices,.below,.toolbar,.key,.treefoot,#compare,.tabs,.readings{display:flex;align-items:center}
+nav,header,footer,.between,.rail,.below,.key,.treefoot,#compare,.readings{justify-content:space-between}
+nav{height:76px;border-bottom:1px solid var(--rule)}
+.brand{color:var(--ink);font:24px var(--serif);letter-spacing:.06em;gap:10px}
+.brand:hover,.routes a:hover{text-decoration:none}
+.brand svg{color:var(--wine)}
+.brand small,.tag,.eyebrow,.micro{font:11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.115em;color:var(--muted)}
+.brand small{border-left:1px solid var(--hair);margin-left:8px;padding-left:18px}
+.routes{gap:30px;height:100%}
+.routes a{color:var(--muted);font-size:14px;gap:8px;height:100%;position:relative}
+.routes a span{font:11px var(--mono)}
+.routes a[aria-current],.routes a:hover,.eyebrow,h1 em,h2 em{color:var(--wine)}
+.routes a[aria-current]:after{content:"";height:2px;width:100%;background:var(--wine);position:absolute;bottom:-1px}
+header{gap:24px;padding:35px 0 30px;align-items:flex-end}
+.eyebrow{font-size:11px;letter-spacing:.15em;font-weight:600;margin-bottom:7px}
+h1,h2,h3{font:normal clamp(48px,5.2vw,74px)/1.07 var(--serif);letter-spacing:-.045em;margin:0}
+.index h1{font-size:clamp(54px,6.6vw,95px)}
+h2{font-size:clamp(30px,3.1vw,46px);letter-spacing:-.04em}
+h3{font-size:25px;letter-spacing:-.025em}
+p{color:var(--muted)}
+header p{max-width:380px;font:21px/1.38 var(--serif);margin:0 0 5px;color:#543b34}
+.index header p{font-size:clamp(20px,1.8vw,26px)}
+.desk{display:grid;grid-template-columns:minmax(0,2.18fr) minmax(310px,1fr);border:1px solid #ba9f81;border-radius:5px;background:var(--card);box-shadow:0 5px 24px #5a2c1009}
+.fabric,.ledger{min-width:0;display:flex;flex-direction:column}
+.rail{min-height:60px;padding:8px 25px;border-bottom:1px solid var(--hair);gap:8px;background:#f7f0e2}
+.rail #pieces{display:flex;align-items:center;gap:7px}
+#pieces button{padding:7px 13px}
+#pieces a{font-size:14px}
+#atelier{flex:1;display:flex;flex-direction:column}
+#cloth{width:100%;display:block;aspect-ratio:2.55;touch-action:pan-y;cursor:ew-resize;user-select:none;background:#f4eddd}
+.station{border-top:1px solid var(--hair);padding:21px 25px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.station label,.plot label{font-size:14px;color:var(--ink)}
+output{font:italic 22px var(--serif);color:var(--wine)}
+.range{gap:15px;margin:10px 0 0}
+.range button{font-size:20px;padding:0;width:34px;height:34px;flex-shrink:0}
+input[type=range]{width:100%;display:block;appearance:none;accent-color:var(--wine);height:26px;background:transparent;padding:0;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--wine) var(--ratio),#dfd1bd var(--ratio));border-radius:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--wine);width:15px;height:15px;border-radius:50%;margin-top:-5.5px;box-shadow:0 0 0 4px #81213c19}
+input[type=range]::-moz-range-track{height:4px;background:#dfd1bd}
+input[type=range]::-moz-range-progress{background:var(--wine);height:4px}
+input[type=range]::-moz-range-thumb{background:var(--wine);border:none}
+.choices{gap:9px}
+.choices button{flex:1;font-size:14px;padding:10px 8px}
+.choices button span{margin-left:7px;opacity:.85;font:13px var(--mono);white-space:nowrap}
+#presets:not(:empty){margin-top:18px}
+.ledger{border-left:1px solid #c9b599;padding:28px clamp(22px,2.4vw,36px);background:repeating-linear-gradient(90deg,#9f521006 0 1px,transparent 1px 4px),#f8f1e4}
+.ledger .between{border-bottom:3px double var(--rule);margin-bottom:23px;padding-bottom:11px}
+.ledger .eyebrow{margin:0}
+.ledger h2{font-size:clamp(30px,2.65vw,40px)}
+#brief{margin:14px 0 20px;line-height:1.55}
+#promise{padding:11px 14px;background:#f0dfd1;color:#732239;margin-bottom:16px;font:17px/1.4 var(--serif);border-left:2px solid var(--wine)}
+#stockLabel{margin:0 0 8px}
+.strips{display:flex;gap:7px;align-items:stretch;height:45px}
+.strip{position:relative;color:#fff;border-radius:2px;overflow:hidden;background:repeating-linear-gradient(84deg,#871e3e 0 2px,#761937 3px 4px)}
+.strip.blue{background:repeating-linear-gradient(84deg,#363865 0 2px,#2f3156 3px 4px)}
+.strip canvas{position:absolute;inset:0;width:100%;height:100%}
+.strip b{position:relative;display:grid;place-items:center;width:100%;height:100%;font:italic 22px var(--serif);text-shadow:0 1px 3px #200}
+.list{margin:14px 0 17px}
+.list div{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--hair);padding:7px 0;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:550}
+#commitment:not(:empty){font:17px/1.42 var(--serif);color:var(--wine);margin-bottom:15px}
+#deliver{margin-top:auto;width:100%}
+.ledger #second{margin:10px auto 0}
+.below{gap:10px;color:var(--muted);font-size:13px;margin:12px 0 0}
+.below button{white-space:nowrap;flex:none}
+blockquote{max-width:860px;margin:45px auto;font:italic clamp(27px,2.65vw,39px)/1.25 var(--serif);letter-spacing:-.025em;text-align:center;color:var(--wine)}
+blockquote:before{display:block;content:'✥';font-size:22px;margin-bottom:12px;font-style:normal;color:var(--gold)}
+footer{gap:20px;padding:22px 0 38px;border-top:1px solid var(--rule);margin-top:30px}
+footer div{gap:20px;font-size:13px;flex-wrap:wrap}
+footer div a{color:var(--muted)}
+.next{font:20px var(--serif)}
+#salon{padding:24px;display:flex;flex-direction:column;justify-content:center;flex:1}
+#gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#gallery button{min-width:0;padding:20px 12px}
+.hanging{display:flex;align-items:start;justify-content:center;gap:12px;border-top:4px double #a17b43;width:87%;height:clamp(200px,21vw,300px);margin:5px auto 0}
+.hanging span{display:block;width:31%;background:linear-gradient(90deg,#571321,#a73950 29%,#6e142b 64%,#902746 94%,#430e20);border-bottom:8px double #d7ac69;box-shadow:4px 7px 10px #45112322}
+.hanging span+span{background:linear-gradient(90deg,#181934,#474979 29%,#222343 64%,#4b4776 94%,#252747)}
+.name{display:block;font:30px var(--serif);margin-bottom:6px}
+#answer{margin:20px auto 0;color:var(--muted);font:21px/1.4 var(--serif)}
+#answer strong{color:var(--wine)}
+.paper,.toolbar{border:1px solid #cdb89f;background:var(--card);border-radius:5px}
+.toolbar{gap:22px;padding:15px 22px;flex-wrap:wrap}
+#prep{flex:1}
+.key{gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:17px 0 13px}
+.key i{display:inline-block;width:8px;height:8px;margin:0 4px 1px 14px;border-radius:50%;background:var(--green)}
+.key i:first-child{margin-left:0}
+.key i:nth-child(2){background:#b07416}.key i:nth-child(3){background:#928479}
+#map{padding:22px 26px 17px}
+.treeHead{display:grid;grid-template-columns:30% 28% 1fr;border-bottom:1px solid var(--hair);padding-bottom:12px}
+.treeBody{display:flex;align-items:center;justify-content:space-between;position:relative;margin:15px 0}
+#lines{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#lines path{fill:none;stroke:var(--hair);stroke-width:1.5}
+#lines .selected{stroke:var(--wine);stroke-width:2.4}
+#trunk{width:19%;border:1px solid var(--rule);border-radius:4px;position:relative;background:#f7f0e3;padding:15px}
+#trunk h3{margin:4px 0 13px}
+#trunk small{display:block;color:var(--muted);margin-top:10px}
+#buds{width:70%;display:grid;gap:8px}
+.twig{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:4%;position:relative;text-align:left;padding:9px 14px;border-color:var(--hair)}
+.twig[aria-pressed=true]{box-shadow:inset 3px 0 var(--wine)}
+.leftstock>span:first-child{display:block;font:17px var(--serif);margin-bottom:6px}
+.leftstock .strips{height:25px;gap:4px}
+.leftstock .strip b{font-size:15px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.outcome{padding:8px 10px;border-radius:3px;border:1px solid currentColor}
+.good{color:var(--green);background:#e3efe6}
+.over{color:#885717;background:#f9eaca}
+.lost{color:#776c64;background:#f3eee7}
+.outcome.lost{border:1px dashed #cabdaf}
+.outcome b{display:block;font-size:14px;font-weight:500}
+.outcome b span{margin-left:6px;font-size:12px}
+.outcome small{font-size:11px}
+.treefoot{border-top:1px solid var(--hair);padding-top:16px;gap:15px}
+.treefoot label{grid-template-columns:auto auto;align-items:center;gap:10px}
+#trace{font-size:15px}
+#trace b{color:var(--wine)}
+#replayNote{font-size:13px;margin:9px 0 0}
+#provenance{border-left:3px solid var(--wine);padding:8px 14px;color:var(--wine);background:#f3e7d5}
+.essay{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin:36px 0}
+.essay .list{margin-top:0}
+#compare{margin-top:18px;padding:22px;background:#f3e7d5;gap:15px}
+#compare p{margin:6px 0 0}
+.tabs{gap:7px;margin-bottom:12px}
+.tabs button{flex:1;font-size:15px;padding:14px}
+.tabs b{margin-right:11px;color:var(--wine);font:italic 19px var(--serif)}
+.tabs button[aria-pressed=true],.tabs button[aria-pressed=true]:hover,.tabs [aria-pressed=true] b{color:#fffbf0;background:var(--wine)}
+.lab{padding:26px 30px}
+.lab h2{font-size:clamp(31px,3vw,42px)}
+.lab .toolbar{margin:20px 0 26px;border:none;background:#f6efe3;padding:14px;gap:16px}
+.lab .toolbar label{flex:1}
+.lab .toolbar select{min-width:0}
+.columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4%}
+#detail{border-left:1px solid var(--hair);padding-left:9%}
+#detail .lede,.pull{font:23px/1.37 var(--serif);color:var(--ink)}
+#detail p:last-child{margin-bottom:0}
+.stats{display:flex;gap:10px;justify-content:space-between;margin:19px 0}
+.stats:has(>div:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
+.stats dt{font-size:13px}
+.stats dd{font:35px var(--serif);color:var(--wine)}
+.micro{letter-spacing:.06em;font-size:11px;flex-wrap:wrap;margin:0 0 12px;gap:6px}
+.histogram{display:flex;height:142px;gap:5px;margin-bottom:29px}
+.histogram button{padding:0;min-width:0;flex:1;position:relative;background:#f3ece1;border:0;border-radius:1px}
+.histogram i{position:absolute;background:#8e93b1;bottom:0;left:0;width:100%}
+.histogram [aria-pressed=true] i,.histogram button:hover i{background:var(--wine)}
+.histogram [aria-pressed=true]{outline:1px solid var(--wine)}
+.histogram i.unfunded{opacity:.28}
+.histogram span{position:absolute;top:104%;left:0;right:0;text-align:center;font-size:12px}
+.hint{font-size:13px}
+#chart .strips{margin:0 0 24px;height:43px}
+#axis{margin-top:19px;border-top:1px solid var(--hair);padding-top:12px}
+#caseTable{border-top:1px solid var(--hair);padding-top:22px;margin:25px 0 0}
+#caseTable .between{flex-wrap:wrap;gap:12px}
+#caseTable small{color:var(--muted)}
+.scroll{overflow:auto;padding-top:14px}
+table{width:100%;border-spacing:4px;font-size:14px;white-space:nowrap}
+th{font-weight:500}
+td{font-weight:600;text-align:center;padding:5px 8px}
+th:first-child{text-align:left;padding-right:12px}
+.barrow{margin:25px 0}
+.barrow .between{font-size:14px;gap:10px}
+.barrow span{text-align:right;color:var(--muted)}
+.track{height:12px;margin:9px 0;background:#f1e9dc}
+.track i{display:block;background:#62688b;height:100%}
+.accent strong{color:var(--wine)}
+.accent i{background:var(--wine)}
+.readings{gap:10px;flex-wrap:wrap}
+.readings b{color:var(--wine)}
+.pull{color:var(--wine);border-left:2px solid var(--rule);padding-left:20px;margin:28px 0;max-width:850px}
+details{border-top:1px solid var(--hair);padding-top:18px}
+summary{cursor:pointer;color:var(--wine)}
+details p{max-width:80ch}
+.curves{width:100%;display:block;overflow:visible}
+.curves path{fill:none;stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
+.curves text{fill:var(--muted);font:14px var(--mono)}
+.curves .gridline{stroke:#d5c4ad;stroke-width:1}
+.curves .ceiling{stroke:#5e4b31;stroke-dasharray:4 5;stroke-width:1.4}
+.curves .bold{stroke-width:3.5}
+.curves circle{fill:currentColor;stroke:var(--card);stroke-width:2}
+.c0,#legend button.c0{color:var(--green)}
+.c1,#legend button.c1{color:#925714}
+.c2,#legend button.c2{color:var(--blue)}
+.c3,#legend button.c3{color:var(--wine)}
+#legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#legend button{font-size:12px;flex:1 0 auto;padding:7px;white-space:nowrap}
+#legend [aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 -2px currentColor}
+@media(max-width:1110px){
+ .page{width:94%}header p{max-width:330px}.station,.rail{padding-left:18px;padding-right:18px}.choices button span{display:block;margin:3px 0 0}
+ .desk{grid-template-columns:minmax(0,1.9fr) minmax(304px,1fr)}
+ .outcome b span{display:block;margin-left:0}.tabs button{font-size:14px;padding:10px}
+ .lab .toolbar{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px}
+ .lab .toolbar label{min-width:0} select{padding:9px 7px}
+ #map{padding:16px}.twig{padding:8px}.treefoot label{grid-template-columns:auto}
+}
+@media(max-width:910px){
+ .brand small{display:none}.routes{gap:20px}
+ header{align-items:start;flex-direction:column;gap:10px;padding:22px 0}
+ header p,.index header p{max-width:60ch;font-size:19px;margin:0}
+ .desk{grid-template-columns:minmax(0,1.65fr) minmax(282px,1fr)}
+ #cloth{aspect-ratio:1.85}.station{padding:18px 14px}.ledger{padding:20px 17px}
+ .rail{padding:10px 12px;min-height:47px}.tag{font-size:10px}
+ .choices{gap:6px}.choices button{font-size:12px}.choices button span{font-size:11px}
+ .lab{padding:20px}.lab .toolbar{grid-template-columns:repeat(3,1fr)}
+ .columns{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.stats{flex-wrap:wrap}
+ #trunk{padding:9px;width:22%}.twig{grid-template-columns:34% 1fr;gap:9px}.outcome{padding:7px}
+ .links{gap:6px}.toolbar{gap:10px;padding:12px}.leftstock>span:first-child{font-size:15px}
+ .key{font-size:12px;gap:4px}.tabs b{margin-right:5px}.tabs button{font-size:13px}
+ #gallery{gap:8px}#gallery button{padding:14px 4px}.name{font-size:24px}#salon{padding:14px}
+}
+@media(max-width:700px){
+ .page{width:92%}nav{height:auto;flex-direction:column;align-items:start;padding-top:10px}.brand{font-size:19px}
+ .brand svg{width:33px;height:33px}.brand small{display:inline;font-size:10px}
+ .routes{justify-content:space-between;width:100%;gap:7px}.routes a{height:46px;font-size:13px;gap:4px}
+ .routes a span{font-size:10px}h1{font-size:clamp(38px,8vw,53px)}.index h1{font-size:clamp(48px,11vw,60px)}
+ header p,.index header p{font-size:18px}.eyebrow{font-size:10px}
+ .desk,.columns,.essay{grid-template-columns:minmax(0,1fr);gap:0}.ledger{border-left:0;border-top:1px solid var(--hair)}
+ .ledger .between{margin-bottom:13px}.ledger h2{font-size:30px}
+ #brief{margin:8px 0 14px}.rail{min-height:43px}.station{padding:14px}
+ #cloth{aspect-ratio:2}.range{gap:9px}.range button{width:38px;height:38px}
+ #presets:not(:empty){margin-top:10px}.below{align-items:start;font-size:12px}
+ blockquote{margin:30px 0}.below button{font-size:12px}footer{align-items:start;flex-direction:column-reverse;gap:16px}
+ footer div{gap:10px 15px}.next{font-size:19px}
+ #pieces{gap:4px}#pieces button{font-size:12px;padding:7px 9px}
+ .hanging{height:160px}#answer{font-size:19px}
+ #prep{flex-basis:100%}.toolbar>label{flex:1;display:flex;align-items:center;gap:9px}
+ #map{padding:12px}.treeHead{display:none}.treeBody{display:block;margin:0 0 10px}
+ #trunk{width:100%;padding:10px;display:grid;align-items:center;grid-template-columns:auto 1fr;gap:4px 15px}
+ #trunk .tag{display:none}#trunk h3{font-size:22px;margin:0}#trunk small{margin:0}
+ #trunk .strips{grid-column:2;grid-row:1/3}
+ #buds{margin-left:25px;width:auto;padding:13px 0 0}.twig{grid-template-columns:minmax(0,1fr) 2fr;gap:7px}
+ .leftstock>span:first-child{font-size:14px}
+ .outcome b{font-size:12px}.outcome small,.outcome b span{font-size:10px}
+ .treefoot,#compare{align-items:start;flex-direction:column;gap:9px}
+ .treefoot label{display:flex;align-items:center}.treefoot select{font-size:12px}.essay{margin:22px 0}
+ .key{gap:8px}.key i{margin-left:8px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px}.lab{padding:16px}
+ .lab .toolbar{grid-template-columns:1fr 1fr;margin:15px 0;padding:12px;gap:10px}
+ .lab .toolbar label{display:grid;gap:4px}.lab select{font-size:13px}
+ #detail{margin-top:24px;padding:19px 0 0;border-top:1px solid var(--hair);border-left:0}
+ #detail .lede,.pull{font-size:21px}.stats{margin:10px 0}.stats dd{font-size:30px}
+ .histogram{gap:3px;height:100px}.histogram span{font-size:10px}
+ #caseTable .choices{display:grid;grid-template-columns:1fr 1fr}
+ #legend{display:grid;grid-template-columns:1fr 1fr}
+ .readings{flex-direction:column;align-items:stretch}.readings b{float:right}
+ .micro{font-size:10px}#trace,.barrow .between{font-size:13px}
+}
+@media(max-width:475px){
+ .routes a span,.tree .key>span{display:none}.routes a{font-size:12px}
+ #cloth{aspect-ratio:1.68}.rail{flex-wrap:wrap}.choices button{padding:8px 3px}
+ .treefoot label{flex-wrap:wrap}.outcome{padding:5px 3px}.links{gap:3px}.twig{padding:7px 4px}
+ .leftstock>span:first-child{font-size:12px}.leftstock .strips{height:20px;gap:2px}
+ .leftstock .strip b{font-size:12px}.name{font-size:22px}.hanging{gap:6px}.lab{padding:12px}
+ .lab .toolbar{padding:9px}.lab .toolbar select{width:100%}
+ .tag{letter-spacing:.04em}
+}
+@media(max-width:370px){
+ .routes a{font-size:11px}.brand small{font-size:9px}
+ #map{padding:8px}.twig{grid-template-columns:1fr 1.45fr}
+ .outcome{display:flex;justify-content:space-between;align-items:center;gap:2px}
+ .links{grid-template-columns:1fr}.outcome b span{display:none}
+ .outcome b,.outcome small{font-size:9px}.tabs button{font-size:12px}
+}
+
+#forks:not(:empty){margin-top:15px}
+@media(max-width:820px){#legend{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:475px){#forks{flex-wrap:wrap}#forks button{flex:1 1 125px}}
+
+</style>
+</head>
+<body class="index">
+<div class="page">
+<nav aria-label="Demonstration">
+<a class="brand" href="index.html"><svg width="41" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 1 39 20 20 39 1 20Z M20 6 34 20 20 34 6 20Z"/><path d="M9 12Q20 19 31 12Q22 20 31 28Q20 22 9 28Q18 20 9 12Z" fill="currentColor"/><circle cx="20" cy="20" r="2" fill="#f7f1e5"/></svg>CAPE <small>Demonstration 05</small></a>
+<div class="routes"><a aria-current="page" href="index.html"><span>01</span>Cutting table</a><a  href="tree.html"><span>02</span>Future tree</a><a  href="price.html"><span>03</span>Price of freedom</a></div>
+</nav>
+<header><div><div class="eyebrow">01 &nbsp; / &nbsp; The Cutting Table</div><h1>The <em>Last Cut</em></h1></div><p>Twelve metres of silk. Four banners. One decision that still belongs to the client.</p></header>
+<noscript>Enable JavaScript or read <a href="README.md">the mathematical derivation</a>.</noscript>
+<main>
+<section class="desk">
+ <section class="fabric">
+  <div class="rail"><span class="tag" id="plateTitle">Roll no. 01</span><div id="pieces" role="group" aria-label="Choose a piece"></div></div>
+  <div id="atelier">
+   <canvas id="cloth" aria-label="Silk and cutting ruler. Drag to place the selected length or use the slider below."></canvas>
+   <div class="station">
+    <div class="between"><label for="start">Banner position</label><output id="span"></output></div>
+    <div class="range"><button id="left" aria-label="Move left by one metre">−</button><input type="range" id="start" step="1" min="0" max="10" value="4"><button id="right" aria-label="Move right by one metre">+</button></div>
+    <div class="choices" id="presets" aria-label="Preset banner positions"></div>
+   </div>
+  </div>
+  <div id="salon" hidden>
+   <div id="gallery"></div>
+   <div id="answer" aria-live="polite"></div>
+  </div>
+ </section>
+ <aside class="ledger">
+  <div class="between"><div class="eyebrow" id="day"></div><span id="phase" class="tag"></span></div>
+  <h2 id="order"></h2>
+  <p id="brief"></p>
+  <div id="promise" hidden></div>
+  <div id="offcuts"><p class="tag" id="stockLabel"></p><div id="remaining"></div></div>
+  <dl class="list" id="tally"></dl>
+  <div id="commitment" aria-live="polite"></div>
+  <button class="primary" id="deliver"></button>
+  <button class="textlink" id="second"></button>
+ </aside>
+</section>
+<div class="below"><span id="help"></span><button class="textlink" id="reset">↺ &nbsp; Start over</button></div>
+<blockquote>Freedom can be consumed by the very actions through which it is exercised.</blockquote>
+
+</main>
+<footer><div><a href="README.md">Derivation</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Forecast</a><a href="results.json">Results</a></div><a class="next" href="tree.html">The Tree of Possible Futures &nbsp; →</a></footer>
+</div>
+<script>
+'use strict'
+// Physical stock is a sorted multiset of positive metre lengths.
+// x measures the left margin of a delivered interval in one chosen strip.
+const range=n=>Array.from({length:n},(_,i)=>i)
+const total=xs=>xs.reduce((v,n)=>v+n,0)
+const sorted=xs=>xs.filter(n=>n>0).sort((a,b)=>a-b)
+const code=xs=>xs.join('+')
+function compare(a,b) {
+  for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])return a[i]-b[i]
+  return a.length-b.length
+}
+function extract(stock,i,x,d) {
+  if(!Number.isInteger(i)||!Number.isInteger(x)||!Number.isInteger(d)||d<1||x<0||
+     i<0||i>=stock.length||x+d>stock[i])throw Error('No such interval')
+  const right=stock[i]-x-d
+  return {stock:sorted([...stock.filter((n,j)=>i!==j),x,right]),cuts:Number(x>0)+Number(right>0)}
+}
+function moves(stock,d) {
+  return stock.flatMap((n,i)=>range(Math.max(0,n-d+1)).map(x=>({i,x,...extract(stock,i,x,d)})))
+}
+function endings(stock,d) {
+  const unique=new Map()
+  for(const m of moves(stock,d))if(!unique.has(code(m.stock)))unique.set(code(m.stock),m)
+  return [...unique.values()].sort((a,b)=>compare(a.stock,b.stock))
+}
+const goals=N=>range(Math.floor(N/2)).map(i=>i+1)
+// A plan for a pair must deliver the second banner as a whole remaining piece.
+function finishCost(stock,j) {
+  let low=Infinity
+  for (const m of moves(stock,j)) {
+    if (m.stock.length===1&&m.stock[0]===total(stock)-j)low=Math.min(low,m.cuts)
+  }
+  return low
+}
+function afterFirst(stock,b,menu=goals(total(stock)-b)) {
+  const ends=endings(stock,b).map(m=>({stock:m.stock,menu:menu.filter(j=>Number.isFinite(finishCost(m.stock,j)))}))
+  const union=menu.filter(j=>ends.some(e=>e.menu.includes(j)))
+  return {stock,ends,union,joint:Math.max(0,...ends.map(e=>e.menu.length))}
+}
+function atelier(L,b) {
+  const first=moves([L],2).map(m=>afterFirst(m.stock,b))
+  const full=new Set(first.flatMap(row=>row.union)).size
+  return {L,b,first,coverage:[full,Math.max(...first.map(row=>row.union.length)),Math.max(...first.map(row=>row.joint))]}
+}
+const agents=['Greedy','Heuristic','Bounded','Exhaustive']
+const testStocks=[[8],[1,7],[2,6],[3,5],[4,4]]
+function orders(n,k) {
+  if(k===1)return [[n]]
+  return range(n-k+1).flatMap(i=>orders(n-i-1,k-1).map(rest=>[i+1,...rest]))
+}
+// Exact first success from a fixed search order. A shorter allowance sees a prefix.
+function search(stock,order,agent) {
+  if(!agents.includes(agent))throw Error('Unknown planner')
+  let nodes=0
+  function visit(s,at,left) {
+    nodes++
+    if(at===order.length)return true
+    const eligible=[...new Set(s.filter(n=>n>=order[at]))]
+    if(agent==='Heuristic')eligible.reverse()
+    for(let j=0;j<eligible.length;j++) {
+      const penalty=Number(j!==0)
+      if(penalty>left)break
+      const next=extract(s,s.indexOf(eligible[j]),0,order[at]).stock
+      if(visit(next,at+1,left-penalty))return true
+    }
+    return false
+  }
+  const solved=visit(stock,0,agent==='Exhaustive'?Infinity:agent==='Bounded'?1:0)
+  return [solved?nodes:null,nodes]
+}
+function trial(stock,order) {
+  return {stock,order,visits:agents.map(agent=>search(stock,order,agent))}
+}
+const named=[4,2] // Symmetry then Contrast
+const minimum=xs=>xs.length?Math.min(...xs):Infinity
+const finiteOrNull=x=>Number.isFinite(x)?x:null
+function routeCosts(s,t,p,cap) {
+  const overnight=stock=>stock.length*t+stock.filter(n=>n>6).length*s
+  return endings([12],2).map(first=>({
+    stock:first.stock, paths:endings(first.stock,2).map(second=>{
+      const early=first.cuts+second.cuts
+      const start=early+overnight(first.stock)+overnight(second.stock)+Math.max(0,early-2)*p
+      const costs=named.map(j=>{
+        const n=finishCost(second.stock,j)
+        return n<=cap?start+n:Infinity
+      })
+      return {stock:second.stock,costs}
+    })
+  }))
+}
+function pricing(s,t,p,cap) {
+  const branches=routeCosts(s,t,p,cap)
+  const both=paths=>Math.max(...[0,1].map(g=>minimum(paths.map(z=>z.costs[g]))))
+  const paths=branches.flatMap(a=>a.paths)
+  const single=[0,1].map(g=>minimum(paths.map(z=>z.costs[g])))
+  const known=Math.max(...single)
+  const staged=minimum(branches.map(a=>both(a.paths)))
+  const deferred=minimum(paths.map(z=>Math.max(...z.costs)))
+  return {s,t,p,cap,single:single.map(finiteOrNull),thresholds:[known,staged,deferred].map(finiteOrNull)}
+}
+
+;
+// The table uses the same horizontal coordinate system as the cutting controls.
+// The silk, tools and lighting are illustrations. None of them choose a cut.
+var {renderCloth,drawSwatch}=(()=>{
+  const tau=Math.PI*2, cache=new WeakMap()
+  const brass=['#81501f','#d4a65b','#ffedae','#dca758','#ab702e','#deaf63','#fff0b9','#9a6229']
+  const wine=['#360e21','#61142e','#8d203d','#ad3852','#ca6070','#e49590']
+  const indigo=['#0e112a','#202447','#353b67','#4a548a','#737bb0','#a2b1d2']
+
+  function surface(w,h) {
+    const canvas=document.createElement('canvas')
+    canvas.width=Math.max(1,Math.ceil(w))
+    canvas.height=Math.max(1,Math.ceil(h))
+    return canvas
+  }
+  function gradient(c,x,y,X,Y,colors) {
+    const g=c.createLinearGradient(x,y,X,Y)
+    colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color))
+    return g
+  }
+  function rect(c,x,y,w,h,color) {
+    c.fillStyle=color
+    c.fillRect(x,y,w,h)
+  }
+  function paint(c,p,fill,stroke,weight=1,rule='nonzero') {
+    if(typeof p==='string')p=new Path2D(p)
+    if(fill){c.fillStyle=fill;c.fill(p,rule)}
+    if(stroke){c.lineWidth=weight;c.strokeStyle=stroke;c.stroke(p)}
+  }
+  function ellipse(c,x,y,a,b,fill,stroke,weight=1) {
+    const p=new Path2D()
+    p.ellipse(x,y,a,b,0,0,tau)
+    paint(c,p,fill,stroke,weight)
+  }
+  function line(c,x,y,X,Y,color,width=1) {
+    c.strokeStyle=color;c.lineWidth=width
+    c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()
+  }
+  function shadow(c,color,dx,dy,blur) {
+    const scale=Math.hypot(c.getTransform().a,c.getTransform().b)
+    c.shadowColor=color;c.shadowOffsetX=dx*scale;c.shadowOffsetY=dy*scale;c.shadowBlur=blur*scale
+  }
+
+  // A small tiled weave. The fibres alternate above and below one another.
+  const weaves=new Map()
+  function weave(c,x,y,w,h,kind) {
+    if(!weaves.has(kind)){
+      const tile=surface(192,192),ctx=tile.getContext('2d')
+      const rgba=ctx.createImageData(192,192),pixels=rgba.data
+      let seed=8217
+      const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296-.5)
+      const lines=Array.from({length:192},rand)
+      for(let j=0;j<192;j++)for(let i=0;i<192;i++){
+        const k=(j*192+i)*4
+        const thread=(i%4<2?1:-1)*(j%4<2?1:-1)
+        const fuzz=rand()+lines[i]*.52+lines[j]*.4
+        const v=kind==='silk'?thread*4+fuzz*15+(j%3===0?4:-2):
+          kind==='linen'?thread*4+fuzz*7:rand()*16+lines[j]*9
+        pixels[k]=pixels[k+1]=pixels[k+2]=v>0?255:0
+        pixels[k+3]=Math.abs(v)
+      }
+      ctx.putImageData(rgba,0,0)
+      weaves.set(kind,tile)
+    }
+    c.save()
+    const pattern=c.createPattern(weaves.get(kind),'repeat')
+    // Maintain visible grain at both narrow and wide aspect ratios.
+    const pitch=Math.max(.55,.83/Math.hypot(c.getTransform().a,c.getTransform().b))
+    c.translate(x,y);c.scale(pitch,pitch)
+    rect(c,0,0,w/pitch,h/pitch,pattern)
+    c.restore()
+  }
+
+  // Sample curved bands of reflected light. Warp the highlights gently down the length.
+  function satin(c,w,h,tone) {
+    const palette=(tone==='indigo'?indigo:wine).map(v=>v.slice(1).match(/../g).map(t=>parseInt(t,16)))
+    const colors=Array.from({length:256},(_,i)=>{
+      const u=i/255*(palette.length-1),a=Math.min(palette.length-2,Math.floor(u))
+      return palette[a].map((x,j)=>Math.round(x+(palette[a+1][j]-x)*(u-a)))
+    })
+    const sheet=surface(Math.min(1200,w*1.25),Math.min(320,h*1.25))
+    const W=sheet.width,H=sheet.height,t=sheet.getContext('2d')
+    const data=t.createImageData(W,H)
+    const s=Math.sin
+    for(let j=0;j<H;j++){
+      const v=j/H,q=v-.5
+      const arc=3.9*s(v*5)+5*q*q,edge=59*q*q
+      for(let i=0;i<W;i++){
+        const x=i/W*w*(152/h)
+        const z=x+arc+11*q*s(.029*x)+3*q*s(.094*x)
+        const soft=.46*s(z*.043-.7)+.31*s(z*.071+.3)+.21*s(z*.113-.2)+.15*s(z*.163+1.4)
+        const sharp=Math.max(0,s(z*.073+.6)+.19*s(z*.154))
+        let intensity=116+soft*54+sharp**6*18+6*s(v*9+.009*x)+10*s(z*.015)-edge
+        intensity+=6*s(z*.26+q*.8)+3*s(z*.51+v+.07*x)+2*s(z*.94)
+        const rgb=colors[Math.max(0,Math.min(255,intensity|0))],idx=(W*j+i)*4
+        data.data[idx]=rgb[0];data.data[idx+1]=rgb[1];data.data[idx+2]=rgb[2];data.data[idx+3]=255
+      }
+    }
+    t.putImageData(data,0,0)
+    c.drawImage(sheet,0,0,w,h)
+  }
+
+  function rosette(c,x,y,size,fill) {
+    c.save();c.translate(x,y);c.scale(size,size)
+    const petal=new Path2D('M0 -1 Q.43 -.53 0 -.12 Q-.43 -.53 0 -1 Z')
+    for(let i=0;i<8;i++){
+      paint(c,petal,fill)
+      c.rotate(tau/8)
+    }
+    c.restore()
+  }
+  function hem(c,w,h) {
+    const metal=gradient(c,0,0,w,0,['#c88a48','#ffe7a0','#cf9653','#f9d391','#b77f43','#ffdf93','#be874e'])
+    const unit=h/152
+    c.save();c.scale(unit,unit);const end=w/unit
+    for(const flip of [false,true]){
+      c.save()
+      if(flip){c.translate(0,152);c.scale(1,-1)}
+      rect(c,0,0,end,1,'#f7c39b70')
+      rect(c,0,1,end,1,'#270e19ad')
+      rect(c,0,3,end,13,'#12092045')
+      for(const [y,t] of [[3,1.1],[5,.55],[14,.55],[16,1],[18,.55]])rect(c,0,y,end,t,metal)
+      for(let x=-6;x<end+14;x+=18){
+        c.save();c.translate(x,9.8)
+        paint(c,'M-9 0 L0 -4.25 L9 0 L0 4.25 Z',null,metal,.85)
+        paint(c,'M-4 0 L0 -2.05 L4 0 L0 2.05 Z',metal)
+        ellipse(c,9,0,1.35,1.35,metal)
+        line(c,7,2.6,11,2.6,metal,.7);line(c,7,-2.6,11,-2.6,metal,.7)
+        c.restore()
+      }
+      c.setLineDash([2,2])
+      line(c,0,20,end,20,'#ffe3a46b',.65)
+      c.restore()
+    }
+    c.restore()
+  }
+  function cloth(c,x,y,w,h,tone) {
+    c.save();c.translate(x,y)
+    c.beginPath();c.rect(0,0,w,h);c.clip()
+    satin(c,w,h,tone)
+    // A repeating jacquard motif is woven into the silk below the two metallic selvedges.
+    c.save()
+    const unit=h/152
+    c.scale(unit,unit)
+    c.globalCompositeOperation='soft-light'
+    for(let a=-25;a<w/unit+60;a+=74){
+      c.save();c.translate(a,76)
+      paint(c,'M0 -42 Q6 -22 37 0 Q6 22 0 42 Q-6 22 -37 0 Q-6 -22 0 -42 Z',null,'#f6bf9444',1.2)
+      paint(c,'M0 -30 Q4 -14 24 0 Q4 14 0 30 Q-4 14 -24 0 Q-4 -14 0 -30 Z','#23091931','#ffdf9f48',.8)
+      rosette(c,0,0,14,'#ffc68976')
+      for(const d of [-1,1]){
+        rosette(c,37,30*d,4.5,'#ffdd94a8')
+        ellipse(c,0,48*d,1.2,1.2,'#ffdd94b0')
+        ellipse(c,30*d,0,1.15,1.15,'#ffdd94b0')
+      }
+      c.restore()
+    }
+    c.restore()
+    hem(c,w,h)
+    weave(c,0,0,w,h,'silk')
+    rect(c,w-1,0,1,h,'#250e1d6b')
+    for(let j=0;j<h;j+=1.7)line(c,w-2.3,j,w,j,'#f9ceaa52',.7)
+    c.restore()
+  }
+
+  function bolt(c,L,y,h,tone) {
+    const radius=Math.min(32,L*.438),x=L-radius,ry=radius*.37
+    const wineTone=tone!=='indigo'
+    const silk=wineTone?
+      ['#370c1d','#741633','#b7445a','#d47676','#a02a48','#65162e','#390d1f']:
+      ['#10132b','#292b52','#525989','#777fb1','#4f4e78','#252649','#121328']
+    const face=gradient(c,x-radius,y,L,y,silk)
+    c.save()
+    shadow(c,'#24071069',3,6,8)
+    rect(c,x-radius,y,2*radius,h,face)
+    ellipse(c,x,y+h,radius,ry,face)
+    c.restore()
+    rect(c,x-radius,y,2*radius,h,face)
+    c.save()
+    c.beginPath();c.rect(x-radius,y,2*radius,h+ry+1);c.clip()
+    for(const d of [5,7,16,18,h-18,h-16,h-7,h-5]){
+      c.beginPath();c.ellipse(x,y+d,radius,ry,0,0,Math.PI)
+      c.strokeStyle=gradient(c,x-radius,0,L,0,brass);c.lineWidth=d===5||d===h-5?1.5:.8;c.stroke()
+    }
+    for(let j=0;j<15;j++){
+      const a=(j+.5)/15*Math.PI,xx=x+Math.cos(a)*radius
+      for(const d of [11,h-11])
+        ellipse(c,xx,y+d+Math.sin(a)*ry,Math.sin(a)*1.5,1.8,'#e1b871cd')
+    }
+    c.restore()
+    ellipse(c,x,y,radius,ry,wineTone?'#65192d':'#292752','#27141b',1)
+    for(let r=radius-1;r>radius*.37;r-=1.55){
+      ellipse(c,x,y,r,r*.37,null,gradient(c,x-radius,0,L,0,['#f4bd9577','#f5c591bf','#ab6a575c']),.66)
+    }
+    ellipse(c,x,y,radius*.36,ry*.4,'#c9955d','#743b26')
+    ellipse(c,x,y,radius*.29,ry*.28,'#361e20','#ffe0a9',.55)
+    rect(c,L,y,Math.min(26,radius),h,gradient(c,L,0,L+radius,0,['#190c1dc4','#13071934','#1d0b0f00']))
+  }
+
+  function ruler(c,W,L,R,n) {
+    const y=259,h=43,m=Math.min(25,(W-R)*.83),left=L-m,right=R+m,w=right-left
+    const body=new Path2D()
+    body.roundRect(left,y,w,h,3)
+    c.save(); shadow(c,'#49280365',.3,3.2,3)
+    paint(c,body,'#7d5327','#805020',1)
+    c.restore()
+    rect(c,left+1,y+1,w-2,h-3,gradient(c,0,y,0,y+h,['#f5dba1','#d3a75e','#deb678','#e5c78a','#ba8b49']))
+    rect(c,left+1,y+1,w-2,h-3,gradient(c,L,0,R,0,['#8446154d','#fff2bc77','#82441152','#fff3b45b','#b67c3744']))
+    weave(c,left+1,y+1,w-2,h-3,'brass')
+    line(c,left+1,y+1,right-2,y+1,'#fff1b2',1.3)
+    line(c,left+1,y+h-3,right-1,y+h-3,'#ffecb56d',1)
+    const interval=(R-L)/n
+    const subdiv=interval<42?5:10
+    for(let i=0;i<=n*subdiv;i++){
+      const a=L+i*interval/subdiv
+      const size=i%subdiv===0?14:i%5===0?10:6
+      line(c,a+.45,y+2,a+.45,y+size+1,'#f8df9a',.9)
+      line(c,a,y+2,a,y+size,'#50361c',size>10?1.25:.78)
+    }
+    c.textBaseline='middle';c.textAlign='center'
+    c.font='bold '+(W<620?17:15)+'px Georgia,serif'
+    for(let i=0;i<=n;i++){
+      const x=L+i*interval
+      c.fillStyle='#ffebbe97';c.fillText(i,x+.45,y+28.6)
+      c.fillStyle='#4e351f';c.fillText(i,x,y+28)
+    }
+    for(const x of [L-m*.62,R+m*.62]){
+      ellipse(c,x,y+13,3.5,3.5,'#ffe09a88')
+      ellipse(c,x,y+12,3.5,3.5,gradient(c,x-2,y+9,x+4,y+14,brass),'#795127',.8)
+      line(c,x-1.6,y+13,x+1.6,y+11,'#80522c',.85)
+    }
+  }
+
+  function plate(canvas,length,tone) {
+    const stamp=[canvas.width,canvas.height,length,tone].join('/')
+    const seen=cache.get(canvas)
+    if(seen?.stamp===stamp)return seen.image
+    const image=surface(canvas.width,canvas.height),c=image.getContext('2d')
+    const u=canvas.height/320,W=canvas.width/u,L=W*.105,R=W*.945
+    c.scale(u,u)
+    rect(c,0,0,W,320,gradient(c,0,0,W,320,['#ede0ca','#f8efdd','#efe1c9']))
+    weave(c,0,0,W,320,'linen')
+    c.save()
+    shadow(c,'#33161566',1.75,4.5,7)
+    rect(c,L,84,R-L,152,'#785050')
+    c.restore()
+    cloth(c,L,84,R-L,152,tone)
+    bolt(c,L,84,152,tone)
+    ruler(c,W,L,R,length)
+    cache.set(canvas,{stamp,image})
+    return image
+  }
+
+  function shears(c,x,W) {
+    c.save()
+    const scale=Math.min(1.02,W*.0027)
+    c.translate(x,101);c.scale(scale,scale);c.rotate(.165)
+    // Blades meet at the pin. The bright edge of the long blade follows the cut.
+    const front='M-7 -10 Q4 -11 8 4 Q16 54 19.3 114 Q15.5 113 13.3 102 L-4 24 Q-8 7 -7 -10 Z'
+    const back='M-7 -10 Q-9 2 -13 44 L-17 108 Q-12 104 -10.5 94 L4 24 L7 -9 Z'
+    const neckA='M-7 2 Q-6 -21 -25 -27 L-17 -36 Q-14 -26 -5 -24 Q-2 -27 -2 -36 L3 -34 Q0 -21 5 -6 L4 1 Z'
+    const neckB='M-2 -2 Q-5 -20 6 -44 L14 -40 Q9 -30 10 -23 Q12 -26 18 -39 L25 -36 Q13 -32 7 -2 Z'
+    const loops=[[-25,-58,17.5,30,-.36],[20,-56,15.8,21.5,.27]]
+    function ring(a,b,shrink){
+      const p=new Path2D()
+      p.ellipse(0,0,a-shrink,b-shrink,0,0,tau)
+      p.moveTo(a-5+shrink,0)
+      p.ellipse(0,0,a-5+shrink,b-6+shrink,0,0,tau)
+      return p
+    }
+    function loopsAt(yOffset,draw){
+      for(const [x,y,a,b,t] of loops){
+        c.save();c.translate(x,y+yOffset);c.rotate(t)
+        draw(a,b)
+        c.restore()
+      }
+    }
+    c.save()
+    shadow(c,'#10060acc',2,3,4.5)
+    for(const shape of [back,front,neckA,neckB])paint(c,shape,'#54341b')
+    loopsAt(1.5,(a,b)=>paint(c,ring(a,b,0),'#6b3b18','#583015',.7,'evenodd'))
+    c.restore()
+
+    paint(c,back,gradient(c,-12,0,3,2,['#eee3ca','#a99379','#4b4545','#92867a','#f8e8b4']),'#473a32',.85)
+    paint(c,'M-11 8 L-16.8 107 L-10 53 Z','#faf5da')
+    paint(c,neckB,gradient(c,1,-28,18,-20,brass),'#69441f',1)
+    paint(c,front,gradient(c,-7,0,7,-2,['#fff9e6','#cdc7b0','#716c61','#cabdaa','#ede7d3','#a4977f']),'#473a32',.85)
+    paint(c,'M4 8 L19.3 114 Q15 110 14 100 Z','#fffce9','#b8ab91',.45)
+    paint(c,'M-4 6 L12 91 L-4 24 Z','#746354')
+    line(c,2,13,14,86,'#938369',.6)
+    paint(c,neckA,gradient(c,-17,-27,5,-34,brass),'#724721',1)
+    paint(c,'M-18 -30 Q-4 -23 -3 -8 M16 -31 Q6 -25 6 -13',null,'#fff1b4',1.4)
+    loopsAt(0,(a,b)=>{
+      const g=gradient(c,-a,-b,a,b,brass)
+      paint(c,ring(a,b,0),g,'#663e18',.85,'evenodd')
+      ellipse(c,0,0,a-1,b-1,null,'#fff5c290',1.2)
+      ellipse(c,0,0,a-4.4,b-5.4,null,'#795022c7',.75)
+      c.setLineDash([1.5,2.2])
+      ellipse(c,0,0,a-2.7,b-3,null,'#663401b0',.65)
+    })
+    ellipse(c,0,1.4,9,9,'#493121')
+    ellipse(c,0,0,9,9,gradient(c,-5,-7,8,5,brass),'#6b4123',.9)
+    ellipse(c,0,0,7.1,7.1,null,'#80552b',.8)
+    ellipse(c,0,0,5.3,5.3,gradient(c,-4,-4,3,5,['#fff1ad','#ce9651','#fce3a0']),'#80552b',.7)
+    line(c,-3.1,2.1,3.3,-2.1,'#67411f',1.4)
+    line(c,-3.1,3,3.3,-1.2,'#fff1c7',.6)
+    c.restore()
+  }
+
+  function renderCloth(canvas,length,start,take=2,tone='wine'){
+    if(!canvas.width||!canvas.height||!(length>0))return
+    const c=canvas.getContext('2d'),u=canvas.height/320,W=canvas.width/u
+    const L=.105*W,R=.945*W
+    const a=L+(R-L)*start/length,b=L+(R-L)*(start+take)/length
+    c.save()
+    c.setTransform(1,0,0,1,0,0)
+    c.drawImage(plate(canvas,length,tone),0,0)
+    c.scale(u,u)
+    const shadowInk=tone==='indigo'?'#09082144':'#2f071938'
+    rect(c,L,84,a-L,152,shadowInk)
+    rect(c,b,84,R-b,152,shadowInk)
+    c.save()
+    c.globalCompositeOperation='screen'
+    rect(c,a,84,b-a,152,gradient(c,a,0,b,0,['#fbd38552','#fad89827','#f3c88d2d','#ffd68849']))
+    c.restore()
+    // The ruler brackets the banner. Only boundaries inside the silk require a cut.
+    const cuts=[]
+    if(start>0)cuts.push(a)
+    if(start+take<length)cuts.push(b)
+    for(const x of cuts){
+      line(c,x,78,x,243,'#2f1a1ab0',2.5)
+      c.save()
+      c.setLineDash([5,3])
+      line(c,x,78,x,244,'#fff1bd',1.8)
+      c.restore()
+      c.save();c.translate(x,0)
+      for(const d of [1,-1]){
+        c.save()
+        if(d<0){c.translate(0,320);c.scale(1,-1)}
+        paint(c,'M-5.2 69 L5.2 69 L0 79 Z','#842240','#fbebc5',.8)
+        c.restore()
+      }
+      c.restore()
+    }
+    rect(c,a,255,b-a,3.4,'#83203a')
+    for(const x of [a,b])ellipse(c,x,256.7,3.25,3.25,'#82203d','#fcdf9a',.9)
+    if(cuts.length)shears(c,cuts[0],W)
+    c.restore()
+  }
+
+  function drawSwatch(canvas,tone='wine'){
+    if(!canvas.width||!canvas.height)return
+    const stamp=['ribbon',canvas.width,canvas.height,tone].join('/')
+    const c=canvas.getContext('2d'),u=canvas.height/152
+    if(cache.get(canvas)?.stamp!==stamp){
+      const image=surface(canvas.width,canvas.height),ctx=image.getContext('2d')
+      ctx.scale(u,u)
+      cloth(ctx,0,0,canvas.width/u,152,tone)
+      cache.set(canvas,{stamp,image})
+    }
+    c.save()
+    c.setTransform(1,0,0,1,0,0)
+    c.drawImage(cache.get(canvas).image,0,0)
+    c.restore()
+  }
+  return {renderCloth,drawSwatch}
+})()
+
+;
+
+;
+const $=s=>document.querySelector(s)
+const all=s=>[...document.querySelectorAll(s)]
+const layoutNames={4:'Symmetry',2:'Contrast'}
+const outlines=s=>s.join(' + ')+' m'
+const pct=(a,b)=>Math.round(100*a/b)+'%'
+const card=(title,value)=>`<div><dt>${title}</dt><dd>${value}</dd></div>`
+const modes={4:'Balanced',2:'Reserved',0:'Continuous'}
+const presets=[4,2,0]
+const proof=s=>afterFirst(s,2,named)
+const viable=s=>named.filter(j=>Number.isFinite(finishCost(s,j)))
+const asOptions=(keys,label)=>keys.map(k=>`<option value="${k}">${label(k)}</option>`).join('')
+function fit(canvas){
+  const box=canvas.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2)
+  const w=Math.round(box.width*ratio),h=Math.round(box.height*ratio)
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+}
+function redrawOnResize(fn){
+  let frame
+  window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fn)})
+}
+function measure(selector) {
+  const el=$(selector)
+  el.style.setProperty('--ratio',100*(el.value-el.min)/Math.max(1,el.max-el.min)+'%')
+}
+function strip(stock,plain=false) {
+  return `<span class="strips">${stock.map((v,i)=>`<span style="flex:${v}" class="strip ${i%2?'blue':''}">${plain?'':'<canvas aria-hidden="true"></canvas>'}<b>${v}</b></span>`).join('')}</span>`
+}
+function swatches(){
+  for(const c of all('.strip canvas')){
+    fit(c)
+    if(c.width&&c.height)drawSwatch(c,c.parentElement.classList.contains('blue')?'indigo':'wine')
+  }
+}
+
+;
+let stock=[12],pick=0,x=4,history=[],scored=false,decision=null
+const cloth=$('#cloth'),slider=$('#start')
+function orient(){
+  const top=$('.desk').getBoundingClientRect().top
+  if(top<0)$('.desk').scrollIntoView({block:'start'})
+}
+function begin(mode){
+  stock=[12];pick=0;x=4;history=[];scored=mode;decision=null
+  draw()
+  orient()
+}
+function commit(){
+  if(history.length===2)return begin(true)
+  const m=extract(stock,pick,x,2)
+  history.push({from:stock,pick,x,...m})
+  stock=m.stock
+  pick=stock.findIndex(n=>n>=2)
+  x=0
+  draw()
+  orient()
+}
+function paintTable(){
+  if(history.length<2){
+    fit(cloth)
+    renderCloth(cloth,stock[pick],x,2,pick%2?'indigo':'wine')
+  }
+  swatches()
+}
+function showCloth(){
+  const n=stock[pick],m=extract(stock,pick,x,2),d=history.length
+  slider.max=n-2
+  slider.value=x
+  slider.disabled=n===2
+  measure('#start')
+  $('#left').disabled=x===0
+  $('#right').disabled=x===n-2
+  $('#span').textContent=n===2?'Whole piece':x+' – '+(x+2)+' m'
+  all('#presets button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.x===x))
+  $('#remaining').innerHTML=strip(m.stock)
+  $('#tally').innerHTML=card('Silk left',total(m.stock)+' m')+card('Cuts this delivery',m.cuts)+card('Total cuts',m.cuts+total(history.map(z=>z.cuts)))
+  $('#deliver').textContent=m.cuts?'Cut & deliver 2 m  →':'Deliver whole piece  →'
+  if(scored){
+    const n=d===0?proof(m.stock).joint:viable(m.stock).length
+    $('#commitment').textContent=d===0?'Best common second delivery keeps '+n+' of 2 options.':'This delivery keeps '+n+' of 2 options.'
+  }
+  $('#help').textContent=n===2?'This piece already fits. No cut is needed.':'Drag the selection or use the slider. The red bracket marks the banner. Each dashed line marks one cut.'
+  paintTable()
+}
+function moveTo(value){
+  if(history.length===2)return
+  x=Math.min(stock[pick]-2,Math.max(0,value))
+  showCloth()
+}
+function selectPiece(i){
+  pick=i;x=0
+  draw()
+  $('#pieces [aria-pressed=true]')?.focus({preventScroll:true})
+}
+function gallery(){
+  const ok=viable(stock),prior=proof(history[0].stock)
+  const can=decision!==null&&ok.includes(decision)
+  const link=`tree.html?x=${history[0].x}&end=${stock.join('-')}`
+  const path=document.createElement('a')
+  path.href=link
+  path.textContent='Trace these cuts →'
+  $('#pieces').replaceChildren(path)
+  $('#gallery').innerHTML=named.map(j=>`<button data-goal="${j}" aria-pressed="${decision===j}"><span class="hanging"><span style="height:${j*14}%"></span><span style="height:${(8-j)*14}%"></span></span><span class="name">${layoutNames[j]}</span><small>${j} m + ${8-j} m</small></button>`).join('')
+  for(const btn of all('[data-goal]'))btn.onclick=()=>{
+    decision=+btn.dataset.goal;draw()
+    $('#gallery [aria-pressed=true]').focus({preventScroll:true})
+  }
+  const before=prior.joint===2?'After the first delivery you could still protect both choices.'
+    :prior.union.length===2?'After the first delivery either exhibition was possible, but each needed a different second delivery.'
+    :prior.union.length===1?'The first delivery left a path only to '+layoutNames[prior.union[0]]+'.'
+    :'The first delivery ruled out both exhibitions.'
+  const after=ok.length===2?'The second delivery left one unbroken length. The client can still choose either exhibition.'
+    :ok.length===1?'After the second delivery only '+layoutNames[ok[0]]+' remains possible.'
+    :'After the second delivery neither exhibition is possible.'
+  $('#answer').innerHTML=decision===null?'Take the client’s seat. Choose an exhibition to check the order.':`<strong>${layoutNames[decision]} ${can?'can be delivered.':'is impossible.'}</strong> ${can?(stock.length===1?'One final cut makes both banners.':'Both banners already fit.'):('The remaining '+outlines(stock)+' cannot make this pair without joining silk.')}`
+  $('#remaining').innerHTML=strip(stock)
+  $('#tally').innerHTML=card('Cuts already made',total(history.map(z=>z.cuts)))+card('Choices retained',ok.length+' of 2')+named.map(j=>card(layoutNames[j],ok.includes(j)?'Available':'Lost')).join('')
+  $('#commitment').textContent=before+' '+after
+  $('#brief').textContent=decision===null?'The client had reserved two possible arrangements. Check both from the same pieces.':'Each check starts with the same eight metres. Changing the preview cannot restore a lost option.'
+  $('#order').textContent='The final pair'
+  $('#deliver').textContent=scored?'Try a different plan  →':'Replay with the promise  →'
+  $('#second').textContent='Compare every branch'
+  $('#help').textContent='Your deliveries left '+outlines(history[0].stock)+' and then '+outlines(stock)+'. The checks above are alternative futures.'
+  swatches()
+}
+function draw(){
+  const d=history.length,done=d===2
+  $('#day').textContent=['Day one','Day two','Day three'][d]
+  $('#phase').textContent=scored?'Promised choice':'Discovery'
+  $('#promise').hidden=!scored||done
+  $('#promise').textContent=scored&&!done?'Keep both options open until day three. Symmetry needs 4 + 4 m. Contrast needs 2 + 6 m.':''
+  $('#atelier').hidden=done;$('#salon').hidden=!done
+  $('#plateTitle').textContent=done?'The exhibition':d===0?'Silk roll 01  /  12 m':'Available pieces'
+  $('#stockLabel').textContent=done?'Silk at handoff':'After this delivery · metres'
+  $('#commitment').textContent=''
+  if(done)return gallery()
+  $('#order').textContent=d?'Another 2 m banner':'One 2 m banner'
+  $('#brief').textContent=d?'Deliver a second continuous banner today. You cannot reclaim the first or join offcuts.':'Cut one continuous piece for the exhibition. The client will give you the next order tomorrow.'
+  if(scored&&!d)$('#brief').textContent='Deliver 2 m today and another 2 m tomorrow. Both must be continuous.'
+  $('#pieces').innerHTML=d===0?'<span class="tag">Whole metres</span>':stock.map((n,i)=>`<button data-piece="${i}" ${n<2?'disabled':''} aria-pressed="${i===pick}">${letter(i)} · ${n} m</button>`).join('')
+  all('[data-piece]').forEach(btn=>btn.onclick=()=>selectPiece(+btn.dataset.piece))
+  $('#presets').innerHTML=d===0?presets.map(k=>`<button data-x="${k}">${modes[k]} <span>${outlines(extract([12],0,k,2).stock)}</span></button>`).join(''):''
+  all('[data-x]').forEach(btn=>btn.onclick=()=>moveTo(+btn.dataset.x))
+  $('#second').textContent=scored?'Restart scored round':'Reveal the brief & restart'
+  showCloth()
+}
+const letter=i=>String.fromCharCode(65+i)
+slider.oninput=()=>moveTo(+slider.value)
+$('#left').onclick=()=>moveTo(x-1)
+$('#right').onclick=()=>moveTo(x+1)
+$('#deliver').onclick=commit
+$('#reset').onclick=()=>begin(false)
+$('#second').onclick=()=>{
+  if(history.length===2)location.href=$('#pieces a').href
+  else begin(true)
+}
+function point(e) {
+  const box=cloth.getBoundingClientRect()
+  return ((e.clientX-box.left)/box.width-.105)*stock[pick]/.84
+}
+let offset=0
+cloth.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  const pos=point(e)
+  offset=pos>=x&&pos<=x+2?pos-x:1
+  cloth.setPointerCapture(e.pointerId)
+  moveTo(Math.round(pos-offset))
+}
+cloth.onpointermove=e=>{if(cloth.hasPointerCapture(e.pointerId))moveTo(Math.round(point(e)-offset))}
+redrawOnResize(paintTable)
+draw()
+
+</script>
+</body>
+</html>

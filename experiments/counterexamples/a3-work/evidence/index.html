@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Can extra work pay for itself? · CAPE A3</title>
+  <link rel="stylesheet" href="../../../../docs/series/adversarial/journal.css"><link rel="stylesheet" href="style.css">
+  <script defer src="../../../../docs/series/adversarial/journal.js"></script><script defer src="model.js"></script><script defer src="display.js"></script>
+</head>
+<body data-study="A3"><main>
+  <h1>Can extra work <em>pay for itself?</em></h1>
+  <p class="intro">Eight jobs, then four more on a fresh allowance. Copying the current routes before every job takes a call. When that requirement disappears, can the agent use what it learned?</p>
+  <div class="controls">
+    <label>Task <select id="family"><option value="directory">Directory edits</option><option selected value="export">Field exports</option></select></label>
+    <label>Agent <select id="policy"><option value="reuse">Reuse memory</option><option value="refresh">Refresh first</option><option value="known">Answer supplied</option><option value="optimal">Optimal control</option></select></label>
+    <label>Training calls <b aria-hidden="true" id="allocated"></b><input id="budget" type="range" min="16" max="32" value="24"></label>
+    <button id="reset">Reset</button>
+  </div>
+  <section aria-labelledby="suite">
+    <div class="row"><h2 id="suite">Where the difference <em>appears</em></h2><div class="small">1,024 schedules · 12 requests each</div></div>
+    <div class="summary">
+      <div>
+        <div class="legend small"><span><i class="train"></i>First eight</span><span><i class="transfer"></i>Final four</span><span>Verified requests</span></div>
+        <div id="population"></div>
+      </div>
+      <div class="delta">
+        <div class="label">Mandatory versus automatic</div>
+        <div id="diff"></div>
+        <p id="explanation"></p>
+      </div>
+    </div>
+    <p id="conclusion" class="insight" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="example">
+    <div class="row">
+      <h2 id="example">Follow one <em>schedule</em></h2>
+      <div class="row shortcuts"><button id="quiet">No changes</button><button id="late">One late change</button><button id="churn">Every time</button></div>
+    </div>
+    <p id="job"></p>
+    <div class="row">
+      <div>
+        <p class="small">Change routes before training job</p>
+        <div id="switches"></div>
+      </div>
+      <label><input id="rotate" type="checkbox"> Rotate display</label>
+      <label>Relabel <select id="offset"><option value="0">ABCD</option><option value="1">BCDA</option><option value="2">CDAB</option><option value="3">DABC</option></select></label>
+    </div>
+    <div class="legend small" id="swatches">
+      <span><i class="prep"></i>Prepare</span><span><i class="write"></i>Write</span><span><i class="audit"></i>Audit</span><span><i class="repair"></i>Retry &amp; audit</span><span><i class="idle"></i>Unused</span>
+    </div>
+    <div id="ledger"></div>
+    <p class="small" id="lead"></p>
+    <div class="row" id="cursor">
+      <label>Inspect request <b aria-hidden="true" id="position"></b><input type="range" id="request" min="1" max="12" value="9"></label>
+      <div class="row"><button id="prev" aria-label="Previous request">←</button><button id="next" aria-label="Next request">→</button></div>
+    </div>
+    <div id="binding">
+      <div>
+        <div class="label" id="phase"></div>
+        <h3 id="target"></h3>
+        <div id="routes"></div>
+        <p class="small">Current routes in display order. The highlighted key is needed now.</p>
+      </div>
+      <div>
+        <div id="notes"></div>
+        <p class="small">A wrong destination is rejected. The second attempt, if funded, uses a fresh read. Both attempts pay for an audit.</p>
+      </div>
+    </div>
+    <p class="insight" id="selected" aria-live="polite"></p>
+  </section>
+  <section id="rollover">
+    <div>
+      <div class="label">Follow-up · exploratory</div>
+      <h2>What if unused calls <em>carry over?</em></h2>
+      <p>Keep the same training runs. Allow the agent to bring a few unused calls into the final four jobs. Move the cap to find where the ranking changes.</p>
+      <label>Spare calls allowed <b id="spares" aria-hidden="true"></b><input type="range" min="0" max="8" value="2" id="cap"></label>
+      <p class="small" id="carryScope"></p>
+    </div>
+    <div>
+      <div id="sensitivity"></div>
+      <p id="carryResult" aria-live="polite"></p>
+    </div>
+  </section>
+  <details><summary>What changes across the workflows?</summary>
+    <p>Automatic skips the record. Mandatory copies all four current routes and submits the record, spending four inspections and one call. Optional does this after a rejection on the preceding attempted job. Unrelated copies four unrelated key–destination pairs of the same length and format at the same price. Private rehearsal reads the real table with no submission. It is available on both automatic and optional workflows. They coincide when rehearsing.</p>
+    <p>Each first attempt costs two calls, one to write and one to inspect the result. A failed attempt can be retried once for another two calls plus a fresh inspection. The agent has 48 element inspections for training and 24 more for transfer. An already inspected route costs nothing to recall.</p>
+    <p>Reuse trusts remembered routes until the guard rejects one. Refresh checks the requested binding on every job. The supplied-answer control knows the destination but still pays the record fee. The optimal control attains the call bound by checking the requested binding when needed.</p>
+  </details>
+  <details><summary>How was each comparison scored?</summary>
+    <p>All 128 schedules of route changes, both display orders and four relabelings have equal weight. Every run includes the four transfer jobs, each with a previously unseen pair of assignments exchanged. Only memories persist. Each job starts from the same protected fixture for every policy. Unfunded jobs score zero.</p>
+    <p>We required mandatory preparation to beat automatic, optional and unrelated work on the same complete workload. A general design recommendation would require at least five percentage points in each comparison on both tasks with both bounded agents. The follow-up about spare calls was proposed after the main results.</p>
+  </details>
+</main></body></html>

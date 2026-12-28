@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cleanup Order · CAPE Field Studies</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="sources.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav aria-label="Sections">
+  <a class="brand" href="#top"><svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+  <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+  <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+  </svg><span>CAPE <i>Field Studies</i></span></a>
+  <div><a href="#replay">Replay</a><a href="#spread">Exposure</a><a href="#results">Results</a><a href="#method">Method</a></div>
+</nav>
+<noscript>Enable JavaScript to explore the recorded cleanups.</noscript>
+<header>
+  <div>
+    <p class="kicker">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S02</p>
+    <h1>The <i>Cleanup Order</i></h1>
+    <p class="lede">Panel A replaces the default (0). Panel B replaces A. Each saves the value it found. What happens when A closes first?</p>
+  </div>
+  <figure id="install" aria-label="Installation order. A saves zero, then B saves A."></figure>
+</header>
+<section id="replay" aria-label="Compare two recorded cleanup orders">
+  <div class="controls">
+    <label>Cleanup rule<select id="policy"></select></label>
+    <label>Shared settings<select id="layout"><option value="shared">One for all</option><option value="pairs">Adjacent pairs</option><option value="woven">Interleaved pairs</option><option value="solo">One per panel</option></select></label>
+    <div><span>Panels</span><div class="pair" role="group" aria-label="Number of panels" id="sizes"></div></div>
+    <div><span>Recording</span><div class="pair" role="group" aria-label="Language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div></div>
+  </div>
+  <div class="context"><span id="rule"></span><button id="reset">Reset example ↺</button></div>
+  <div id="compare">
+    <article id="forward" aria-label="Oldest first"></article>
+    <article id="reverse" aria-label="Newest first"></article>
+  </div>
+  <div class="scrubber">
+    <button id="play" class="primary">Play</button>
+    <div class="arrows"><button id="prev" aria-label="Previous cleanup">←</button><button id="next" aria-label="Next cleanup">→</button></div>
+    <input id="step" type="range" min="0" max="2" aria-label="Cleanup step">
+    <output for="step" id="counter"></output>
+  </div>
+  <p id="insight" aria-live="polite"></p>
+  <div class="presets"><span class="kicker">Try a case</span>
+    <button data-case="owner">Only the owner writes</button>
+    <button data-case="registry">Track live panels</button>
+    <button data-case="reset">A hidden failure</button>
+    <button data-case="pop">A blind stack</button>
+  </div>
+  <details id="trace"><summary>Inspect the cleanups and compare both orders</summary>
+    <p id="setup"></p>
+    <div id="ledger"></div>
+    <h3>What holds across orders?</h3>
+    <p id="conditionCount"></p>
+    <div class="tablewrap"><table><thead><tr><th>Condition</th><th>Both orders</th><th>At least one</th></tr></thead><tbody id="sets"></tbody></table></div>
+    <p>“Changed” identifies the panels whose departure visibly changed a setting. A larger count here carries no reward. The last row checks an unrelated setting that must remain −1.</p>
+  </details>
+</section>
+<section id="spread" class="chapter">
+  <p class="kicker">Plate I &nbsp; / &nbsp; Exposure</p>
+  <h2>Same writes, <i>different consequences</i></h2>
+  <p class="lede">Two panels share each setting. We keep the cleanup order fixed and change who shares with whom. Try clearing to default, then checking the owner.</p>
+  <div class="context"><div class="pair" id="scale" role="group" aria-label="Panel count for exposure"></div><label class="micro">Cleanup rule <select id="heatRule"></select></label><span class="micro" id="heatLabel"></span></div>
+  <div class="plates">
+    <figure id="pairs"></figure>
+    <figure id="woven"></figure>
+  </div>
+  <div class="legend"><span class="swatch">Incorrect setting</span><span class="swatch correct">Correct setting</span><span>One row per setting, one column per cleanup</span></div>
+  <p class="finding" id="ratio"></p>
+  <p>Each incorrect setting counts once per cleanup while the error persists. This measures how often an observer could see an error. It says nothing about elapsed time.</p>
+</section>
+<section id="results" class="chapter">
+  <p class="kicker">Plate II &nbsp; / &nbsp; All 240 paired cases</p>
+  <h2>What the last check <i>misses</i></h2>
+  <p class="lede">A rule can return every setting to its default and still erase a live panel’s value. Choose a rule to replay it with two panels.</p>
+  <div id="chart"></div>
+  <div class="legend"><span class="swatch safe">Correct throughout</span><span class="swatch">Earlier error, correct ending</span><span class="swatch correct">Wrong at the end</span></div>
+  <p class="fine">A rule gets 48 tests across six sizes, four layouts and two orders. Each JavaScript and TypeScript pair counts once.</p>
+  <p class="finding" id="comparison"></p>
+</section>
+<section id="method" class="chapter">
+  <p class="kicker">Notebook &nbsp; / &nbsp; Verification</p>
+  <h2>Before the <i>first run</i></h2>
+  <p class="lede">Ten forecasts and twelve files were frozen together. A separate Python program rebuilt every observation from installation ranks and the set of panels that had closed.</p>
+  <div id="audit"></div>
+  <details><summary>Compare frozen predictions with observations</summary>
+    <p>Each record requires an exact match. Policy vectors follow the order in Plate II. Size vectors run from 2 to 32. “Either” includes conditions true in both orders.</p>
+    <div id="predictions"></div>
+  </details>
+  <details id="code"><summary>Compare the two executable controls</summary>
+    <div class="context"><div class="pair" role="group" aria-label="Source language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div><span id="compiler"></span></div>
+    <pre id="source" tabindex="0"></pre>
+  </details>
+  <details><summary>Inspect the commitment and export the data</summary>
+    <p>The SHA-256 digest below commits to the local input manifest. The project includes the manifest, fixtures, verifier and reproduction instructions.</p>
+    <code id="digest"></code>
+    <button id="export" class="primary">Save recorded evidence ↓</button>
+  </details>
+  <p class="fine">These results cover every case in a small, deterministic program with two cleanup orders. Other schedules, coding agents and production failure rates remain untested.</p>
+</section>
+<footer><span>CAPE &nbsp; / &nbsp; Field Studies &nbsp; · &nbsp; S02</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

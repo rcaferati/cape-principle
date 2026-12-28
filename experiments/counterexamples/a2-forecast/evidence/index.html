@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Can a true forecast hurt? · CAPE A2</title>
+  <link rel="stylesheet" href="../../../../docs/series/adversarial/journal.css"><link rel="stylesheet" href="style.css">
+  <script defer src="../../../../docs/series/adversarial/journal.js"></script><script defer src="model.js"></script><script defer src="display.js"></script>
+</head>
+<body data-study="A2"><main>
+  <h1>Can a true forecast <em>hurt?</em></h1>
+  <p class="intro">You need four lamps lit after two moves. The first move locks in a route. An accurate forecast tells you how bright it will look at that first step. Would you want to know?</p>
+  <div class="controls">
+    <div class="row" id="examples"><button id="lure">Misleading forecast</button><button id="aligned">Useful forecast</button></div>
+    <label>Planner <select id="depth"><option value="1">One move ahead</option><option value="2">Both moves</option></select></label>
+    <label>Actual conditions <select id="world"><option value="1">High</option><option value="0">Low</option></select></label>
+  </div>
+  <div class="row"><h2>Same world, different <em>decisions</em></h2><button id="mask" aria-pressed="false">Ignore the preview</button></div>
+  <div class="decisions" id="choices"></div>
+  <p class="insight" id="outcome" aria-live="polite"></p>
+  <div class="lab">
+    <section>
+      <h2>Change the finish</h2>
+      <p>Each world is equally likely. Edit how many lamps remain lit at the end. A lamp can go out between moves.</p>
+      <table>
+        <thead><tr><th>Route</th><th>World</th><th>First</th><th>Finish</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table>
+      <div class="row"><label>Break ties <select id="priority"><option value="0">A first</option><option value="1">B first</option></select></label><button id="reset">Reset</button></div>
+      <p id="optimum"></p>
+    </section>
+    <section>
+      <h2>All 625 possibilities</h2>
+      <p id="census"></p>
+      <div class="legend small" id="legend"></div>
+      <div class="map"><span class="small">Route A finishes · low, high</span><svg id="grid" viewBox="0 0 250 250" role="img" aria-label="All 625 combinations of four terminal counts. Choose a cell or use the table number."></svg></div>
+      <div class="row"><span class="small">Route B finishes ↓</span><label>Table <input id="ordinal" type="number" min="1" max="625" value="475"> / 625</label></div>
+    </section>
+  </div>
+  <details><summary>How to read the experiment</summary>
+    <p>Each controller scans both routes over two possible worlds. With a preview it uses the known world twice. With a sealed forecast it uses the average. After the first move everyone sees what happened. The final move is forced, so that information comes too late to change the route.</p>
+    <p>The one-step agent values immediate light. The two-step agent values the chance of finishing with all four lamps. It can ignore a free forecast. The optimum checks all legal ways of choosing routes from the available information.</p>
+    <p>Each square is one finish table. Columns encode the two counts for A, rows the two counts for B. In each direction the high-world count cycles from 0 to 4 before the low-world count advances. The color compares completion across both worlds and all tie orders. This grid is a census, with no assumed frequency for real forecasts.</p>
+  </details>
+</main></body></html>

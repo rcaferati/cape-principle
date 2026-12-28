@@ -1,0 +1,36 @@
+.controls,label{font:13px var(--mono)}
+select{margin-left:4px}
+.rule{max-width:84ch;margin-bottom:22px}
+.plate{display:grid;grid-template-columns:1fr 1fr;gap:4.5%;row-gap:26px}
+#matrix{margin:14px 0}
+.bar{display:grid;align-items:center;grid-template-columns:48px auto 73px;font:13px var(--mono);padding:8px 7px;min-height:39px;border-bottom:1px solid var(--line)}
+.bar span:last-child{text-align:right}
+.bar i{height:10px;background:var(--wash)}
+.bar b{display:block;height:100%;background:#a18c79}
+.bar.left,.bar.right{border-color:currentColor;font-weight:bold}
+.left{--accent:var(--red);color:var(--red)}
+.right{--accent:var(--green);color:var(--green)}
+.bar.left b,.bar.right b{background:var(--accent)}
+#bits{margin-top:14px}
+#key{margin:10px 0 17px;font-size:16px}
+#contrast{max-width:min(100%,330px)}
+#pair{margin:17px 0 0}
+#pair strong{font-size:clamp(22px,2.3vw,30px);font-weight:normal;line-height:1.15;letter-spacing:-.04em;display:block}
+#pair p{margin-top:7px}
+.examples{display:flex;gap:6px;flex-wrap:wrap}
+#scrub{margin:20px 0 8px}
+#scrub input{flex:1;min-width:100px}
+#brief{margin:15px 0 18px;color:var(--muted)}
+#trace{margin-bottom:29px}
+#trace section{border-top:2px solid var(--accent);padding-top:13px}
+#trace .explain{font-size:16px;color:var(--ink);margin:8px 0}
+#trace h3{color:var(--accent);font-size:25px}
+.trade{display:grid;grid-template-columns:22px minmax(82px,1fr) 1.25fr 1fr;gap:6px;align-items:center;min-height:41px;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+.trade>span:first-child{font:12px var(--mono);color:var(--muted)}
+.trade>span:last-child{text-align:right;font:11px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.rack{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.rack i{display:grid;place-items:center;background:var(--wash);color:var(--muted);height:24px;font:12px var(--mono)}
+.rack i.ok{background:var(--accent);color:var(--paper)}
+.summary{font-size:18px;margin-top:12px;color:var(--ink)}
+@media(max-width:890px){.plate{grid-template-columns:1fr}.bar{min-height:34px}.controls{justify-content:flex-start}.insight{margin-top:15px}}
+@media(max-width:490px){.trade{grid-template-columns:14px 72px minmax(92px,1fr) 60px;gap:4px;font-size:14px}.trade>span:last-child{font-size:10px}#key{font-size:14px}#contrast{margin:7px 0 0}.rack i{font-size:10px}.controls label{width:100%;display:flex;align-items:center;justify-content:space-between}}

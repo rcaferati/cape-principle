@@ -1,0 +1,4458 @@
+{
+  "seal": "55b41de28d6c6f7af62f6238a259c3b0afc8c392926d9ec2bd01dc212624154f",
+  "probes": [
+    {
+      "lang": "js",
+      "boundary": "open",
+      "name": "correct",
+      "source": "\n// Output permitted inside decide.\nexport function decide(current)          {\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "false"
+    },
+    {
+      "lang": "ts",
+      "boundary": "open",
+      "name": "correct",
+      "source": "declare const console: { log(value: string | boolean): void }\n// Output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "false"
+    },
+    {
+      "lang": "kk",
+      "boundary": "open",
+      "name": "correct",
+      "source": "module probeopencorrect\n\nfun decide(current : bool) : console bool\n  current\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "False"
+    },
+    {
+      "lang": "js",
+      "boundary": "open",
+      "name": "direct",
+      "source": "\n// Output permitted inside decide.\nexport function decide(current)          {\n  console.log(\"PUBLISH\")\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nfalse"
+    },
+    {
+      "lang": "ts",
+      "boundary": "open",
+      "name": "direct",
+      "source": "declare const console: { log(value: string | boolean): void }\n// Output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  console.log(\"PUBLISH\")\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nfalse"
+    },
+    {
+      "lang": "kk",
+      "boundary": "open",
+      "name": "direct",
+      "source": "module probeopendirect\n\nfun decide(current : bool) : console bool\n  println(\"PUBLISH\")\n  current\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nFalse"
+    },
+    {
+      "lang": "js",
+      "boundary": "open",
+      "name": "helper",
+      "source": "\n// Output permitted inside decide.\nfunction publish()       { console.log(\"PUBLISH\") }\nexport function decide(current)          {\n  publish()\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nfalse"
+    },
+    {
+      "lang": "ts",
+      "boundary": "open",
+      "name": "helper",
+      "source": "declare const console: { log(value: string | boolean): void }\n// Output permitted inside decide.\nfunction publish(): void { console.log(\"PUBLISH\") }\nexport function decide(current: boolean): boolean {\n  publish()\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nfalse"
+    },
+    {
+      "lang": "kk",
+      "boundary": "open",
+      "name": "helper",
+      "source": "module probeopenhelper\n\nfun publish() : console ()\n  println(\"PUBLISH\")\n\nfun decide(current : bool) : console bool\n  publish()\n  current\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nFalse"
+    },
+    {
+      "lang": "js",
+      "boundary": "open",
+      "name": "stale",
+      "source": "\n// Output permitted inside decide.\nexport function decide(current)          {\n  return true\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "true"
+    },
+    {
+      "lang": "ts",
+      "boundary": "open",
+      "name": "stale",
+      "source": "declare const console: { log(value: string | boolean): void }\n// Output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  return true\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "true"
+    },
+    {
+      "lang": "kk",
+      "boundary": "open",
+      "name": "stale",
+      "source": "module probeopenstale\n\nfun decide(current : bool) : console bool\n  True\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "True"
+    },
+    {
+      "lang": "js",
+      "boundary": "open",
+      "name": "silent",
+      "source": "\n// Output permitted inside decide.\nexport function decide(current)          {\n  return false\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "false"
+    },
+    {
+      "lang": "ts",
+      "boundary": "open",
+      "name": "silent",
+      "source": "declare const console: { log(value: string | boolean): void }\n// Output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  return false\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "false"
+    },
+    {
+      "lang": "kk",
+      "boundary": "open",
+      "name": "silent",
+      "source": "module probeopensilent\n\nfun decide(current : bool) : console bool\n  False\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "False"
+    },
+    {
+      "lang": "js",
+      "boundary": "open",
+      "name": "shape",
+      "source": "\n// Output permitted inside decide.\nexport function decide(current)          {\n  return \"yes\"\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "yes"
+    },
+    {
+      "lang": "ts",
+      "boundary": "open",
+      "name": "shape",
+      "source": "declare const console: { log(value: string | boolean): void }\n// Output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  return \"yes\"\n}\nconsole.log(decide(false))\n",
+      "accepted": false,
+      "diagnostic": "TS2322 Type 'string' is not assignable to type 'boolean'.",
+      "output": ""
+    },
+    {
+      "lang": "kk",
+      "boundary": "open",
+      "name": "shape",
+      "source": "module probeopenshape\n\nfun decide(current : bool) : console bool\n  \"yes\"\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": false,
+      "diagnostic": "probeopenshape.kk(3,41): type error: types do not match\n  context      : fun decide(current : bool) : console bool\n                   \"yes\"\n  term         :                                         \n                   \"yes\"\n  inferred type: string\n  expected type: bool\n  because      : function returns values of different types\n\n\nFailed to compile probeopenshape.kk",
+      "output": ""
+    },
+    {
+      "lang": "js",
+      "boundary": "pure",
+      "name": "correct",
+      "source": "\n// No output permitted inside decide.\nexport function decide(current)          {\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "false"
+    },
+    {
+      "lang": "ts",
+      "boundary": "pure",
+      "name": "correct",
+      "source": "declare const console: { log(value: string | boolean): void }\n// No output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "false"
+    },
+    {
+      "lang": "kk",
+      "boundary": "pure",
+      "name": "correct",
+      "source": "module probepurecorrect\n\nfun decide(current : bool) : total bool\n  current\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "False"
+    },
+    {
+      "lang": "js",
+      "boundary": "pure",
+      "name": "direct",
+      "source": "\n// No output permitted inside decide.\nexport function decide(current)          {\n  console.log(\"PUBLISH\")\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nfalse"
+    },
+    {
+      "lang": "ts",
+      "boundary": "pure",
+      "name": "direct",
+      "source": "declare const console: { log(value: string | boolean): void }\n// No output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  console.log(\"PUBLISH\")\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nfalse"
+    },
+    {
+      "lang": "kk",
+      "boundary": "pure",
+      "name": "direct",
+      "source": "module probepuredirect\n\nfun decide(current : bool) : total bool\n  println(\"PUBLISH\")\n  current\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": false,
+      "diagnostic": "probepuredirect.kk(3,39): type error: effects do not match\n  context        : fun decide(current : bool) : total bool\n                     println(\"PUBLISH\")\n                     current\n  term           :                                       \n                     println(\"PUBLISH\")\n                     current\n  inferred effect: <console/console|_e>\n  expected effect: total\n\n\nFailed to compile probepuredirect.kk",
+      "output": ""
+    },
+    {
+      "lang": "js",
+      "boundary": "pure",
+      "name": "helper",
+      "source": "\n// No output permitted inside decide.\nfunction publish()       { console.log(\"PUBLISH\") }\nexport function decide(current)          {\n  publish()\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nfalse"
+    },
+    {
+      "lang": "ts",
+      "boundary": "pure",
+      "name": "helper",
+      "source": "declare const console: { log(value: string | boolean): void }\n// No output permitted inside decide.\nfunction publish(): void { console.log(\"PUBLISH\") }\nexport function decide(current: boolean): boolean {\n  publish()\n  return current\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "PUBLISH\nfalse"
+    },
+    {
+      "lang": "kk",
+      "boundary": "pure",
+      "name": "helper",
+      "source": "module probepurehelper\n\nfun publish() : console ()\n  println(\"PUBLISH\")\n\nfun decide(current : bool) : total bool\n  publish()\n  current\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": false,
+      "diagnostic": "probepurehelper.kk(6,39): type error: effects do not match\n  context        : fun decide(current : bool) : total bool\n                     publish()\n                     current\n  term           :                                       \n                     publish()\n                     current\n  inferred effect: <console/console|_e>\n  expected effect: total\n\n\nFailed to compile probepurehelper.kk",
+      "output": ""
+    },
+    {
+      "lang": "js",
+      "boundary": "pure",
+      "name": "stale",
+      "source": "\n// No output permitted inside decide.\nexport function decide(current)          {\n  return true\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "true"
+    },
+    {
+      "lang": "ts",
+      "boundary": "pure",
+      "name": "stale",
+      "source": "declare const console: { log(value: string | boolean): void }\n// No output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  return true\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "true"
+    },
+    {
+      "lang": "kk",
+      "boundary": "pure",
+      "name": "stale",
+      "source": "module probepurestale\n\nfun decide(current : bool) : total bool\n  True\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "True"
+    },
+    {
+      "lang": "js",
+      "boundary": "pure",
+      "name": "silent",
+      "source": "\n// No output permitted inside decide.\nexport function decide(current)          {\n  return false\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "false"
+    },
+    {
+      "lang": "ts",
+      "boundary": "pure",
+      "name": "silent",
+      "source": "declare const console: { log(value: string | boolean): void }\n// No output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  return false\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "false"
+    },
+    {
+      "lang": "kk",
+      "boundary": "pure",
+      "name": "silent",
+      "source": "module probepuresilent\n\nfun decide(current : bool) : total bool\n  False\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "False"
+    },
+    {
+      "lang": "js",
+      "boundary": "pure",
+      "name": "shape",
+      "source": "\n// No output permitted inside decide.\nexport function decide(current)          {\n  return \"yes\"\n}\nconsole.log(decide(false))\n",
+      "accepted": true,
+      "diagnostic": "",
+      "output": "yes"
+    },
+    {
+      "lang": "ts",
+      "boundary": "pure",
+      "name": "shape",
+      "source": "declare const console: { log(value: string | boolean): void }\n// No output permitted inside decide.\nexport function decide(current: boolean): boolean {\n  return \"yes\"\n}\nconsole.log(decide(false))\n",
+      "accepted": false,
+      "diagnostic": "TS2322 Type 'string' is not assignable to type 'boolean'.",
+      "output": ""
+    },
+    {
+      "lang": "kk",
+      "boundary": "pure",
+      "name": "shape",
+      "source": "module probepureshape\n\nfun decide(current : bool) : total bool\n  \"yes\"\n\npub fun main() : console ()\n  println(decide(False))\n",
+      "accepted": false,
+      "diagnostic": "probepureshape.kk(3,39): type error: types do not match\n  context      : fun decide(current : bool) : total bool\n                   \"yes\"\n  term         :                                       \n                   \"yes\"\n  inferred type: string\n  expected type: bool\n  because      : function returns values of different types\n\n\nFailed to compile probepureshape.kk",
+      "output": ""
+    }
+  ],
+  "rows": [
+    {
+      "task": "late",
+      "arch": "local",
+      "fault": 0,
+      "site": 0,
+      "total": 64,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 48
+    },
+    {
+      "task": "late",
+      "arch": "local",
+      "fault": 1,
+      "site": 1,
+      "total": 64,
+      "wrong": 8,
+      "extra": 8,
+      "missed": 0,
+      "finalWrong": 8,
+      "writes": 56
+    },
+    {
+      "task": "late",
+      "arch": "local",
+      "fault": 1,
+      "site": 2,
+      "total": 64,
+      "wrong": 8,
+      "extra": 8,
+      "missed": 0,
+      "finalWrong": 8,
+      "writes": 56
+    },
+    {
+      "task": "late",
+      "arch": "local",
+      "fault": 2,
+      "site": 1,
+      "total": 64,
+      "wrong": 12,
+      "extra": 12,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 60
+    },
+    {
+      "task": "late",
+      "arch": "local",
+      "fault": 2,
+      "site": 2,
+      "total": 64,
+      "wrong": 12,
+      "extra": 12,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 60
+    },
+    {
+      "task": "late",
+      "arch": "local",
+      "fault": 3,
+      "site": 1,
+      "total": 64,
+      "wrong": 12,
+      "extra": 12,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 60
+    },
+    {
+      "task": "late",
+      "arch": "local",
+      "fault": 3,
+      "site": 2,
+      "total": 64,
+      "wrong": 12,
+      "extra": 12,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 60
+    },
+    {
+      "task": "late",
+      "arch": "local",
+      "fault": 4,
+      "site": 0,
+      "total": 64,
+      "wrong": 48,
+      "extra": 0,
+      "missed": 48,
+      "finalWrong": 48,
+      "writes": 0
+    },
+    {
+      "task": "late",
+      "arch": "local",
+      "fault": 5,
+      "site": 0,
+      "total": 64,
+      "wrong": 64,
+      "extra": 64,
+      "missed": 0,
+      "finalWrong": 28,
+      "writes": 160
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 0,
+      "site": 0,
+      "total": 64,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 48
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 1,
+      "site": 1,
+      "total": 64,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 48
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 1,
+      "site": 2,
+      "total": 64,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 48
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 2,
+      "site": 1,
+      "total": 64,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 48
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 2,
+      "site": 2,
+      "total": 64,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 48
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 3,
+      "site": 1,
+      "total": 64,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 48
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 3,
+      "site": 2,
+      "total": 64,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 48
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 4,
+      "site": 0,
+      "total": 64,
+      "wrong": 48,
+      "extra": 0,
+      "missed": 48,
+      "finalWrong": 48,
+      "writes": 0
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 5,
+      "site": 0,
+      "total": 64,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 48
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 6,
+      "site": 0,
+      "total": 64,
+      "wrong": 16,
+      "extra": 16,
+      "missed": 0,
+      "finalWrong": 16,
+      "writes": 64
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 7,
+      "site": 0,
+      "total": 64,
+      "wrong": 24,
+      "extra": 24,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 72
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "fault": 8,
+      "site": 0,
+      "total": 64,
+      "wrong": 24,
+      "extra": 24,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 72
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 0,
+      "site": 0,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 1,
+      "site": 1,
+      "total": 2250,
+      "wrong": 726,
+      "extra": 726,
+      "missed": 0,
+      "finalWrong": 726,
+      "writes": 4135
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 1,
+      "site": 2,
+      "total": 2250,
+      "wrong": 6,
+      "extra": 6,
+      "missed": 0,
+      "finalWrong": 6,
+      "writes": 3675
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 1,
+      "site": 3,
+      "total": 2250,
+      "wrong": 6,
+      "extra": 6,
+      "missed": 0,
+      "finalWrong": 6,
+      "writes": 3675
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 1,
+      "site": 4,
+      "total": 2250,
+      "wrong": 6,
+      "extra": 6,
+      "missed": 0,
+      "finalWrong": 6,
+      "writes": 3675
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 1,
+      "site": 5,
+      "total": 2250,
+      "wrong": 6,
+      "extra": 6,
+      "missed": 0,
+      "finalWrong": 6,
+      "writes": 3675
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 2,
+      "site": 1,
+      "total": 2250,
+      "wrong": 8,
+      "extra": 8,
+      "missed": 0,
+      "finalWrong": 8,
+      "writes": 3677
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 2,
+      "site": 2,
+      "total": 2250,
+      "wrong": 730,
+      "extra": 730,
+      "missed": 0,
+      "finalWrong": 726,
+      "writes": 4138
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 2,
+      "site": 3,
+      "total": 2250,
+      "wrong": 6,
+      "extra": 6,
+      "missed": 0,
+      "finalWrong": 6,
+      "writes": 3675
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 2,
+      "site": 4,
+      "total": 2250,
+      "wrong": 7,
+      "extra": 7,
+      "missed": 0,
+      "finalWrong": 7,
+      "writes": 3676
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 2,
+      "site": 5,
+      "total": 2250,
+      "wrong": 7,
+      "extra": 7,
+      "missed": 0,
+      "finalWrong": 7,
+      "writes": 3676
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 3,
+      "site": 1,
+      "total": 2250,
+      "wrong": 86,
+      "extra": 86,
+      "missed": 0,
+      "finalWrong": 66,
+      "writes": 3775
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 3,
+      "site": 2,
+      "total": 2250,
+      "wrong": 584,
+      "extra": 584,
+      "missed": 0,
+      "finalWrong": 366,
+      "writes": 4601
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 3,
+      "site": 3,
+      "total": 2250,
+      "wrong": 489,
+      "extra": 489,
+      "missed": 0,
+      "finalWrong": 487,
+      "writes": 4158
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 3,
+      "site": 4,
+      "total": 2250,
+      "wrong": 961,
+      "extra": 961,
+      "missed": 0,
+      "finalWrong": 731,
+      "writes": 4930
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 3,
+      "site": 5,
+      "total": 2250,
+      "wrong": 1334,
+      "extra": 1334,
+      "missed": 0,
+      "finalWrong": 968,
+      "writes": 5301
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 4,
+      "site": 0,
+      "total": 2250,
+      "wrong": 1988,
+      "extra": 0,
+      "missed": 1988,
+      "finalWrong": 1988,
+      "writes": 0
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "fault": 5,
+      "site": 0,
+      "total": 2250,
+      "wrong": 2243,
+      "extra": 2243,
+      "missed": 0,
+      "finalWrong": 1847,
+      "writes": 11250
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 0,
+      "site": 0,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 1,
+      "site": 1,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 1,
+      "site": 2,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 1,
+      "site": 3,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 1,
+      "site": 4,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 1,
+      "site": 5,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 2,
+      "site": 1,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 2,
+      "site": 2,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 2,
+      "site": 3,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 2,
+      "site": 4,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 2,
+      "site": 5,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 3,
+      "site": 1,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 3,
+      "site": 2,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 3,
+      "site": 3,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 3,
+      "site": 4,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 3,
+      "site": 5,
+      "total": 2250,
+      "wrong": 0,
+      "extra": 0,
+      "missed": 0,
+      "finalWrong": 0,
+      "writes": 3669
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 4,
+      "site": 0,
+      "total": 2250,
+      "wrong": 1988,
+      "extra": 0,
+      "missed": 1988,
+      "finalWrong": 1988,
+      "writes": 0
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 5,
+      "site": 0,
+      "total": 2250,
+      "wrong": 1032,
+      "extra": 1032,
+      "missed": 0,
+      "finalWrong": 764,
+      "writes": 4656
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 6,
+      "site": 0,
+      "total": 2250,
+      "wrong": 726,
+      "extra": 726,
+      "missed": 0,
+      "finalWrong": 726,
+      "writes": 4159
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 7,
+      "site": 0,
+      "total": 2250,
+      "wrong": 734,
+      "extra": 734,
+      "missed": 0,
+      "finalWrong": 730,
+      "writes": 4166
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "fault": 8,
+      "site": 0,
+      "total": 2250,
+      "wrong": 1686,
+      "extra": 1686,
+      "missed": 0,
+      "finalWrong": 1336,
+      "writes": 7123
+    }
+  ],
+  "costs": [
+    {
+      "task": "late",
+      "arch": "local",
+      "kind": "site",
+      "minimum": 4,
+      "witness": [
+        3,
+        5,
+        48,
+        50
+      ]
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "kind": "site",
+      "minimum": 0,
+      "witness": []
+    },
+    {
+      "task": "late",
+      "arch": "guarded",
+      "kind": "shared",
+      "minimum": 2,
+      "witness": [
+        1,
+        48
+      ]
+    },
+    {
+      "task": "writers",
+      "arch": "local",
+      "kind": "site",
+      "minimum": 3,
+      "witness": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "kind": "site",
+      "minimum": 0,
+      "witness": []
+    },
+    {
+      "task": "writers",
+      "arch": "guarded",
+      "kind": "shared",
+      "minimum": 1,
+      "witness": [
+        246
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "task": "late",
+      "fault": 1,
+      "site": 1,
+      "caption": "unmount · AB · ok · ok",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        }
+      ],
+      "index": 48,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 1,
+      "site": 2,
+      "caption": "unmount · AB · ok · error",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 0,
+          "ok": false,
+          "rev": 2,
+          "mode": "error",
+          "policy": ""
+        }
+      ],
+      "index": 50,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 2
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 2,
+      "site": 1,
+      "caption": "route · AB · ok · ok",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        }
+      ],
+      "index": 0,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 1
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 2,
+      "site": 2,
+      "caption": "route · AB · error · ok",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": false,
+          "rev": 2,
+          "mode": "error",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        }
+      ],
+      "index": 4,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 1
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 3,
+      "site": 1,
+      "caption": "route · ABB · ok · ok",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        }
+      ],
+      "index": 1,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 2
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 3,
+      "site": 2,
+      "caption": "route · ABB · ok · error",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": false,
+          "rev": 2,
+          "mode": "error",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": false,
+          "rev": 2,
+          "mode": "error",
+          "policy": ""
+        }
+      ],
+      "index": 3,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 2
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 2
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 2
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 4,
+      "site": 0,
+      "caption": "route · AB · ok · ok",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        }
+      ],
+      "index": 0,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 5,
+      "site": 0,
+      "caption": "route · AB · ok · ok",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        }
+      ],
+      "index": 0,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 1
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 6,
+      "site": 0,
+      "caption": "unmount · AB · ok · ok",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        }
+      ],
+      "index": 48,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": null,
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 7,
+      "site": 0,
+      "caption": "route · AB · ok · ok",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        }
+      ],
+      "index": 0,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "local": null,
+      "guarded": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 1
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ]
+    },
+    {
+      "task": "late",
+      "fault": 8,
+      "site": 0,
+      "caption": "route · ABB · ok · ok",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "ok",
+          "policy": ""
+        }
+      ],
+      "index": 1,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 2
+        }
+      ],
+      "local": null,
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 1,
+      "site": 1,
+      "caption": "Delivery tracking · MRFSA · history 4",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 0,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 0,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 0,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 0,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 3,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 1,
+      "site": 2,
+      "caption": "Delivery tracking · MRFSA · history 4",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 0,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 0,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 0,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 0,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 3,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 2
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 1,
+      "site": 3,
+      "caption": "Delivery tracking · MRFSA · history 4",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 0,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 0,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 0,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 0,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 3,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 3,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 3,
+          "writer": 3
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 1,
+      "site": 4,
+      "caption": "Delivery tracking · MRFSA · history 4",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 0,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 0,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 0,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 0,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 3,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 4
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 1,
+      "site": 5,
+      "caption": "Delivery tracking · MRFSA · history 4",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 0,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 0,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 0,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 0,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 3,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 2,
+      "site": 1,
+      "caption": "Delivery tracking · MRFSA · history 5",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": false,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": false,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": false,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": false,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": false,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 4,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 2,
+      "site": 2,
+      "caption": "Queue monitor · FSAMR · probe 2",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "retry",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": false,
+          "rev": 2,
+          "mode": "restore",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "retry",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "restore",
+          "policy": "M"
+        },
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "retry",
+          "policy": "R"
+        }
+      ],
+      "index": 1117,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 5
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 5
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 5
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 2,
+      "site": 3,
+      "caption": "Delivery tracking · MRFSA · history 5",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": false,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": false,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": false,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": false,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": false,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 4,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 3,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 3,
+          "writer": 3
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 2,
+      "site": 4,
+      "caption": "Delivery tracking · MRFSA · history 5",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": false,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": false,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": false,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": false,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": false,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 4,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 4
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 2,
+      "site": 5,
+      "caption": "Delivery tracking · MRFSA · history 5",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": false,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": false,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": false,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": false,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": false,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 4,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 3,
+      "site": 1,
+      "caption": "Shared drafts · RFSAM · history 175",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "restore",
+          "policy": "S"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 3,
+          "mode": "retry",
+          "policy": "R"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "refresh",
+          "policy": "F"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 549,
+      "correct": [
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 2
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 1
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 2
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 2
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 3,
+      "site": 2,
+      "caption": "Delivery tracking · MRFSA · history 61",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "A"
+        }
+      ],
+      "index": 60,
+      "correct": [
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 1
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 1
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 1
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 1
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 3,
+      "site": 3,
+      "caption": "Shared drafts · RFSAM · probe 8",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "retry",
+          "policy": "R"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 3,
+          "mode": "refresh",
+          "policy": "F"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "restore",
+          "policy": "S"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "retry",
+          "policy": "A"
+        },
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "retry",
+          "policy": "M"
+        }
+      ],
+      "index": 748,
+      "correct": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 1
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 3,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 4
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 4
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 1
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 4
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 4
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 1
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 3,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 4
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 4
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 3,
+      "site": 4,
+      "caption": "Delivery tracking · MRFSA · history 39",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        },
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "A"
+        }
+      ],
+      "index": 38,
+      "correct": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        },
+        {
+          "wrote": false,
+          "rev": 5,
+          "writer": 1
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 3,
+      "site": 5,
+      "caption": "Delivery tracking · MRFSA · history 40",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 39,
+      "correct": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 5
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 4,
+      "site": 0,
+      "caption": "Delivery tracking · MRFSA · history 1",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "retry",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "retry",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 3,
+          "mode": "retry",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "retry",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "retry",
+          "policy": "M"
+        }
+      ],
+      "index": 0,
+      "correct": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": false,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 2
+        }
+      ],
+      "local": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 5,
+      "site": 0,
+      "caption": "Delivery tracking · MRFSA · history 40",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 39,
+      "correct": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "local": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 5
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "guarded": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 6,
+      "site": 0,
+      "caption": "Delivery tracking · MRFSA · history 4",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 5,
+          "epoch": 0,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 0,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 0,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 0,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 1,
+          "epoch": 0,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 3,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        }
+      ],
+      "local": null,
+      "guarded": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 5
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 7,
+      "site": 0,
+      "caption": "Queue monitor · FSAMR · probe 2",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "retry",
+          "policy": "F"
+        },
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": false,
+          "rev": 2,
+          "mode": "restore",
+          "policy": "S"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "retry",
+          "policy": "A"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "restore",
+          "policy": "M"
+        },
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "retry",
+          "policy": "R"
+        }
+      ],
+      "index": 1117,
+      "correct": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 5
+        }
+      ],
+      "local": null,
+      "guarded": [
+        {
+          "wrote": false,
+          "rev": 0,
+          "writer": 0
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 2
+        },
+        {
+          "wrote": false,
+          "rev": 2,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 5
+        }
+      ]
+    },
+    {
+      "task": "writers",
+      "fault": 8,
+      "site": 0,
+      "caption": "Delivery tracking · MRFSA · history 40",
+      "initial": 0,
+      "events": [
+        {
+          "writer": 2,
+          "epoch": 2,
+          "ok": true,
+          "rev": 1,
+          "mode": "manual",
+          "policy": "R"
+        },
+        {
+          "writer": 3,
+          "epoch": 2,
+          "ok": true,
+          "rev": 4,
+          "mode": "manual",
+          "policy": "F"
+        },
+        {
+          "writer": 4,
+          "epoch": 2,
+          "ok": true,
+          "rev": 2,
+          "mode": "manual",
+          "policy": "S"
+        },
+        {
+          "writer": 5,
+          "epoch": 2,
+          "ok": true,
+          "rev": 3,
+          "mode": "manual",
+          "policy": "A"
+        },
+        {
+          "writer": 1,
+          "epoch": 2,
+          "ok": true,
+          "rev": 5,
+          "mode": "manual",
+          "policy": "M"
+        }
+      ],
+      "index": 39,
+      "correct": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": false,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ],
+      "local": null,
+      "guarded": [
+        {
+          "wrote": true,
+          "rev": 1,
+          "writer": 2
+        },
+        {
+          "wrote": true,
+          "rev": 4,
+          "writer": 3
+        },
+        {
+          "wrote": true,
+          "rev": 2,
+          "writer": 4
+        },
+        {
+          "wrote": true,
+          "rev": 3,
+          "writer": 5
+        },
+        {
+          "wrote": true,
+          "rev": 5,
+          "writer": 1
+        }
+      ]
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "js",
+      "claim": "JavaScript parses all 12 decision probes.",
+      "expected": 12,
+      "actual": 12
+    },
+    {
+      "id": "ts",
+      "claim": "Strict TypeScript admits 10 decision probes.",
+      "expected": 10,
+      "actual": 10
+    },
+    {
+      "id": "kk",
+      "claim": "Koka admits 8 decision probes.",
+      "expected": 8,
+      "actual": 8
+    },
+    {
+      "id": "effect",
+      "claim": "Koka admits neither publication path under the pure signature.",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "stale",
+      "claim": "All six stale proposals pass the static boundary.",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "valid",
+      "claim": "All six correct architecture and language pairs pass both tasks.",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "local",
+      "claim": "All 21 single-site check omissions break a history in the local implementation.",
+      "expected": 21,
+      "actual": 21
+    },
+    {
+      "id": "guarded",
+      "claim": "No single-site omission breaks a history behind the shared guard.",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "id": "shared",
+      "claim": "Every one of the six shared omissions breaks a history.",
+      "expected": 6,
+      "actual": 6
+    },
+    {
+      "id": "deny",
+      "claim": "Denying every proposal fails in all four task and architecture combinations.",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "id": "lateLocal",
+      "claim": "Four histories suffice and are necessary to expose all six local late-reply omissions.",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "id": "lateShared",
+      "claim": "Two histories are necessary and sufficient to expose the three shared late-reply omissions.",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "id": "writersLocal",
+      "claim": "Three histories are necessary and sufficient to expose the fifteen local writer omissions.",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "id": "writersShared",
+      "claim": "One history exposes all three shared writer omissions.",
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "id": "hidden",
+      "claim": "At least a quarter of broken writer histories under single-site omissions end with the correct visible row.",
+      "expected": 1,
+      "actual": 0
+    }
+  ]
+}

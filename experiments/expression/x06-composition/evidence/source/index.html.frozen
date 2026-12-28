@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>06 · The composability advantage · CAPE</title>
+  <link rel="stylesheet" href="../journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../journal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body data-study="06">
+<main>
+  <h1>Can four commands <em>beat six?</em></h1>
+  <p class="intro">Start with four switches off. A command flips every switch it names. Try to turn on just B with the six pair commands, then add A and see what opens up.</p>
+  <section class="controls" aria-label="Budget and workload">
+    <label>Price per unit
+      <select id="unit">
+        <option value="calls">One command</option>
+        <option value="flips">One switch flipped</option>
+      </select>
+    </label>
+    <label>Budget <span class="range-value" aria-hidden="true" id="allowance"></span>
+      <input type="range" id="budget" min="0" max="8" value="2">
+    </label>
+    <label>Requested states
+      <select id="job">
+        <option value="uniform">All sixteen states</option>
+        <option value="single">Exactly one on</option>
+        <option value="pair">Exactly two on</option>
+      </select>
+    </label>
+  </section>
+
+  <div class="workbench">
+    <section class="commands" aria-labelledby="command-heading">
+      <div class="row">
+        <h2 id="command-heading">Active commands</h2>
+        <span class="label" id="size"></span>
+      </div>
+      <p class="small">Switch commands on or off, or choose a preset below.</p>
+      <div id="commands" role="group" aria-label="Toggle commands"></div>
+    </section>
+    <figure class="network">
+      <figcaption class="small"><span>Even number on</span><span>Odd number on</span></figcaption>
+      <div class="graph" id="graph">
+        <svg id="edges" viewBox="0 0 400 480" aria-hidden="true"></svg>
+      </div>
+      <div class="small legend">
+        <span>Fits budget</span><span>Too costly</span><span>Impossible</span>
+      </div>
+      <p class="small">Pick a state to trace. Letters show which switches are on. The number gives its minimum cost. ∅ means all off.</p>
+    </figure>
+    <section class="comparison" aria-labelledby="coverage-heading">
+      <div class="row">
+        <h2 id="coverage-heading">Requests within reach</h2>
+        <span class="small" id="sample"></span>
+      </div>
+      <div id="profiles" role="group" aria-label="Preset comparisons"></div>
+      <div class="row result" id="custom"></div>
+      <p class="small" id="infinite"></p>
+    </section>
+    <section class="route" aria-live="polite">
+      <div class="row"><h2 id="target"></h2><span class="label" id="status"></span></div>
+      <p id="path"></p>
+      <p id="steps" class="small"></p>
+    </section>
+  </div>
+  <p class="insight" id="finding"></p>
+  <section aria-labelledby="census-heading">
+    <h2 id="census-heading">Every possible catalog</h2>
+    <p>Each row counts catalogs of one size. Each column shows how many states they can ever reach. The highlighted cell contains your current setup.</p>
+    <table aria-label="Catalog counts by number of enabled commands and reachable states">
+      <thead><tr><th scope="col">Commands</th><th scope="col">1</th><th scope="col">2</th><th scope="col">4</th><th scope="col">8</th><th scope="col">16</th></tr></thead>
+      <tbody id="census"></tbody>
+    </table>
+    <p class="small">All 1,024 subsets of ten commands. A dash means no catalog has that combination.</p>
+  </section>
+  <details>
+    <summary>Why parity matters</summary>
+    <p>Flipping two switches changes the number on by zero or two in either direction. Starting with all off, every reachable state stays even. With all six pair commands you can reach any even state. Add A and you can reach any odd state by flipping A and then correcting an even set of switches.</p>
+    <p>Each target starts from ∅ with the full budget. The planner knows every enabled command and finds a cheapest route under the chosen price. Changing the requested states changes the scoring set. The graph always includes all sixteen states.</p>
+    <p>Try <b>Pairs + A</b> with two units and all states. Change the price from command to switch. Compare it with the four singles. Toggle any of the ten buttons to test a catalog of your own.</p>
+  </details>
+</main>
+</body>
+</html>

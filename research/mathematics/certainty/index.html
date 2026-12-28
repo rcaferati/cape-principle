@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Price of Certainty · CAPE</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <span class="mark"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M1 6 19 14V30L1 22ZM22 14 39 6V22L22 30Z"/><path d="M4 1 20 8 36 1M4 6 20 13 36 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>CAPE</span>
+    <span class="key series">Mathematics &nbsp; / &nbsp; The Conductor</span>
+    <a href="../predicting-the-path.md">Read the proof ↗</a>
+  </div>
+  <div class="title">
+    <div><h1>The Price <em>of Certainty</em></h1>
+      <p>How much creative freedom remains when a composer must predict the path to a score?</p>
+    </div>
+    <svg class="staff" viewBox="0 0 300 110" aria-hidden="true">
+      <path d="M0 31H300M0 43H300M0 55H300M0 67H300M0 79H300" stroke="var(--line)"/>
+      <path d="M8 25V85M290 25V85M295 25V85" stroke="currentColor"/>
+      <g fill="var(--green)"><path d="M43 66V19L94 7V54H92V16L45 27V66Z"/><ellipse cx="37" cy="67" rx="9" ry="6" transform="rotate(-21 37 67)"/><ellipse cx="86" cy="55" rx="9" ry="6" transform="rotate(-21 86 55)"/></g>
+      <g fill="var(--red)"><path d="M131 37V85H133V37ZM185 61V16H187V61Z"/><ellipse cx="139" cy="37" rx="9" ry="6" transform="rotate(-21 139 37)"/><ellipse cx="179" cy="61" rx="9" ry="6" transform="rotate(-21 179 61)"/></g>
+      <g><path d="M221 43V89L266 98V55H264V89L223 81V43Z"/><ellipse cx="229" cy="43" rx="9" ry="6" transform="rotate(-21 229 43)"/><ellipse cx="272" cy="55" rx="9" ry="6" transform="rotate(-21 272 55)"/></g>
+    </svg>
+  </div>
+  <details>
+    <summary>How the experiment works</summary>
+    <p>Six digits select phrases for kick, snare, hi-hat, bass, piano and strings. Start at 000000. A cue sets one instrument or the ensemble to 0, 1, 2 or 3. The composer has three operations and submits a complete program before seeing the arrival order. Every cue arrives once. No probabilities are assumed.</p>
+    <p>One program must reach its target under every arrival order. Each applied cue adds one state to the path, even if the state stays unchanged. Writes are staged until playback. The original demonstration judges only the final score. This retrospective comparison adds a forecast requirement at submission.</p>
+  </details>
+  <nav aria-label="Views">
+    <a href="#paths"><span>01</span> One Score, Many Paths</a>
+    <a href="#reversal"><span>02</span> The Reversal</a>
+    <a href="#properties"><span>03</span> What Must Be Predictable?</a>
+  </nav>
+</header>
+<main>
+  <noscript>Enable JavaScript for the interactive score, or read the proof for the complete results.</noscript>
+  <section id="paths" aria-labelledby="pathTitle" hidden>
+    <div class="line">
+      <h2 id="pathTitle">Follow the cues</h2>
+      <label class="choose">Program <select id="example">
+        <option value="111012">111012 · Bass and strings</option>
+        <option value="110000">110000 · Kick and snare</option>
+        <option value="123000">123000 · Percussion trio</option>
+        <option value="111011">111011 · One exception</option>
+        <option value="111111">111111 · Full ensemble</option>
+        <option value="100000">100000 · Unchanged write</option>
+      </select></label>
+    </div>
+    <div class="switch" id="rules" role="group" aria-label="Execution rule"></div>
+    <div class="program"><div id="cues"></div><span id="cost"></span></div>
+    <figure>
+      <div id="diagram"></div>
+      <figcaption id="trace" aria-live="polite"></figcaption>
+    </figure>
+    <div id="pick"><span class="key">Arrival order</span><div id="orders" role="group" aria-label="Trace an arrival"></div></div>
+    <p id="insight"></p>
+    <p class="foot">This view holds the submitted cues fixed. The next two views let the composer find the best program for each score. <a href="../../../demonstrations/conductor/theatre.html">Hear the original example ↗</a></p>
+  </section>
+  <section id="reversal" aria-labelledby="reverseTitle" hidden>
+    <h2 id="reverseTitle">How many paths <em>can we allow?</em></h2>
+    <p class="lead">Keep the budget at three operations. Require every arrival to give the correct final score. Change only the number of distinct paths a program may take.</p>
+    <div class="control">
+      <label for="cap">Path limit</label>
+      <input id="cap" type="range" min="1" max="6" step="1" value="1">
+      <output id="limit" for="cap"></output>
+    </div>
+    <div id="match" aria-live="polite"></div>
+    <div class="line sub"><h3>Which scores survive?</h3><span class="key">1,155 reachable alternatives</span></div>
+    <div id="coverage"></div>
+    <div class="compare">
+      <div><h3 id="exclusive"></h3><p id="explanation"></p>
+        <div class="picks"><button data-demo="110000">Two changes</button><button data-demo="111012">Two exceptions</button><button data-demo="123000">Three changes</button></div>
+      </div>
+      <div class="inspect">
+        <label for="target">Inspect a reachable score</label>
+        <div><select id="target"></select><button id="follow">Trace it →</button></div>
+        <p id="price"></p>
+      </div>
+    </div>
+    <p class="foot">The fee buys submission order once for the whole program. It leaves two operations for cues. Limits three through five give the same set as two. The minimum numbers of paths in this budget are one, two and six.</p>
+  </section>
+  <section id="properties" aria-labelledby="propertyTitle" hidden>
+    <h2 id="propertyTitle">Hold uncertainty <em>at zero.</em></h2>
+    <p class="lead">Require one possible value for the chosen property. Change what the composer needs to know at submission. The example uses the same three cues and ensemble-first rule throughout.</p>
+    <div class="switch" id="projections" role="group" aria-label="Property to forecast">
+      <button data-property="final">Final score</button><button data-property="tracks">Instrument histories</button><button data-property="path">Complete path</button>
+    </div>
+    <div class="split">
+      <div>
+        <div class="key">Target 111012 &nbsp; / &nbsp; Two execution paths</div>
+        <div id="ledger"></div>
+        <p id="forecast" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="key">Guaranteed scores with a unique forecast</div>
+        <div id="totals"></div>
+        <p id="tradeoff"></p>
+      </div>
+    </div>
+    <p class="foot">Instrument histories start at 0 and retain each actual change. Repeated values and timing between instruments are omitted. The complete path keeps every applied step. Neither the budget nor the final acceptance test changes.</p>
+  </section>
+</main>
+<footer><span class="key">Six instruments · Three operations</span><a href="../../../demonstrations/conductor/README.md">The Conductor ↗</a></footer>
+</body>
+</html>

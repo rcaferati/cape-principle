@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>05 · The cost of observation · CAPE</title>
+  <link rel="stylesheet" href="../../../../docs/series/explorations/journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../../../docs/series/explorations/journal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body data-study="05">
+<main>
+  <h1>What does a receipt <em>prove?</em></h1>
+  <p class="intro">Rename a document from “Studies” to “Research”. A trusted receipt reports the title and how many neighboring fields changed. Can the agent tell whether the edit met the brief?</p>
+  <noscript>Enable JavaScript to inspect the possible documents.</noscript>
+  <div class="controls setup">
+    <label>What must be correct?
+      <select id="goal">
+        <option value="all">Title + every neighbor</option>
+        <option value="accent" selected>Title + accent only</option>
+        <option value="title">Title only</option>
+      </select>
+    </label>
+    <label>Neighbors
+      <select id="n"><option>1</option><option>2</option><option>3</option><option>4</option>
+        <option>5</option><option selected>6</option><option>7</option><option>8</option></select>
+    </label>
+    <label>Snapshot fields per call
+      <select id="page"><option>1</option><option selected>2</option><option>4</option><option>8</option><option>16</option></select>
+    </label>
+    <label>Logging setup calls
+      <select id="fee"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select>
+    </label>
+    <button id="reset">Original example</button>
+  </div>
+  <div class="views">
+    <section class="audit">
+      <div class="label">01 / Independent observer</div>
+      <div class="row"><h2>The actual edit</h2><span class="label" id="truth"></span></div>
+      <p class="small">Toggle a value to simulate a different result. Buy a read to reveal a value to the agent.</p>
+      <div class="field key small"><span>Field</span><span>Before</span><span>After</span><span>Evidence</span></div>
+      <div id="fields"></div>
+      <div class="row"><span class="small" id="scope"></span><button id="snapshot"></button></div>
+    </section>
+    <section class="lens">
+      <div class="label">02 / Agent observations</div>
+      <div class="row"><h2 id="judgment" aria-live="polite"></h2><span class="small" id="cost"></span></div>
+      <div id="modes" role="group" aria-label="Start again with a different write protocol">
+        <button data-log="0">Acknowledgement</button>
+        <button data-log="1">Trusted receipt</button>
+        <button id="clear">Clear reads</button>
+      </div>
+      <p id="receipt"></p>
+      <div class="row small"><span id="compat"></span><span id="share"></span></div>
+      <div class="ribbon" role="img" id="ribbon"><span></span></div>
+      <div class="pair">
+        <div><span class="small" id="labels"></span><div id="legend"></div></div>
+        <div id="pass"></div><div id="fail"></div>
+      </div>
+      <p id="explain"></p>
+    </section>
+  </div>
+  <div class="insight" id="notice"></div>
+  <section aria-labelledby="compare">
+    <h2 id="compare">The price of a guaranteed verdict</h2>
+    <p>How many calls suffice to decide pass or fail for <em>every</em> possible document? Each row uses one evidence method. Above, you can combine them.</p>
+    <div class="keybar small"><span>Write</span><span>Setup</span><span>Observe</span></div>
+    <div id="comparison"></div>
+    <p class="small" id="winner"></p>
+  </section>
+  <details>
+    <summary>What distinguishes proof from a guess?</summary>
+    <p>The agent starts with the original document. Each field either changed to the alternate value shown by the simulator or stayed intact. Every combination is possible. A verdict is justified only when every document consistent with the observations has the same verdict.</p>
+    <p>The two sample documents show the first passing and failing results still consistent with the evidence, when available. The ribbon counts possibilities. It assigns no probability to which document occurs.</p>
+    <p>Choosing a new write protocol starts a fresh attempt with the current edit. Changing the brief preserves all observations. Replaying a modified document repeats the same reads and logging choices. Only the observer can see the actual edit.</p>
+  </details>
+  <details>
+    <summary>What is charged?</summary>
+    <p>The write costs one call. Its acknowledgement only confirms submission. An individual read costs one call. A snapshot reads every page, and the last page can be partly filled. The trusted receipt requires logging setup before the edit and a single read afterwards. Missing or incorrect receipts fall outside the model.</p>
+    <p>Targeted reads check the title, then the required neighbors in order. They can stop at the first failure. In the worst case, every required field must be checked. The interactive reads are chosen by you and may cost more than the minimum.</p>
+  </details>
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The six-cell press · CAPE starter</title>
+<style>
+:root { --paper:#fffaf2; --ink:#302020; --red:#ae331e; --green:#086256; --rule:#d9c3b3; --soft:#f6ecdf; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.42 Georgia,serif }
+main { width:min(90%,850px); margin:clamp(20px,5vw,56px) auto }
+header, label, h2, .row { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap }
+header, small, output { font:12px/1.5 ui-monospace,monospace; letter-spacing:.06em }
+header { text-transform:uppercase; border-bottom:1px solid; padding-bottom:12px }
+h1, h2, p { margin:0; font-weight:400 }
+h1 { font-size:clamp(42px,8vw,80px); line-height:1; letter-spacing:-.055em; margin:24px 0 12px }
+em, header b, output { color:var(--red) }
+h2, label { font-size:24px; letter-spacing:-.03em; line-height:1.2 }
+section { margin:24px 0 15px; padding:24px 0; border-block:1px solid; display:grid; grid-template-columns:2fr 3fr; gap:6% }
+#cells { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:14px 0 }
+button { aspect-ratio:1; border:1px solid var(--rule); background:transparent; color:var(--ink); font:italic 24px Georgia,serif; padding:0; cursor:pointer }
+button[aria-pressed=true] { background:radial-gradient(circle,var(--red) 42%,var(--soft) 43% 46%,var(--red) 47% 50%,var(--soft) 51%); color:var(--paper) }
+button:hover { border-color:var(--ink) }
+:focus-visible { outline:3px solid var(--green); outline-offset:1px }
+input { width:100%; margin:0; height:44px; accent-color:var(--red); cursor:pointer }
+output { font-size:16px }
+article { --color:var(--red); padding-top:12px; border-top:1px solid var(--rule) }
+article + article { margin-top:16px; --color:var(--green) }
+strong { font-weight:400; font-size:24px; color:var(--color); font-variant-numeric:tabular-nums }
+.track { background:var(--soft); height:8px; margin:4px 0 8px }
+.fill { height:100%; background:var(--color) }
+small, article p, footer { color:#66504b; font-size:16px }
+small { font-size:12px; letter-spacing:0 }
+@media(max-width:620px) {
+  section { grid-template-columns:1fr; gap:22px }
+  button { aspect-ratio:auto; height:56px }
+  button[aria-pressed=true] { background:radial-gradient(circle,var(--red) 20px,var(--soft) 21px 22px,var(--red) 23px 24px,var(--soft) 25px) }
+}
+</style>
+</head>
+<body>
+<main>
+  <header><b>CAPE · Worked example</b><span>Future freedom</span></header>
+  <h1>The six-cell <em>press</em></h1>
+  <p>The press stamped A before the order arrived. Each stamp costs one action, including that first mistake. One press can undo A immediately for one extra action. How many prints can each still deliver?</p>
+  <section aria-label="Compare the two presses">
+    <div>
+      <h2 id="order">Your order</h2>
+      <div id="cells" role="group" aria-labelledby="order" aria-describedby="hint">
+        <button aria-pressed="false">A</button><button aria-pressed="true">B</button><button aria-pressed="true">C</button>
+        <button aria-pressed="true">D</button><button aria-pressed="true">E</button><button aria-pressed="false">F</button>
+      </div>
+      <small id="hint">Select the marks you want. Try adding F to the first order.</small>
+    </div>
+    <div>
+      <label for="budget">Total actions <output id="limit" for="budget">6</output></label>
+      <input type="range" id="budget" min="1" max="7" value="6">
+      <div aria-live="polite" aria-atomic="true">
+        <article>
+          <div class="row">Without undo <strong></strong></div>
+          <div class="track"><div class="fill"></div></div>
+          <p></p>
+        </article>
+        <article>
+          <div class="row">With undo <strong></strong></div>
+          <div class="track"><div class="fill"></div></div>
+          <p></p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <footer>Totals count all 64 possible orders, including a blank sheet. Your selection tests one order. Each cell holds one mark and stopping is free.</footer>
+</main>
+<script id="model">
+function cost(target, undo) {
+  const marks = target.toString(2).split('1').length - 1
+  if (target & 1) return marks
+  return undo ? marks + 2 : Infinity
+}
+function coverage(budget, undo) {
+  let count = 0
+  for (let target = 0; target < 64; target++) {
+    if (cost(target, undo) <= budget) count++
+  }
+  return count
+}
+</script>
+<script>
+const buttons = [...document.querySelectorAll('#cells button')]
+const slider = document.querySelector('#budget')
+function render() {
+  const budget = slider.valueAsNumber
+  document.querySelector('#limit').value = budget
+  const order = buttons.reduce((mask, b, i) => b.ariaPressed === 'true' ? mask | (1 << i) : mask, 0)
+  document.querySelectorAll('article').forEach((panel, i) => {
+    const undo = i === 1
+    const count = coverage(budget, undo)
+    const steps = cost(order, undo)
+    panel.querySelector('strong').textContent = count + ' / 64'
+    panel.querySelector('.fill').style.width = count / 64 * 100 + '%'
+    panel.querySelector('p').textContent = steps === Infinity
+      ? 'Your order excludes A. This press cannot erase it.'
+      : (steps <= budget ? 'Your order fits in ' : 'Over budget. Your order needs ') +
+        steps + (steps === 1 ? ' action.' : ' actions.')
+  })
+}
+buttons.forEach(button => button.onclick = () => {
+  button.ariaPressed = button.ariaPressed === 'true' ? 'false' : 'true'
+  render()
+})
+slider.oninput = render
+render()
+</script>
+</body>
+</html>

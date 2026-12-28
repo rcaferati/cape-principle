@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>When does CAPE fail? · Adversarial research</title>
+  <link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="gallery.css">
+  <script defer src="journal.js"></script><script defer src="../../../experiments/counterexamples/a4-combined/evidence/model.js"></script><script defer src="gallery.js"></script>
+</head>
+<body><main>
+  <div class="cover">
+    <header>
+      <div class="label">Field experiments &nbsp; / &nbsp; The case against CAPE</div>
+      <h1>When does more freedom <em>backfire?</em></h1>
+      <p>We gave the same agent more choices, a truthful preview and less paperwork. Its success rate fell. We changed the way it planned, and the result reversed.</p>
+      <div class="actions"><a class="primary" href="../../../experiments/counterexamples/a2-forecast/evidence/index.html">Try the four lamps &nbsp; →</a><a href="#review">Read the verdicts ↓</a></div>
+    </header>
+    <figure class="chart">
+      <div class="row"><div class="label">Plate A4 &nbsp; / &nbsp; Who gets the job?</div><select aria-label="Task family" id="family"><option value="export">Export</option><option value="print">Binding</option></select></div>
+      <div class="values">
+        <div class="open">CAPE interface <strong id="score7"></strong></div>
+        <div class="closed">Restricted <strong id="score0"></strong></div>
+      </div>
+      <svg id="plot" viewBox="0 0 460 198" role="img"></svg>
+      <label for="mix" id="share">Share of jobs assigned to Sprint <span id="percentage"></span></label>
+      <input id="mix" type="range" min="0" max="100" value="100">
+      <div class="row ends"><button id="dispatch">All Dispatch</button><button id="even">Half each</button><button id="sprint">All Sprint</button></div>
+      <figcaption id="story" aria-live="polite"></figcaption>
+      <p class="small">Seven calls per job · illustrative mix of two fixed planners</p>
+    </figure>
+  </div>
+  <section id="studies">
+    <div class="row"><h2>Five attempts to <em>break the rule</em></h2><span class="label">01–05 &nbsp; / &nbsp; Offline collection</span></div>
+    <blockquote>“Maximize expressive freedom. Minimize uncertainty about the consequences of actions.” <cite>The CAPE Principle</cite></blockquote>
+    <p class="premise">We tested a strong interpretation. With goals and resources fixed, following this advice should never make the same agent perform worse. Each study lets you try to reverse its result.</p>
+    <div id="plates"></div>
+  </section>
+  <section id="review">
+    <div class="row"><h2>What <em>failed?</em></h2><a class="small" href="REVIEW.md">Full comparative review ↗</a></div>
+    <div class="judgment">
+      <article><span class="label">Rejected &nbsp; / &nbsp; Universal benefit</span><h3>More options can hurt a bounded planner.</h3><p>Every old plan remained possible. One controller still chose a tempting shortcut and ran out of calls. Another used the same added choices to complete every primary job.</p></article>
+      <article><span class="label">Retained &nbsp; / &nbsp; Attainable optimum</span><h3>A policy can still ignore a free option.</h3><p>The best achievable result never fell when the old strategies were preserved. That follows from inclusion. A specific controller may fail to realize that potential.</p></article>
+      <article><span class="label">Unresolved &nbsp; / &nbsp; General advice</span><h3>Should we limit agents in practice?</h3><p>The restrictive interface passed the five-point threshold in two of four primary comparisons. All four were required. These finite agents cannot establish what a live model would do.</p></article>
+    </div>
+    <div class="magnitude">
+      <div><div class="label">A separate question &nbsp; / &nbsp; Magnitude</div>
+        <h2>How much does the environment <em>matter?</em></h2>
+        <p>Hold the planner, task and budget fixed. Compare the best and worst scores among eight interfaces. Each bar spans that range.</p>
+        <p id="magnitude"></p>
+        <p>Choose a row to inspect the two endpoints. The threshold was set before scoring. It measures size, regardless of which interface won.</p>
+        <a href="../../../experiments/counterexamples/a4-combined/evidence/index.html">Inspect all eight configurations →</a>
+      </div>
+      <div>
+        <div id="ranges"></div>
+        <div class="small" id="endpoint" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <details><summary>Reproduce the evidence offline</summary>
+    <p>Use <code>node scripts/contribution.mjs test experiments/counterexamples/a1-constraint</code> from the project root with Node.js 24. Each study includes a frozen prediction, an independent checker, corruption tests, a numerical snapshot and a decision memo. The interactive pages open directly from disk.</p>
+    <p>The study IDs follow the protocol. A2 came first because it has a checkable four-lamp prediction. A2b separates surprise during learning from the timing of a forecast. A4 combines the three changes.</p>
+  </details>
+  <footer class="cape-links"><div><a href="README.md">Original protocol</a><a href="FREEZE.md">Decision rules</a><a href="REVIEW.md">Comparative review</a></div><a href="../explorations/index.html">Earlier explorations ↗</a></footer>
+</main></body></html>

@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Architecture of Agency · The Conductor · CAPE</title>
+<style>
+:root{--ink:#2c211f;--muted:#70574b;--paper:#fffaf1;--wash:#f6ede1;--rule:#d8c2ad;--red:#a92d19;--green:#006653;--mono:ui-monospace,'SFMono-Regular',Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.38 Georgia,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums}
+.page{max-width:1320px;margin:auto;width:92%}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.06;letter-spacing:-.052em}
+h1{font-size:clamp(60px,7.05vw,102px);margin-top:4px}
+.theatre h1{font-size:clamp(48px,5.6vw,82px)}
+.agency h1{font-size:clamp(42px,4.84vw,70px)}
+h2{font-size:clamp(34px,3.55vw,52px)}
+a,em,.accent,summary,.plain,h2 i,.switch i,.cueStrip i,.traceLine i,.command i{color:var(--red)}
+.good{color:var(--green)}
+button,input,select{color:inherit;font:inherit;font-variant-numeric:lining-nums tabular-nums;accent-color:var(--red)}
+button,select,input[type=text],#scoreInput{padding:7px 13px;border:1px solid #bea68d;border-radius:0;background:transparent}
+button,input,select,summary,label[for],.levers label{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:var(--red);background:var(--wash)}
+a,.plain{text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,.plain:hover{color:var(--ink)}
+button.plain,button.solo{background:none;border:0;padding:4px 0}
+button.plain{color:var(--red);text-decoration:underline;font-size:16px}
+button.plain:hover:not(:disabled),button.solo:hover{background:none;color:var(--ink)}
+button.solo:hover{text-decoration:underline}
+input[type=range]{min-width:0;height:24px;margin:0}
+:focus-visible{outline:3px solid #226f8a;outline-offset:3px}
+button:focus-visible{z-index:3}
+nav,footer,.brand,.links,header,.bar,.budget,.switch,.line,.sound,.auditions,.master,.volume,.pager,.settings,.cueStrip,.levers,.selectScore,.seek{display:flex;gap:12px;align-items:center;justify-content:space-between}
+nav{border-bottom:1px solid var(--ink);padding:12px 0}
+.brand{letter-spacing:-1.2px;font-size:29px;gap:6px;line-height:1}
+.brand svg{width:32px;height:32px;color:var(--red)}
+.label,small,footer,.master,#position,#allowance,.staff.labels,.digits,#heat,.command,#equation,#scoreInput{font:11px/1.5 var(--mono)}
+.label,.labels{text-transform:uppercase;letter-spacing:1px}
+.brand span{border-left:1px solid var(--rule);margin-left:10px;padding-left:15px}
+.links{font-size:16px;gap:20px}
+.links>*+*{border-left:1px solid var(--rule);padding-left:20px}
+header{gap:3%;padding:22px 0 20px;align-items:flex-end}
+header>p{max-width:36%;padding-bottom:3px;font-size:clamp(17px,1.47vw,22px)}
+section{border-top:3px double var(--ink)}
+.bar{padding:13px 0;border-bottom:1px solid var(--ink)}
+.budget{font-size:16px;gap:10px}
+.budget input{width:clamp(85px,11.4vw,180px)}
+#allowance{font-size:13px;width:45px}
+#decrease,#increase,#prev,#next{padding:0;width:32px;height:32px;font-size:21px;line-height:1}
+#reset{border-left:1px solid var(--rule);padding-left:16px}
+.switch{gap:0}
+.switch button{margin-right:-1px;position:relative;font-size:17px}
+.switch i{margin-right:4px}
+.switch button[aria-pressed=true],button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);z-index:1}
+.switch button[aria-pressed=true] i{color:inherit}
+button.primary:hover:not(:disabled){background:var(--red);color:var(--paper)}
+.line{min-height:30px;font-size:16px}
+.sound{padding:11px 0;border-bottom:1px solid var(--rule)}
+.auditions button,#stop{font-size:16px}
+button.playing,button.playing:hover:not(:disabled){background:var(--green);color:var(--paper);border-color:var(--green)}
+.master{gap:17px}
+#playing{white-space:nowrap;color:var(--muted)}
+.volume{gap:6px}
+.volume input{width:80px}
+#ticks{display:flex;align-items:center;gap:3px;height:28px}
+#ticks i{background:#cdb7a4;height:10px;width:3px}
+#ticks i:nth-child(4n+1){height:18px;background:#956d5d}
+#ticks i.lit{height:26px;background:var(--red)}
+.duo{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:3%;padding:23px 0 26px}
+.duo> :first-child{border-right:1px solid var(--rule);padding-right:5.5%}
+select{font-size:15px;padding:6px 9px}
+#edition{margin:21px 0 7px}
+.staff{display:grid;align-items:center;gap:13px;grid-template-columns:86px minmax(125px,25%) 1fr;min-height:57px;border-bottom:1px solid var(--rule)}
+.staff.labels{min-height:24px;border-color:var(--ink);color:var(--muted)}
+.solo{text-align:left;font-size:17px}
+.variants,.beats{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.variants button{padding:5px 0;font-size:17px;line-height:1.3;border-color:transparent;background:var(--wash)}
+.variants button[aria-pressed=true]{color:var(--paper);background:var(--red)}
+.notes16{display:grid;grid-template-columns:repeat(16,1fr);align-items:center;gap:3px;height:34px}
+.beats i{font-style:normal}
+.notes16 i{height:100%;display:grid;align-items:center;position:relative;background:var(--wash)}
+.notes16 i:before{content:'';width:100%;height:1px;position:absolute;background:#ddcabb}
+.notes16 i:nth-child(4n+1){box-shadow:-1px 0 0 #b59c88;background:#f2e4d3}
+.notes16 b{height:calc(8% + 87% * var(--level));background:var(--green);z-index:1}
+.notes16 i.lit{background:#f1c8ab}
+.notes16 i.lit:after{content:'';position:absolute;width:100%;height:calc(8% + 87% * var(--strike));background:var(--red);z-index:2}
+.digits{display:inline-flex;gap:4px;letter-spacing:0}
+.digits b{display:inline-grid;place-items:center;font-weight:400;background:#e3efe5;color:#005b48;width:28px;height:32px;font-size:15px}
+.digits b.miss{background:#f8daca;color:#94260f;box-shadow:inset 0 -2px var(--red)}
+.intended,.observed{padding-top:12px;font-size:18px}
+.caption,figcaption{color:var(--muted);font-size:16px;margin-top:12px}
+.program h2,.closeup h2,.analysis h2{margin:12px 0 10px}
+#why,#reason,#finding{min-height:2.78em}
+.route{margin:16px 0 17px}
+.route button{flex:1;padding:7px 3px;font-size:16px}
+#word,#arrival{display:flex;flex-wrap:wrap;gap:6px 10px;padding:7px 0 16px}
+.command{font-size:12px;display:inline-flex;gap:7px;align-items:center}
+.command+.command:before{content:'→';font-family:Georgia,serif;color:var(--muted)}
+.command i,.cueStrip i,.traceLine i,.sequence i{display:inline-grid;place-items:center;text-align:center;border:1px solid var(--rule);width:27px;height:27px;border-radius:50%;font:italic 17px Georgia,serif}
+.command i{color:var(--red)}
+.shift,.observed,.traceHeader,.settings,.selectHeader{border-top:1px solid var(--rule)}
+.shift,.traceHeader,.selectHeader{padding-top:12px}
+.pager{gap:6px}
+#position{min-width:59px;text-align:center}
+.settings{padding:14px 0;justify-content:flex-start;font-size:16px;gap:12px 22px;flex-wrap:wrap}
+.settings select{margin-left:4px}
+.settings p{margin-left:auto;color:var(--muted);font-size:15px}
+.story,.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:7%;align-items:center;padding:34px 0}
+.story h2,.notes h2{margin-top:10px}
+.story p:not(.label),.notes p{margin-top:12px}
+.story a,.analysis a{display:inline-block;margin-top:15px;font-size:17px}
+.priceRow,.armRow{display:grid;grid-template-columns:1.55fr 1fr 1fr;padding:12px 0;border-bottom:1px solid var(--rule)}
+.priceRow span:not(:first-child),.armRow span:not(:first-child){text-align:right}
+.selected{color:var(--red)}
+.priceRow.label,.armRow.label{border-bottom-color:var(--ink)}
+.notes{align-items:start}
+details{border-bottom:1px solid var(--rule);padding:16px 0}
+details:first-child{border-top:1px solid var(--rule)}
+details p{font-size:17px}
+summary{font-size:20px}
+footer{border-top:1px solid var(--ink);padding:17px 0 26px}
+.cueStrip{font-size:17px;gap:17px}
+.cueStrip i,.traceLine i{margin-right:4px}
+.theatreGrid{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
+.runRow{display:grid;align-items:center;grid-template-columns:10% minmax(0,1fr) 35% 20%;border-bottom:1px solid var(--rule);padding:13px 0}
+.runRow.label{padding:15px 0 8px;border-bottom-color:var(--ink)}
+.event{grid-column:2/5;display:grid;grid-template-columns:minmax(0,1fr) 38.889% 22.222%;text-align:left;align-items:center;border:0;padding:0;font-size:17px}
+.listenRow{height:34px;width:36px;display:grid;place-items:center;padding:0;font-size:14px;color:var(--red)}
+.listenRow.playing{color:var(--paper)}
+.sequence{color:var(--muted)}
+.sequence i{font-size:18px;color:var(--ink)}
+.chosen .sequence i{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chosen{background:linear-gradient(90deg,transparent,var(--wash) 45%,var(--wash))}
+.traceHeader,.solos{margin-top:20px}
+.traceLine{padding:7px 0;border-bottom:1px solid var(--rule)}
+.solos .line{margin-top:7px;display:grid;grid-template-columns:1fr 1fr 1fr}
+.solos button{padding:4px 0}
+.hist,.leg{display:grid;align-items:center;gap:16px;padding:11px 0;grid-template-columns:auto 1fr 25px;border-bottom:1px solid var(--rule)}
+.rail{display:block;background:#eae0d3;height:10px}
+.rail b{display:block;height:100%;background:var(--green)}
+.hist>b{font-weight:400;text-align:right}
+.levers{gap:22px}
+.levers label{display:flex;align-items:center;gap:9px}
+.levers input{margin:0;width:18px;height:18px}
+.agencyGrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.map{position:relative;width:100%;max-width:548px;margin:12px auto}
+#plot{display:block;width:100%;cursor:crosshair}
+#halo{position:absolute;transform:translate(-50%,-50%);width:12px;height:12px;pointer-events:none;border-radius:50%;border:1.5px solid var(--ink);box-shadow:0 0 0 1.5px var(--paper),inset 0 0 0 1px var(--paper)}
+.analysis{align-self:center}
+.analysis h2{font-size:clamp(45px,4.8vw,75px)}
+#legend{margin:10px 0 19px}
+.leg{grid-template-columns:165px 1fr 54px;gap:12px;font-size:17px}
+.leg:last-child{border-bottom:none}
+.leg span:last-child{text-align:right}
+.leg i{display:inline-block;vertical-align:1px;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.selectScore{margin:12px 0 6px;gap:6%}
+#trio{flex:1;display:grid;gap:3px}
+#trio .notes16{height:10px;gap:2px}
+#scoreInput{width:105px;letter-spacing:3px;font-size:15px;text-align:center;cursor:text;padding:6px}
+.seek{gap:6px}
+.seek button{font-size:15px;height:36px}
+#tag{margin-top:10px}
+a[aria-disabled=true]{color:var(--muted);text-decoration:none;cursor:default}
+.analysis .settings{margin:17px 0 0;padding-bottom:0}
+button.armRow{border:0;border-bottom:1px solid var(--rule);width:100%;text-align:left}
+button.armRow[aria-pressed=true]{color:var(--red);background:var(--wash)}
+#equation{font-size:13px;color:var(--muted)}
+.sensitivity{border-top:1px solid var(--ink)}
+#heat{display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+#heat span{align-self:center;padding:5px 0}
+#heat button{border:1px solid transparent;padding:14px 0;background:var(--wash);font-size:12px}
+#heat .gain{background:#d6e8db;color:#004b3e}
+#heat .loss{background:#f2d6c4;color:#8b291a}
+#heat button:hover,#heat button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.policyToggle{margin-top:11px}
+@media(max-width:1120px){
+ .page{width:94%}
+ .links{gap:12px}
+ .links>*+*{padding-left:12px}
+ .switch button{font-size:16px;padding:7px 10px}
+ .budget{gap:7px}
+ .budget input{width:98px}
+ .staff{grid-template-columns:80px 114px 1fr;gap:9px}
+ .solo,.event{font-size:16px}
+ .digits b{width:23px;height:29px;font-size:14px}
+ .digits{gap:3px}
+ .settings p{max-width:46%}
+ .master{gap:10px}
+ .story,.notes{gap:5%}
+ .cueStrip{gap:10px}
+ .analysis .settings{gap:8px}
+ .analysis .settings select{font-size:14px}
+ .command{font-size:11px;gap:5px}
+ #word,#arrival{gap:6px}
+ .runRow{grid-template-columns:11% minmax(0,1fr) 34% 20%}
+ .event{grid-template-columns:minmax(0,1fr) 38.202% 22.472%}
+ .sequence i,.command i{width:23px;height:23px;font-size:15px}
+}
+@media(max-width:960px){
+ header{display:block}
+ header>p{max-width:68ch;margin-top:9px;font-size:17px}
+ .brand span{display:none}
+ .links{font-size:15px}
+ .budget{gap:6px}
+ #reset{padding-left:8px}
+ .bar{gap:8px}
+ .switch button{padding:8px 7px;font-size:15px}
+ .budget input{width:82px}
+ .master{gap:9px}
+ .volume input{width:54px}
+ .master .label{display:none}
+ .auditions{gap:6px}
+ .auditions button,#stop{font-size:15px;padding:7px 9px}
+ .staff{grid-template-columns:68px 100px 1fr;gap:6px}
+ .solo{font-size:14px}
+ .duo{font-size:16px;gap:2.5%}
+ .command{font-size:11px}
+ .theatreGrid{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+ .cueStrip{font-size:15px}
+ .event .digits b{width:18px}
+ .event{font-size:14px}
+ .event .sequence{font-size:13px}
+ .event .sequence i{width:19px;height:21px}
+ .listenRow{height:31px;width:32px}
+ .label,.staff.labels{font-size:10px;letter-spacing:.5px}
+ .leg{grid-template-columns:140px 1fr 46px;gap:8px;font-size:15px}
+ .notes16{gap:2px}
+ .notes,.story{font-size:16px;gap:4%}
+ .settings{gap:10px;font-size:15px}
+ .settings select{padding:6px;font-size:14px}
+ .settings p{max-width:none;margin:0}
+ #heat button{font-size:10px}
+ .analysis .settings{flex-wrap:wrap}
+ .agencyGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .agencyGrid figure{align-self:center}
+ .selectScore{gap:12px}
+ .seek{gap:4px}
+ #scoreInput{width:89px;letter-spacing:2px}
+ .seek button{padding:5px 8px}
+ .levers{font-size:16px;gap:12px}
+}
+@media(max-width:840px){
+ .bar{flex-wrap:wrap}
+ .budget,.bar .switch,.levers,.cueStrip{width:100%}
+ .budget input{flex:1}
+ .bar .switch button{flex:1 1 auto}
+ .bar{gap:12px}
+ .named button{padding:7px 4px}
+ .duo{grid-template-columns:100%;gap:18px}
+ .duo> :first-child{border-right:none;border-bottom:1px solid var(--rule);padding:0 0 19px}
+ .staff{grid-template-columns:82px 136px 1fr;gap:10px}
+ .solo,.event{font-size:16px}
+ .digits b,.event .digits b{width:26px;height:30px}
+ .event .sequence i{width:25px;height:25px}
+ .runRow{grid-template-columns:10% minmax(0,1fr) 35% 20%}
+ .event{grid-template-columns:minmax(0,1fr) 38.889% 22.222%}
+ .story,.notes{grid-template-columns:100%;gap:24px;padding:26px 0}
+ .settings p{width:100%}
+ .map{max-width:480px}
+ .analysis .settings{gap:16px}
+ .analysis h2,.closeup h2{font-size:43px}
+ .studioGrid .sheet{display:flex;flex-direction:column}
+ .cueStrip{justify-content:space-around}
+ #heat button{font-size:12px}
+}
+@media(max-width:710px){
+ .page{width:92%}
+ nav{align-items:flex-start;flex-direction:column;gap:9px}
+ .links{width:100%;gap:6px}
+ .links>*+*{padding-left:6px;border:none}
+ .brand span{display:inline}
+ .brand{font-size:24px}
+ .brand svg{width:26px;height:26px}
+ .sound{flex-direction:column;gap:9px}
+ .sound>*{width:100%}
+ .auditions button{flex:1}
+ .volume input{width:72px}
+ .volume .label{display:inline}
+ .master .volume{display:flex}
+ .master{justify-content:space-between}
+ #ticks{flex:1;justify-content:space-between;max-width:130px}
+ #stop{padding:4px 8px}
+ .staff{min-height:49px}
+ header{padding:17px 0}
+ .theatre h1{font-size:7.9vw}
+ .agency h1{font-size:7.65vw}
+ h1{font-size:10vw}
+}
+@media(max-width:550px){
+ .links{font-size:13px;gap:2px;letter-spacing:-.4px}
+ .links>*+*{padding:0}
+ .named{display:grid;grid-template-columns:1fr 1fr}
+ .named button{margin-top:-1px}
+ .levers{gap:8px;font-size:15px}
+ .levers label{gap:5px}
+ .levers input{width:16px;height:16px}
+ .staff{grid-template-columns:66px 94px 1fr;gap:7px}
+ .staff.labels{font-size:9px}
+ .variants{gap:1px}
+ .variants button{font-size:15px}
+ .solo{font-size:14px}
+ .notes16{gap:1px;height:28px}
+ .digits b{width:22px}
+ .runRow{grid-template-columns:12% 33% 33% 22%;padding:10px 0}
+ .event{grid-template-columns:37.5% 37.5% 25%;font-size:13px}
+ .event .sequence{font-size:10px;letter-spacing:-1px}
+ .event .sequence i{width:18px;height:20px;font-size:13px;letter-spacing:0}
+ .event .digits{gap:1px}
+ .event .digits b{width:15px;height:24px;font-size:12px}
+ .cueStrip .label{display:none}
+ .cueStrip{font-size:14px;gap:4px}
+ .cueStrip i{width:20px;height:20px;font-size:14px}
+ #heat button{font-size:10px}
+ #heat{gap:2px;grid-template-columns:20px repeat(7,minmax(0,1fr))}
+ .caption,figcaption{font-size:15px}
+ .settings{gap:10px;font-size:14px}
+ .settings select{font-size:14px;padding:6px 2px}
+ .line{font-size:15px}
+ .analysis .settings{gap:9px}
+ .master .label{display:none}
+ .volume input{width:57px}
+ .label{letter-spacing:.25px}
+ .duo{padding:17px 0}
+ .auditions button{padding:7px 3px}
+ #edition{margin-top:15px}
+ .agencyGrid .map{margin:5px auto}
+ .brand span{font-size:10px}
+ .priceRow,.armRow{grid-template-columns:1.4fr .9fr .9fr;font-size:15px}
+ .priceRow.label,.armRow.label{font-size:10px}
+ .program h2{font-size:32px}
+}
+@media(max-width:398px){
+ .links{font-size:12px}
+ .budget,#reset,.event{font-size:13px}
+ #allowance{font-size:11px;width:36px}
+ .staff{gap:3px;grid-template-columns:62px 90px 1fr}
+ .solo{font-size:13px}
+ .levers{font-size:14px}
+ .cueStrip{font-size:13px}
+ .cueStrip i{margin:0}
+ .bar .switch button{font-size:14px}
+ #ticks{gap:1px}
+ #ticks i{width:2px}
+ #playing{font-size:10px}
+ .event .digits b{width:13px}
+ .event .sequence i{width:16px;height:17px;font-size:12px}
+ .event .sequence{font-size:9px}
+ .listenRow{width:27px}
+ .runRow.label{font-size:9px}
+ .event{font-size:12px}
+ #heat button{font-size:9px}
+ .analysis h2{font-size:38px}
+ .seek button{padding:5px}
+ .settings select{margin:0}
+ .settings{font-size:13px}
+ .priceRow,.armRow{font-size:14px}
+}
+.scrub{display:flex;align-items:center;gap:12px;margin-top:13px;border-top:1px solid var(--rule);padding-top:9px}
+.scrub input{flex:1}
+.command.writing i{background:var(--red);color:var(--paper)}
+@media(min-width:961px) and (max-height:850px){
+ header{padding:12px 0}
+ h1{font-size:clamp(51px,5.7vw,78px)}
+ .bar,.sound{padding:8px 0}
+ .duo{padding:14px 0}
+ .staff:not(.labels){min-height:48px}
+ #edition{margin:11px 0 0}
+ .program h2,.closeup h2,.analysis h2{margin:7px 0}
+ .route{margin:9px 0}
+ .scrub{margin-top:8px;padding-top:5px}
+ .shift,.observed{padding-top:6px}
+ #word,#arrival{padding:5px 0 10px}
+ .runRow{padding:9px 0}
+}
+
+</style>
+</head>
+<body class="agency">
+<div class="page">
+<nav>
+ <div class="brand">
+  <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M19 19C19 11 4 13 8 3C18 1 17 11 19 19M21 19Q22 2 32 3Q36 12 21 19M19 21Q18 36 8 37Q4 28 19 21M21 21Q37 23 32 37Q22 36 21 21M1 20Q9 12 18 20Q9 28 1 20M39 20Q31 12 22 20Q31 28 39 20M20 1Q17 11 20 16Q23 11 20 1M20 39Q17 29 20 24Q23 29 20 39"/></svg>
+  CAPE <span class="label">Demonstration 03</span>
+ </div>
+ <div class="links"><a data-destination="index.html" href="index.html">01 &nbsp;Studio</a><a data-destination="theatre.html" href="theatre.html">02 &nbsp;Execution Theatre</a><span aria-current="page">03 &nbsp;Architecture of Agency</span></div>
+</nav>
+<header>
+ <div><p class="label accent">The Conductor &nbsp; / &nbsp; Creative choice</p><h1>The Architecture <em>of Agency</em></h1></div>
+ <p>Switch the two capabilities on and off. Which arrangements can the same planner guarantee within the same budget?</p>
+</header>
+<noscript>Enable JavaScript or read the <a href="README.md">mathematical derivation</a>.</noscript>
+<main>
+<section class="instrument">
+ <div class="bar">
+ <div class="levers">
+  <label><input type="checkbox" id="ensemble"> Ensemble commands</label>
+  <label><input type="checkbox" id="ordered"> Restore order</label>
+ </div>
+ <div class="budget"><label for="budget" class="label">Budget</label><button id="decrease" aria-label="Reduce budget">−</button><input id="budget" type="range" min="0" max="6" value="3"><button id="increase" aria-label="Increase budget">+</button><span id="allowance"></span><button class="plain" id="reset">Reset ↺</button></div>
+</div>
+
+ <div class="sound">
+  <div class="auditions">
+<button data-play="original">▷ Opening</button>
+<button data-play="target" class="primary">▶ Selected score</button>
+</div>
+  <div class="master">
+    <span id="playing" role="status">96 BPM · 4/4</span>
+    <div id="ticks" aria-hidden="true"></div>
+    <button id="stop" disabled>■ Stop</button>
+    <label class="volume"><span class="label">Vol</span><input id="volume" aria-label="Playback volume" type="range" min="0" max="100" value="70"></label>
+  </div>
+ </div>
+ 
+<div class="duo agencyGrid">
+ <figure class="field">
+  <div class="line"><span class="label accent">4,095 alternative scores</span><span class="label">One point per score</span></div>
+  <div class="map"><canvas id="plot" width="1280" height="1280" tabindex="0" role="group" aria-describedby="guide"></canvas><i id="halo"></i></div>
+  <figcaption id="guide">Each cluster fixes the three percussion parts. Its rings show changes to bass, piano and strings. Select a point or use arrow keys to explore. The first center marks the opening, shown for reference only.</figcaption>
+ </figure>
+ <div class="analysis">
+  <div class="line"><span id="armTitle" class="label accent"></span><span id="terms" class="label"></span></div>
+  <h2><em id="reliable"></em> reliable</h2>
+  <p id="finding"></p>
+  <div id="legend"></div>
+  <div class="line selectHeader"><span class="label">Inspect a score</span><button class="plain" id="nextGap">Next uncertain score</button></div>
+  <div class="selectScore">
+   <div id="trio"></div>
+   <div><div class="seek"><input id="scoreInput" aria-label="Six score digits, 0 to 3" pattern="[0-3]{6}" maxlength="6" inputmode="numeric" required><button id="seek">Go</button><button data-play="inspect" aria-label="Hear selected score">▶</button></div><div id="tag" class="label"></div></div>
+  </div>
+  <p class="caption" id="selection" aria-live="polite"></p>
+  <a href="index.html" data-destination="index.html" id="toStudio">Open this score in the Studio ↗</a>
+  <div class="settings"><label>Ordering fee <select id="fee"><option value="0">0 ops</option><option value="1">1 op</option><option value="2">2 ops</option><option value="3">3 ops</option></select></label><label>Policy <select id="policy"><option value="mandatory">Mandatory</option><option value="optional">Optional</option></select></label></div>
+ </div>
+</div>
+
+</section>
+
+<section class="story interaction">
+ <div>
+  <span class="label accent">The interaction</span>
+  <h2 id="delta"></h2>
+  <p id="deltaNote"></p><p id="equation"></p>
+ </div>
+ <div>
+  <div class="armRow label"><span>Compare</span><span>Possible</span><span>Reliable</span></div>
+  <div id="comparison"></div>
+ </div>
+</section>
+<section class="story sensitivity">
+ <div>
+  <span class="label accent">Sensitivity &nbsp; / &nbsp; D compared with B</span>
+  <h2>When is ordering <em>worth it?</em></h2>
+  <p id="feeNote"></p><p id="trade"></p>
+ </div>
+ <div>
+  <div class="line"><span class="label">Ordering fee ↓</span><span class="label">Total budget →</span></div>
+  <div id="heat"></div>
+  <div class="line policyToggle"><button class="plain" id="switchPolicy"></button><span class="label" id="feeMode"></span></div>
+  <p class="caption">Each cell shows D minus B in guaranteed scores. Select one to set the fee and budget and inspect D. A fee is charged once per nonempty ordered batch.</p>
+ </div>
+</section>
+
+<section class="notes">
+ <div><p class="label accent">The experiment</p><h2>Which choices <em>survive?</em></h2>
+ <p>A score is possible if at least one program and delivery order produce it. It is reliable if a single program delivers it under every permitted order. Each target gets its own budget.</p>
+ <p>This measures what an ideal planner can guarantee. Sound illustrates the changes. Exact six-part settings determine the score.</p></div>
+ <div>
+ <details><summary>What changes between A, B, C and D?</summary>
+ <p>A sets individual tracks. B also sets the entire ensemble with one command. Both apply writes in arrival order. C and D use those same respective vocabularies but restore submission order before applying the writes.</p>
+ <p>Every indexed command arrives exactly once before playback. No one sees a reply before submitting the next command. The experiment judges the score at the next bar. Each command costs one operation.</p></details>
+ <details><summary>Where does the interaction come from?</summary>
+ <p>At three operations with no ordering fee, A and C each guarantee 693 scores. B adds three uniform scores. D also guarantees 459 arrangements that mix an ensemble change with individual exceptions.</p>
+ <p>In reliable counts the interaction is D − B − C + A. With no fee this gives 1,155 − 696 − 693 + 693 = 459. The result depends on the budget, ordering fee and vocabulary.</p></details>
+ <details><summary>What am I hearing?</summary>
+ <p>Each digit from 0 to 3 selects an original phrase for one instrument. Read from kick through snare, hi-hat, bass, piano and strings. Zero plays the opening phrase. The opening score 000000 is excluded from the 4,095 alternatives.</p>
+ <p>Each preview plays two bars of locally synthesized stereo audio. Press Stop or Escape to end playback. The experiment uses simulated message orders, independent of audio timing.</p></details>
+ <details><summary>How were the results verified?</summary>
+ <p>We sealed the forecast and collector, then replayed 434,860 deliveries across four architectures at budgets up to three. An independent Python audit reconstructed every minimum price, the two fee policies and all six example deliveries in B and D.</p>
+ <p><a href="README.md">Derivation</a> · <a href="PLAN.md">Frozen protocol</a> · <a href="results.json">Results</a> · <a href="verify.py">Verifier</a></p></details>
+ </div>
+</section>
+</main>
+<footer><span>CAPE &nbsp; / &nbsp; The Conductor</span><a href="README.md">Read the derivation ↗</a></footer>
+</div>
+<script>
+'use strict'
+// A command is 4 * track + value. Track 6 addresses the ensemble.
+// Scores are six base-four digits with the kick most significant.
+const arms=['A','B','C','D']
+const ensemble=k=>k==='B'||k==='D'
+const ordered=k=>k==='C'||k==='D'
+const fallback={A:'A',B:'B',C:'A',D:'B'}
+const total=4096
+const score=i=>i.toString(4).padStart(6,'0')
+const exampleWord=[25,12,22]
+const interaction=([a,b,c,d])=>d-b-c+a
+const memo=new Map()
+function orders(n) {
+  if (!Number.isInteger(n)||n<0||n>6) throw Error('Invalid batch size')
+  if (!memo.has(n)) {
+    const list=[]
+    function visit(left,seq) {
+      if (!left.length) list.push(seq)
+      for (const i of left) visit(left.filter(j=>j!==i),[...seq,i])
+    }
+    visit(Array.from({length:n},(_,i)=>i),[])
+    memo.set(n,list)
+  }
+  return memo.get(n)
+}
+function setPart(state,command) {
+  const part=command>>2,value=command&3
+  if (part===6) return value*1365
+  const shift=2*(5-part)
+  return (state&~(3<<shift)) | (value<<shift)
+}
+function execute(word,arrival,restore) {
+  // A restored batch is read by submission index once all commands are present.
+  let state=0
+  for (let j=0;j<arrival.length;j++) state=setPart(state,word[restore?j:arrival[j]])
+  return state
+}
+function outcomes(word,restore) {
+  return orders(word.length).map(p=>execute(word,p,restore))
+}
+function candidates(target,hasEnsemble) {
+  if (!/^[0-3]{6}$/.test(target)) throw Error('Invalid score')
+  const list=[]
+  // A broadcast of 0 in a reduced word would just repeat the prepared state.
+  for (let base=0;base<=(hasEnsemble?3:0);base++) {
+    const word=base?[24+base]:[]
+    for (let t=0;t<6;t++) if (+target[t]!==base) word.push(4*t+(+target[t]))
+    if (word.length<=6) list.push(word)
+  }
+  return list
+}
+function quote(costs,k,i,fee=0,policy='mandatory',metric='reliable') {
+  const price=costs[k][metric][i]+(ordered(k)&&i!==0?fee:0)
+  return policy==='optional'?Math.min(price,costs[fallback[k]][metric][i]):price
+}
+function curve(costs,k,fee=0,policy='mandatory',metric='reliable') {
+  const bins=Array(7).fill(0)
+  for (let i=1;i<total;i++) {
+    const p=quote(costs,k,i,fee,policy,metric)
+    if (p<=6) bins[p]++
+  }
+  for (let b=1;b<7;b++) bins[b]+=bins[b-1]
+  return bins
+}
+
+
+// Each reduced word maps to its target in submission order. If it contains
+// exceptions to a broadcast, placing that broadcast last erases them.
+function choose(target,k,fee=0,policy='mandatory',goal='possible') {
+  if (typeof target!=='string' || !/^[0-3]{6}$/.test(target)) throw TypeError('Invalid score')
+  if (!arms.includes(k) || !Number.isInteger(fee) || fee<0 || fee>3 ||
+      !['mandatory','optional'].includes(policy) || !['possible','reliable'].includes(goal)) throw Error('Invalid route')
+  const options=[]
+  const routes=ordered(k)&&policy==='optional'?[k,fallback[k]]:[k]
+  for (const word of candidates(target,ensemble(k))) {
+    for (const route of routes) {
+      const stable=ordered(route)||word.length<2||word[0]<24
+      if (goal==='reliable' && !stable) continue
+      const surcharge=ordered(route)&&word.length?fee:0
+      options.push({word,route,stable,surcharge,price:word.length+surcharge})
+    }
+  }
+  // At the same price prefer a guarantee, then a smaller program.
+  return options.sort((a,b)=>a.price-b.price||Number(b.stable)-Number(a.stable)||a.word.length-b.word.length)[0]
+}
+function priceTable() {
+  const byArm={}
+  for(const k of arms) {
+    const row=byArm[k]={possible:new Uint8Array(total),reliable:new Uint8Array(total)}
+    for (let i=1;i<total;i++) {
+      const target=score(i)
+      row.possible[i]=choose(target,k).price
+      row.reliable[i]=choose(target,k,0,'mandatory','reliable').price
+    }
+  }
+  return byArm
+}
+// 64 percussion trios, each with one center and 9, 27, 27 melodic choices.
+// Ring index counts changes in bass, piano, strings relative to the opening.
+function layout() {
+  const rings=[[],[],[],[]]
+  for(let i=0;i<64;i++) rings[score(i).replaceAll('0','').length].push(i)
+  const points=[]
+  for(let group=0;group<64;group++) {
+    for(let r=0;r<4;r++) rings[r].forEach((melody,j)=>{
+      const id=group*64+melody
+      const a=2*Math.PI*(j/rings[r].length)-Math.PI/2+(r===2?Math.PI/27:0)
+      const radius=[0,12,23,32][r]
+      points[id]={x:40+80*(group%8)+Math.cos(a)*radius,y:40+80*Math.floor(group/8)+Math.sin(a)*radius}
+    })
+  }
+  return points
+}
+
+// Original 96 BPM chamber groove. The visual sequencer and the sound share
+// one score. Events are [sixteenth, velocity, held steps, ...MIDI notes].
+// For hats the third value is the decay length in seconds.
+const barSeconds = 2.5
+const audioRate = 32000
+const cuePhrases = [
+  [ // Kick
+    [[0,1],[7,.74],[10,.91]],
+    [[0,1],[3,.62],[6,.89],[8,.94],[11,.67],[14,.86]],
+    [[0,1],[4,.89],[8,.96],[12,.89]],
+    [[0,1],[2,.6],[5,.86],[9,.96],[10,.52],[15,.65]]
+  ],
+  [ // Snare
+    [[4,1],[12,.92]],
+    [[3,.21],[4,.94],[10,.31],[12,1],[15,.32]],
+    [[2,.32],[4,1],[7,.28],[11,.45],[12,.94],[14,.34]],
+    [[5,.24],[8,1],[13,.32],[15,.55]]
+  ],
+  [ // Hi-hat
+    [[0,.42],[2,.84],[4,.44],[6,1,.19],[8,.46],[10,.82],[12,.42],[14,.95]],
+    [[0,.83],[1,.32],[2,.61],[5,.44],[6,1],[8,.72],[9,.3],[10,.75],[13,.43],[14,.92,.22],[15,.29]],
+    [[2,.98,.26],[6,.83,.26],[10,1,.26],[14,.85,.21]],
+    [[0,.7],[3,1],[5,.54],[7,.43],[8,.7],[11,.86,.16],[14,.72],[15,.32]]
+  ],
+  [ // Bass
+    [[0,1,4,38],[6,.81,1,45],[9,.9,3,48],[13,.74,2,43]],
+    [[0,1,2,38],[3,.88,2,50],[6,.77,1,48],[8,.94,1,45],[10,.84,2,43],[14,.83,1,45]],
+    [[0,1,3,41],[4,.8,2,45],[7,.72,1,48],[8,.93,3,43],[12,.82,1,50],[14,.76,2,48]],
+    [[0,1,6,38],[8,.91,4,36],[13,.76,2,33]]
+  ],
+  [ // Felt piano
+    [[0,.86,4,53,57,60,64],[6,.61,2,57,64],[10,.91,4,55,60,64,69]],
+    [[2,.9,2,53,60,64],[5,.68,1,57,62],[7,.78,2,57,60,65],[10,.87,2,55,60,64],[14,.69,1,57,62]],
+    [[0,.83,3,53,57],[2,.68,2,60],[4,.87,3,64,69],[7,.62,1,67],[8,.8,2,60,64],[11,.7,2,57],[13,.83,2,55,62]],
+    [[0,.91,6,57,60,65,69],[8,.86,5,55,60,64,67],[15,.5,1,64]]
+  ],
+  [ // Strings
+    [[0,.91,8,69,74],[8,.86,8,67,72]],
+    [[0,.92,4,62,69],[4,.83,2,65,72],[6,.93,4,64,67],[10,.81,2,60,64],[12,.94,4,62,69]],
+    [[0,.79,3,69,74],[3,.85,3,72,76],[6,.98,6,76,81],[12,.87,4,72,79]],
+    [[0,.96,10,57,64,72],[10,.81,6,55,62,69]]
+  ]
+]
+
+function phrase(trackIndex, variant) {
+  const events = cuePhrases[trackIndex]?.[variant]
+  if (!Array.isArray(events)) throw RangeError('Invalid instrument or variation')
+  const row = Array(16).fill(0)
+  for (const [step, velocity] of events) row[step] = velocity
+  return row
+}
+
+const cueSamples = barSeconds * audioRate
+const cueTau = Math.PI * 2
+const cueStereo = () => [new Float32Array(cueSamples), new Float32Array(cueSamples)]
+const cueCache = new Map()
+const cuePeak = [.292,.165,.064,.174,.143,.131] // worst possible summed peak < .97
+const cueRamp = x => Math.max(0,Math.min(1,x))
+
+function cueStem(track, variation) {
+  const key = 4*track+variation
+  if (cueCache.has(key)) return cueCache.get(key)
+  const dry = cueStereo()
+  let seed = 19621 + key*719
+  const noise = () => {
+    seed = (Math.imul(seed,1664525) + 1013904223) >>> 0
+    return seed/2147483648 - 1
+  }
+  // Write tails across the bar line. Starting one bar later yields the
+  // same signal, even when a note rings into the next downbeat.
+  function voice(start, duration, pan, velocity, sample) {
+    const left = Math.sqrt(.5-.5*pan)*velocity
+    const right = Math.sqrt(.5+.5*pan)*velocity
+    const n = Math.round(duration*audioRate)
+    const first = Math.round(start*audioRate)
+    for (let i=0; i<n; ++i) {
+      const j=(first+i)%cueSamples
+      const s=sample(i/audioRate)*cueRamp((n-i)/(audioRate*.009))
+      dry[0][j] += left*s
+      dry[1][j] += right*s
+    }
+  }
+  for (const [step,v,hold,...notes] of cuePhrases[track][variation]) {
+    const at=step*barSeconds/16 + (step%2)*.013
+    if (track===0) {
+      voice(at,.42,0,v,t=>{
+        const p=cueTau*(54*t+2.7*(1-Math.exp(-52*t)))
+        const drum=Math.sin(p)+.21*Math.sin(2*p)*Math.exp(-27*t)
+        return cueRamp(t/.0018)*(drum*Math.exp(-10*t)+.24*noise()*Math.exp(-200*t))
+      })
+    } else if (track===1) {
+      let low=0, prev=0
+      voice(at,.31,-.09,v,t=>{
+        const raw=noise()
+        low+=.28*(raw-low)
+        const wire=raw-.37*prev-.6*low
+        prev=raw
+        const skin=Math.sin(cueTau*191*t+.8*(1-Math.exp(-120*t)))+.55*Math.sin(cueTau*319*t)
+        return cueRamp(t/.001)*(skin*Math.exp(-34*t)+1.15*wire*Math.exp(-17*t))
+      })
+    } else if(track===2) {
+      const length=hold || .087
+      let prev=0
+      voice(at,length,.31,v,t=>{
+        const raw=noise()
+        const cymbal=.16*Math.sin(cueTau*6535*t)+.22*Math.sin(cueTau*8537*t)
+        const hit=raw-prev+cymbal
+        prev=raw
+        return cueRamp(t/.001)*hit*Math.exp(-4.6*t/length)
+      })
+    } else {
+      const len=hold*barSeconds/16
+      notes.forEach((midi,i)=>{
+        const omega=cueTau*440*(2**((midi-69)/12))
+        if(track===3) {
+          voice(at,len+.06,0,v,t=>{
+            const a=omega*t
+            const env=cueRamp(t/.008)*Math.exp(-1.9*t-38*Math.max(0,t-len+.022))
+            return env*(Math.sin(a)+.43*Math.sin(2*a)+.15*Math.sin(3*a)*Math.exp(-5*t))
+          })
+        } else if (track===4) {
+          voice(at+.007*i,len+.46,-.28+.17*i,v,t=>{
+            const a=omega*t
+            const env=cueRamp(t/.0045)*Math.exp(-2.8*t-9*Math.max(0,t-len))
+            const body=.62*Math.sin(a)+.38*Math.sin(a*1.002)
+            const hammer=.36*Math.sin(2.003*a)+.2*Math.sin(3.011*a)+.12*Math.sin(4.026*a)
+            return env*(body+hammer*Math.exp(-6*t))
+          })
+        } else {
+          for(const side of [-1,1]) {
+            voice(at+.01*i,len+.22,side*.6,v,t=>{
+              const vibrato=.18*Math.sin(cueTau*5.1*t+i+side)*cueRamp(t/.17)
+              const a=omega*t*(1+side*.0021)+vibrato
+              const env=cueRamp(t/.107)*cueRamp((len+.218-t)/.31)
+              return env*(Math.sin(a)+.41*Math.sin(2*a)+.21*Math.sin(3*a)+.102*Math.sin(4*a))
+            })
+          }
+        }
+      })
+    }
+  }
+  // Short stereo room reflections, also periodic. Keep normalization
+  // per phrase so another instrument's edit cannot change this stem.
+  const taps=track===1||track>=4 ? [[.021,.12],[.038,.09],[.071,.07],[.132,.055],[.234,.04]] : []
+  const wet = dry.map(channel=>channel.slice())
+  for(let c=0;c<2;c++) for(const [time,gain] of taps) {
+    const offset=Math.round(audioRate*(time+.004*c))
+    for(let j=0;j<cueSamples;j++) wet[c][j]+=dry[1-c][(j+cueSamples-offset)%cueSamples]*gain
+  }
+  let peak=0
+  for(const channel of wet) for(let j=0;j<cueSamples;j++) peak=Math.max(peak,Math.abs(channel[j]))
+  const trim=cuePeak[track]/peak
+  for(const channel of wet) for(let j=0;j<cueSamples;j++) channel[j]*=trim
+  cueCache.set(key,wet)
+  return wet
+}
+
+function cueCheck(score, solo) {
+  if(typeof score!=='string'||!/^[0-3]{6}$/.test(score)) throw RangeError('Invalid six-part score')
+  if(!Number.isInteger(solo)||solo< -1||solo>5) throw RangeError('Invalid solo instrument')
+}
+
+// Always return fresh arrays. Deterministic rendering needs no audio device.
+function renderBar(score, solo=-1) {
+  cueCheck(score,solo)
+  const mix=cueStereo()
+  for(let track=0;track<6;track++) {
+    if(solo>=0&&solo!==track) continue
+    const stem=cueStem(track,+score[track])
+    for(let c=0;c<2;c++) for(let j=0;j<cueSamples;j++) mix[c][j]+=stem[c][j]
+  }
+  return mix
+}
+
+function createPlayer(onStep=()=>{}) {
+  let ctx, volume, active, revision=0, level=.75
+  function halt() {
+    ++revision
+    if(!active) return
+    const {source, gate, clock}=active
+    active=null
+    clearInterval(clock)
+    source.onended=null
+    const now=ctx.currentTime
+    gate.gain.cancelScheduledValues(now)
+    gate.gain.setTargetAtTime(0,now,.003)
+    source.stop(now+.021)
+  }
+  return {
+    setVolume(value){
+      if (!Number.isFinite(value)) throw RangeError('Invalid volume')
+      level=cueRamp(value)
+      if(volume) volume.gain.setTargetAtTime(level,ctx.currentTime,.014)
+    },
+    stop(){
+      halt()
+      onStep(-1)
+    },
+    async play(score, loops=2, solo=-1){
+      cueCheck(score,solo)
+      if(!Number.isSafeInteger(loops)||loops<1) throw RangeError('Invalid loop count')
+      halt()
+      const id=revision
+      // Context creation and resume only happen on a user-requested play.
+      if(!ctx||ctx.state==='closed') {
+        const Audio=globalThis.AudioContext||globalThis.webkitAudioContext
+        if(!Audio) throw Error('Web Audio is unavailable in this browser.')
+        ctx=new Audio()
+        volume=ctx.createGain()
+        volume.gain.value=level
+        volume.connect(ctx.destination)
+      }
+      if(ctx.state!=='running') await ctx.resume()
+      if(id!==revision) return
+      const bar=renderBar(score,solo)
+      const buffer=ctx.createBuffer(2,cueSamples,audioRate)
+      for(let c=0;c<2;c++) buffer.copyToChannel(bar[c],c)
+      const source=ctx.createBufferSource(), gate=ctx.createGain()
+      source.buffer=buffer
+      source.loop=true
+      source.connect(gate)
+      gate.connect(volume)
+      const start=ctx.currentTime+.025, duration=barSeconds*loops, end=start+duration
+      gate.gain.setValueAtTime(0,start)
+      gate.gain.linearRampToValueAtTime(1,start+.01)
+      gate.gain.setValueAtTime(1,end-.02)
+      gate.gain.linearRampToValueAtTime(0,end)
+      let previous=-1
+      const clock=setInterval(()=>{
+        if(id!==revision) return
+        const elapsed=ctx.currentTime-start
+        if(elapsed<0||elapsed>=duration) return
+        const step=Math.floor(elapsed*16/barSeconds)%16
+        if(step!==previous) {previous=step; onStep(step)}
+      },16)
+      source.onended=()=>{
+        clearInterval(clock)
+        if(id!==revision) return
+        active=null
+        onStep(-1)
+      }
+      active={source,gate,clock}
+      source.start(start)
+      source.stop(end)
+    }
+  }
+}
+
+const $=id=>document.getElementById(id)
+const each=(sel,fn)=>document.querySelectorAll(sel).forEach(fn)
+const num=x=>x.toLocaleString('en-US')
+const signed=x=>x>0?'+'+num(x):num(x)
+const ops=x=>x===1?'1 op':x+' ops'
+const labels={A:'Individualist',B:'Composer',C:'Engineer',D:'Conductor'}
+const tracks=['Kick','Snare','Hi-hat','Bass','Piano','Strings','Ensemble']
+const baseScore='000000',example='111012'
+const query=new URLSearchParams(location.search)
+const safe=(name,choices,base)=>choices.includes(query.get(name))?query.get(name):base
+const amount=(key,limit,init)=>/^\d+$/.test(query.get(key)) && +query.get(key)<=limit ? +query.get(key) : init
+const view=document.body.className
+let arm=safe('arm',arms,view==='agency'?'D':'B')
+let target=/^[0-3]{6}$/.test(query.get('target'))?query.get('target'):example
+let budget=amount('budget',6,3), fee=amount('fee',3,0)
+let policy=safe('policy',['optional','mandatory'],'mandatory')
+
+function viewParams(goal,delivery) {
+  const params=new URLSearchParams({arm,target,budget,fee,policy,goal})
+  if(delivery) params.set('delivery',delivery)
+  return params
+}
+function links(goal,delivery) {
+  const params=viewParams(goal,delivery)
+  each('a[data-destination]',a=>{
+    const dest=a.dataset.destination
+    if(dest==='theatre.html') {
+      a.href=dest+'?from='+view+'&'+params
+      a.title='Fixed example · 111012 · three commands'
+    } else a.href=dest+'?'+params
+  })
+}
+function press(selector,key,value) {
+  each(selector,b=>b.setAttribute('aria-pressed',b.dataset[key]===value))
+}
+function marks(text,reference=text) {
+  return '<span class="digits" aria-label="'+text+'">'+[...text].map((v,i)=>`<b class="${v!==reference[i]?'miss':''}" title="${tracks[i]} ${v}">${v}</b>`).join('')+'</span>'
+}
+function cue(command) {
+  return tracks[command>>2]+' '+(command&3)
+}
+function toggleControls() {
+  const budgetEl=$('budget')
+  if (!budgetEl) return
+  budgetEl.value=budget
+  $('allowance').textContent=ops(budget)
+  $('fee').value=fee
+  $('policy').value=policy
+  $('decrease').disabled=budget===0
+  $('increase').disabled=budget===6
+  press('[data-arm]','arm',arm)
+}
+function initControls() {
+  if (!$('budget')) return
+  $('budget').oninput=e=>{budget=+e.target.value;render()}
+  $('decrease').onclick=()=>{budget=Math.max(budget-1,0);render()}
+  $('increase').onclick=()=>{budget=Math.min(budget+1,6);render()}
+  $('fee').onchange=e=>{fee=+e.target.value;render()}
+  $('policy').onchange=e=>{policy=e.target.value;render()}
+  each('[data-arm]',b=>b.onclick=()=>{arm=b.dataset.arm;render()})
+}
+function noteRow(text,track){
+  return phrase(track,+text[track]).map((level,i)=>`<i data-step="${i}" data-instrument="${track}" style="--level:${level}">${level?'<b></b>':''}</i>`).join('')
+}
+let currentButton=null, playingNotes=[], soundEpoch=0
+const auditions={}
+$('ticks').innerHTML=Array.from({length:16},(_,i)=>`<i data-step="${i}"></i>`).join('')
+function clearStep() {
+  each('.lit',n=>{
+    n.classList.remove('lit')
+    n.style.removeProperty('--strike')
+  })
+}
+function clearPlaying(){
+  if (currentButton) currentButton.classList.remove('playing')
+  currentButton=null
+  playingNotes=[]
+  $('stop').disabled=true
+  $('playing').textContent='96 BPM · 4/4'
+  clearStep()
+}
+const player=createPlayer(step=>{
+  if(step<0) {clearPlaying();return}
+  clearStep()
+  $('ticks').children[step].classList.add('lit')
+  each('.notes16 [data-step="'+step+'"]',n=>{
+    const level=playingNotes[n.dataset.instrument]?.[step]
+    if(!level) return
+    n.style.setProperty('--strike',level)
+    n.classList.add('lit')
+  })
+})
+function silence() {
+  soundEpoch++
+  player.stop()
+  clearPlaying()
+}
+async function listen(b,text,title,solo=-1) {
+  if(currentButton===b) {silence();return}
+  silence()
+  const epoch=soundEpoch
+  currentButton=b
+  // Keep the target on the page. Only audible parts drive the red overlay.
+  playingNotes=[...text].map((v,t)=>solo<0 || t===solo ? phrase(t,+v) : null)
+  b.classList.add('playing')
+  $('stop').disabled=false
+  $('playing').textContent=title
+  try {await player.play(text,2,solo)}
+  catch (e) {
+    if (epoch===soundEpoch) {
+      silence()
+      $('playing').textContent='Audio unavailable'
+    }
+  }
+}
+each('[data-play]',b=>b.onclick=()=>{
+  const a=auditions[b.dataset.play]
+  if(a) listen(b,...a)
+})
+$('stop').onclick=silence
+$('volume').oninput=e=>player.setVolume(+e.target.value/100)
+player.setVolume(.7)
+window.addEventListener('pagehide',silence)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')silence()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()})
+
+const costs=priceTable()
+const points=layout()
+const plot=$('plot'),paint=plot.getContext('2d',{alpha:false})
+const palette=['#006653','#bd4428','#d7c7b6']
+const categories=['Reliable','Order dependent','Over budget']
+const scoreField=$('scoreInput')
+let groups,prices,drafting=false
+function surface(){
+  paint.setTransform(2,0,0,2,0,0)
+  paint.fillStyle='#fffaf1'
+  paint.fillRect(0,0,640,640)
+  for(let i=1;i<total;i++) {
+    const {x,y}=points[i]
+    paint.fillStyle=palette[groups[i]]
+    paint.beginPath()
+    paint.arc(x,y,i%64?2.17:3,0,Math.PI*2)
+    paint.fill()
+  }
+  paint.fillStyle='#8f7765'
+  paint.fillRect(36,39.5,8,1)
+}
+function inspect(id) {
+  if (!Number.isInteger(id)||id<0||id>=total) return
+  silence()
+  drafting=false
+  target=score(id)
+  auditions.target=[target,'Score '+target]
+  auditions.inspect=auditions.target
+  auditions.original=[baseScore,'Opening']
+  if(scoreField.value!==target) scoreField.value=target
+  enableSelection(true)
+  const {x,y}=points[id]
+  $('halo').style.left=(x/6.4)+'%'
+  $('halo').style.top=(y/6.4)+'%'
+  const category=id===0?'Opening · excluded':categories[groups[id]]
+  plot.setAttribute('aria-label','Score '+target+' · '+category+'. Use arrow keys to change the score.')
+  $('tag').textContent=category
+  $('tag').className='label '+(id===0?'':groups[id]===0?'good':'accent')
+  const p=prices.possible[id],r=prices.reliable[id]
+  $('selection').textContent=id===0?'The opening costs zero operations. It is excluded from all coverage counts.':
+    `Minimum possible cost ${ops(p)}. A guarantee costs ${ops(r)}.`
+  $('trio').innerHTML=[0,1,2,3,4,5].map(t=>`<div class="notes16">${noteRow(target,t)}</div>`).join('')
+  const guaranteed=r<=budget
+  $('toStudio').textContent=id===0?'Open the opening score in the Studio ↗':
+    guaranteed?'Open the guaranteed route in the Studio ↗':'Open the shortest possible route in the Studio ↗'
+  links(guaranteed?'reliable':'possible')
+}
+// Browsers can round a click to whole CSS pixels. Retain the precise release
+// point, and wait for click so a cancelled touch never changes the score.
+let release
+plot.onpointerdown=()=>{release=null}
+plot.onpointerup=e=>{if(e.isPrimary && e.button===0) release=e}
+plot.onpointercancel=()=>{release=null}
+plot.onclick=e=>{
+  const point=release && e.detail?release:e
+  release=null
+  const bounds=plot.getBoundingClientRect()
+  const x=640*(point.clientX-bounds.left)/bounds.width,y=640*(point.clientY-bounds.top)/bounds.height
+  let best=Infinity,id=-1
+  for (let j=0;j<total;j++){
+    const d=(points[j].x-x)**2+(points[j].y-y)**2
+    if(d<best){best=d;id=j}
+  }
+  inspect(id)
+}
+plot.onkeydown=e=>{
+  const step={ArrowRight:1,ArrowLeft:-1,ArrowUp:-64,ArrowDown:64}[e.key]
+  if(step) {e.preventDefault();inspect(parseInt(target,4)+step)}
+}
+function enableSelection(ready) {
+  $('halo').hidden=!ready
+  $('trio').style.visibility=ready?'':'hidden'
+  each('[data-play="inspect"],[data-play="target"]',b=>b.disabled=!ready)
+  each('[data-destination="index.html"]',a=>{
+    if(ready) a.removeAttribute('aria-disabled')
+    else {
+      a.removeAttribute('href')
+      a.setAttribute('aria-disabled','true')
+    }
+  })
+}
+function editScore() {
+  if(scoreField.validity.valid) {
+    inspect(parseInt(scoreField.value,4))
+    return
+  }
+  silence()
+  drafting=true
+  enableSelection(false)
+  $('tag').className='label accent'
+  $('tag').textContent='Editing score'
+  $('selection').textContent='Enter six digits from 0 to 3. Press Escape to restore '+target+'.'
+  plot.setAttribute('aria-label','Select a score on the map or use the arrow keys.')
+}
+scoreField.oninput=editScore
+$('seek').onclick=()=>{if(scoreField.reportValidity()) editScore()}
+scoreField.onkeydown=e=>{
+  if(e.key==='Enter') $('seek').click()
+  if(e.key==='Escape') inspect(parseInt(target,4))
+}
+$('nextGap').onclick=()=>{
+  const start=parseInt(target,4)
+  for(let j=1;j<total;j++){
+    const id=(start+j)%total
+    if (id && groups[id]===1) {inspect(id);return}
+  }
+}
+function setArm() {
+  arm=arms[+$('ensemble').checked+2*+$('ordered').checked]
+  render()
+}
+$('ensemble').onchange=$('ordered').onchange=setArm
+$('reset').onclick=()=>{drafting=false;arm='D';target=example;budget=3;fee=0;policy='mandatory';render()}
+$('switchPolicy').onclick=()=>{policy=policy==='optional'?'mandatory':'optional';render()}
+function compare() {
+  const rows=arms.map(k=>['possible','reliable'].map(m=>curve(costs,k,fee,policy,m)[budget]))
+  const keepFocus=document.activeElement?.dataset?.compare
+  $('comparison').innerHTML=arms.map((k,j)=>`<button class="armRow" data-compare="${k}" aria-pressed="${k===arm}"><span>${k} · ${labels[k]}</span><span>${num(rows[j][0])}</span><span>${num(rows[j][1])}</span></button>`).join('')
+  each('[data-compare]',b=>b.onclick=()=>{arm=b.dataset.compare;render()})
+  if(keepFocus) $('comparison').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  const values=rows.map(r=>r[1]),[a,b,c,d]=values
+  const gain=d-a, joint=interaction(values),single=b-a+c-a
+  $('delta').innerHTML=`<em>${signed(joint)}</em> from interaction`
+  $('deltaNote').textContent=`Measured separately, ensemble commands and ordering change coverage by ${signed(single)} scores in total. Together they change it by ${signed(gain)} relative to A.`
+  $('equation').textContent=`D − B − C + A = ${num(d)} − ${num(b)} − ${num(c)} + ${num(a)} = ${num(joint)}`
+  $('feeMode').textContent=policy
+  $('switchPolicy').textContent=policy==='mandatory'?'Make ordering optional':'Require ordering'
+  const bPrices=costs.B.reliable
+  let won=0,lost=0
+  for (let i=1;i<total;i++) {
+    const x=bPrices[i]<=budget,y=quote(costs,'D',i,fee,policy)<=budget
+    if(y&&!x) won++
+    if(x&&!y) lost++
+  }
+  $('feeNote').textContent=policy==='mandatory'?'C and D must pay for ordering, even when the commands commute. A and B never pay this fee.':
+    'C and D can use the free arrival-order route when it suffices. The decision is made before seeing any delivery.'
+  $('trade').textContent=`At budget ${budget} with fee ${fee}, D gains ${num(won)} scores and loses ${num(lost)} compared with B, a net change of ${signed(d-b)}.`
+  const base=curve(costs,'B')
+  let html='<span></span>'+base.map((_,n)=>'<span>'+n+'</span>').join('')
+  for(let s=0;s<=3;s++) {
+    html+='<span>'+s+'</span>'
+    const orderedCurve=curve(costs,'D',s,policy)
+    for(let n=0;n<=6;n++) {
+      const v=orderedCurve[n]-base[n]
+      html+=`<button data-fee="${s}" data-budget="${n}" aria-label="Fee ${s}, budget ${n}, net ${signed(v)}" class="${v>0?'gain':v<0?'loss':''}" aria-pressed="${s===fee&&n===budget}">${v>0?'+':''}${v}</button>`
+    }
+  }
+  $('heat').innerHTML=html
+  each('[data-fee]',b=>b.onclick=()=>{
+    fee=+b.dataset.fee;budget=+b.dataset.budget;arm='D';render()
+    $('heat').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  })
+}
+function render(){
+  toggleControls()
+  $('ensemble').checked=ensemble(arm)
+  $('ordered').checked=ordered(arm)
+  groups=new Uint8Array(total)
+  prices={possible:new Uint8Array(total),reliable:new Uint8Array(total)}
+  const counts=[0,0,0]
+  for(let i=1;i<total;i++) {
+    const p=prices.possible[i]=quote(costs,arm,i,fee,policy,'possible')
+    const r=prices.reliable[i]=quote(costs,arm,i,fee,policy)
+    groups[i]=r<=budget?0:p<=budget?1:2
+    counts[groups[i]]++
+  }
+  $('armTitle').textContent=arm+' · '+labels[arm]
+  $('terms').textContent=ordered(arm)?policy+' · fee '+fee:'Arrival order'
+  $('reliable').textContent=num(counts[0])
+  $('finding').textContent=counts[1]?`Of ${num(counts[0]+counts[1])} possible scores, ${num(counts[1])} require a favorable arrival order at this budget.`:
+    counts[0]?'Every score that can be reached at this budget can also be guaranteed.':'No alternative score fits this budget.'
+  $('legend').innerHTML=categories.map((name,j)=>`<div class="leg"><span><i style="background:${palette[j]}"></i>${name}</span><div class="rail"><b style="width:${counts[j]*100/4095}%;background:${palette[j]}"></b></div><span>${num(counts[j])}</span></div>`).join('')
+  $('nextGap').disabled=!counts[1]
+  surface()
+  if(drafting) editScore()
+  else inspect(parseInt(target,4))
+  compare()
+}
+initControls()
+render()
+
+</script>
+</body>
+</html>

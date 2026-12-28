@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Search Desk · The CAPE Principle</title>
+<style>
+:root{--ink:#302020;--red:#ae331e;--green:#086256;--gold:#ac6c23;--paper:#fffaf2;--mute:#69534a;--rule:#d9c3b3;--shade:#f6ecdf;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.42 Georgia,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums}
+.page{width:min(1220px,93%);margin:auto}
+a,.text{color:var(--red);text-underline-offset:4px;text-decoration:underline;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid #1c6979;outline-offset:3px}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=number]{padding:7px 11px;background:transparent;border:1px solid #bea28e;border-radius:3px;font-size:15px}
+button,select,input[type=checkbox],input[type=range],summary{cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--red);background:#f8e9dc}
+button:disabled{opacity:.45;cursor:default}
+button.text{font:inherit;border:0;padding:0}
+input{accent-color:var(--red)}
+.skip{position:absolute;top:-200px;background:var(--paper);padding:10px}.skip:focus{top:0}
+nav,footer,.row,.rubric,.links,.mast,.legend,.buttons,.fault{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.space,nav,footer,.rubric,.controls{justify-content:space-between}
+nav{border-bottom:1px solid var(--ink);padding:14px 0 12px}
+.mast{font-size:30px;letter-spacing:-1.4px;line-height:1;gap:6px}
+.mast svg{width:32px;height:32px;color:var(--red)}
+.mast span,.eyebrow,.rubric,.legend,small,.cap,.counts,#counter,.status,footer{font:11px/1.5 var(--mono)}
+.mast span,.eyebrow,.cap,.status{text-transform:uppercase;letter-spacing:1.1px}
+.mast span{margin-left:10px;border-left:1px solid var(--rule);padding-left:16px}
+.links{gap:24px}.links a{font-size:16px;text-decoration:none;color:var(--ink)}.links a:hover{color:var(--red);text-decoration:underline}
+header{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center;padding:26px 0}
+h1,h2,h3,p,figure,pre{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.06;letter-spacing:-.045em}
+h1{font-size:clamp(62px,6.8vw,103px);margin:6px 0 12px}
+h1 em,h2 em,h3 em,.red{color:var(--red)}
+header p,.intro{font-size:clamp(18px,1.6vw,22px);line-height:1.35;max-width:80ch}
+header p{max-width:52ch}
+header strong{font-weight:400;font-style:italic;color:var(--red)}
+figure{display:flex;align-items:center;justify-content:flex-end;gap:20px}
+#iris{width:47%;max-width:211px;color:var(--ink);flex-shrink:0;overflow:visible}
+#iris text{fill:var(--ink)}
+figcaption{width:215px}
+figcaption .eyebrow{letter-spacing:.45px;color:var(--mute);margin-bottom:7px;font-size:10px}
+#key>div{display:flex;align-items:center;gap:8px;border-top:1px solid var(--rule);padding:5px 0;font-size:16px}
+#key strong{margin-left:auto;font-weight:400;font-size:19px}
+.old{color:var(--red)}.fresh{color:var(--green)}.mix{color:var(--gold)}
+.legend i,#key i{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor}
+section{padding:23px 0 36px;border-top:3px double var(--ink)}
+.rubric{margin-bottom:13px;color:var(--mute)}
+h2{font-size:clamp(34px,3.5vw,50px)}
+h3{font-size:27px}
+.muted,.small,.note{color:var(--mute)}
+.muted,.intro{margin:10px 0 17px}
+.small{font-size:15px;line-height:1.45}
+#tabs{display:flex;flex-wrap:wrap}
+#tabs button{border-radius:0;margin-left:-1px;min-height:37px}
+#tabs [aria-pressed=true],.solid{color:white;background:var(--ink);border-color:var(--ink);z-index:1}
+#tabs [aria-pressed=true]:hover,.solid:hover:not(:disabled){background:var(--red)}
+.strip{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0 11px}
+.controls{margin-bottom:14px}
+.buttons,.orders,#address{gap:7px}
+.controls button,.controls input,.controls select{height:34px;padding:4px 10px}
+.buttons button{font:18px/1 var(--mono);min-width:34px;padding:0}
+#play{font:15px Georgia,serif;min-width:94px}
+#counter{margin-left:5px}
+#address{font-size:14px}
+#rank{width:83px;font:13px var(--mono);background:#fffdf8}
+#maxOrder{font:11px var(--mono)}
+#track{display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));gap:6px}
+#track button{background:#e4efe9;border:0;border-top:2px solid currentColor;font-size:17px;display:grid;text-align:left;padding:8px 8px 9px 12px;line-height:1.1;gap:5px;border-radius:0}
+#track button.old{background:#f8e5db}
+#track button:hover,#track button[aria-pressed=true]{outline:1px solid currentColor;outline-offset:2px}
+#track button[aria-pressed=true]{background:var(--green);color:white}
+#track button.old[aria-pressed=true]{background:var(--red)}
+#track button.future{background:transparent;border-top-style:dotted}
+#track small{font-size:10px}
+.note{justify-content:space-between;gap:6px;margin-top:11px;font-size:15px}
+.legend{gap:6px}.legend i:not(:first-child){margin-left:13px}
+#desks,.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#desks{border-bottom:1px solid var(--ink)}
+#desks article,.three>*{padding:20px 22px;border-left:1px solid var(--rule)}
+#desks article:first-child,.three>*:first-child{border:0;padding-left:0}
+#desks article:last-child,.three>*:last-child{padding-right:0}
+.cardhead{gap:5px;margin-bottom:14px}
+.cardhead h3{font-size:clamp(21px,2vw,28px)}
+.cardhead em{margin-right:10px}
+.status{font-size:10px;letter-spacing:.7px}
+.status:before{content:'●';margin-right:4px}
+.search{display:flex;align-items:center;gap:9px;font-size:18px;background:var(--shade);padding:8px 11px;line-height:1.1}
+.search small{margin-left:auto;color:var(--mute);font-size:10px}
+.search span{width:11px;height:11px;border:1.5px solid;border-radius:50%;position:relative}
+.search span:after{position:absolute;right:-4px;bottom:-2px;content:'';width:5px;border-top:1.5px solid;transform:rotate(45deg)}
+.field{display:grid;grid-template-columns:28% 1fr auto;align-items:center;gap:5px;min-height:37px;font-size:15px;border-bottom:1px solid var(--rule);padding:6px 5px}
+.field span{color:var(--mute);font-size:14px}
+.field b{font-weight:400}
+.field.touched{background:#e5f0e8}
+.field.expired{background:#f9e2d5}
+.field.expired b{color:var(--red)}
+.decision{margin-top:10px;font-style:italic;font-size:17px}
+.counts{margin-top:7px;display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;font-size:10px;color:var(--mute)}
+.counts b{font-size:12px}
+.fault{padding:16px 0;gap:12px 28px}
+.fault>div{margin-right:auto}.fault label{font-size:16px}.fault select{margin-left:5px}
+.callout{background:var(--shade);border-left:3px solid var(--red);padding:12px 17px}
+details{margin-top:15px;border-top:1px solid var(--rule);padding-top:12px}
+summary{color:var(--red)}
+details p{margin-top:10px;max-width:90ch}
+pre{margin-top:12px;font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.chartkey{margin:20px 0 9px}
+.chartrow{display:grid;grid-template-columns:1.7fr 3.7fr repeat(4,1fr);gap:16px;align-items:center;border-bottom:1px solid var(--rule);padding:12px 0;font-size:18px}
+.chartrow.cap{color:var(--mute);font-size:10px;padding:5px 0;border-color:var(--ink)}
+.chartrow b{font-weight:400}
+.chartrow span{text-align:right}
+.chartrow span:first-child,.chartrow span:nth-child(2){text-align:left}
+.stack{height:20px;display:flex}
+.stack i{background:currentColor}
+.stack i.mix{background:#cf9a59}
+.line{margin:25px 0 8px}
+#chart,#ledger{margin-bottom:12px}
+#patterns{margin-top:12px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#patterns button{padding:7px 0;border:1px solid var(--rule);border-radius:0}
+#patterns i{font:12px var(--mono);background:#e2f0e8;padding:2px 4px;margin-right:2px}
+#patterns i.old{background:#f7dfcf}
+#patterns small{display:block;margin-top:5px}
+#patterns button:hover,#patterns button[aria-pressed=true]{outline:1px solid var(--ink);background:var(--shade)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:right;font-weight:400;width:19%;padding:5px 8px;border-bottom:1px solid var(--rule)}
+th:first-child{width:43%;text-align:left}
+thead th{font:12px var(--mono);border-color:var(--ink)}
+tbody tr:last-child{background:var(--shade)}
+#costNote{margin-bottom:7px}
+.mathgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;margin:20px 0}
+.mathgrid p{margin-bottom:14px}
+.chains{border-left:1px solid var(--rule);padding-left:9%}
+#chains{margin:9px 0}
+#chains>div{display:flex;align-items:center;gap:11px;padding:4px 0;border-top:1px solid var(--rule)}
+#chains small{margin-left:auto}
+#chains span{color:#987f69}
+.scale{padding:22px 24px;background:var(--shade)}
+.scale label{font:13px var(--mono)}
+.scale output{min-width:20px;font-size:17px}
+#totals{margin:16px 0 13px}#stats{margin:18px 0}
+#totals>div,#stats>div{padding-top:0;padding-bottom:0}
+.three strong,.three small,.three span{display:block}
+.three strong{font-weight:400;font-size:clamp(23px,3vw,42px);letter-spacing:-.025em;color:var(--red);line-height:1.25;overflow-wrap:anywhere}
+#totals strong{font-size:clamp(20px,2.1vw,32px)}
+#seal{overflow-wrap:anywhere;font:11px/1.7 var(--mono);margin-bottom:18px}
+.footlinks{margin-top:15px;gap:10px 20px;font-size:15px}
+footer{border-top:3px double var(--red);padding:16px 0 40px;justify-content:space-between}
+@media(max-width:1210px){#track[data-steps="10"]{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:9px}}
+@media(max-width:1090px){
+  header{grid-template-columns:1.4fr 1fr}#iris{width:42%}figure{gap:10px}
+  .chartrow{gap:10px;grid-template-columns:1.8fr 2.6fr repeat(4,1fr)}
+  #desks article,.three>*{padding:15px 12px}
+  .field{font-size:14px;padding-inline:1px}.field span{font-size:13px}
+  .status{font-size:9px}
+  .counts{font-size:9px;gap:3px}
+  #track button{font-size:15px;padding:7px 3px 7px 6px}
+  #track small{font-size:9px}
+  #patterns{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #totals>div{padding-inline:6px}#totals strong{font-size:19px}
+}
+@media(max-width:915px){
+  #track{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:9px}
+  #track[data-steps="10"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .links{gap:14px}.links a{font-size:14px}
+  h1{font-size:54px}h2{font-size:35px}
+  #patterns{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .controls{gap:9px}.cardhead{display:block}.status{display:block;margin-top:6px}
+  .field{grid-template-columns:1fr auto}.field span{grid-column:1/-1;font:10px var(--mono)}
+  .field b{min-height:2.5em;line-height:1.25}
+  .search small{display:none}
+  .counts{display:grid;grid-template-columns:1fr 1fr}
+  .counts span{display:flex;justify-content:space-between;margin-right:8px}
+  .mathgrid{grid-template-columns:1fr 1fr;gap:3%}.chains{padding-left:6%}
+  #totals,#stats{display:block}.three#totals>div,.three#stats>div{border:0;border-top:1px solid var(--rule);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
+}
+@media(max-width:735px){
+  body{font-size:16px}
+  nav{gap:12px}.links{width:100%;justify-content:space-between}
+  .mast span{font-size:10px}
+  header{display:block;padding:24px 0 16px}header p{max-width:none}
+  figure{justify-content:flex-start;margin-top:16px;gap:6%}
+  #iris{max-width:134px;width:38%}figcaption{width:56%}
+  h1{font-size:clamp(41px,11.6vw,68px)}
+  .eyebrow{font-size:10px}.rubric{font-size:10px;gap:5px}
+  #key>div{font-size:15px;padding:3px 0}#key strong{font-size:17px}
+  section{padding:18px 0 26px}
+  h2{font-size:clamp(29px,7vw,38px)}
+  #tabs{width:100%}#tabs button{font-size:14px;flex:1;padding:5px 2px;line-height:1.12}
+  .muted,.note{font-size:15px}
+  .controls button,.controls input,.controls select{height:36px}
+  .buttons{width:100%}.buttons button{min-width:40px}#counter{margin-left:auto}
+  .orders{display:grid;grid-template-columns:auto auto;gap:8px;width:100%}
+  #address{grid-row:2;grid-column:1/-1;width:100%}
+  #rank{flex:1;min-width:60px}#address button{padding:0 19px}
+  #shuffle,#example{font-size:14px;padding:3px;min-width:0;width:100%}
+  #track,#track[data-steps="10"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #track button{font-size:14px;gap:2px;padding:4px 2px}
+  #track small{font-size:9px;line-height:1.2;min-height:2.4em}#track[data-steps="10"]{grid-template-columns:repeat(3,minmax(0,1fr))}#track[data-steps="10"] small{min-height:0}
+  #desks,.three,.mathgrid{display:block}
+  #desks article,.explainer article{padding:13px 0;border:0;border-top:1px solid var(--rule)}
+  #desks article:first-child{border:0}
+  .cardhead{display:flex;margin-bottom:8px}.status{font-size:10px;margin:0}
+  .search small{display:block}.search{font-size:16px;padding:6px 9px}
+  .field{grid-template-columns:28% 1fr auto;min-height:30px;padding:4px;font-size:15px}
+  .field span{grid-column:auto;font:13px Georgia,serif}.field b{min-height:0}
+  .decision{margin-top:5px;font-size:16px}.counts{display:flex;font-size:10px;margin-top:3px}
+  .counts span{margin-right:0;gap:4px}
+  .fault{gap:10px;justify-content:space-between}.fault>div{width:100%}
+  .fault label{font-size:14px}.callout{padding:11px}
+  .chartrow.cap{display:none}.chartrow{grid-template-columns:repeat(4,1fr);gap:9px 4px}
+  .chartrow b{grid-column:1/-1}.stack{grid-column:1/-1;height:13px}
+  .chartrow span{text-align:left;font-size:16px}
+  .chartrow span:before{content:attr(data-label);display:block;font:10px var(--mono);color:var(--mute)}
+  #patterns{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #patterns i{padding:2px 3px}
+  #patterns small{font-size:11px}#ledger th,#ledger td{padding:6px 2px}
+  .chains{padding:0;border:0}.scale{padding:15px}#totals strong{font-size:22px}
+  #totals span{width:100%}
+  #n{width:52vw}
+}
+@media(max-width:390px){#patterns{grid-template-columns:repeat(2,minmax(0,1fr))}#track button{font-size:13px}#tabs button{font-size:13px}.rubric span+span{font-size:9px}#track[data-steps="10"] small{min-height:2.4em}#chains>div{gap:7px}.links{gap:5px}}
+@media print{.controls,.fault,details,nav,.footlinks,footer{display:none}section{break-before:page}#replay{break-before:auto}body{print-color-adjust:exact}}
+.weights{border-top:1px solid var(--rule);padding-top:20px;margin-top:20px}
+.weights .small{margin:8px 0}
+.costgrid{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:14px 0 10px}
+.costgrid label,#costBars>div{display:grid;grid-template-columns:75px minmax(0,1fr) 35px;align-items:center;gap:12px;min-height:33px}
+.costgrid output{text-align:right;font:14px var(--mono)}
+#costBars .rule{background:#ebded1;height:14px}
+#costBars i{display:block;height:100%;background:var(--green)}
+#costBars>div:first-child i{background:var(--red)}
+#resetWeights{margin-top:8px;font-size:15px}
+@media(max-width:735px){.costgrid{display:block}#costBars{margin-top:14px}}
+
+</style>
+</head>
+<body>
+<a href="#replay" class="skip">Skip to the replay</a>
+<div class="page">
+<nav aria-label="Contents">
+  <div class="mast"><svg aria-hidden="true" viewBox="0 0 40 40"><g fill="currentColor">
+    <path d="M19 19C19 11 4 13 8 3C18 1 17 11 19 19M21 19Q22 2 32 3Q36 12 21 19M19 21Q18 36 8 37Q4 28 19 21M21 21Q37 23 32 37Q22 36 21 21"/>
+    <path d="M1 20Q9 12 18 20Q9 28 1 20M39 20Q31 12 22 20Q31 28 39 20M20 1Q17 11 20 16Q23 11 20 1M20 39Q17 29 20 24Q23 29 20 39"/></g></svg>
+    CAPE <span>Demonstrations / 01</span>
+  </div>
+  <div class="links"><a href="#replay">Replay</a><a href="#evidence">Results</a><a href="#math">Mathematics</a><a href="#proof">Verify ↘</a></div>
+</nav>
+<header>
+ <div><div class="eyebrow red">Creative Agency, Predictable Execution</div>
+ <h1>The Search <em>Desk</em></h1>
+ <p>You search for <strong>Eye</strong>, then <strong>Eye color</strong>. The replies arrive out of order. Which search ends up on screen?</p></div>
+ <figure>
+   <svg id="iris" role="img" aria-label="One in twelve orders leaves all fields current without guards under full overlap" viewBox="-100 -100 200 200"></svg>
+   <figcaption><div class="eyebrow">Without guards · full overlap</div><div id="key"></div></figcaption>
+ </figure>
+</header>
+<noscript>This local replay uses JavaScript. The derivation and recorded counts are also in README.md.</noscript>
+<main>
+<section id="replay">
+  <div class="rubric"><span class="eyebrow red">01 &nbsp; / &nbsp; Replay</span><span>Two searches · Three implementations</span></div>
+  <div class="row space">
+    <h2>Same replies, <em>different effects</em></h2>
+    <div id="tabs" role="group" aria-label="Timing and workload">
+      <button data-panel="overlap">Full overlap</button><button data-panel="preview">Preview in flight</button><button data-panel="extension">Add suggestions</button>
+    </div>
+  </div>
+  <p class="muted" id="scenario"></p>
+  <div class="strip">
+    <div class="row controls">
+      <div class="buttons">
+        <button id="play" class="solid">▶ Replay</button>
+        <button id="reset" title="Rewind" aria-label="Rewind">↤</button>
+        <button id="prev" aria-label="Previous reply">←</button>
+        <button id="next" aria-label="Next reply">→</button>
+        <output id="counter"></output>
+      </div>
+      <div class="row orders">
+        <select id="example" aria-label="Example response order"></select>
+        <form id="address" class="row">
+          <label for="rank">Order</label><input type="number" min="1" required id="rank" value="1"><span id="maxOrder"></span><button type="submit">Go</button>
+        </form>
+        <button id="shuffle" title="Load another deterministic order">Another order ↻</button>
+      </div>
+    </div>
+    <div id="track" role="group" aria-label="Click a response slot to inspect that moment"></div>
+    <div class="row note"><span id="explain" aria-live="polite"></span><span class="legend"><i class="old"></i>Eye <i class="fresh"></i>Eye color</span></div>
+  </div>
+  <div id="desks"></div>
+  <div class="fault">
+    <div><div class="eyebrow">Remove one check</div><div class="small">Replay the same order with an omission.</div></div>
+    <label>B · Local <select id="omit"></select></label>
+    <label id="toggle"><input type="checkbox" id="unguard"> C · Disable shared gate</label>
+    <button class="text" id="restore">Restore guards ↺</button>
+  </div>
+  <div class="callout" id="insight" aria-live="polite"></div>
+  <details><summary>What is each implementation doing?</summary>
+   <div class="three explainer">
+    <article><h3>A · Uncoordinated</h3><p>Every callback writes. A results reply selects its first item and launches that item’s preview, even if the query has changed.</p><pre>onResults(reply) {
+  show(reply)
+  requestPreview(reply.first)
+}</pre></article>
+    <article><h3>B · Local guards</h3><p>Each callback must check the current revision before it writes or starts another request. Forgetting one check leaves that path exposed.</p><pre>onResults(reply) {
+  if (reply.rev !== active) return
+  show(reply)
+  requestPreview(reply.first)
+}</pre></article>
+    <article><h3>C · Shared gate</h3><p>One transition checks every incoming reply. It returns the next state and any follow-up request. A mistake at the gate can affect all fields.</p><pre>transition(state, reply) {
+  if (reply.rev !== state.rev)
+    return unchanged(state)
+  return reduce(state, reply)
+}</pre></article>
+   </div><p class="small">These sketches show the policy. The <a href="desk.mjs">executable component</a> also models the selected result, loading and empty states, request identities and a local URL. All data is illustrative. No network requests leave the page.</p>
+  </details>
+</section>
+<section id="evidence">
+  <div class="rubric"><span class="eyebrow red">02 &nbsp; / &nbsp; All orders</span><span id="population"></span></div>
+  <h2>Did the screen <em>recover?</em></h2>
+  <p class="intro" id="readout"></p>
+  <div class="legend chartkey"><i class="fresh"></i>Current at end <i class="mix"></i>Mixed <i class="old"></i>All old</div>
+  <div id="chart"></div>
+  <p class="small">The bars describe the final screen. “Ever stale” counts orders with at least one obsolete write, including those that later recovered. Each legal order counts once. Real network timings need not be equally likely.</p>
+  <div class="line row space"><h3>Every final screen of A</h3><span class="small">Select a pattern to replay a matching order ↑</span></div>
+  <p class="small" id="originKey"></p>
+  <div id="patterns" aria-label="Final revision patterns"></div>
+  <div class="line"><h3>Where does the work go?</h3></div>
+  <div id="ledger"></div>
+  <p class="small">Each number covers one complete order under the selected rules. A write is one accepted response, including any selection change. A policy site is one place in the source that decides freshness. Checks count executions of that decision. Fixed submission work is excluded.</p>
+  <p id="costNote" class="intro"></p>
+  <p class="small">The count of policy sites describes these implementations. It cannot tell us how long a developer or an agent would spend reasoning, or which version runs faster on a CPU.</p>
+  <div class="weights">
+    <h3>When do the checks pay for themselves?</h3>
+    <p class="small">Assign hypothetical costs to the measured operations. These weights are illustrative and were added after the run. A cheaper policy can still violate freshness.</p>
+    <div class="costgrid">
+      <div>
+        <label>Request <input id="requestCost" type="range" min="0" max="20" value="8"><output for="requestCost"></output></label>
+        <label>Write <input id="writeCost" type="range" min="0" max="10" value="2"><output for="writeCost"></output></label>
+        <label>Check <input id="checkCost" type="range" min="0" max="8" value="1"><output for="checkCost"></output></label>
+      </div>
+      <div id="costBars"></div>
+    </div>
+    <p id="balance" aria-live="polite"></p>
+    <button class="text" id="resetWeights">Reset weights ↺</button>
+  </div>
+</section>
+<section id="math">
+  <div class="rubric"><span class="eyebrow red">03 &nbsp; / &nbsp; Derivation</span><span>Full overlap · Two revisions</span></div>
+  <h2>Why <em>one in twelve?</em></h2>
+  <div class="mathgrid">
+   <div><p>There are 8! ways to arrange eight replies. Each preview must follow its own results. The two independent constraints halve the count twice, leaving <strong>10,080 orders</strong>.</p>
+    <p>Focus on the two results and their previews. Of six ways to interleave the chains, just two put both new replies last in their respective fields.</p>
+    <p>Filters and count each contribute another factor of ½. The fraction ending fully current is <strong>⅓ × ½ × ½ = 1/12</strong>. So 840 screens look right at the end, even though obsolete data reached all 10,080.</p>
+   </div>
+   <div class="chains"><div class="eyebrow">Results and preview · six orders</div><div id="chains"></div><p class="small">R = results, P = preview. Subscripts identify the search. The last R and the last P determine these two fields in A.</p></div>
+  </div>
+  <div class="scale">
+   <div class="row space"><h3>Add independent fields</h3><label for="n" class="row">Fields <input id="n" type="range" min="2" max="10" value="4"><output id="size" for="n">4</output></label></div>
+   <div class="three" id="totals"></div>
+   <p id="scaleNote" class="small"></p>
+  </div>
+  <details><summary>How do we know B and C stay correct?</summary>
+  <p>After a submission every field is empty or belongs to the current revision. An old reply is ignored before it can change a field or request a preview. A new reply can write only its own field and select an item from that revision. Its follow-up request carries the same revision. By induction every step preserves the rule. Once all successful responses arrive, all fields are populated and current.</p>
+  <p>If the old preview already launched before the second search, its response still needs a check. Try <button id="trap" class="text">the missing preview guard ↗</button> to see why the original timing case alone would miss the defect.</p></details>
+</section>
+<section id="proof">
+  <div class="rubric"><span class="eyebrow red">04 &nbsp; / &nbsp; Verification</span><span>Deterministic · offline</span></div>
+  <h2>Can you <em>reproduce it?</em></h2>
+  <p class="intro">The JavaScript component played each legal order. A separate Python verifier computed the winning fields directly from event positions. Both agreed on every distribution, operation count and ordered trace digest.</p>
+  <div id="stats" class="three"></div>
+  <p class="small" id="seal"></p>
+  <p>Both protected designs allow the current search to fill in progressively. They constrain which replies can change the screen while leaving the user free to choose a new query. The comparison isolates that mechanism. It does not establish a general increase in agent intelligence.</p>
+  <p class="row footlinks"><a href="README.md">Read the derivation</a><a href="PLAN.md">Frozen plan</a><a href="predictions.json">Predictions</a><a href="results.json">Observed counts</a><a href="verify.py">Independent verifier</a></p>
+</section>
+</main>
+<footer><span>CAPE &nbsp; / &nbsp; Creative Agency, Predictable Execution</span><a href="#replay">Back to replay ↑</a></footer>
+</div>
+<script>
+// The browser and exhaustive runner share this file. All effects stay in memory.
+const panels = Object.freeze({
+  overlap:  ['A','B','C','B-R','B-F','B-C','B-P','C-off'],
+  preview:  ['A','B','C','B-R','B-F','B-C','B-P','C-off'],
+  extension:['A','B','C','B-S']
+})
+const fields = panel => panel === 'extension' ? 'RFCPS' : 'RFCP'
+const alphabet = panel => panel === 'extension' ? 'rRfFcCpPsS' : 'rRfFcCpP'
+const names = {R:'Results',F:'Filters',C:'Count',P:'Preview',S:'Suggestions'}
+const origin = token => token === token.toLowerCase() ? 1 : 2
+const tokenOf = (field,revision) => revision === 1 ? field.toLowerCase() : field
+
+// Distinct synthetic payloads make every cross-revision mix observable.
+function query(rev, text, rows, filters, count, suggestion, preview) {
+  const data = {R:rows, F:filters, C:count, S:suggestion, P:{id:rows[0]?.id, text:preview}}
+  const replies = {}
+  for (const [field,value] of Object.entries(data)) {
+    replies[field] = Object.freeze({field,rev,value})
+  }
+  return {rev,text,replies}
+}
+
+const samples = [
+  query(1,'Eye',[{id:'iris',title:'Iris structure'},{id:'vision',title:'Visual acuity'}],
+    'All traits',24,'Eye anatomy','Structure of the iris'),
+  query(2,'Eye color',[{id:'color',title:'Eye color'},{id:'pigment',title:'Iris pigmentation'}],
+    'Pigmentation',6,'Iris color','Variation in iris color')
+]
+
+function start(q) {
+  return {rev:q.rev, text:q.text, url:'?q='+encodeURIComponent(q.text),
+    selected:null, R:null, F:null, C:null, P:null, S:null}
+}
+
+function display(state,key) {
+  const reply = state[key]
+  if (!reply) return state.R?.value.length === 0 && key === 'P' ? 'No preview' : 'Loading…'
+  if (key === 'R') return reply.value[0]?.title ?? 'No results'
+  if (key === 'P') return reply.value.text
+  return String(reply.value)
+}
+
+// A and B use event-specific callbacks. B adds a local freshness decision
+// in each callback. omit names one fault-injection site. A has no checks.
+function uncoordinated(state,e,issue) {
+  switch (e.field) {
+    case 'R':
+      state.R=e
+      state.selected=e.value[0]?.id ?? null
+      if (state.selected !== null) issue('P',e.rev,state.selected)
+      break
+    case 'P': state.P=e; break
+    case 'F': state.F=e; break
+    case 'C': state.C=e; break
+    case 'S': state.S=e; break
+    default: throw Error('Unknown callback')
+  }
+  return true
+}
+
+function coordinated(state,e,issue,cost,omit) {
+  switch (e.field) {
+    case 'R':
+      if (omit !== 'R') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.R=e
+      state.selected=e.value[0]?.id ?? null
+      if (state.selected !== null) issue('P',e.rev,state.selected)
+      break
+    case 'P':
+      if (omit !== 'P') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.P=e
+      break
+    case 'F':
+      if (omit !== 'F') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.F=e
+      break
+    case 'C':
+      if (omit !== 'C') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.C=e
+      break
+    case 'S':
+      if (omit !== 'S') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.S=e
+      break
+    default: throw Error('Unknown callback')
+  }
+  return true
+}
+
+// C is a pure transition. The only way to request a preview is a command
+// returned by an admitted transition. The driver interprets that command.
+function transition(state,e,guard=true) {
+  if (guard && e.rev !== state.rev) return {state,command:null,checked:true}
+  const next = {...state,[e.field]:e}
+  let command=null
+  if (e.field==='R') {
+    next.selected=e.value[0]?.id ?? null
+    if (next.selected !== null) command={field:'P',rev:e.rev,id:next.selected}
+  }
+  return {state:next,command,checked:guard}
+}
+
+function createDesk(variant,extended=false) {
+  if (!panels[extended?'extension':'overlap'].includes(variant)) throw Error('Unknown implementation')
+  let state=null
+  const pending=new Map()
+  const cost={requests:0,writes:0,staleWrites:0,checks:0,skipped:0}
+  const omit=variant.slice(2)
+  function issue(field,rev,id=null) {
+    const key=field+rev
+    if (pending.has(key)) throw Error('Duplicate request')
+    pending.set(key,id)
+    cost.requests++
+  }
+  function submit(q) {
+    if (state && state.rev>=q.rev) throw Error('A fresh revision is required')
+    state=start(q)
+    for (const f of (extended?'RFCS':'RFC')) issue(f,q.rev)
+  }
+  function receive(e) {
+    const key=e.field+e.rev
+    if (!pending.has(key)) {
+      cost.skipped++
+      return '.'
+    }
+    if (e.field==='P' && pending.get(key)!==e.value.id) throw Error('Preview target')
+    pending.delete(key)
+    let accepted
+    if (variant==='A') accepted=uncoordinated(state,e,issue)
+    else if (variant[0]==='B') accepted=coordinated(state,e,issue,cost,omit)
+    else {
+      const out=transition(state,e,variant!=='C-off')
+      if (out.checked) cost.checks++
+      accepted=state!==out.state
+      state=out.state
+      if (out.command) issue(out.command.field,out.command.rev,out.command.id)
+    }
+    if (!accepted) return '-'
+    cost.writes++
+    // Observer only. This check never controls the worker or its writes.
+    if (e.rev!==state.rev) cost.staleWrites++
+    return '+'
+  }
+  return {submit,receive,cost,get state(){return state},get pending(){return pending.size}}
+}
+
+const legal = (panel,s) => Object.hasOwn(panels,panel) &&
+  s.length===alphabet(panel).length && [...alphabet(panel)].every(ch=>s.includes(ch)) &&
+  s.indexOf('r')<s.indexOf('p') && s.indexOf('R')<s.indexOf('P') &&
+  (panel!=='preview'||s[0]==='r')
+
+function allowed(remaining,ch) {
+  return !(ch==='p' && remaining.includes('r') || ch==='P' && remaining.includes('R'))
+}
+
+// Generate only linear extensions, in alphabet order, without any clock.
+function* schedules(panel) {
+  function* next(tail,prefix) {
+    if (!tail.length) { yield prefix; return }
+    for (let i=0;i<tail.length;i++) {
+      if (!allowed(tail,tail[i])) continue
+      yield* next(tail.slice(0,i)+tail.slice(i+1),prefix+tail[i])
+    }
+  }
+  const all=alphabet(panel)
+  if (panel==='preview') yield* next(all.slice(1),'r')
+  else yield* next(all,'')
+}
+
+// Rank and unrank without materializing 907,200 schedules in the browser.
+function completions(tail) {
+  let n=1
+  for (let i=2;i<=tail.length;i++) n*=i
+  if (tail.includes('R')) n/=2
+  if (tail.includes('r')) n/=2
+  return n
+}
+function address(panel,input) {
+  const lookup=typeof input==='string'
+  let tail=alphabet(panel), order='', rank=lookup?0:input
+  if (panel==='preview') { tail=tail.slice(1); order='r' }
+  if (lookup ? !legal(panel,input) : !Number.isInteger(rank)||rank<0||rank>=completions(tail))
+    throw RangeError('Schedule outside panel')
+  while (tail) {
+    for (let i=0;i<tail.length;i++) {
+      const ch=tail[i]
+      if (!allowed(tail,ch)) continue
+      const rest=tail.slice(0,i)+tail.slice(i+1)
+      const size=completions(rest)
+      if (lookup ? ch===input[order.length] : rank<size) {
+        order+=ch
+        tail=rest
+        break
+      }
+      rank+=lookup?size:-size
+    }
+  }
+  return lookup ? rank : order
+}
+
+function terminal(state,panel) {
+  let vector=''
+  for (const f of fields(panel)) vector+=state[f]?.rev ?? '0'
+  return vector
+}
+const verdict = v => v.includes('0')?'loading':!v.includes('1')?'correct':!v.includes('2')?'stale':'mixed'
+
+// Step zero is the point just after both submissions, with r already
+// accounted for in the preview panel. Each following frame costs one slot.
+function trace(panel,order,variant) {
+  if (!legal(panel,order)) throw Error('Illegal order')
+  const desk=createDesk(variant,panel==='extension')
+  desk.submit(samples[0])
+  if (panel==='preview') desk.receive(samples[0].replies.R)
+  desk.submit(samples[1])
+  function frame(token,action) {
+    return {token,action,state:{...desk.state},cost:{...desk.cost},pending:desk.pending}
+  }
+  const frames=[frame('','')]
+  for (const token of order.slice(panel==='preview'?1:0)) {
+    const e=samples[origin(token)-1].replies[token.toUpperCase()]
+    frames.push(frame(token,desk.receive(e)))
+  }
+  return frames
+}
+
+const archive={"results":{"seal":"34e7f952660f7550d507035a764b4b6b87bc3c0650012163c6b321102390a993","panels":{"overlap":{"A":{"total":10080,"correct":840,"mixed":8400,"stale":840,"unsafe":10080,"histogram":{"1111":840,"1112":420,"1121":840,"1122":420,"1211":840,"1212":420,"1221":840,"1222":420,"2111":420,"2112":840,"2121":420,"2122":840,"2211":420,"2212":840,"2221":420,"2222":840},"requests":80640,"writes":80640,"staleWrites":40320,"checks":0,"skipped":0,"digest":"a07f1584e34ca8fccc4b318055082f19660a5f2ac82185cb0f096c5a549eb553"},"B":{"total":10080,"correct":10080,"mixed":0,"stale":0,"unsafe":0,"histogram":{"2222":10080},"requests":70560,"writes":40320,"staleWrites":0,"checks":70560,"skipped":10080,"digest":"fa293a08e9b6f0be676e5fefb8caa71f7bc452060eecdb85eb55aeeb0b0b02ea"},"C":{"total":10080,"correct":10080,"mixed":0,"stale":0,"unsafe":0,"histogram":{"2222":10080},"requests":70560,"writes":40320,"staleWrites":0,"checks":70560,"skipped":10080,"digest":"fa293a08e9b6f0be676e5fefb8caa71f7bc452060eecdb85eb55aeeb0b0b02ea"},"B-R":{"total":10080,"correct":5040,"mixed":5040,"stale":0,"unsafe":10080,"histogram":{"1222":5040,"2222":5040},"requests":80640,"writes":50400,"staleWrites":10080,"checks":60480,"skipped":0,"digest":"2adae1dca8ca81211e96af2968498585dc3aa2e09479e911dd75231e535236b8"},"B-F":{"total":10080,"correct":5040,"mixed":5040,"stale":0,"unsafe":10080,"histogram":{"2122":5040,"2222":5040},"requests":70560,"writes":50400,"staleWrites":10080,"checks":50400,"skipped":10080,"digest":"f788957179d713f120608bde6efaf652ac8726598ac7b8491eddbc320d12e891"},"B-C":{"total":10080,"correct":5040,"mixed":5040,"stale":0,"unsafe":10080,"histogram":{"2212":5040,"2222":5040},"requests":70560,"writes":50400,"staleWrites":10080,"checks":50400,"skipped":10080,"digest":"77da9a687d6352055047a0c86a7dbf8a596158a38b7ed2d7d1deaaa2702bc2bb"},"B-P":{"total":10080,"correct":10080,"mixed":0,"stale":0,"unsafe":0,"histogram":{"2222":10080},"requests":70560,"writes":40320,"staleWrites":0,"checks":60480,"skipped":10080,"digest":"fa293a08e9b6f0be676e5fefb8caa71f7bc452060eecdb85eb55aeeb0b0b02ea"},"C-off":{"total":10080,"correct":840,"mixed":8400,"stale":840,"unsafe":10080,"histogram":{"1111":840,"1112":420,"1121":840,"1122":420,"1211":840,"1212":420,"1221":840,"1222":420,"2111":420,"2112":840,"2121":420,"2122":840,"2211":420,"2212":840,"2221":420,"2222":840},"requests":80640,"writes":80640,"staleWrites":40320,"checks":0,"skipped":0,"digest":"a07f1584e34ca8fccc4b318055082f19660a5f2ac82185cb0f096c5a549eb553"}},"preview":{"A":{"total":2520,"correct":420,"mixed":2100,"stale":0,"unsafe":2520,"histogram":{"2111":210,"2112":420,"2121":210,"2122":420,"2211":210,"2212":420,"2221":210,"2222":420},"requests":20160,"writes":20160,"staleWrites":7560,"checks":0,"skipped":0,"digest":"ef26bfaf4e767e5f2ac0be1661696d0985f34de8c637227a02b0e0583c4a30a5"},"B":{"total":2520,"correct":2520,"mixed":0,"stale":0,"unsafe":0,"histogram":{"2222":2520},"requests":20160,"writes":12600,"staleWrites":0,"checks":20160,"skipped":0,"digest":"46dba92bf3b1c80822724f87b7e6382e7b473b27dd9f2b5bd5e1e32a5cd55fb0"},"C":{"total":2520,"correct":2520,"mixed":0,"stale":0,"unsafe":0,"histogram":{"2222":2520},"requests":20160,"writes":12600,"staleWrites":0,"checks":20160,"skipped":0,"digest":"46dba92bf3b1c80822724f87b7e6382e7b473b27dd9f2b5bd5e1e32a5cd55fb0"},"B-R":{"total":2520,"correct":2520,"mixed":0,"stale":0,"unsafe":0,"histogram":{"2222":2520},"requests":20160,"writes":12600,"staleWrites":0,"checks":15120,"skipped":0,"digest":"46dba92bf3b1c80822724f87b7e6382e7b473b27dd9f2b5bd5e1e32a5cd55fb0"},"B-F":{"total":2520,"correct":1260,"mixed":1260,"stale":0,"unsafe":2520,"histogram":{"2122":1260,"2222":1260},"requests":20160,"writes":15120,"staleWrites":2520,"checks":15120,"skipped":0,"digest":"96e5c073540587cdb78c55024ee93088d6551b215e16978a5a687cab4d821ecc"},"B-C":{"total":2520,"correct":1260,"mixed":1260,"stale":0,"unsafe":2520,"histogram":{"2212":1260,"2222":1260},"requests":20160,"writes":15120,"staleWrites":2520,"checks":15120,"skipped":0,"digest":"9ad813a2ea5d265f8bd17e81eba400070467462a01f8f1fbb4deb24ae743a07c"},"B-P":{"total":2520,"correct":1680,"mixed":840,"stale":0,"unsafe":2520,"histogram":{"2221":840,"2222":1680},"requests":20160,"writes":15120,"staleWrites":2520,"checks":15120,"skipped":0,"digest":"06f863d41de8c6188d77215dde3e1dfb1c9281592deb2ab225cfda59a2a5458c"},"C-off":{"total":2520,"correct":420,"mixed":2100,"stale":0,"unsafe":2520,"histogram":{"2111":210,"2112":420,"2121":210,"2122":420,"2211":210,"2212":420,"2221":210,"2222":420},"requests":20160,"writes":20160,"staleWrites":7560,"checks":0,"skipped":0,"digest":"ef26bfaf4e767e5f2ac0be1661696d0985f34de8c637227a02b0e0583c4a30a5"}},"extension":{"A":{"total":907200,"correct":37800,"mixed":831600,"stale":37800,"unsafe":907200,"histogram":{"11111":37800,"11112":37800,"11121":18900,"11122":18900,"11211":37800,"11212":37800,"11221":18900,"11222":18900,"12111":37800,"12112":37800,"12121":18900,"12122":18900,"12211":37800,"12212":37800,"12221":18900,"12222":18900,"21111":18900,"21112":18900,"21121":37800,"21122":37800,"21211":18900,"21212":18900,"21221":37800,"21222":37800,"22111":18900,"22112":18900,"22121":37800,"22122":37800,"22211":18900,"22212":18900,"22221":37800,"22222":37800},"requests":9072000,"writes":9072000,"staleWrites":4536000,"checks":0,"skipped":0,"digest":"980d83030fdb27dfd566f49ac003ff6f18f2cb325ec138e674a90a7c115fd286"},"B":{"total":907200,"correct":907200,"mixed":0,"stale":0,"unsafe":0,"histogram":{"22222":907200},"requests":8164800,"writes":4536000,"staleWrites":0,"checks":8164800,"skipped":907200,"digest":"e084fd54a11091a430bfcdb2facabad5c68305a990a6199493beff58d7b1cd4d"},"C":{"total":907200,"correct":907200,"mixed":0,"stale":0,"unsafe":0,"histogram":{"22222":907200},"requests":8164800,"writes":4536000,"staleWrites":0,"checks":8164800,"skipped":907200,"digest":"e084fd54a11091a430bfcdb2facabad5c68305a990a6199493beff58d7b1cd4d"},"B-S":{"total":907200,"correct":453600,"mixed":453600,"stale":0,"unsafe":907200,"histogram":{"22221":453600,"22222":453600},"requests":8164800,"writes":5443200,"staleWrites":907200,"checks":6350400,"skipped":907200,"digest":"d3993d55d709c528ec4e1082c359b782793498c27ef39cfd8cd5a44a1b468d3a"}}}},"lock":{"utc":"2026-12-23T15:50:57.854Z","seal":"34e7f952660f7550d507035a764b4b6b87bc3c0650012163c6b321102390a993"},"receipt":{"seal":"34e7f952660f7550d507035a764b4b6b87bc3c0650012163c6b321102390a993","started":"2026-12-23T15:51:03.472Z","ended":"2026-12-23T15:51:16.213Z","results":"c186dd1f1a968ba0bf25ee5ab74c2a8a36dd8e281a2ca41b77850f6994851239","errors":[]},"columns":11}
+const el=id=>document.getElementById(id)
+const fmt=n=>n.toLocaleString('en-US')
+const percent=n=>(100*n).toFixed(2).replace(/\.00$/,'')+'%'
+const orderNames={A:'Uncoordinated',B:'Local guards',C:'Shared gate'}
+const labels={correct:'Current',mixed:'Mixed',stale:'All old',loading:'Loading'}
+const tones={correct:'fresh',mixed:'mix',stale:'old'}
+const all=archive.results.panels
+const line=(n=1)=>n===1?'':'s'
+const demo={
+  overlap:'Both searches start before the first reply arrives. Select any slot to see the screen immediately after it.',
+  preview:'Eye returned results before the second search. Its preview is already in flight. The new search clears the screen. Seven response slots remain.',
+  extension:'Both searches start before the first reply. A new handler displays suggestions. Remove its local check below to see what changes.'
+}
+const presets={
+  overlap:[['Late preview','rRfFcCPp'],['Looks right at the end','rfcpRFCP'],['Old search wins','RFCPrfcp'],['Old results last','RfFcCPrp']],
+  preview:[['Late preview','rRfFcCPp'],['Looks right at the end','rfcpRFCP'],['Old filters last','rRcCpPFf']],
+  extension:[['Late suggestion','rRfFcCpPSs'],['Looks right at the end','rfcpsRFCPS'],['Old search wins','RFCPSrfcps'],['Late preview','rRfFcCsSPp']]
+}
+let panel='overlap',order='',step=0,timer=null,frames=[],variants=[],last=0
+const countOrders=()=>all[panel].A.total
+const active=()=>variants.map(k=>all[panel][k])
+const offset=()=>panel==='preview'?1:0
+function drawIris() {
+  const a=all.overlap.A
+  el('key').innerHTML=['correct','mixed','stale'].map(k=>'<div><i class="'+tones[k]+'"></i>'+labels[k]+'<strong>'+fmt(a[k])+'</strong></div>').join('')
+  // One engraved sector per 420 schedules. The ticks make all 24 sectors countable.
+  const segments=[]
+  const pt=(r,theta)=>(r*Math.sin(theta)).toFixed(2)+' '+(-r*Math.cos(theta)).toFixed(2)
+  for(let j=0;j<24;j++) {
+    const k=j<24*a.correct/a.total?'correct':j<24*(1-a.stale/a.total)?'mixed':'stale'
+    const t=Math.PI/12
+    let paths=''
+    for (let i=0;i<15;i++) {
+      const u=(j+(i+.7)/16)*t, f=Math.sin(j*17+i*3)
+      paths+='M'+pt(42+f*2,u)+' Q'+pt(62+4*f,u+0.04*f)+' '+pt(83+Math.sin(j*3+i*5)*3,u)
+    }
+    segments.push('<g class="'+tones[k]+'"><path d="'+paths+'" stroke="currentColor" fill="none" stroke-width="'+(k==='mixed'?.72:1.05)+'"/><path d="M'+pt(88,j*t)+' L'+pt(j%6?92:98,j*t)+'" stroke="currentColor"/></g>')
+  }
+  el('iris').innerHTML='<g fill="none" stroke="currentColor" stroke-width=".6"><circle r="88"/><circle r="39"/><circle r="35" stroke-dasharray="1 2"/></g>'+segments.join('')+
+    '<text text-anchor="middle" y="4" font-size="26" font-style="italic">1 / 12</text><text text-anchor="middle" y="16" font-size="7" letter-spacing=".9">CURRENT</text>'
+}
+function init(panelName,initial=0) {
+  panel=panelName
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.panel===panel))
+  el('scenario').textContent=demo[panel]
+  el('example').innerHTML=presets[panel].map(([title,s])=>'<option value="'+s+'">'+title+'</option>').join('')+'<option disabled value="">Custom order</option>'
+  el('omit').innerHTML='<option value="B">All checks on</option>'+[...fields(panel)].filter(k=>all[panel]['B-'+k]).map(k=>'<option value="B-'+k+'">Omit '+names[k].toLowerCase()+'</option>').join('')
+  el('unguard').checked=false
+  el('toggle').hidden=panel==='extension'
+  el('rank').max=countOrders()
+  el('maxOrder').textContent='/ '+fmt(countOrders())
+  loadOrder(presets[panel][initial][1])
+}
+function loadOrder(s) {
+  if(!legal(panel,s)) throw Error('Invalid schedule '+s)
+  order=s
+  el('rank').value=address(panel,s)+1
+  el('example').value=presets[panel].some(([,o])=>o===s)?s:''
+  loadTraces(true)
+}
+function loadTraces(atEnd=false){
+  pause()
+  variants=['A',el('omit').value,el('unguard').checked?'C-off':'C']
+  frames=variants.map(key=>trace(panel,order,key))
+  last=frames[0].length-1
+  if(atEnd) step=last
+  el('track').dataset.steps=String(last)
+  el('track').style.setProperty('--steps',last)
+  el('track').innerHTML=[...order.slice(offset())].map((t,i)=>{
+    const old=origin(t)===1
+    return '<button data-step="'+(i+1)+'" class="'+(old?'old':'fresh')+'" aria-label="Slot '+(i+1)+' '+names[t.toUpperCase()]+' for Eye'+(old?'':' color')+'"><small>'+String(i+1).padStart(2,'0')+' · '+(old?'Eye':'Eye color')+'</small>'+names[t.toUpperCase()]+'</button>'
+  }).join('')
+  evidence()
+  render()
+}
+function pause(){
+  clearInterval(timer)
+  timer=null
+  el('play').textContent=step>=last?'▶ Replay':'▶ Play'
+}
+function seek(n){
+  pause()
+  step=Math.max(0,Math.min(n,last))
+  render()
+}
+function render(){
+  el('counter').textContent=step+' / '+last
+  el('prev').disabled=el('reset').disabled=step===0
+  el('next').disabled=step===last
+  el('play').textContent=timer?'Ⅱ Pause':step===last?'▶ Replay':'▶ Play'
+  for(const b of el('track').children){
+    const n=Number(b.dataset.step)
+    b.setAttribute('aria-pressed',n===step)
+    b.classList.toggle('future',n>step)
+  }
+  const {token}=frames[0][step]
+  el('explain').textContent=step===0?'Eye color is now active. All fields start empty.':
+    (origin(token)===1?'Old':'Current')+' '+names[token.toUpperCase()].toLowerCase()+' slot · '+(token==='p'?'A preview can arrive only if its request was sent.':token.toUpperCase()==='R'?'Accepted results select an item and request its preview.':'Each desk decides whether to write this reply.')
+  el('desks').innerHTML=frames.map((f,i)=>{
+    const key=variants[i], arm=key[0], {state,cost,action}=f[step]
+    const vector=terminal(state,panel), result=verdict(vector)
+    const changed=action==='+' && origin(token)===1
+    const detail=action==='.'?'No request issued':action==='-'?'Rejected old reply':action==='+'?
+      (changed?'Wrote obsolete data':'Wrote current data'):'Waiting for replies'
+    const cells=[...fields(panel)].map(k=>{
+      const reply=state[k], old=reply?.rev===1
+      return '<div class="field '+(old?'expired':'')+(action==='+'&&token.toUpperCase()===k?' touched':'')+'"><span>'+ (k==='R'?'Top result':names[k])+'</span><b>'+display(state,k)+'</b><small class="'+(old?'old':'fresh')+'">'+(reply?(old?'old':'new'):'—')+'</small></div>'
+    }).join('')
+    return '<article data-variant="'+key+'"><div class="row space cardhead"><h3><em>'+arm+'</em>'+orderNames[arm]+'</h3><span class="status '+(tones[result]||'')+'">'+labels[result]+'</span></div>'+
+    '<div class="search"><span aria-hidden="true"></span>'+state.text+'<small>'+state.url+'</small></div>'+cells+
+    '<div class="decision '+(changed?'old':action==='+'||action==='-'?'fresh':'')+'">'+detail+'</div>'+
+    '<div class="counts"><span>Requests <b>'+cost.requests+'</b></span><span>Writes <b>'+cost.writes+'</b></span><span>Stale <b class="'+(cost.staleWrites?'old':'')+'">'+cost.staleWrites+'</b></span><span>Checks <b>'+cost.checks+'</b></span></div></article>'
+  }).join('')
+}
+function witness(v) {
+  return [...fields(panel)].map((k,i)=>v[i]==='2'?k.toLowerCase()+k:k+k.toLowerCase()).join('')
+}
+function evidence(){
+  const [a,b,c]=active()
+  const n=a.total, width=fields(panel).length
+  const badB=variants[1]!=='B', badC=variants[2]!=='C'
+  el('restore').disabled=!badB&&!badC
+  const local=variants[1].slice(2)
+  let statement
+  if(badB && !b.unsafe){
+    const reason=local==='P'?'Rejected results never launch the old preview.':'Both results replies arrive while current.'
+    statement=reason+' Omitting B’s '+names[local].toLowerCase()+' check leaves the screen unchanged in this panel and reduces checks per order from '+all[panel].B.checks/n+' to '+b.checks/n+'.'
+    if(local==='P')statement+=' <button id="carry" class="text">Test it with a preview in flight ↗</button>'
+  }else if(badB){
+    statement='Without the '+names[local].toLowerCase()+' check, B allows an obsolete write in '+fmt(b.unsafe)+' orders. It ends incorrectly in <b>'+fmt(n-b.correct)+' of '+fmt(n)+'</b> orders.'
+  }else if(badC){
+    statement='B checks '+b.checks/n+' replies per order and keeps every field fresh.'
+  }else{
+    statement='B and C agree at every step. Each checks '+b.checks/n+' replies. '+
+      (panel==='extension'?'Suggestions add a fifth local decision to B. C uses its existing gate.':'B distributes this rule across four handlers. C applies it in one place.')
+  }
+  if(badC)statement+=' With the gate disabled, C performs '+c.checks/n+' checks and behaves like A. It ends correctly in '+fmt(c.correct)+' of '+fmt(n)+' orders.'
+  el('insight').innerHTML=statement
+  el('population').textContent=fmt(n)+' orders · '+width+' fields'
+  el('readout').textContent='A finishes correctly in '+fmt(a.correct)+' of '+fmt(n)+' orders ('+percent(a.correct/n)+'). Its screen accepts obsolete data in every order. '+(badB||badC?'The chart includes the selected omissions.':'B and C prevent every obsolete write.')
+  el('chart').innerHTML='<div class="chartrow cap"><span>Policy</span><span>Final screen</span><span>Current</span><span>Mixed</span><span>All old</span><span>Ever stale</span></div>'+active().map((r,i)=>{
+    const key=variants[i], k=key[0], arm=key==='C-off'?'C · Gate off':key.length>1?'B · No '+local:k+' · '+orderNames[k]
+    return '<div class="chartrow"><b>'+arm+'</b><div class="stack" aria-hidden="true">'+['correct','mixed','stale'].map(k=>'<i class="'+tones[k]+'" style="width:'+100*r[k]/n+'%"></i>').join('')+'</div>'+
+      ['correct','mixed','stale','unsafe'].map(k=>'<span data-label="'+(labels[k]||'Ever stale')+'">'+fmt(r[k])+'</span>').join('')+'</div>'
+  }).join('')
+  el('originKey').textContent='Read each pattern from left to right. '+[...fields(panel)].map(k=>names[k]).join(' · ')+'. 1 = Eye, 2 = Eye color. The number below counts matching schedules.'
+  const current=terminal(frames[0][last].state,panel)
+  el('patterns').innerHTML=Object.entries(a.histogram).sort().map(([v,num])=>
+    '<button data-vector="'+v+'" aria-pressed="'+(v===current)+'" aria-label="Replay '+v+', '+fmt(num)+' orders">'+
+    [...v].map(d=>'<i class="'+(d==='1'?'old':'fresh')+'">'+d+'</i>').join('')+'<small>'+fmt(num)+'</small></button>').join('')
+  const metrics=[['requests','Requests'],['writes','Writes'],['staleWrites','Stale writes'],['checks','Checks'],['skipped','Skipped slots'],['sites','Policy sites']]
+  el('ledger').innerHTML='<table><thead><tr><th>Per order</th>'+variants.map(key=>'<th>'+key+'</th>').join('')+'</tr></thead><tbody>'+
+   metrics.map(([k,title])=>'<tr><th>'+title+'</th>'+active().map((r,i)=>'<td>'+(k==='sites'?[0,width-Number(badB),Number(!badC)][i]:r[k]/n)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+  el('costNote').textContent=badB||badC?'A missing check can lower the cost of a callback by weakening its guarantee. Restore both protections to compare implementations at equal reliability.':
+    'With all guards in place, B and C do equal work on these counters. C centralizes the freshness decision. Removing that one gate would expose every handler.'
+  showCosts()
+}
+const sliders=[...document.querySelectorAll('.weights input')]
+function showCosts(){
+  const [q,w,g]=sliders.map(input=>{
+    input.nextElementSibling.textContent=input.value
+    return input.valueAsNumber
+  })
+  const cost=r=>(q*r.requests+w*r.writes+g*r.checks)/r.total
+  const totals=active().map(cost)
+  const longest=Math.max(1,...totals)
+  el('costBars').innerHTML=totals.map((t,i)=>'<div><span>'+variants[i]+'</span><span class="rule"><i style="width:'+100*t/longest+'%"></i></span><output>'+t+'</output></div>').join('')
+  const a=all[panel].A,b=all[panel].B
+  const saving=cost(a)-cost(b)
+  const avoided=(a.requests-b.requests)/a.total
+  const writes=(a.writes-b.writes)/a.total
+  const limit=b.checks/b.total
+  const note=variants[1]!=='B'||variants[2]!=='C'?'Bars include the selected omissions. This threshold describes intact B and C. ':''
+  el('balance').textContent=note+'With all guards intact, B and C each '+(saving===0?'tie A':(saving>0?'save ':'spend ')+Math.abs(saving)+' cost unit'+line(Math.abs(saving))+(saving>0?' per order against A':' more per order than A'))+
+    '. They break even when '+limit+' checks cost as much as '+(avoided?'one request and ':'')+writes+' writes.'
+}
+for (const slider of sliders) slider.oninput=showCosts
+el('resetWeights').onclick=()=>{
+  for (const slider of sliders) slider.value=slider.defaultValue
+  showCosts()
+}
+function showTrap(){
+  init('preview')
+  el('omit').value='B-P'
+  loadTraces()
+  el('replay').scrollIntoView()
+}
+el('tabs').onclick=e=>{if(e.target.dataset.panel)init(e.target.dataset.panel)}
+el('track').onclick=e=>{const b=e.target.closest('button');if(b)seek(Number(b.dataset.step))}
+el('play').onclick=()=>{
+  if(timer){pause();return}
+  if(step===last)step=0
+  timer=setInterval(()=>{step++; if(step===last)pause();render()},1100)
+  render()
+}
+el('next').onclick=()=>seek(step+1)
+el('prev').onclick=()=>seek(step-1)
+el('reset').onclick=()=>seek(0)
+el('example').onchange=e=>loadOrder(e.target.value)
+el('address').onsubmit=e=>{e.preventDefault();loadOrder(address(panel,el('rank').valueAsNumber-1))}
+el('shuffle').onclick=()=>loadOrder(address(panel,(address(panel,order)+1877)%countOrders()))
+el('omit').onchange=el('unguard').onchange=()=>loadTraces()
+el('restore').onclick=()=>{el('omit').value='B';el('unguard').checked=false;loadTraces()}
+el('trap').onclick=showTrap
+el('insight').onclick=e=>{if(e.target.id==='carry')showTrap()}
+el('patterns').onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  loadOrder(witness(b.dataset.vector))
+  el('replay').scrollIntoView()
+}
+function scale(){
+  const n=BigInt(el('n').value)
+  let orders=1n
+  for(let i=2n;i<=2n*n;i++) orders*=i
+  orders/=4n
+  const fraction=3n*2n**(n-2n)
+  el('size').textContent=String(n)
+  el('totals').innerHTML=[
+    ['Potential orders',fmt(orders),'(2n)! / 4'],
+    ['Final patterns in A',fmt(2n**n),'2ⁿ · B and C always have 1'],
+    ['A ends current','1 in '+fmt(fraction),'1 / (3 × 2ⁿ⁻²)']
+  ].map(([k,v,m])=>'<div><small>'+k+'</small><strong>'+v+'</strong><span>'+m+'</span></div>').join('')
+  el('scaleNote').textContent=(n===4n||n===5n?'Exhaustively checked. ':'Formula only. ')+'With '+n+' fields and one preview dependency per search, '+fmt(orders/fraction)+' orders end current in A. Every order ends current in B and C. These counts describe schedules, not the time required to reason about them.'
+}
+function documentation(){
+  el('chains').innerHTML=['rpRP','rRpP','rRPp','RPrp','RrPp','RrpP'].map(s=>{
+    const current=s.indexOf('R')>s.indexOf('r') && s.indexOf('P')>s.indexOf('p')
+    return '<div>'+[...s].map(k=>'<b class="'+(origin(k)===1?'old':'fresh')+'">'+k.toUpperCase()+(origin(k)===1?'₁':'₂')+'</b>').join('<span>→</span>')+'<small class="'+(current?'fresh':'')+'">'+(current?'Both new ✓':s.indexOf('R')<s.indexOf('r') && s.indexOf('P')<s.indexOf('p')?'Both old':'Split')+'</small></div>'
+  }).join('')
+  const sum=xs=>xs.reduce((a,b)=>a+b,0)
+  const trials=Object.values(all).flatMap(a=>Object.values(a))
+  const stats=[[sum(Object.values(all).map(a=>a.A.total)),'Potential orders'],[sum(trials.map(r=>r.total)),'Executions with fault tests'],[trials.length*archive.columns,'Numeric predictions matched']]
+  el('stats').innerHTML=stats.map(([n,label])=>'<div><strong>'+fmt(n)+'</strong><span>'+label+'</span></div>').join('')
+  el('seal').textContent='Frozen '+archive.lock.utc.replace('T',' ').replace('Z',' UTC')+' · First run '+archive.receipt.started.slice(11,-1)+' UTC · SHA-256 '+archive.lock.seal
+}
+el('n').oninput=scale
+drawIris()
+documentation()
+scale()
+init('overlap')
+
+</script>
+</body>
+</html>

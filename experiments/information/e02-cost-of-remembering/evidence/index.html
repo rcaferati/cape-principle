@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cost of Remembering · CAPE E02</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="ledger.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body id="top">
+<main>
+<nav>
+ <a class="brand" href="#top"><svg viewBox="-21 -21 42 42" aria-hidden="true"><g id="rosette"></g><circle r="3" fill="currentColor"/></svg>CAPE <i>Field Studies</i></a>
+ <div class="links"><a href="#payback">Payback</a><a href="#ledger">Ledger</a><a href="#miss">The misses</a><a href="#audit">Evidence</a></div>
+</nav>
+<header>
+ <div><div class="kicker">Case study 03 &nbsp; / &nbsp; The energy cost of intelligence &nbsp; / &nbsp; E02</div>
+ <h1>The Cost <i>of Remembering</i></h1>
+ <p>How many times must we use an answer before it pays to keep it?</p></div>
+ <svg id="seal" viewBox="0 0 204 112" aria-hidden="true"></svg>
+</header>
+<noscript>Enable JavaScript to explore the offline recordings.</noscript>
+<p role="alert" id="problem" hidden></p>
+<section id="payback">
+ <div class="examples" role="group" aria-label="Load a recorded example">
+  <button data-case="0"><span>01</span> A wider read</button><button data-case="1"><span>02</span> The same answers</button><button data-case="2"><span>03</span> A cheaper rebuild</button><button data-case="3"><span>04</span> A false promise</button>
+ </div>
+ <div class="settings">
+  <label>Starting log<select id="size"><option>4</option><option selected>16</option><option>64</option></select></label>
+  <label>Arrival order<select id="order"><option value="rising">Rising</option><option value="falling">Falling</option><option selected value="stride">Stride of 5</option></select></label>
+  <label>Maintenance<select id="mode"><option value="static">No updates</option><option selected value="steady">Incremental</option><option value="periodic">Rebuild 4 &amp; 8</option><option value="flush">Rebuild all</option></select></label>
+  <label>Demand<select id="timing"><option value="even">Even</option><option value="early">All early</option><option value="late">All late</option></select></label>
+  <label>Questions<select id="mix"><option value="latest">Highest only</option><option value="mostly">75% highest¹</option><option selected value="varied">Ranks 1–4</option></select></label>
+  <label>Index read<select id="access"><option value="slot">One slot</option><option value="block">All four</option></select></label>
+  <label>Slot price<select id="price"><option>1</option><option>4</option><option selected>16</option><option>64</option></select></label>
+ </div>
+ <div id="intro"><span id="scenario"></span><span class="mono" id="questionCount"></span></div>
+ <div class="plate">
+  <figure>
+   <div class="head"><h2>When memory <i>pays</i></h2><span class="cap">Total work · units</span></div>
+   <div id="chart" role="img" aria-label="Work by requests per batch"></div>
+   <div class="scrub"><label for="q">Requests per batch <output id="qvalue" for="q"></output></label>
+    <input id="q" type="range" min="0" max="32" value="8"></div>
+   <figcaption>The lower line costs less. The strip marks the cheapest strategy at each demand level. Stripes indicate a tie.</figcaption>
+  </figure>
+  <aside>
+   <div class="kicker">Lowest cost &nbsp; / &nbsp; <span id="count"></span></div>
+   <div id="winner" aria-live="polite"></div>
+   <table id="totals"><thead><tr><th>Strategy</th><th>Units</th><th>First win*</th></tr></thead><tbody id="totalsBody"></tbody></table>
+   <p class="note">*First batch size strictly cheaper than Rescan. A dash means no saving through 32.</p>
+   <div id="comparison"></div>
+   <button id="swap" class="textlink"></button>
+  </aside>
+ </div>
+ <details id="method">
+  <summary>How to read the experiment</summary>
+  <p>Each arrival adds a numbered revision to the ledger. Rank 1 asks for the highest number, rank 2 the second highest, and so on. Rescan reconstructs every answer. Maximum keeps one value and rescans for other ranks. Index keeps the highest four. All three retain the ledger.</p>
+  <p>One batch is a group of requests. A static ledger receives one batch. Dynamic sessions receive eight, normally one after each update. Early and late move all eight batches to the first or last update. Each batch rotates the chosen four-rank pattern by one place. ¹The mostly-highest pattern is 1, 1, 1, 2. A partial static batch can have a different mix.</p>
+  <p>A ledger read, a revision comparison, a retained write and a ledger append cost one unit each. The slot price applies to each retained read, including maintenance. The index read setting changes only what a query fetches. These are modeled prices. No electricity or model reasoning was measured.</p>
+ </details>
+</section>
+<section class="chapter" id="ledger">
+ <div class="kicker">02 &nbsp; / &nbsp; Open the books</div>
+ <div class="head"><h2>Where the <i>work goes</i></h2><a class="textlink" href="#payback">Change the workload ↑</a></div>
+ <p id="ledgerText"></p>
+ <div class="parts" id="parts"></div>
+ <div id="bills"></div>
+ <details><summary>Count each resource separately</summary>
+  <table id="resources"><thead><tr><th>Resource</th><th>Rescan</th><th>Maximum</th><th>Index</th></tr></thead><tbody id="resourceData"></tbody></table>
+  <p class="note">The common ledger is available in all three cases. Peak slots measure extra persistent state. Scratch work, loop overhead, verification and the cost of discovering these algorithms lie outside the meter.</p>
+ </details>
+ <div id="estimate"></div>
+ <details id="replay"><summary>Inspect the arrivals and the answers</summary>
+ <p id="arrivals"></p>
+ <div id="trace"></div>
+ <p class="note">Rank counts give the number of requests for first, second, third and fourth place. Each listed top four was independently reconstructed from the ledger.</p></details>
+</section>
+<section class="chapter" id="miss">
+ <div class="kicker">03 &nbsp; / &nbsp; Predictions P10 and P11</div>
+ <h2>Two ways to <i>miss</i></h2>
+ <div class="essays">
+  <div><h3>When the question arrives</h3>
+   <p>Moving all questions from the first to the last update changed the first Index saving in <b>252 of 648</b> comparisons. We expected 75–210. In 119 of those changes every requested answer stayed identical. In 90, even the entire top four stayed the same.</p>
+   <p>Here the first four arrivals are 12, 11, 10 and 9. All later arrivals are smaller. Nothing displaces the leaders, but every rescan has to read a longer ledger.</p>
+   <div id="paired"></div>
+   <p class="note">64 questions · 4 initial records · falling order · incremental maintenance · all ranks · one slot at 16 units</p>
+   <button id="tryTiming" class="textlink">Replay this shift ↑</button>
+  </div>
+  <div><h3>When a saving disappears</h3>
+   <p>We predicted at least one temporary Index win. <b>None of the 2,160 curves</b> showed one. We then asked what happens between the four frozen prices.</p>
+   <div class="kicker extrap">After the run &nbsp; / &nbsp; Outside the score</div>
+   <div class="scrub"><label for="interpolate">Slot price <output for="interpolate" id="altPrice"></output></label><input type="range" min="16" max="64" value="43" id="interpolate"></div>
+   <div id="mini" role="img"></div>
+   <p id="alt" aria-live="polite"></p>
+   <p class="note">Static ledger · 16 falling revisions · ranks 1–4 repeating · one slot. The bars show Rescan minus Index, using recorded operation counts at the selected price.</p>
+  </div>
+ </div>
+</section>
+<section class="chapter" id="audit">
+ <div class="kicker">04 &nbsp; / &nbsp; Independent audit</div>
+ <div class="head"><h2>The frozen <i>record</i></h2><button class="textlink" id="download">Save results.json ↓</button></div>
+ <p>All four controls and six of eight estimates held. The independent Python implementation reconstructed 81 ledger states and all 213,840 policy costs. Equal weight here means equal weight per tested setting. These counts say nothing about how often a setting occurs in practice.</p>
+ <div id="scores"></div>
+ <details><summary>Inspect the freeze and the checks</summary>
+  <p>Local freeze on 21 December 2026 at 22:35:14 UTC. SHA-256 of the six-file manifest</p><code id="sealText"></code>
+  <p>The JavaScript implementation maintains ordered slots. The independent verifier sorts each prefix and derives comparison counts from the arrival’s rank. It checks the operation counts, all 33 demand levels, first and sustained savings, controls, forecasts and data used here.</p>
+  <p>A silent control passed no traces. A faulty implementation wrote a forbidden zero before its correct replies. It passed 81 ending checks and failed every full trace. A valid implementation passed all 81.</p>
+ </details>
+</section>
+<footer><span>CAPE &nbsp; / &nbsp; E02 &nbsp; · &nbsp; The Cost of Remembering</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

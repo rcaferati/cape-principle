@@ -1,0 +1,56 @@
+.controls label{display:grid;gap:6px;grid-template-columns:1fr auto;min-width:min(100%,235px)}
+.controls label input{grid-column:1/-1;width:100%}
+.controls .range-value{color:var(--red);font-weight:bold}
+#budgets,.adjust,.legend{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#budgets{margin-top:4px}
+#budgets button{min-width:37px}
+.legend{gap:16px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend span::before{content:"";width:26px;border-top:4px solid var(--green)}
+.legend span+span::before{border-top:3px dashed var(--red)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0 25px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.charts figure{padding-right:7%}
+.charts figure+figure{border-left:1px solid var(--line);padding:0 0 0 7%}
+.charts figcaption{font-size:clamp(23px,2.5vw,29px);letter-spacing:-.04em}
+.charts svg{width:100%;display:block;margin:5px 0}
+svg text{fill:var(--muted);font:13px var(--mono);text-anchor:middle}
+svg .ytick{text-anchor:end}
+svg .selected{fill:var(--red);font-weight:bold}
+svg .grid{stroke:var(--line)}
+svg .guide{stroke:var(--ink);stroke-width:1.2px;stroke-dasharray:2 3}
+svg .curve{fill:none;stroke:var(--green);stroke-width:5px}
+svg .curve.two{stroke:var(--red);stroke-width:2.7px;stroke-dasharray:7 4}
+svg .dot.one{stroke:var(--green);fill:var(--paper);stroke-width:2.5px}
+svg .dot.two{fill:var(--red);stroke:var(--paper)}
+.orders{margin:12px 0}
+table{margin:8px 0 14px;table-layout:fixed}
+th:first-child{width:112px}
+td,thead th{text-align:center}
+thead th:not(:first-child){padding:6px 2px}
+thead button{width:100%;padding-inline:0;font-size:16px}
+tbody td{color:var(--muted);border:2px solid var(--paper);background:var(--wash);padding:8px 1px}
+tbody .fits{font-weight:bold;color:var(--paper);background:var(--green)}
+tbody .two .fits{background:var(--red)}
+tbody .weights td{font:13px var(--mono);background:transparent}
+#sets{display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}
+#sets span{display:block}
+#sets span+span{font-size:23px;letter-spacing:.09em}
+@media(max-width:900px){.charts figure{padding-right:3%}.charts figure+figure{padding-left:3%}}
+@media(max-width:700px){
+  .charts{display:block;margin-top:8px}
+  .charts figure,.charts figure+figure{padding:0;border:0}
+  .charts figure+figure{margin-top:16px}
+  .charts svg{max-height:185px}
+  #sets{grid-template-columns:1fr 1fr}
+  .orders .adjust button{padding-inline:6px}
+  th:first-child{width:76px;font-size:14px;padding-inline:0}
+  tbody .weights td{font-size:11px}
+  #budgets button{min-width:43px}
+}
+@media(max-width:410px){
+  svg text{font-size:16px}
+  th:first-child{width:67px;font-size:13px}
+  .weights td{letter-spacing:-.05em}
+  .controls label{width:100%}
+  #sets span+span{letter-spacing:.03em;font-size:21px}
+}

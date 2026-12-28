@@ -1,0 +1,9 @@
+{
+  "kokaVersion": "3.2.9",
+  "kokaBinary": "ab6e7ab48281bd9351d8f21494f9cd6cc60cf194de51768c427a9fe16d911888",
+  "archive": "https://github.com/koka-lang/koka/releases/download/v3.2.9/koka-v3.2.9-macos-arm64.tar.gz",
+  "sha256": "b71fe2237b5f6b11116e296497b9756136a6d2a2514dcbf022aa9f620f04c088",
+  "clang": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+  "node": "v24.15.0",
+  "typescript": "5.9.2"
+}

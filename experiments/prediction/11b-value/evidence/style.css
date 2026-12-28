@@ -1,0 +1,151 @@
+html{scroll-padding-top:12px}
+main{font-variant-numeric:tabular-nums}
+.links,.group,.instruments,.balance label,.key,.scrubber,.receipt{display:flex;align-items:center}
+.links{gap:23px}
+header,.spread,.twins{display:grid;grid-template-columns:1.1fr 1fr;gap:0 5%}
+header{margin:29px 0 26px;align-items:center}
+h1{font-size:clamp(50px,6.2vw,79px);margin:6px 0 0}
+header h2{font-size:clamp(24px,2.22vw,29px);margin-bottom:8px;text-wrap:balance}
+header p{line-height:1.4;text-wrap:pretty}
+#bench{border-block:1px solid var(--ink);padding:15px 0 12px}
+.instruments{justify-content:space-between;align-items:end;gap:12px 3%}
+.instruments label,.receipt label,.scrubber,.key{color:var(--muted);font:12px/1.4 var(--mono)}
+.instruments>label{width:15.5%}
+.instruments select{display:block;width:100%;margin-top:6px}
+.balance{flex:1}
+.balance label{justify-content:space-between;gap:5px}
+#rubLabel{color:var(--red)}
+.balance input{display:block;width:100%;height:36px;margin-top:6px}
+.group button{flex:auto;white-space:nowrap;border-radius:0}
+.group button:first-child{border-radius:3px 0 0 3px}
+.group button:last-child{border-radius:0 3px 3px 0}
+.group button+button{margin-left:-1px}
+.group button[aria-pressed=true],.group button:hover{position:relative}
+.note{font-size:16px;line-height:1.4;margin-top:10px;color:var(--muted);text-wrap:pretty}
+.note b{font-weight:400;color:var(--ink);font-style:italic}
+.link{color:var(--red);background:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:0;border:0}
+.link:hover{color:var(--green)}
+.spread,#examples,#sweep,#audit{padding:26px 0}
+.spread>div,.twins>div{min-width:0}
+.spread h2,#examples h2{font-size:clamp(26px,2.5vw,32px)}
+#plates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0 8px}
+#plates span{display:block;font-style:italic;text-align:center;font-size:20px;margin-top:5px}
+#plates div:nth-child(1){color:var(--red)}
+#plates div:nth-child(2){color:var(--green)}
+#values table{table-layout:fixed}
+#values td,#values th{text-align:center;border-bottom:1px solid var(--line);padding:5px 0}
+#values th{color:var(--muted);font:12px var(--mono)}
+#values td{font-size:21px}
+#values b{font-weight:400;font-size:12px;display:block;font-family:var(--mono)}
+#values .pick{background:#f7e1d5;color:var(--red)}
+#values .best{background:#dfebe1;color:var(--green)}
+#values .error{font-size:16px}
+#calculation{margin-top:13px;text-wrap:pretty}
+#ranking{margin:14px 0}
+#ranking svg,#curve svg{display:block;width:100%;height:auto;overflow:visible}
+#decision{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:12px 0;margin:14px 0}
+#decision>div+div{border-left:1px solid var(--line);padding-left:16%}
+#decision span{display:block;font:12px/1.4 var(--mono);color:var(--muted)}
+#decision strong{font:normal clamp(30px,3vw,40px)/1.24 var(--serif);letter-spacing:-.045em}
+.r{color:var(--red)}
+.g{color:var(--green)}
+.finding{font-size:clamp(17px,1.48vw,19px);line-height:1.42;text-wrap:pretty}
+#examples,#sweep,#audit{border-top:3px double var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 2%;margin:17px 0 24px}
+.cases button{color:var(--muted);text-align:left;border:0;padding:0 4px 0 0;border-radius:0;font:16px/1.4 var(--serif);text-wrap:pretty}
+.cases button+button{border-left:1px solid var(--line);padding-left:8%}
+.cases span{color:var(--red);font:12px/1.4 var(--mono)}
+.cases em{color:var(--ink);display:block;font-size:20px;line-height:1.18;margin:6px 0;letter-spacing:-.025em}
+.cases button:hover em{text-decoration:underline;text-underline-offset:4px}
+.twins{grid-template-columns:1fr 1fr;margin:19px 0 22px}
+.twins h3{margin-bottom:10px}
+.twins p+p{margin-top:14px}
+details{border-bottom:0;padding-bottom:0}
+table td,table th{padding:7px 5px}
+table tr:last-child td{border-color:var(--ink)}
+.receipt{border-top:1px solid var(--line);padding-top:16px;gap:6%;align-items:center}
+.receipt>div:first-child{width:46%}
+.receipt label{display:inline-block;margin-right:10px}
+.receipt select{margin-left:4px}
+.receipt p{word-break:break-word}
+.receipt figure{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:min(17vw,138px);margin:6px auto}
+.receipt i{background:var(--wash);aspect-ratio:1}
+.receipt i.mark{background:var(--green)}
+#wetSheet i.mark{background:var(--red)}
+#sweep .row,#audit h2{margin:9px 0}
+.key{gap:14px 28px;flex-wrap:wrap;margin-top:20px}
+.key b{color:var(--ink)}
+.key span:before{content:'';display:inline-block;vertical-align:middle;width:24px;margin-right:9px;border-top:3px solid var(--green)}
+.key .lossKey:before{border-top:3px dashed var(--red)}
+#curve{margin:10px 3px 6px;cursor:crosshair;touch-action:pan-y}
+.scrubber{gap:10px 22px;flex-wrap:wrap;margin:6px 0 18px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.scrubber input{flex:1}
+.scrubber label{width:126px}
+#loss{font-size:20px;line-height:1.42}
+#tradeoff{color:var(--muted)}
+#papers{margin-top:15px}
+#papers .link{padding-block:3px}
+#papers tr.selected{background:var(--wash)}
+#fingerprint{font-size:13px;overflow-wrap:anywhere}
+#warning{color:var(--red);border:1px solid var(--red);padding:12px}
+.cape-links{margin-top:5px}
+@media(max-width:1000px){
+  header,.twins,.spread{gap:18px 3%}
+  .group button{padding-inline:8px}
+  .instruments{gap:10px 2%}
+  .instruments>label{width:16%}
+  .balance{min-width:140px}
+  #values b,#decision span{font-size:11px}
+  .links{gap:13px}
+}
+@media(max-width:820px){
+  main{width:min(100% - 36px,620px)}
+  header,.twins,.spread{grid-template-columns:1fr;gap:18px}
+  header{margin:21px 0}
+  .instruments{display:grid;grid-template-columns:1fr 1fr;gap:14px 4%}
+  .instruments>label{width:auto}
+  .balance,.instruments .group{grid-column:1/-1}
+  .balance input{height:25px}
+  .links a:last-child{display:none}
+  .cases{grid-template-columns:1fr 1fr}
+  .cases button:nth-child(3){border-left:none;padding-left:0}
+  #plates{margin-top:10px}
+  .spread>div+div{padding-top:15px;border-top:1px solid var(--line)}
+  .spread,#examples,#sweep,#audit{padding:19px 0}
+  .receipt{flex-wrap:wrap;gap:15px 8%;justify-content:center}
+  .receipt>div:first-child{width:100%}
+  .receipt figure{width:min(35vw,135px)}
+  .scrubber{gap:8px 12px}
+}
+@media(max-width:540px){
+  h1{font-size:clamp(40px,12.6vw,56px)}
+  .links,.label,.small{font-size:11px}
+  .links{gap:11px}
+  #plates{gap:4px}
+  #plates span{font-size:17px}
+  #values td{font-size:19px}
+  #values b,#values th,#decision span{font-size:10px}
+  #decision>div+div{padding-left:9%}
+  .scrubber input{min-width:45%}
+  .scrubber a{margin-left:auto}
+  .cases{gap:16px 10px}
+  .cases em{font-size:18px}
+  .cases button{font-size:15px}
+  .key{gap:8px}
+  table td,table th,thead th{font-size:13px;padding:7px 3px}
+  thead th{font-size:11px}
+  #papers .link{font-size:11px}
+  #papers td,#papers th{font-size:11px;padding-inline:1px}
+  #sweep .group{width:100%}
+  #sweep .group button{font-size:11px;padding-inline:5px}
+  .receipt label{margin:4px 4px 4px 0}
+}
+@media(max-width:365px){
+  .label{font-size:10px;letter-spacing:.04em}
+  .links{font-size:10px;gap:7px}
+  .group button{font-size:11px}
+  #values b{font-size:9px}
+  #sweep .group button{font-size:10px}
+  .spread .small{font-size:10px}
+}
+@media print{.instruments,.scrubber,.group,button.link{display:none}#curve,.spread{break-inside:avoid}}

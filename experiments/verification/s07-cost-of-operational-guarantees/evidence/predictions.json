@@ -1,0 +1,77 @@
+[
+  {
+    "id": "js",
+    "claim": "JavaScript parses all 12 decision probes.",
+    "expected": 12
+  },
+  {
+    "id": "ts",
+    "claim": "Strict TypeScript admits 10 decision probes.",
+    "expected": 10
+  },
+  {
+    "id": "kk",
+    "claim": "Koka admits 8 decision probes.",
+    "expected": 8
+  },
+  {
+    "id": "effect",
+    "claim": "Koka admits neither publication path under the pure signature.",
+    "expected": 0
+  },
+  {
+    "id": "stale",
+    "claim": "All six stale proposals pass the static boundary.",
+    "expected": 6
+  },
+  {
+    "id": "valid",
+    "claim": "All six correct architecture and language pairs pass both tasks.",
+    "expected": 6
+  },
+  {
+    "id": "local",
+    "claim": "All 21 single-site check omissions break a history in the local implementation.",
+    "expected": 21
+  },
+  {
+    "id": "guarded",
+    "claim": "No single-site omission breaks a history behind the shared guard.",
+    "expected": 0
+  },
+  {
+    "id": "shared",
+    "claim": "Every one of the six shared omissions breaks a history.",
+    "expected": 6
+  },
+  {
+    "id": "deny",
+    "claim": "Denying every proposal fails in all four task and architecture combinations.",
+    "expected": 4
+  },
+  {
+    "id": "lateLocal",
+    "claim": "Four histories suffice and are necessary to expose all six local late-reply omissions.",
+    "expected": 4
+  },
+  {
+    "id": "lateShared",
+    "claim": "Two histories are necessary and sufficient to expose the three shared late-reply omissions.",
+    "expected": 2
+  },
+  {
+    "id": "writersLocal",
+    "claim": "Three histories are necessary and sufficient to expose the fifteen local writer omissions.",
+    "expected": 3
+  },
+  {
+    "id": "writersShared",
+    "claim": "One history exposes all three shared writer omissions.",
+    "expected": 1
+  },
+  {
+    "id": "hidden",
+    "claim": "At least a quarter of broken writer histories under single-site omissions end with the correct visible row.",
+    "expected": 1
+  }
+]

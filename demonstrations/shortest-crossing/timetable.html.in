@@ -1,0 +1,36 @@
+<section class="shift">
+ <div class="shiftControls">
+  <div>
+    <div class="row"><label class="label" for="budget">Work per planner</label><output id="work" for="budget"></output></div>
+    <input id="budget" type="range" min="0" max="192" step="1">
+  </div>
+  <label><span class="label">Queue order</span><select id="order"><option value="forward">Forward</option><option value="reverse">Reverse</option><option value="ferry">Ferry requests first</option></select></label>
+  <div><div class="label" id="priceTitle">Cost per new bound</div><div id="price" class="seg" role="group" aria-labelledby="priceTitle"></div></div>
+  <button class="link" id="reset">Start over ↻</button>
+ </div>
+ <div class="row outcome"><div><span class="label" id="context"></span><h2 id="leader" aria-live="polite"></h2></div>
+  <div class="row cases"><button id="original">Primary case</button><button id="reverse">Reverse queue</button><button id="expensive">Costly checks</button></div></div>
+ <div id="grid"></div>
+ <div class="row key">
+  <div id="legend"></div>
+  <span class="small">F · Ferry &nbsp; T · Fastest &nbsp; / &nbsp; Choose a ticket to inspect it</span>
+ </div>
+</section>
+<section class="ticketdetail">
+ <div>
+  <div class="row"><span class="label red" id="tag"></span><div class="seg"><button id="prev" aria-label="Previous passenger">←</button><button id="next" aria-label="Next passenger">→</button></div></div>
+  <h2 id="case"></h2>
+  <p id="story"></p>
+  <a class="textlink" data-page="proof" data-full-job href="proof.html" id="inspect">Inspect the full job →</a>
+ </div>
+ <div><div class="label">This request · spent / required</div>
+ <div id="jobs"></div></div>
+</section>
+<section class="overview">
+ <div class="row"><h2>Where the lead changes</h2><span class="label">Verified answers · 0 to 16</span></div>
+ <p>Compare every work allowance. Select a step on the chart or use the budget control above.</p>
+ <div id="curve"></div>
+ <div id="curveKey"></div>
+ <div class="row below"><p id="takeaway"></p><button class="link" id="difference">Inspect first difference ↑</button></div>
+ <details><summary>Read the shift totals</summary><div class="tableWrap"><table><caption>Outcome counts and work remaining by rule</caption><thead><tr><th>Rule</th><th>Verified</th><th>Unproved</th><th>Wrong</th><th>Unfinished</th><th>Work left</th></tr></thead><tbody id="totals"></tbody></table></div></details>
+</section>

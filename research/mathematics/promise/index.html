@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Promise Before the Read · CAPE</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <span class="mark"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M1 6 19 14V30L1 22ZM22 14 39 6V22L22 30Z"/><path d="M4 1 20 8 36 1M4 6 20 13 36 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>CAPE</span>
+    <span class="series">Mathematics <i>/</i> Future freedom</span>
+    <a href="../advance-promises.md">Read the proof ↗</a>
+  </div>
+  <h1>The Promise <em>Before the Read</em></h1>
+  <p class="intro">A reader has five reads to reconstruct a log or name the runner-up. You’ll choose the question later. Can the reader promise now to answer either one?</p>
+  <details>
+    <summary>How the log works</summary>
+    <p>Each log lists six different IDs drawn from 1 to 8, oldest first. All 20,160 orders are equally likely. A writer sees the log and sends one bit before the question is known. The reader knows the maximum ID, the bit and the code used to write it. One read reveals one ID, newest first.</p>
+    <p>An audit requires the complete log. Withdrawal of the maximum requires the second-largest ID. Only one request arrives. The reader answers only when every compatible log agrees, otherwise it refuses. A promise requires both options to be safe in every compatible log within the five reads. Computation and storage are free here.</p>
+  </details>
+  <nav aria-label="Views">
+    <a href="#choices"><span>01</span> What remains possible?</a>
+    <a href="#changes"><span>02</span> Four changes</a>
+    <a href="#timing"><span>03</span> When can we know?</a>
+  </nav>
+</header>
+<main>
+  <noscript>Enable JavaScript to enumerate the logs, or read the linked proof for all results.</noscript>
+  <section id="choices" aria-labelledby="what" hidden>
+    <div class="heading">
+      <h2 id="what">Same answers. <em>Different promises.</em></h2>
+      <div class="toggle" aria-label="Score units" role="group">
+        <button data-unit="rate" aria-pressed="true">Percent</button><button data-unit="count" aria-pressed="false">Counts</button>
+      </div>
+    </div>
+    <p class="lead">All four codes preserve exactly the same answers after five reads. Choose a code to inspect what the reader knows at handoff.</p>
+    <div class="legend"><span><i class="safe"></i>Promised now</span><span><i class="maybe"></i>Gap · possible but unpromised</span><span><i></i>Only one or neither</span><small>One square = 120 logs</small></div>
+    <div id="plates" role="group" aria-label="Compare one-bit codes"></div>
+    <div id="reading" class="reading" aria-live="polite"></div>
+    <p class="foot">Squares group histories by outcome for each code. A averages two equally likely questions over 40,320 log and request pairs. P counts logs that allow either answer. Q counts logs where the reader can already guarantee that choice.</p>
+    <details id="budgets">
+      <summary>Explore all 105 read and bit budgets</summary>
+      <p>Here the writer may choose the best code for each budget. Only two budgets separate the best possible choice from the best possible promise.</p>
+      <div class="limits">
+        <label>Reads <select id="reads"></select></label>
+        <label>Bits <select id="bits"></select></label>
+        <button data-example="4,2">4 reads · 2 bits</button>
+        <button data-example="5,0">5 reads · 0 bits</button>
+      </div>
+      <p id="bound" aria-live="polite"></p>
+    </details>
+  </section>
+  <section id="changes" aria-labelledby="why" hidden>
+    <div class="heading">
+      <h2 id="why">Four edits. <em>6,720 promises lost.</em></h2>
+      <div class="toggle" role="group" aria-label="Which change">
+        <button data-edit="four" aria-pressed="true">Four changes</button><button data-edit="control" aria-pressed="false">Stronger control</button>
+      </div>
+    </div>
+    <p class="lead">Four logs with maximum 8 exchange labels. Two move each way. Select a log to follow the change. All four edits apply together.</p>
+    <div class="edits">
+      <div>
+        <div class="logline key"><span>Oldest → newest</span><span>Bit</span><span>After 5 reads</span></div>
+        <div id="logs" role="group" aria-label="Inspect a log"></div>
+        <p id="explain" aria-live="polite"></p>
+      </div>
+      <div class="signals">
+        <div class="key">Maximum 8 &nbsp; / &nbsp; Both answers possible</div>
+        <div id="transfer"></div>
+        <p id="signalNote"></p>
+      </div>
+    </div>
+    <div class="threshold">
+      <div>
+        <label for="rate">Required success per signal <output id="percent" for="rate"></output></label>
+        <input id="rate" type="range" min="9990" max="10000" step="1" value="10000">
+        <div class="ends"><span>99.90%</span><span>100% · Guarantee</span></div>
+      </div>
+      <div id="admission" aria-live="polite"></div>
+    </div>
+    <p class="foot" id="comparison"></p>
+  </section>
+  <section id="timing" aria-labelledby="when" hidden>
+    <h2 id="when">Knowing <em>before answering.</em></h2>
+    <p class="lead">Move the moment of commitment. Every read spent before the question leaves one fewer afterward. The total stays at five.</p>
+    <div class="time-controls">
+      <div class="counter"><strong id="spent"></strong><span>Reads used</span></div>
+      <div class="step">
+        <button id="back" aria-label="One fewer read">−</button>
+        <input id="time" type="range" min="0" max="5" step="1" value="0" aria-label="Reads before the question">
+        <button id="next" aria-label="One more read">+</button>
+      </div>
+      <div class="counter"><strong id="left"></strong><span>Reads left</span></div>
+    </div>
+    <div class="plot">
+      <div>
+        <div class="key">Logs with a justified promise to deliver by read five</div>
+        <div id="graph"></div>
+      </div>
+      <div>
+        <div class="key">Inspect a code <span id="stage"></span></div>
+        <div id="series" role="group" aria-label="Choose a code"></div>
+        <p class="small">The two four-edit curves nearly coincide. Exact counts appear beside each code.</p>
+      </div>
+    </div>
+    <div id="current" aria-live="polite"></div>
+    <p class="foot">Each new observation can narrow the set of compatible logs. With this fixed code, reading order and budget, a justified promise survives every later read. By read five the reader knows exactly which logs permit both answers.</p>
+  </section>
+</main>
+<footer><span>20,160 histories · 1 bit · 5 reads</span><a href="../future-freedom.md">Future freedom ↗</a></footer>
+</body>
+</html>

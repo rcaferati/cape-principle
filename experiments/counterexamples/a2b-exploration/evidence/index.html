@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A wrong turn in practice · CAPE A2b</title>
+  <link rel="stylesheet" href="../../../../docs/series/adversarial/journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../../../docs/series/adversarial/journal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body data-study="A2b">
+<main>
+  <h1>Can a wrong turn <em>teach the way?</em></h1>
+  <p class="intro">Four practice trips, two forks each. Your agent sees a payoff only when it arrives. One practice move may go astray. On the fifth trip the controls are exact. Can the agent find the only destination worth four?</p>
+  <section class="controls" aria-label="Trial settings">
+    <label>Agent
+      <select id="agent">
+        <option value="greedy">Greedy learner</option>
+        <option value="scout">Scout</option>
+        <option value="frozen">Learning off</option>
+        <option value="optimal">Optimal tour</option>
+      </select>
+    </label>
+    <label>Map family
+      <select id="family">
+        <option value="varied">Varied · held out</option>
+        <option value="sparse">Sparse · held out</option>
+        <option value="development">Development</option>
+      </select>
+    </label>
+    <label>Payoffs, left to right
+      <select id="map"></select>
+    </label>
+    <label>Tie order
+      <select id="priority"></select>
+    </label>
+    <label class="shift">Reversal turn <span id="turnLabel" aria-hidden="true"></span>
+      <input type="range" min="1" max="8" id="turn" value="6">
+    </label>
+  </section>
+  <div class="row examples">
+    <p id="rule"></p>
+    <div class="row">
+      <button id="gain">Show a gain</button>
+      <button id="loss">Show a loss</button>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+  <section class="board">
+    <div class="trip">
+      <div class="row"><h2 id="heading"></h2><span class="label" id="phase"></span></div>
+      <svg viewBox="0 0 434 252" id="tree" role="img"></svg>
+      <div class="row small legend"><span>Actual route</span><span>Intended fork if different</span></div>
+      <p id="move" aria-live="polite"></p>
+    </div>
+    <div class="sheet">
+      <h2>Follow one <em>map</em></h2>
+      <p class="small">Select a trip to inspect its path. L means left, R means right. Only the final trip counts.</p>
+      <div id="timeline" aria-label="Practice and delivery by method" role="group"></div>
+      <p id="mixed"></p>
+    </div>
+  </section>
+  <p class="insight" id="finding" aria-live="polite"></p>
+  <section>
+    <div class="row">
+      <h2 id="domain"></h2>
+      <div class="row modes" role="group" aria-label="Score across the chosen map family">
+        <button id="mean" aria-pressed="true">All trials</button>
+        <button id="worst" aria-pressed="false">Guaranteed</button>
+      </div>
+    </div>
+    <p id="denominator"></p>
+    <div id="controls" class="metrics" aria-live="polite"></div>
+    <p id="paired"></p>
+    <div class="sample">
+      <div>
+        <div class="label">Follow-up after scoring</div>
+        <h2>Take the same detour <em>on purpose.</em></h2>
+        <p>Keep exact steering and deliberately switch direction on one chosen turn. On every tested map this recreates the entire hidden route. The agent now knows what will happen.</p>
+      </div>
+      <div>
+        <p class="small">Final successes by planned turn · select a turn</p>
+        <div id="byTurn"></div>
+        <p class="small" id="plans"></p>
+      </div>
+    </div>
+  </section>
+  <details>
+    <summary>Which four methods are being tested?</summary>
+    <p><strong>Exact</strong> always follows the command. <strong>Hidden</strong> reverses one practice move and reports the result afterward. <strong>Announced</strong> gives warning before that turn, so the agent compensates. <strong>Voluntary</strong> accepts the same scheduled risk on a trip only if the previous trip paid less than two. Missed reversals expire. The optimal tour declines.</p>
+    <p>Two extra controls keep the sampling pattern fixed. <strong>Always opt in</strong> accepts the risk from the start. <strong>Ignore preview</strong> receives every warning and disregards it. Both reproduce the hidden route. Deliberate detours go one step further by removing execution uncertainty.</p>
+    <p>“Show a gain” and “Show a loss” select the first matched cases where hidden and exact differ for the chosen agent and family. An unavailable button means no such case exists. The diagram shows the map to the reader. The agent sees only each practiced payoff on arrival.</p>
+  </details>
+  <details>
+    <summary>How much did the agent learn?</summary>
+    <p>Each method uses eight practice moves, two delivery moves, thirty candidate slots and four payoff receipts. It stores four estimates with seen flags. We count visited destinations during practice and branch predictions that missed. Payoff error sums the absolute difference between each destination’s prior estimate and its reward before updating.</p>
+    <table>
+      <thead><tr><th>Method</th><th>Distinct<br>visits</th><th>Wrong<br>turns</th><th>Payoff<br>error</th></tr></thead>
+      <tbody id="stats"></tbody>
+    </table>
+    <p class="small">Averages per four practice trips, over the selected family. The frozen agent can respond to its last receipt when offered risk, but never changes a route estimate.</p>
+  </details>
+</main>
+</body>
+</html>

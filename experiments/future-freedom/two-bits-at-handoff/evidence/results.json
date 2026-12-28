@@ -1,0 +1,972 @@
+{
+  "cells": [
+    {
+      "reads": 0,
+      "sizes": {
+        "720": 1,
+        "4320": 1,
+        "15120": 1
+      },
+      "bitsForAll": 14
+    },
+    {
+      "reads": 1,
+      "sizes": {
+        "120": 6,
+        "600": 6,
+        "720": 1,
+        "1800": 7,
+        "2520": 1
+      },
+      "bitsForAll": 12
+    },
+    {
+      "reads": 2,
+      "sizes": {
+        "24": 30,
+        "96": 30,
+        "120": 12,
+        "240": 42,
+        "360": 14
+      },
+      "bitsForAll": 9
+    },
+    {
+      "reads": 3,
+      "sizes": {
+        "6": 120,
+        "18": 120,
+        "24": 90,
+        "36": 210,
+        "60": 126
+      },
+      "bitsForAll": 6
+    },
+    {
+      "reads": 4,
+      "sizes": {
+        "2": 360,
+        "4": 360,
+        "6": 1320,
+        "12": 840
+      },
+      "bitsForAll": 4
+    },
+    {
+      "reads": 5,
+      "sizes": {
+        "1": 3960,
+        "2": 1800,
+        "3": 4200
+      },
+      "bitsForAll": 2
+    },
+    {
+      "reads": 6,
+      "sizes": {
+        "1": 20160
+      },
+      "bitsForAll": 0
+    }
+  ],
+  "frontier": [
+    {
+      "reads": 0,
+      "bits": 0,
+      "withdraw": 720,
+      "audit": 0,
+      "both": 0,
+      "promised": 0
+    },
+    {
+      "reads": 0,
+      "bits": 1,
+      "withdraw": 722,
+      "audit": 3,
+      "both": 3,
+      "promised": 3
+    },
+    {
+      "reads": 0,
+      "bits": 2,
+      "withdraw": 726,
+      "audit": 9,
+      "both": 9,
+      "promised": 9
+    },
+    {
+      "reads": 0,
+      "bits": 3,
+      "withdraw": 734,
+      "audit": 21,
+      "both": 21,
+      "promised": 21
+    },
+    {
+      "reads": 0,
+      "bits": 4,
+      "withdraw": 750,
+      "audit": 45,
+      "both": 45,
+      "promised": 45
+    },
+    {
+      "reads": 0,
+      "bits": 5,
+      "withdraw": 782,
+      "audit": 93,
+      "both": 93,
+      "promised": 93
+    },
+    {
+      "reads": 0,
+      "bits": 6,
+      "withdraw": 846,
+      "audit": 189,
+      "both": 189,
+      "promised": 189
+    },
+    {
+      "reads": 0,
+      "bits": 7,
+      "withdraw": 974,
+      "audit": 381,
+      "both": 381,
+      "promised": 381
+    },
+    {
+      "reads": 0,
+      "bits": 8,
+      "withdraw": 1230,
+      "audit": 765,
+      "both": 765,
+      "promised": 765
+    },
+    {
+      "reads": 0,
+      "bits": 9,
+      "withdraw": 1742,
+      "audit": 1533,
+      "both": 1533,
+      "promised": 1533
+    },
+    {
+      "reads": 0,
+      "bits": 10,
+      "withdraw": 2766,
+      "audit": 2766,
+      "both": 2766,
+      "promised": 2766
+    },
+    {
+      "reads": 0,
+      "bits": 11,
+      "withdraw": 4814,
+      "audit": 4814,
+      "both": 4814,
+      "promised": 4814
+    },
+    {
+      "reads": 0,
+      "bits": 12,
+      "withdraw": 8910,
+      "audit": 8910,
+      "both": 8910,
+      "promised": 8910
+    },
+    {
+      "reads": 0,
+      "bits": 13,
+      "withdraw": 13231,
+      "audit": 13231,
+      "both": 13231,
+      "promised": 13231
+    },
+    {
+      "reads": 0,
+      "bits": 14,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 1,
+      "bits": 0,
+      "withdraw": 3120,
+      "audit": 0,
+      "both": 0,
+      "promised": 0
+    },
+    {
+      "reads": 1,
+      "bits": 1,
+      "withdraw": 3133,
+      "audit": 21,
+      "both": 21,
+      "promised": 21
+    },
+    {
+      "reads": 1,
+      "bits": 2,
+      "withdraw": 3159,
+      "audit": 63,
+      "both": 63,
+      "promised": 63
+    },
+    {
+      "reads": 1,
+      "bits": 3,
+      "withdraw": 3211,
+      "audit": 147,
+      "both": 147,
+      "promised": 147
+    },
+    {
+      "reads": 1,
+      "bits": 4,
+      "withdraw": 3315,
+      "audit": 315,
+      "both": 315,
+      "promised": 315
+    },
+    {
+      "reads": 1,
+      "bits": 5,
+      "withdraw": 3523,
+      "audit": 651,
+      "both": 651,
+      "promised": 651
+    },
+    {
+      "reads": 1,
+      "bits": 6,
+      "withdraw": 3939,
+      "audit": 1323,
+      "both": 1323,
+      "promised": 1323
+    },
+    {
+      "reads": 1,
+      "bits": 7,
+      "withdraw": 4771,
+      "audit": 2625,
+      "both": 2625,
+      "promised": 2625
+    },
+    {
+      "reads": 1,
+      "bits": 8,
+      "withdraw": 6435,
+      "audit": 4545,
+      "both": 4545,
+      "promised": 4545
+    },
+    {
+      "reads": 1,
+      "bits": 9,
+      "withdraw": 9763,
+      "audit": 8385,
+      "both": 8385,
+      "promised": 8385
+    },
+    {
+      "reads": 1,
+      "bits": 10,
+      "withdraw": 14001,
+      "audit": 13224,
+      "both": 13224,
+      "promised": 13224
+    },
+    {
+      "reads": 1,
+      "bits": 11,
+      "withdraw": 19687,
+      "audit": 19687,
+      "both": 19687,
+      "promised": 19687
+    },
+    {
+      "reads": 1,
+      "bits": 12,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 1,
+      "bits": 13,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 1,
+      "bits": 14,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 2,
+      "bits": 0,
+      "withdraw": 5520,
+      "audit": 0,
+      "both": 0,
+      "promised": 0
+    },
+    {
+      "reads": 2,
+      "bits": 1,
+      "withdraw": 5592,
+      "audit": 128,
+      "both": 128,
+      "promised": 128
+    },
+    {
+      "reads": 2,
+      "bits": 2,
+      "withdraw": 5736,
+      "audit": 384,
+      "both": 384,
+      "promised": 384
+    },
+    {
+      "reads": 2,
+      "bits": 3,
+      "withdraw": 6024,
+      "audit": 896,
+      "both": 896,
+      "promised": 896
+    },
+    {
+      "reads": 2,
+      "bits": 4,
+      "withdraw": 6600,
+      "audit": 1920,
+      "both": 1920,
+      "promised": 1920
+    },
+    {
+      "reads": 2,
+      "bits": 5,
+      "withdraw": 7752,
+      "audit": 3758,
+      "both": 3758,
+      "promised": 3758
+    },
+    {
+      "reads": 2,
+      "bits": 6,
+      "withdraw": 10056,
+      "audit": 6894,
+      "both": 6894,
+      "promised": 6894
+    },
+    {
+      "reads": 2,
+      "bits": 7,
+      "withdraw": 13974,
+      "audit": 12152,
+      "both": 12152,
+      "promised": 12152
+    },
+    {
+      "reads": 2,
+      "bits": 8,
+      "withdraw": 18900,
+      "audit": 18690,
+      "both": 18690,
+      "promised": 18690
+    },
+    {
+      "reads": 2,
+      "bits": 9,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 2,
+      "bits": 10,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 2,
+      "bits": 11,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 2,
+      "bits": 12,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 2,
+      "bits": 13,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 2,
+      "bits": 14,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 3,
+      "bits": 0,
+      "withdraw": 7920,
+      "audit": 0,
+      "both": 0,
+      "promised": 0
+    },
+    {
+      "reads": 3,
+      "bits": 1,
+      "withdraw": 8250,
+      "audit": 666,
+      "both": 666,
+      "promised": 666
+    },
+    {
+      "reads": 3,
+      "bits": 2,
+      "withdraw": 8910,
+      "audit": 1998,
+      "both": 1998,
+      "promised": 1998
+    },
+    {
+      "reads": 3,
+      "bits": 3,
+      "withdraw": 10230,
+      "audit": 4542,
+      "both": 4542,
+      "promised": 4542
+    },
+    {
+      "reads": 3,
+      "bits": 4,
+      "withdraw": 12870,
+      "audit": 8910,
+      "both": 8910,
+      "promised": 8910
+    },
+    {
+      "reads": 3,
+      "bits": 5,
+      "withdraw": 16950,
+      "audit": 15456,
+      "both": 15456,
+      "promised": 15456
+    },
+    {
+      "reads": 3,
+      "bits": 6,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 3,
+      "bits": 7,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 3,
+      "bits": 8,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 3,
+      "bits": 9,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 3,
+      "bits": 10,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 3,
+      "bits": 11,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 3,
+      "bits": 12,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 3,
+      "bits": 13,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 3,
+      "bits": 14,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 0,
+      "withdraw": 10320,
+      "audit": 0,
+      "both": 0,
+      "promised": 0
+    },
+    {
+      "reads": 4,
+      "bits": 1,
+      "withdraw": 11520,
+      "audit": 3240,
+      "both": 3240,
+      "promised": 3240
+    },
+    {
+      "reads": 4,
+      "bits": 2,
+      "withdraw": 14040,
+      "audit": 8640,
+      "both": 8640,
+      "promised": 8280
+    },
+    {
+      "reads": 4,
+      "bits": 3,
+      "withdraw": 17760,
+      "audit": 15960,
+      "both": 15960,
+      "promised": 15960
+    },
+    {
+      "reads": 4,
+      "bits": 4,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 5,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 6,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 7,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 8,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 9,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 10,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 11,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 12,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 13,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 4,
+      "bits": 14,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 0,
+      "withdraw": 13560,
+      "audit": 3960,
+      "both": 3960,
+      "promised": 720
+    },
+    {
+      "reads": 5,
+      "bits": 1,
+      "withdraw": 18960,
+      "audit": 11760,
+      "both": 11760,
+      "promised": 11760
+    },
+    {
+      "reads": 5,
+      "bits": 2,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 3,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 4,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 5,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 6,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 7,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 8,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 9,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 10,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 11,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 12,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 13,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 5,
+      "bits": 14,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 0,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 1,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 2,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 3,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 4,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 5,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 6,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 7,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 8,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 9,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 10,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 11,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 12,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 13,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    },
+    {
+      "reads": 6,
+      "bits": 14,
+      "withdraw": 20160,
+      "audit": 20160,
+      "both": 20160,
+      "promised": 20160
+    }
+  ],
+  "f09": [
+    {
+      "groups": 1,
+      "sequences": 1,
+      "native": 1,
+      "reserve": 1,
+      "completeCost": 52
+    },
+    {
+      "groups": 2,
+      "sequences": 7,
+      "native": 6,
+      "reserve": 7,
+      "completeCost": 72
+    },
+    {
+      "groups": 3,
+      "sequences": 21,
+      "native": 15,
+      "reserve": 21,
+      "completeCost": 92
+    },
+    {
+      "groups": 4,
+      "sequences": 35,
+      "native": 20,
+      "reserve": 35,
+      "completeCost": 112
+    },
+    {
+      "groups": 5,
+      "sequences": 35,
+      "native": 15,
+      "reserve": 35,
+      "completeCost": 132
+    },
+    {
+      "groups": 6,
+      "sequences": 21,
+      "native": 6,
+      "reserve": 21,
+      "completeCost": 152
+    },
+    {
+      "groups": 7,
+      "sequences": 7,
+      "native": 1,
+      "reserve": 7,
+      "completeCost": 172
+    },
+    {
+      "groups": 8,
+      "sequences": 1,
+      "native": 0,
+      "reserve": 1,
+      "completeCost": 192
+    }
+  ]
+}

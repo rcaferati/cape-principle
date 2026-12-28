@@ -1,0 +1,18 @@
+<section class="curvesTop">
+<div class="flex chartHead"><div><span id="caseCount" class="label"></span><h2 id="change"></h2></div>
+ <div class="buttons"><button id="less" aria-label="One less unit">−</button><button id="more" aria-label="One more unit">+</button></div></div>
+<div class="graph">
+ <div><div id="plot"></div><p class="tiny">Planning units from 0 to 40 · Select a point or use the budget control above.</p></div>
+ <div><div class="label">Verified at this allowance</div>
+ <div id="figures" aria-live="polite"></div><p id="capText"></p>
+ <a id="drill" class="textlink" href="ledger.html">Open all pairs ↗</a></div>
+</div>
+</section>
+<section class="flex reveal"><div><h3 id="turn"></h3><p id="converge"></p></div><div class="buttons"><button id="reverse">Jump to reversal</button><button id="ceiling">Reach ceiling</button></div></section>
+<div class="halves examples">
+<section><h3>Whose result changed?</h3><div id="examples"></div></section>
+<section><h3>Challenge the comparison</h3><div class="list"><button id="narrow">One object at 12 units ↗</button><button id="flip">All worlds at 24 units ↗</button><button id="complete">Full search at 40 units ↗</button></div></section>
+</div>
+<details><summary>Read the underlying counts at all 41 budgets</summary><div id="counts" class="scroll"></div></details>
+<details><summary>Feasibility, failures and protections</summary><div id="account" class="notes"></div></details>
+<details><summary>The frozen test</summary><p class="notes">For Scan at eight units, switching from interleaved to grouped changed verified delivery by at least ten percentage points in three of three worlds. Two were required. Grouping reduced delivery in each. This threshold applies to this finite population. The shuffled control and the historical studies have no vote in the result.</p></details>

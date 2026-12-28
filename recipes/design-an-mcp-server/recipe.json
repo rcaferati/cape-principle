@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "slug": "design-an-mcp-server",
+  "objective": "Choose a tool boundary that lets an agent change and undo one item while protecting every other item throughout.",
+  "searchTerms": [
+    "MCP server",
+    "tool design",
+    "calendar exception",
+    "recurring meeting",
+    "edit one item",
+    "undo",
+    "side effects",
+    "compare tools",
+    "compare two architectures",
+    "MCP servers",
+    "compare MCP servers",
+    "calendar exceptions",
+    "move one meeting",
+    "undo a calendar change",
+    "recurring meetings"
+  ],
+  "conclusions": [
+    "01",
+    "02",
+    "06",
+    "12"
+  ],
+  "incompatibleWith": [],
+  "examples": []
+}

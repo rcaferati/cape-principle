@@ -1,0 +1,8421 @@
+[
+  {
+    "name": "roundtrip",
+    "events": [
+      "start 1 5 0 1",
+      "switch",
+      "start 2 3 1 1",
+      "switch",
+      "start 4 4 0 1",
+      "reply 1",
+      "start 3 2 0 1",
+      "reply 2",
+      "reply 4",
+      "start 5 1 1 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": true
+  },
+  {
+    "name": "race",
+    "events": [
+      "start 1 5 0 0",
+      "start 4 4 0 1",
+      "start 2 3 0 1",
+      "reply 4",
+      "start 3 2 0 1",
+      "reply 1",
+      "start 5 1 1 1",
+      "reply 2",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": true
+  },
+  {
+    "name": "warm",
+    "events": [
+      "start 1 3 1 1",
+      "start 4 4 0 1",
+      "reply 1",
+      "start 2 2 0 1",
+      "reply 2",
+      "start 3 5 0 1",
+      "reply 4",
+      "start 5 1 0 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": true
+  },
+  {
+    "name": "failure",
+    "events": [
+      "start 1 2 0 1",
+      "reply 1",
+      "start 4 5 0 0",
+      "reply 4",
+      "start 2 1 1 1",
+      "start 3 3 0 1",
+      "reply 2",
+      "reply 3",
+      "start 5 4 1 1",
+      "reply 5"
+    ],
+    "public": true
+  },
+  {
+    "name": "quiet",
+    "events": [
+      "start 1 1 0 1",
+      "reply 1",
+      "start 4 5 1 1",
+      "start 2 2 1 1",
+      "reply 4",
+      "start 3 3 1 0",
+      "reply 2",
+      "start 5 4 1 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": true
+  },
+  {
+    "name": "change",
+    "events": [
+      "start 4 3 0 1",
+      "start 1 4 0 1",
+      "start 2 1 0 1",
+      "switch",
+      "start 3 2 1 0",
+      "reply 4",
+      "reply 2",
+      "start 5 5 1 1",
+      "reply 5",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": true
+  },
+  {
+    "name": "pair-1-0",
+    "events": [
+      "start 1 5 0 0",
+      "reply 1",
+      "start 4 4 0 1",
+      "reply 4",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 3 2 0 1",
+      "reply 3",
+      "start 5 1 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "pair-1-1",
+    "events": [
+      "start 1 5 0 1",
+      "reply 1",
+      "start 4 4 0 1",
+      "reply 4",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 3 2 0 1",
+      "reply 3",
+      "start 5 1 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "pair-2-0",
+    "events": [
+      "start 2 5 0 0",
+      "reply 2",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 3 3 0 1",
+      "reply 3",
+      "start 4 2 0 1",
+      "reply 4",
+      "start 5 1 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "pair-2-1",
+    "events": [
+      "start 2 5 0 1",
+      "reply 2",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 3 3 0 1",
+      "reply 3",
+      "start 4 2 0 1",
+      "reply 4",
+      "start 5 1 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "pair-3-0",
+    "events": [
+      "start 3 5 0 0",
+      "reply 3",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 4 2 0 1",
+      "reply 4",
+      "start 5 1 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "pair-3-1",
+    "events": [
+      "start 3 5 0 1",
+      "reply 3",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 4 2 0 1",
+      "reply 4",
+      "start 5 1 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "pair-4-0",
+    "events": [
+      "start 4 5 0 0",
+      "reply 4",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 3 2 0 1",
+      "reply 3",
+      "start 5 1 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "pair-4-1",
+    "events": [
+      "start 4 5 0 1",
+      "reply 4",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 3 2 0 1",
+      "reply 3",
+      "start 5 1 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "pair-5-0",
+    "events": [
+      "start 5 5 0 0",
+      "reply 5",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 3 2 0 1",
+      "reply 3",
+      "start 4 1 0 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "pair-5-1",
+    "events": [
+      "start 5 5 0 1",
+      "reply 5",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 3 2 0 1",
+      "reply 3",
+      "start 4 1 0 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-001",
+    "events": [
+      "start 4 4 0 1",
+      "reply 4",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 5 5 1 1",
+      "reply 5",
+      "start 1 1 1 1",
+      "reply 1",
+      "start 3 2 1 0",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-002",
+    "events": [
+      "start 5 1 0 1",
+      "start 3 3 1 1",
+      "start 4 2 1 1",
+      "reply 5",
+      "start 1 5 0 1",
+      "start 2 4 1 0",
+      "reply 3",
+      "reply 4",
+      "switch",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-003",
+    "events": [
+      "start 5 3 1 1",
+      "start 3 1 1 0",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "start 1 2 0 1",
+      "reply 1",
+      "start 4 4 1 0",
+      "start 2 5 1 1",
+      "switch",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-004",
+    "events": [
+      "start 2 3 1 1",
+      "start 1 1 1 0",
+      "start 3 2 1 1",
+      "start 4 4 0 1",
+      "start 5 5 0 1",
+      "reply 5",
+      "reply 1",
+      "reply 2",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-005",
+    "events": [
+      "start 2 4 0 0",
+      "start 1 2 0 0",
+      "start 4 1 0 0",
+      "reply 2",
+      "reply 4",
+      "start 3 3 1 0",
+      "start 5 5 0 1",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-006",
+    "events": [
+      "start 3 2 1 1",
+      "reply 3",
+      "start 5 4 1 1",
+      "start 1 3 1 0",
+      "reply 1",
+      "switch",
+      "reply 5",
+      "start 4 1 0 1",
+      "start 2 5 1 1",
+      "reply 4",
+      "switch",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-007",
+    "events": [
+      "start 5 3 0 0",
+      "start 2 5 1 0",
+      "start 3 2 1 1",
+      "start 4 1 0 1",
+      "start 1 4 0 1",
+      "reply 1",
+      "reply 5",
+      "reply 2",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-008",
+    "events": [
+      "start 2 2 1 1",
+      "start 1 5 0 1",
+      "reply 1",
+      "start 4 3 1 0",
+      "reply 4",
+      "switch",
+      "reply 2",
+      "start 5 4 1 1",
+      "reply 5",
+      "start 3 1 1 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-009",
+    "events": [
+      "start 5 3 0 1",
+      "switch",
+      "start 3 2 1 0",
+      "reply 3",
+      "start 1 4 0 1",
+      "reply 5",
+      "reply 1",
+      "start 4 1 0 0",
+      "start 2 5 1 1",
+      "switch",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-010",
+    "events": [
+      "start 3 2 0 0",
+      "reply 3",
+      "start 2 1 1 1",
+      "start 1 5 1 1",
+      "reply 1",
+      "start 5 3 0 1",
+      "start 4 4 0 1",
+      "reply 4",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-011",
+    "events": [
+      "start 3 3 0 1",
+      "start 5 4 1 1",
+      "reply 3",
+      "start 1 2 1 1",
+      "start 2 5 1 1",
+      "reply 2",
+      "switch",
+      "start 4 1 1 0",
+      "reply 1",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-012",
+    "events": [
+      "start 4 1 1 0",
+      "start 3 3 1 1",
+      "switch",
+      "reply 3",
+      "reply 4",
+      "switch",
+      "start 1 2 0 0",
+      "reply 1",
+      "start 5 4 0 0",
+      "reply 5",
+      "start 2 5 0 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-013",
+    "events": [
+      "start 2 2 0 0",
+      "start 5 1 1 1",
+      "start 4 3 1 1",
+      "start 3 4 1 0",
+      "start 1 5 1 1",
+      "reply 4",
+      "reply 3",
+      "reply 1",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-014",
+    "events": [
+      "start 1 3 0 1",
+      "reply 1",
+      "start 2 5 0 1",
+      "start 4 4 1 1",
+      "start 3 1 0 1",
+      "switch",
+      "reply 4",
+      "start 5 2 1 0",
+      "reply 5",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-015",
+    "events": [
+      "start 3 1 0 1",
+      "start 5 4 1 1",
+      "start 4 3 0 0",
+      "start 2 5 1 1",
+      "start 1 2 0 1",
+      "switch",
+      "switch",
+      "reply 4",
+      "reply 2",
+      "reply 3",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-016",
+    "events": [
+      "start 2 3 0 0",
+      "reply 2",
+      "start 3 4 0 1",
+      "start 4 5 1 1",
+      "start 5 1 1 1",
+      "start 1 2 0 1",
+      "reply 1",
+      "reply 3",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-017",
+    "events": [
+      "start 2 5 1 1",
+      "start 4 2 1 1",
+      "reply 2",
+      "start 1 4 0 1",
+      "start 3 3 1 0",
+      "switch",
+      "start 5 1 1 1",
+      "reply 1",
+      "reply 3",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-018",
+    "events": [
+      "start 4 3 0 1",
+      "start 3 2 0 1",
+      "start 2 5 0 1",
+      "switch",
+      "start 5 4 0 0",
+      "reply 5",
+      "reply 4",
+      "reply 2",
+      "reply 3",
+      "switch",
+      "start 1 1 0 1",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-019",
+    "events": [
+      "start 1 2 1 1",
+      "reply 1",
+      "start 4 4 0 1",
+      "start 3 5 0 1",
+      "start 2 1 1 1",
+      "start 5 3 1 1",
+      "reply 2",
+      "reply 4",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-020",
+    "events": [
+      "start 5 5 1 0",
+      "start 1 4 1 1",
+      "start 2 1 1 1",
+      "switch",
+      "reply 2",
+      "start 4 2 0 1",
+      "start 3 3 0 1",
+      "reply 1",
+      "reply 3",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-021",
+    "events": [
+      "start 4 1 0 1",
+      "start 3 3 0 1",
+      "start 2 5 1 1",
+      "start 5 2 1 1",
+      "start 1 4 1 1",
+      "reply 2",
+      "reply 5",
+      "switch",
+      "reply 1",
+      "switch",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-022",
+    "events": [
+      "start 2 4 1 1",
+      "reply 2",
+      "start 5 2 0 0",
+      "reply 5",
+      "start 3 3 1 0",
+      "start 1 5 1 1",
+      "start 4 1 0 0",
+      "reply 4",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-023",
+    "events": [
+      "start 1 2 1 1",
+      "switch",
+      "reply 1",
+      "start 3 3 1 1",
+      "start 4 4 1 1",
+      "start 2 5 1 1",
+      "reply 2",
+      "start 5 1 0 1",
+      "reply 3",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-024",
+    "events": [
+      "start 2 2 0 0",
+      "switch",
+      "reply 2",
+      "start 4 1 0 1",
+      "switch",
+      "start 1 4 1 1",
+      "start 5 5 1 0",
+      "start 3 3 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-025",
+    "events": [
+      "start 5 1 1 1",
+      "reply 5",
+      "start 3 2 1 1",
+      "reply 3",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 4 5 0 1",
+      "reply 4",
+      "start 2 3 1 0",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-026",
+    "events": [
+      "start 5 4 1 1",
+      "start 1 3 0 0",
+      "start 4 5 0 1",
+      "start 3 2 0 0",
+      "switch",
+      "start 2 1 1 1",
+      "reply 5",
+      "reply 4",
+      "reply 2",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-027",
+    "events": [
+      "start 1 3 0 1",
+      "reply 1",
+      "start 3 1 0 1",
+      "start 5 4 1 1",
+      "reply 5",
+      "switch",
+      "start 2 2 0 1",
+      "switch",
+      "start 4 5 1 1",
+      "reply 4",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-028",
+    "events": [
+      "start 4 2 1 1",
+      "reply 4",
+      "start 3 1 1 1",
+      "reply 3",
+      "start 2 4 1 0",
+      "reply 2",
+      "start 5 5 1 1",
+      "start 1 3 1 1",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-029",
+    "events": [
+      "start 1 5 0 1",
+      "start 2 2 1 0",
+      "switch",
+      "reply 1",
+      "start 3 3 0 1",
+      "reply 2",
+      "start 4 1 0 1",
+      "start 5 4 0 1",
+      "reply 3",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-030",
+    "events": [
+      "start 5 2 1 1",
+      "start 2 4 1 0",
+      "switch",
+      "start 1 3 0 1",
+      "start 4 1 0 1",
+      "reply 1",
+      "start 3 5 0 1",
+      "reply 4",
+      "reply 5",
+      "reply 2",
+      "switch",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-031",
+    "events": [
+      "start 5 2 0 1",
+      "start 2 4 0 1",
+      "start 4 3 1 1",
+      "start 1 5 1 1",
+      "start 3 1 1 1",
+      "reply 3",
+      "reply 4",
+      "reply 1",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-032",
+    "events": [
+      "start 3 2 0 1",
+      "start 4 1 0 1",
+      "switch",
+      "start 1 5 1 1",
+      "start 5 4 1 0",
+      "start 2 3 1 1",
+      "reply 2",
+      "reply 4",
+      "reply 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-033",
+    "events": [
+      "start 1 3 0 0",
+      "start 4 4 0 1",
+      "reply 4",
+      "start 3 2 0 1",
+      "reply 1",
+      "start 5 5 0 1",
+      "switch",
+      "start 2 1 0 1",
+      "reply 3",
+      "switch",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-034",
+    "events": [
+      "start 1 3 0 1",
+      "reply 1",
+      "start 4 4 0 1",
+      "reply 4",
+      "start 3 5 1 1",
+      "start 5 2 0 1",
+      "reply 5",
+      "reply 3",
+      "start 2 1 1 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-035",
+    "events": [
+      "start 4 5 1 1",
+      "start 2 1 1 0",
+      "start 3 4 1 1",
+      "switch",
+      "start 5 2 0 1",
+      "start 1 3 1 1",
+      "reply 1",
+      "reply 3",
+      "reply 5",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-036",
+    "events": [
+      "start 5 1 0 1",
+      "reply 5",
+      "start 2 3 1 0",
+      "start 4 2 1 0",
+      "reply 2",
+      "start 1 5 1 1",
+      "start 3 4 1 1",
+      "switch",
+      "reply 3",
+      "reply 4",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-037",
+    "events": [
+      "start 2 4 1 1",
+      "reply 2",
+      "start 5 3 0 1",
+      "start 4 5 1 1",
+      "start 3 2 1 1",
+      "reply 5",
+      "start 1 1 1 0",
+      "reply 3",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-038",
+    "events": [
+      "start 4 3 0 1",
+      "start 2 5 1 0",
+      "reply 2",
+      "switch",
+      "start 5 2 0 1",
+      "start 3 1 1 1",
+      "reply 3",
+      "reply 4",
+      "start 1 4 0 1",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-039",
+    "events": [
+      "start 3 4 0 1",
+      "start 5 1 1 0",
+      "start 1 3 0 0",
+      "switch",
+      "start 2 2 0 1",
+      "reply 2",
+      "reply 5",
+      "start 4 5 0 1",
+      "reply 4",
+      "reply 3",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-040",
+    "events": [
+      "start 3 5 1 0",
+      "start 4 1 0 1",
+      "start 1 3 1 0",
+      "start 5 2 0 1",
+      "reply 4",
+      "start 2 4 0 1",
+      "reply 3",
+      "reply 2",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-041",
+    "events": [
+      "start 5 5 1 1",
+      "reply 5",
+      "start 3 4 0 0",
+      "reply 3",
+      "start 2 2 0 1",
+      "switch",
+      "start 4 1 0 1",
+      "start 1 3 0 1",
+      "reply 1",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-042",
+    "events": [
+      "start 4 5 0 1",
+      "start 1 4 0 0",
+      "start 2 2 0 0",
+      "start 3 3 1 1",
+      "reply 3",
+      "start 5 1 1 1",
+      "reply 5",
+      "reply 2",
+      "switch",
+      "reply 1",
+      "switch",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-043",
+    "events": [
+      "start 4 1 0 1",
+      "reply 4",
+      "start 1 2 0 1",
+      "start 3 5 0 1",
+      "start 5 4 0 1",
+      "start 2 3 0 1",
+      "reply 1",
+      "reply 5",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-044",
+    "events": [
+      "start 1 3 1 0",
+      "reply 1",
+      "start 4 1 1 1",
+      "start 3 5 1 0",
+      "start 5 2 1 1",
+      "switch",
+      "start 2 4 0 1",
+      "reply 5",
+      "reply 2",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-045",
+    "events": [
+      "start 3 2 0 1",
+      "reply 3",
+      "start 2 3 1 1",
+      "switch",
+      "start 5 1 1 1",
+      "start 1 5 1 0",
+      "reply 5",
+      "start 4 4 1 0",
+      "reply 4",
+      "reply 2",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-046",
+    "events": [
+      "start 3 3 1 1",
+      "start 5 5 0 0",
+      "start 2 1 0 0",
+      "start 1 4 0 1",
+      "reply 5",
+      "reply 1",
+      "start 4 2 1 1",
+      "reply 2",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-047",
+    "events": [
+      "start 5 5 0 0",
+      "reply 5",
+      "start 4 2 1 1",
+      "start 1 4 0 1",
+      "start 3 3 0 0",
+      "start 2 1 1 0",
+      "reply 1",
+      "reply 2",
+      "switch",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-048",
+    "events": [
+      "start 1 2 1 1",
+      "start 5 3 0 0",
+      "switch",
+      "reply 1",
+      "reply 5",
+      "start 4 1 0 1",
+      "start 3 5 0 1",
+      "switch",
+      "start 2 4 0 1",
+      "reply 2",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-049",
+    "events": [
+      "start 5 3 0 1",
+      "reply 5",
+      "start 1 2 1 1",
+      "start 3 1 1 1",
+      "start 2 5 0 1",
+      "reply 3",
+      "reply 2",
+      "start 4 4 0 1",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-050",
+    "events": [
+      "start 1 4 1 1",
+      "start 5 5 1 1",
+      "start 3 2 0 0",
+      "start 4 1 0 1",
+      "start 2 3 1 1",
+      "reply 2",
+      "reply 5",
+      "switch",
+      "reply 4",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-051",
+    "events": [
+      "start 5 4 0 0",
+      "switch",
+      "start 4 2 0 1",
+      "switch",
+      "start 2 3 0 0",
+      "start 3 5 1 0",
+      "start 1 1 0 1",
+      "reply 3",
+      "reply 2",
+      "reply 5",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-052",
+    "events": [
+      "start 3 5 1 1",
+      "reply 3",
+      "start 2 4 1 1",
+      "reply 2",
+      "start 1 2 0 0",
+      "reply 1",
+      "start 5 1 1 1",
+      "reply 5",
+      "start 4 3 1 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-053",
+    "events": [
+      "start 5 1 1 1",
+      "start 2 2 0 1",
+      "reply 5",
+      "start 1 4 1 1",
+      "reply 2",
+      "switch",
+      "start 3 3 1 1",
+      "start 4 5 0 1",
+      "reply 4",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-054",
+    "events": [
+      "start 1 4 0 0",
+      "start 3 3 0 1",
+      "reply 3",
+      "start 4 2 0 1",
+      "switch",
+      "start 2 5 0 0",
+      "switch",
+      "reply 2",
+      "start 5 1 1 0",
+      "reply 5",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-055",
+    "events": [
+      "start 3 4 1 1",
+      "start 1 5 1 0",
+      "start 4 1 0 0",
+      "start 2 3 0 1",
+      "start 5 2 1 1",
+      "reply 2",
+      "reply 4",
+      "reply 3",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-056",
+    "events": [
+      "start 4 4 1 1",
+      "start 2 1 1 1",
+      "reply 2",
+      "start 5 3 0 1",
+      "start 3 5 1 0",
+      "start 1 2 0 0",
+      "switch",
+      "reply 1",
+      "reply 5",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-057",
+    "events": [
+      "start 5 5 1 1",
+      "start 2 3 0 1",
+      "start 1 2 1 1",
+      "switch",
+      "start 3 1 1 1",
+      "start 4 4 0 1",
+      "switch",
+      "reply 1",
+      "reply 3",
+      "reply 5",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-058",
+    "events": [
+      "start 3 5 0 1",
+      "start 2 3 1 0",
+      "start 4 1 1 1",
+      "start 1 2 0 1",
+      "start 5 4 1 0",
+      "reply 4",
+      "reply 3",
+      "reply 5",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-059",
+    "events": [
+      "start 5 4 0 1",
+      "start 1 2 1 1",
+      "reply 5",
+      "start 4 5 0 1",
+      "reply 4",
+      "switch",
+      "reply 1",
+      "start 2 3 0 1",
+      "start 3 1 0 1",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-060",
+    "events": [
+      "start 5 5 0 1",
+      "reply 5",
+      "start 4 2 1 1",
+      "switch",
+      "start 2 4 1 1",
+      "start 1 1 0 1",
+      "start 3 3 1 1",
+      "reply 1",
+      "reply 2",
+      "switch",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-061",
+    "events": [
+      "start 5 3 1 1",
+      "reply 5",
+      "start 3 4 0 1",
+      "start 2 1 0 0",
+      "start 1 5 0 1",
+      "reply 3",
+      "reply 2",
+      "start 4 2 1 1",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-062",
+    "events": [
+      "start 5 5 1 0",
+      "start 4 1 0 1",
+      "reply 5",
+      "switch",
+      "reply 4",
+      "start 2 3 1 1",
+      "start 1 2 1 1",
+      "reply 1",
+      "start 3 4 1 1",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-063",
+    "events": [
+      "start 4 4 1 1",
+      "start 2 2 0 1",
+      "switch",
+      "start 1 3 1 1",
+      "reply 1",
+      "reply 4",
+      "reply 2",
+      "switch",
+      "start 5 1 1 1",
+      "reply 5",
+      "start 3 5 1 0",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-064",
+    "events": [
+      "start 3 4 0 1",
+      "reply 3",
+      "start 1 5 0 1",
+      "start 2 2 1 1",
+      "start 4 3 0 1",
+      "reply 4",
+      "start 5 1 1 1",
+      "reply 5",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-065",
+    "events": [
+      "start 5 2 0 1",
+      "switch",
+      "reply 5",
+      "start 1 3 1 1",
+      "start 4 1 1 1",
+      "start 2 5 0 1",
+      "start 3 4 0 1",
+      "reply 1",
+      "reply 3",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-066",
+    "events": [
+      "start 5 2 0 1",
+      "start 2 1 1 1",
+      "start 4 4 1 1",
+      "start 1 5 1 1",
+      "reply 1",
+      "start 3 3 0 0",
+      "reply 4",
+      "reply 3",
+      "switch",
+      "reply 2",
+      "switch",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-067",
+    "events": [
+      "start 2 4 0 1",
+      "start 3 3 1 0",
+      "start 5 1 1 1",
+      "reply 2",
+      "reply 5",
+      "start 1 2 0 1",
+      "reply 3",
+      "reply 1",
+      "start 4 5 1 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-068",
+    "events": [
+      "start 3 2 1 1",
+      "start 5 3 0 1",
+      "start 2 4 0 1",
+      "start 4 1 1 1",
+      "start 1 5 0 1",
+      "reply 2",
+      "switch",
+      "reply 3",
+      "reply 5",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-069",
+    "events": [
+      "start 1 2 0 1",
+      "switch",
+      "start 4 4 1 1",
+      "reply 1",
+      "switch",
+      "start 2 3 0 1",
+      "start 3 1 0 1",
+      "reply 4",
+      "start 5 5 1 1",
+      "reply 2",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-070",
+    "events": [
+      "start 4 3 1 1",
+      "start 1 4 0 0",
+      "reply 1",
+      "reply 4",
+      "start 2 1 0 1",
+      "start 5 5 1 1",
+      "start 3 2 1 1",
+      "reply 3",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-071",
+    "events": [
+      "start 1 1 1 1",
+      "switch",
+      "start 5 3 1 1",
+      "start 2 5 0 1",
+      "start 4 4 1 1",
+      "reply 2",
+      "reply 5",
+      "start 3 2 0 1",
+      "reply 3",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-072",
+    "events": [
+      "start 5 1 0 0",
+      "start 3 4 1 1",
+      "start 4 3 0 1",
+      "reply 5",
+      "reply 3",
+      "start 1 5 0 1",
+      "reply 4",
+      "start 2 2 0 0",
+      "switch",
+      "reply 2",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-073",
+    "events": [
+      "start 5 3 1 1",
+      "start 1 1 0 0",
+      "start 4 4 0 0",
+      "reply 5",
+      "start 3 2 0 1",
+      "start 2 5 0 1",
+      "reply 4",
+      "reply 3",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-074",
+    "events": [
+      "start 3 5 1 0",
+      "reply 3",
+      "start 2 1 0 1",
+      "reply 2",
+      "start 4 3 0 1",
+      "start 1 2 0 1",
+      "reply 1",
+      "switch",
+      "start 5 4 0 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-075",
+    "events": [
+      "start 3 2 1 1",
+      "start 1 5 0 0",
+      "start 2 4 1 1",
+      "start 5 1 0 1",
+      "reply 1",
+      "reply 2",
+      "switch",
+      "start 4 3 0 1",
+      "reply 4",
+      "switch",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-076",
+    "events": [
+      "start 2 3 1 1",
+      "start 3 5 1 0",
+      "reply 2",
+      "start 1 1 1 1",
+      "start 4 4 1 0",
+      "start 5 2 1 1",
+      "reply 5",
+      "reply 3",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-077",
+    "events": [
+      "start 2 2 0 1",
+      "start 3 3 1 1",
+      "start 4 4 1 1",
+      "start 5 1 0 1",
+      "switch",
+      "reply 2",
+      "start 1 5 1 1",
+      "reply 5",
+      "reply 3",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-078",
+    "events": [
+      "start 1 3 0 0",
+      "start 4 5 1 1",
+      "start 3 1 1 1",
+      "switch",
+      "switch",
+      "reply 1",
+      "start 2 4 1 1",
+      "start 5 2 1 1",
+      "reply 4",
+      "reply 3",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-079",
+    "events": [
+      "start 3 4 1 1",
+      "reply 3",
+      "start 4 3 1 1",
+      "start 1 2 1 0",
+      "start 5 5 1 1",
+      "start 2 1 1 1",
+      "reply 1",
+      "reply 2",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-080",
+    "events": [
+      "start 2 4 1 1",
+      "reply 2",
+      "start 5 2 0 0",
+      "start 1 1 0 1",
+      "start 3 5 0 1",
+      "reply 5",
+      "reply 3",
+      "switch",
+      "reply 1",
+      "start 4 3 0 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-081",
+    "events": [
+      "start 3 5 1 1",
+      "switch",
+      "reply 3",
+      "start 2 2 1 1",
+      "switch",
+      "start 5 4 1 1",
+      "start 4 3 1 1",
+      "reply 4",
+      "start 1 1 1 1",
+      "reply 5",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-082",
+    "events": [
+      "start 4 2 1 1",
+      "start 3 3 0 0",
+      "start 2 1 0 1",
+      "reply 3",
+      "start 5 5 0 1",
+      "start 1 4 1 0",
+      "reply 4",
+      "reply 5",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-083",
+    "events": [
+      "start 1 3 0 1",
+      "start 5 2 0 1",
+      "reply 1",
+      "reply 5",
+      "start 2 5 0 1",
+      "start 4 4 1 1",
+      "start 3 1 0 0",
+      "switch",
+      "reply 4",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-084",
+    "events": [
+      "start 5 1 1 1",
+      "start 3 5 0 0",
+      "reply 5",
+      "reply 3",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 1 4 1 1",
+      "switch",
+      "reply 1",
+      "switch",
+      "start 4 2 0 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-085",
+    "events": [
+      "start 5 2 1 1",
+      "start 3 1 1 1",
+      "start 1 4 0 1",
+      "start 4 3 1 1",
+      "start 2 5 0 1",
+      "reply 4",
+      "reply 2",
+      "reply 5",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-086",
+    "events": [
+      "start 2 4 1 1",
+      "start 3 2 0 1",
+      "start 1 1 0 1",
+      "start 5 3 0 1",
+      "start 4 5 1 0",
+      "switch",
+      "reply 3",
+      "reply 2",
+      "reply 4",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-087",
+    "events": [
+      "start 1 2 0 1",
+      "start 5 1 1 1",
+      "start 2 5 0 1",
+      "start 3 4 0 1",
+      "start 4 3 1 0",
+      "reply 4",
+      "switch",
+      "reply 3",
+      "reply 5",
+      "reply 1",
+      "switch",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-088",
+    "events": [
+      "start 2 5 0 1",
+      "reply 2",
+      "start 5 3 0 1",
+      "start 4 4 0 1",
+      "start 3 1 0 1",
+      "reply 4",
+      "start 1 2 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-089",
+    "events": [
+      "start 1 3 0 0",
+      "reply 1",
+      "start 5 4 1 0",
+      "start 2 5 0 1",
+      "switch",
+      "start 3 1 0 0",
+      "reply 5",
+      "start 4 2 1 0",
+      "reply 2",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-090",
+    "events": [
+      "start 3 3 1 1",
+      "start 5 4 0 1",
+      "start 4 5 1 1",
+      "start 2 1 0 1",
+      "start 1 2 0 0",
+      "reply 3",
+      "reply 4",
+      "switch",
+      "reply 2",
+      "reply 1",
+      "switch",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-091",
+    "events": [
+      "start 2 1 0 1",
+      "reply 2",
+      "start 4 3 0 1",
+      "reply 4",
+      "start 3 4 1 1",
+      "start 5 2 1 1",
+      "reply 5",
+      "start 1 5 0 0",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-092",
+    "events": [
+      "start 5 1 1 0",
+      "switch",
+      "reply 5",
+      "start 2 5 1 1",
+      "start 4 2 1 0",
+      "start 1 3 1 1",
+      "start 3 4 0 1",
+      "reply 3",
+      "reply 4",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-093",
+    "events": [
+      "start 4 3 1 1",
+      "start 3 2 0 0",
+      "reply 4",
+      "reply 3",
+      "start 2 1 1 1",
+      "switch",
+      "start 1 4 1 1",
+      "reply 2",
+      "switch",
+      "start 5 5 0 1",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-094",
+    "events": [
+      "start 4 2 1 1",
+      "reply 4",
+      "start 1 1 1 0",
+      "start 3 3 0 1",
+      "start 2 5 0 1",
+      "start 5 4 1 0",
+      "reply 1",
+      "reply 5",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-095",
+    "events": [
+      "start 1 2 0 0",
+      "reply 1",
+      "start 3 1 0 1",
+      "start 5 5 1 1",
+      "reply 5",
+      "start 2 4 0 1",
+      "start 4 3 1 1",
+      "reply 4",
+      "switch",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-096",
+    "events": [
+      "start 5 3 0 1",
+      "start 1 1 1 1",
+      "start 4 4 1 1",
+      "start 2 5 1 1",
+      "reply 4",
+      "start 3 2 0 0",
+      "reply 1",
+      "switch",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-097",
+    "events": [
+      "start 4 2 0 1",
+      "start 1 3 0 1",
+      "reply 4",
+      "start 3 1 0 1",
+      "reply 1",
+      "reply 3",
+      "start 2 5 0 1",
+      "start 5 4 0 1",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-098",
+    "events": [
+      "start 1 1 0 1",
+      "start 2 3 0 0",
+      "start 4 5 1 1",
+      "start 3 4 0 1",
+      "reply 4",
+      "start 5 2 0 1",
+      "reply 2",
+      "reply 1",
+      "switch",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-099",
+    "events": [
+      "start 5 2 1 1",
+      "start 1 4 0 1",
+      "reply 1",
+      "switch",
+      "start 3 1 1 1",
+      "reply 3",
+      "reply 5",
+      "switch",
+      "start 2 3 1 1",
+      "reply 2",
+      "start 4 5 0 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-100",
+    "events": [
+      "start 2 3 1 1",
+      "reply 2",
+      "start 5 5 0 1",
+      "start 1 4 1 1",
+      "start 3 2 0 0",
+      "reply 1",
+      "start 4 1 0 0",
+      "reply 4",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-101",
+    "events": [
+      "start 3 3 1 1",
+      "start 2 2 1 1",
+      "start 1 4 1 1",
+      "switch",
+      "start 4 5 0 0",
+      "start 5 1 0 0",
+      "reply 5",
+      "reply 4",
+      "reply 1",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-102",
+    "events": [
+      "start 5 2 1 0",
+      "start 4 5 1 1",
+      "start 2 4 0 0",
+      "reply 5",
+      "reply 2",
+      "switch",
+      "start 3 1 1 1",
+      "start 1 3 1 1",
+      "reply 3",
+      "switch",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-103",
+    "events": [
+      "start 2 3 0 1",
+      "start 3 1 0 1",
+      "start 1 4 0 0",
+      "reply 2",
+      "reply 1",
+      "start 5 5 0 0",
+      "start 4 2 1 1",
+      "reply 4",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-104",
+    "events": [
+      "start 5 5 1 0",
+      "reply 5",
+      "start 1 2 1 1",
+      "reply 1",
+      "start 4 4 0 1",
+      "start 3 3 0 1",
+      "switch",
+      "reply 4",
+      "reply 3",
+      "start 2 1 0 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-105",
+    "events": [
+      "start 2 2 1 1",
+      "start 4 4 0 0",
+      "start 3 3 1 0",
+      "reply 2",
+      "switch",
+      "start 5 1 0 0",
+      "start 1 5 0 1",
+      "switch",
+      "reply 1",
+      "reply 4",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-106",
+    "events": [
+      "start 2 3 0 1",
+      "reply 2",
+      "start 5 5 0 1",
+      "start 3 2 0 1",
+      "start 4 1 1 1",
+      "start 1 4 1 0",
+      "reply 1",
+      "reply 3",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-107",
+    "events": [
+      "start 4 4 0 1",
+      "switch",
+      "reply 4",
+      "start 3 1 0 1",
+      "reply 3",
+      "start 1 5 1 1",
+      "reply 1",
+      "start 2 3 1 1",
+      "reply 2",
+      "start 5 2 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-108",
+    "events": [
+      "start 2 1 0 1",
+      "start 5 3 0 1",
+      "start 4 5 1 1",
+      "reply 5",
+      "start 3 4 1 1",
+      "switch",
+      "start 1 2 0 1",
+      "reply 1",
+      "reply 2",
+      "switch",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-109",
+    "events": [
+      "start 2 1 1 0",
+      "reply 2",
+      "start 4 4 0 1",
+      "start 5 2 0 1",
+      "start 1 5 0 1",
+      "start 3 3 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-110",
+    "events": [
+      "start 1 1 1 1",
+      "reply 1",
+      "start 2 4 1 0",
+      "start 5 2 1 1",
+      "switch",
+      "reply 2",
+      "reply 5",
+      "start 3 3 1 0",
+      "reply 3",
+      "start 4 5 1 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-111",
+    "events": [
+      "start 1 3 1 1",
+      "reply 1",
+      "start 5 5 1 0",
+      "start 2 4 1 1",
+      "reply 2",
+      "reply 5",
+      "start 4 1 1 1",
+      "switch",
+      "switch",
+      "start 3 2 0 1",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-112",
+    "events": [
+      "start 5 1 0 0",
+      "start 1 4 0 1",
+      "start 4 3 1 1",
+      "start 3 2 0 1",
+      "start 2 5 0 1",
+      "reply 4",
+      "reply 1",
+      "reply 2",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-113",
+    "events": [
+      "start 5 5 0 1",
+      "reply 5",
+      "start 2 3 1 1",
+      "start 1 4 1 1",
+      "reply 1",
+      "start 4 1 0 1",
+      "start 3 2 0 1",
+      "switch",
+      "reply 4",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-114",
+    "events": [
+      "start 3 5 1 1",
+      "start 2 4 1 0",
+      "reply 2",
+      "start 4 3 0 1",
+      "reply 4",
+      "start 1 2 0 0",
+      "switch",
+      "start 5 1 1 1",
+      "switch",
+      "reply 1",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-115",
+    "events": [
+      "start 2 5 1 1",
+      "start 5 3 0 1",
+      "start 1 4 1 1",
+      "start 3 2 1 0",
+      "start 4 1 0 1",
+      "reply 4",
+      "reply 2",
+      "reply 3",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-116",
+    "events": [
+      "start 3 4 0 1",
+      "reply 3",
+      "start 4 3 0 0",
+      "start 2 2 0 1",
+      "switch",
+      "reply 2",
+      "start 5 5 1 1",
+      "start 1 1 1 0",
+      "reply 1",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-117",
+    "events": [
+      "start 3 5 1 1",
+      "start 5 2 0 0",
+      "reply 3",
+      "start 4 1 1 1",
+      "start 2 4 0 0",
+      "reply 4",
+      "reply 2",
+      "switch",
+      "start 1 3 0 0",
+      "reply 5",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-118",
+    "events": [
+      "start 2 4 0 1",
+      "reply 2",
+      "start 5 5 0 0",
+      "reply 5",
+      "start 3 3 1 1",
+      "start 4 2 1 0",
+      "reply 3",
+      "start 1 1 0 1",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-119",
+    "events": [
+      "start 4 1 1 0",
+      "reply 4",
+      "start 2 4 1 1",
+      "start 3 3 0 1",
+      "start 5 2 0 1",
+      "reply 2",
+      "switch",
+      "start 1 5 0 1",
+      "reply 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-120",
+    "events": [
+      "start 1 5 1 1",
+      "start 3 3 1 0",
+      "start 5 2 1 1",
+      "reply 1",
+      "switch",
+      "switch",
+      "reply 3",
+      "start 4 4 0 1",
+      "start 2 1 1 1",
+      "reply 4",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-121",
+    "events": [
+      "start 2 5 0 1",
+      "start 4 2 1 1",
+      "start 3 4 1 0",
+      "reply 4",
+      "start 1 1 0 1",
+      "start 5 3 0 1",
+      "reply 3",
+      "reply 5",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-122",
+    "events": [
+      "start 4 4 0 1",
+      "reply 4",
+      "start 5 3 0 1",
+      "start 1 1 0 1",
+      "switch",
+      "start 3 5 0 1",
+      "start 2 2 1 1",
+      "reply 2",
+      "reply 3",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-123",
+    "events": [
+      "start 4 1 0 1",
+      "reply 4",
+      "start 2 3 0 1",
+      "start 3 2 1 0",
+      "start 1 4 0 0",
+      "start 5 5 1 1",
+      "reply 5",
+      "switch",
+      "reply 2",
+      "reply 3",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-124",
+    "events": [
+      "start 5 3 1 1",
+      "start 3 5 0 0",
+      "reply 5",
+      "start 4 1 0 1",
+      "start 2 2 0 1",
+      "start 1 4 1 1",
+      "reply 3",
+      "reply 4",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-125",
+    "events": [
+      "start 3 4 1 1",
+      "switch",
+      "reply 3",
+      "start 1 1 1 0",
+      "start 2 2 1 1",
+      "start 4 5 1 0",
+      "reply 4",
+      "reply 2",
+      "reply 1",
+      "start 5 3 1 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-126",
+    "events": [
+      "start 4 3 1 1",
+      "start 1 4 1 1",
+      "reply 4",
+      "switch",
+      "reply 1",
+      "start 5 1 1 1",
+      "switch",
+      "start 2 2 1 1",
+      "start 3 5 1 0",
+      "reply 2",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-127",
+    "events": [
+      "start 5 5 0 1",
+      "start 4 2 1 1",
+      "start 3 1 1 1",
+      "start 1 4 1 0",
+      "reply 5",
+      "reply 4",
+      "start 2 3 0 0",
+      "reply 2",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-128",
+    "events": [
+      "start 5 4 1 0",
+      "start 4 2 1 0",
+      "switch",
+      "start 2 3 0 1",
+      "reply 5",
+      "reply 4",
+      "reply 2",
+      "start 3 5 1 1",
+      "reply 3",
+      "start 1 1 1 0",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-129",
+    "events": [
+      "start 5 4 1 1",
+      "reply 5",
+      "start 4 3 0 1",
+      "start 2 1 0 0",
+      "switch",
+      "start 3 5 1 1",
+      "start 1 2 1 1",
+      "reply 2",
+      "switch",
+      "reply 3",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-130",
+    "events": [
+      "start 5 3 0 1",
+      "reply 5",
+      "start 3 5 1 1",
+      "reply 3",
+      "start 2 2 0 0",
+      "reply 2",
+      "start 4 4 0 0",
+      "start 1 1 1 1",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-131",
+    "events": [
+      "start 4 5 0 1",
+      "switch",
+      "start 5 3 1 1",
+      "reply 5",
+      "reply 4",
+      "start 3 2 1 1",
+      "start 1 4 1 1",
+      "start 2 1 0 1",
+      "reply 2",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-132",
+    "events": [
+      "start 2 2 1 1",
+      "switch",
+      "start 4 3 0 0",
+      "reply 4",
+      "reply 2",
+      "start 5 4 1 1",
+      "start 1 1 1 1",
+      "switch",
+      "reply 5",
+      "start 3 5 0 0",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-133",
+    "events": [
+      "start 5 3 1 1",
+      "start 4 2 1 1",
+      "start 3 5 0 0",
+      "reply 4",
+      "reply 5",
+      "start 1 1 1 1",
+      "start 2 4 1 0",
+      "reply 3",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-134",
+    "events": [
+      "start 5 3 0 1",
+      "reply 5",
+      "start 4 5 0 1",
+      "reply 4",
+      "start 3 4 1 0",
+      "start 2 2 1 0",
+      "start 1 1 0 0",
+      "reply 2",
+      "switch",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-135",
+    "events": [
+      "start 3 4 0 1",
+      "reply 3",
+      "start 5 2 1 1",
+      "start 4 3 1 1",
+      "start 2 5 1 0",
+      "switch",
+      "start 1 1 0 1",
+      "switch",
+      "reply 2",
+      "reply 4",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-136",
+    "events": [
+      "start 5 4 1 1",
+      "start 3 3 0 1",
+      "start 1 1 0 1",
+      "start 2 5 1 0",
+      "start 4 2 1 0",
+      "reply 3",
+      "reply 5",
+      "reply 4",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-137",
+    "events": [
+      "start 3 4 0 1",
+      "start 2 1 1 1",
+      "start 1 3 1 1",
+      "start 4 2 0 1",
+      "start 5 5 0 1",
+      "reply 4",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-138",
+    "events": [
+      "start 3 2 1 1",
+      "start 1 5 0 1",
+      "start 5 3 1 1",
+      "start 4 4 0 1",
+      "reply 5",
+      "switch",
+      "switch",
+      "start 2 1 1 1",
+      "reply 3",
+      "reply 2",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-139",
+    "events": [
+      "start 3 1 0 1",
+      "start 2 4 1 1",
+      "start 4 3 1 1",
+      "start 5 2 0 1",
+      "start 1 5 0 0",
+      "reply 1",
+      "reply 4",
+      "reply 5",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-140",
+    "events": [
+      "start 1 1 0 1",
+      "start 4 3 1 0",
+      "switch",
+      "reply 4",
+      "start 3 2 0 0",
+      "start 2 5 0 1",
+      "start 5 4 0 1",
+      "reply 2",
+      "reply 1",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-141",
+    "events": [
+      "start 5 2 0 0",
+      "reply 5",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 4 3 1 1",
+      "reply 4",
+      "start 2 5 1 1",
+      "start 3 1 0 0",
+      "switch",
+      "switch",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-142",
+    "events": [
+      "start 3 2 0 1",
+      "reply 3",
+      "start 5 5 1 1",
+      "start 4 3 0 1",
+      "start 1 1 0 0",
+      "start 2 4 0 1",
+      "reply 5",
+      "reply 2",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-143",
+    "events": [
+      "start 5 5 0 1",
+      "reply 5",
+      "start 2 4 1 1",
+      "reply 2",
+      "start 4 1 0 1",
+      "start 1 3 0 0",
+      "reply 1",
+      "start 3 2 0 0",
+      "switch",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-144",
+    "events": [
+      "start 4 5 1 1",
+      "start 5 1 0 1",
+      "start 2 2 0 1",
+      "switch",
+      "start 3 4 1 0",
+      "start 1 3 1 1",
+      "reply 1",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-145",
+    "events": [
+      "start 1 2 0 1",
+      "reply 1",
+      "start 3 5 0 0",
+      "start 2 4 1 1",
+      "reply 2",
+      "start 5 3 0 1",
+      "start 4 1 0 0",
+      "reply 3",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-146",
+    "events": [
+      "start 5 3 0 0",
+      "start 3 5 0 1",
+      "reply 5",
+      "reply 3",
+      "start 4 4 0 1",
+      "start 1 1 0 0",
+      "reply 1",
+      "start 2 2 1 1",
+      "switch",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-147",
+    "events": [
+      "start 5 4 0 0",
+      "reply 5",
+      "start 4 2 0 1",
+      "start 1 3 1 1",
+      "switch",
+      "start 2 5 0 1",
+      "start 3 1 1 1",
+      "switch",
+      "reply 1",
+      "reply 4",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-148",
+    "events": [
+      "start 4 3 1 1",
+      "start 1 4 0 1",
+      "start 2 5 1 1",
+      "start 5 2 1 1",
+      "start 3 1 0 0",
+      "reply 5",
+      "reply 2",
+      "reply 1",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-149",
+    "events": [
+      "start 3 5 0 1",
+      "reply 3",
+      "start 5 4 1 1",
+      "start 1 1 0 1",
+      "start 4 2 0 1",
+      "switch",
+      "reply 4",
+      "reply 5",
+      "start 2 3 1 1",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-150",
+    "events": [
+      "start 2 3 0 1",
+      "reply 2",
+      "start 1 4 0 0",
+      "switch",
+      "reply 1",
+      "switch",
+      "start 3 1 0 1",
+      "start 5 5 0 1",
+      "reply 3",
+      "start 4 2 1 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-151",
+    "events": [
+      "start 5 4 0 1",
+      "reply 5",
+      "start 1 1 0 1",
+      "start 3 3 0 0",
+      "start 4 2 1 1",
+      "start 2 5 1 1",
+      "reply 2",
+      "reply 3",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-152",
+    "events": [
+      "start 3 4 0 0",
+      "start 1 2 0 1",
+      "reply 3",
+      "reply 1",
+      "start 2 5 1 1",
+      "start 4 3 0 1",
+      "switch",
+      "reply 4",
+      "reply 2",
+      "start 5 1 1 0",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-153",
+    "events": [
+      "start 1 4 0 1",
+      "switch",
+      "start 5 1 0 1",
+      "start 4 3 1 0",
+      "reply 4",
+      "reply 5",
+      "start 3 5 0 0",
+      "start 2 2 1 0",
+      "reply 1",
+      "reply 2",
+      "switch",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-154",
+    "events": [
+      "start 3 5 1 1",
+      "start 1 3 1 1",
+      "start 2 2 1 0",
+      "reply 2",
+      "start 5 1 0 1",
+      "start 4 4 1 1",
+      "reply 3",
+      "reply 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-155",
+    "events": [
+      "start 2 1 1 1",
+      "start 3 4 1 1",
+      "start 5 5 0 1",
+      "switch",
+      "start 4 2 0 1",
+      "start 1 3 1 0",
+      "reply 4",
+      "reply 5",
+      "reply 3",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-156",
+    "events": [
+      "start 4 1 0 0",
+      "reply 4",
+      "start 1 2 0 0",
+      "start 3 4 0 1",
+      "start 2 3 0 1",
+      "start 5 5 0 1",
+      "reply 1",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "switch",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-157",
+    "events": [
+      "start 1 2 1 1",
+      "start 3 1 1 0",
+      "reply 3",
+      "start 5 4 1 1",
+      "start 4 5 1 1",
+      "reply 4",
+      "reply 1",
+      "start 2 3 0 1",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-158",
+    "events": [
+      "start 1 2 0 0",
+      "start 5 5 0 1",
+      "start 4 3 0 1",
+      "start 2 1 0 1",
+      "start 3 4 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 5",
+      "switch",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-159",
+    "events": [
+      "start 4 2 1 0",
+      "reply 4",
+      "start 1 5 0 1",
+      "reply 1",
+      "start 3 4 0 1",
+      "reply 3",
+      "start 2 3 1 1",
+      "switch",
+      "start 5 1 1 1",
+      "reply 2",
+      "switch",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-160",
+    "events": [
+      "start 2 3 1 0",
+      "reply 2",
+      "start 1 4 1 1",
+      "reply 1",
+      "start 4 2 1 1",
+      "reply 4",
+      "start 3 5 1 1",
+      "start 5 1 0 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-161",
+    "events": [
+      "start 5 4 1 1",
+      "reply 5",
+      "start 2 5 0 0",
+      "start 1 3 1 1",
+      "start 4 2 1 1",
+      "switch",
+      "start 3 1 0 1",
+      "reply 2",
+      "reply 4",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-162",
+    "events": [
+      "start 2 3 1 1",
+      "reply 2",
+      "start 1 5 1 0",
+      "start 3 1 0 1",
+      "switch",
+      "start 4 4 0 1",
+      "reply 1",
+      "reply 3",
+      "start 5 2 1 1",
+      "reply 4",
+      "switch",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-163",
+    "events": [
+      "start 1 1 0 1",
+      "start 3 2 1 1",
+      "start 4 4 1 1",
+      "start 2 3 1 1",
+      "start 5 5 1 0",
+      "reply 4",
+      "reply 3",
+      "reply 5",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-164",
+    "events": [
+      "start 5 5 0 1",
+      "start 2 2 1 1",
+      "reply 2",
+      "start 1 4 0 1",
+      "start 4 3 1 1",
+      "start 3 1 1 1",
+      "reply 1",
+      "switch",
+      "reply 5",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-165",
+    "events": [
+      "start 3 2 0 0",
+      "start 2 3 1 1",
+      "reply 3",
+      "start 1 1 1 1",
+      "start 4 5 0 1",
+      "switch",
+      "reply 4",
+      "start 5 4 0 1",
+      "reply 1",
+      "reply 5",
+      "switch",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-166",
+    "events": [
+      "start 3 1 0 1",
+      "reply 3",
+      "start 4 5 1 1",
+      "start 1 4 0 1",
+      "reply 1",
+      "reply 4",
+      "start 5 2 1 0",
+      "start 2 3 0 0",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-167",
+    "events": [
+      "start 5 4 0 1",
+      "switch",
+      "start 3 5 1 0",
+      "start 4 1 1 1",
+      "start 1 3 1 0",
+      "start 2 2 1 1",
+      "reply 4",
+      "reply 2",
+      "reply 5",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-168",
+    "events": [
+      "start 5 4 0 1",
+      "start 1 3 0 1",
+      "reply 1",
+      "switch",
+      "reply 5",
+      "start 2 2 1 1",
+      "reply 2",
+      "start 4 5 1 0",
+      "start 3 1 0 1",
+      "switch",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-169",
+    "events": [
+      "start 5 3 1 1",
+      "start 1 5 0 0",
+      "start 4 4 1 1",
+      "start 2 2 1 1",
+      "start 3 1 1 1",
+      "reply 4",
+      "reply 3",
+      "reply 2",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-170",
+    "events": [
+      "start 4 4 1 1",
+      "start 5 2 0 1",
+      "switch",
+      "start 2 1 1 1",
+      "reply 4",
+      "start 3 3 0 1",
+      "start 1 5 0 1",
+      "reply 5",
+      "reply 3",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-171",
+    "events": [
+      "start 1 1 0 1",
+      "start 3 5 1 1",
+      "switch",
+      "start 5 3 1 1",
+      "reply 5",
+      "start 4 4 1 1",
+      "reply 3",
+      "start 2 2 1 1",
+      "reply 1",
+      "switch",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-172",
+    "events": [
+      "start 4 4 0 1",
+      "reply 4",
+      "start 2 2 1 1",
+      "reply 2",
+      "start 5 3 1 1",
+      "start 3 5 0 1",
+      "start 1 1 1 1",
+      "reply 3",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-173",
+    "events": [
+      "start 1 4 0 1",
+      "switch",
+      "reply 1",
+      "start 4 5 1 1",
+      "reply 4",
+      "start 2 1 0 1",
+      "reply 2",
+      "start 5 3 1 1",
+      "start 3 2 0 1",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-174",
+    "events": [
+      "start 4 4 0 1",
+      "start 1 3 0 0",
+      "start 5 1 1 1",
+      "reply 4",
+      "switch",
+      "reply 5",
+      "reply 1",
+      "start 2 2 1 1",
+      "reply 2",
+      "start 3 5 0 1",
+      "switch",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-175",
+    "events": [
+      "start 5 1 0 0",
+      "reply 5",
+      "start 4 4 0 1",
+      "reply 4",
+      "start 1 3 0 0",
+      "start 2 5 0 1",
+      "start 3 2 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-176",
+    "events": [
+      "start 2 3 0 1",
+      "switch",
+      "reply 2",
+      "start 5 5 1 1",
+      "reply 5",
+      "start 4 1 1 0",
+      "reply 4",
+      "start 1 2 0 1",
+      "start 3 4 1 0",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-177",
+    "events": [
+      "start 5 3 1 1",
+      "start 3 5 1 0",
+      "reply 5",
+      "start 4 4 0 1",
+      "start 1 1 1 1",
+      "start 2 2 1 0",
+      "reply 3",
+      "switch",
+      "reply 1",
+      "switch",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-178",
+    "events": [
+      "start 2 3 1 1",
+      "reply 2",
+      "start 4 1 0 1",
+      "start 1 2 1 1",
+      "reply 1",
+      "reply 4",
+      "start 3 5 1 1",
+      "start 5 4 0 1",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-179",
+    "events": [
+      "start 2 3 0 1",
+      "start 1 5 1 1",
+      "start 3 4 0 1",
+      "reply 1",
+      "start 5 1 1 0",
+      "switch",
+      "start 4 2 0 0",
+      "reply 4",
+      "reply 2",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-180",
+    "events": [
+      "start 1 3 1 1",
+      "start 2 5 1 0",
+      "start 4 1 1 1",
+      "reply 2",
+      "start 3 2 0 1",
+      "switch",
+      "reply 4",
+      "reply 3",
+      "switch",
+      "start 5 4 1 1",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-181",
+    "events": [
+      "start 5 3 0 1",
+      "reply 5",
+      "start 3 4 0 0",
+      "start 4 2 1 1",
+      "reply 3",
+      "reply 4",
+      "start 1 1 1 0",
+      "start 2 5 0 1",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-182",
+    "events": [
+      "start 3 5 0 1",
+      "start 5 4 0 1",
+      "start 2 3 0 1",
+      "reply 3",
+      "switch",
+      "start 1 1 0 1",
+      "start 4 2 0 1",
+      "reply 5",
+      "reply 1",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-183",
+    "events": [
+      "start 2 4 1 1",
+      "start 4 5 0 1",
+      "start 3 1 1 1",
+      "start 5 3 1 0",
+      "start 1 2 0 1",
+      "reply 2",
+      "reply 5",
+      "switch",
+      "reply 4",
+      "reply 1",
+      "switch",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-184",
+    "events": [
+      "start 2 5 0 0",
+      "reply 2",
+      "start 5 2 1 1",
+      "start 3 1 0 1",
+      "start 1 3 1 0",
+      "start 4 4 1 1",
+      "reply 4",
+      "reply 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-185",
+    "events": [
+      "start 4 1 1 1",
+      "start 3 3 0 0",
+      "start 2 2 0 1",
+      "switch",
+      "reply 3",
+      "start 1 5 1 0",
+      "reply 4",
+      "reply 2",
+      "start 5 4 0 1",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-186",
+    "events": [
+      "start 2 1 1 1",
+      "start 3 5 0 1",
+      "switch",
+      "start 1 4 1 1",
+      "start 5 2 0 1",
+      "start 4 3 1 0",
+      "reply 1",
+      "switch",
+      "reply 5",
+      "reply 3",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-187",
+    "events": [
+      "start 2 4 0 1",
+      "start 1 5 1 1",
+      "start 5 2 0 1",
+      "start 3 3 1 1",
+      "reply 5",
+      "reply 3",
+      "start 4 1 0 1",
+      "reply 4",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-188",
+    "events": [
+      "start 3 3 0 1",
+      "reply 3",
+      "start 4 2 0 0",
+      "start 5 5 1 1",
+      "reply 5",
+      "reply 4",
+      "start 2 1 1 0",
+      "switch",
+      "start 1 4 0 1",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-189",
+    "events": [
+      "start 3 5 0 0",
+      "reply 3",
+      "start 1 4 0 1",
+      "start 5 1 0 1",
+      "reply 5",
+      "switch",
+      "start 4 3 0 0",
+      "start 2 2 0 0",
+      "reply 1",
+      "switch",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-190",
+    "events": [
+      "start 1 5 1 0",
+      "reply 1",
+      "start 3 2 0 0",
+      "reply 3",
+      "start 4 3 1 1",
+      "start 5 1 0 1",
+      "start 2 4 0 1",
+      "reply 2",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-191",
+    "events": [
+      "start 3 4 0 1",
+      "start 5 3 1 0",
+      "start 1 1 0 1",
+      "start 2 2 0 1",
+      "start 4 5 1 0",
+      "switch",
+      "reply 5",
+      "reply 1",
+      "reply 4",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-192",
+    "events": [
+      "start 1 2 1 1",
+      "start 3 5 0 1",
+      "start 5 3 1 0",
+      "start 4 4 1 1",
+      "start 2 1 1 1",
+      "reply 4",
+      "reply 3",
+      "switch",
+      "switch",
+      "reply 5",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-193",
+    "events": [
+      "start 5 3 0 0",
+      "start 1 1 0 1",
+      "start 4 5 1 1",
+      "start 2 2 0 1",
+      "start 3 4 1 1",
+      "reply 1",
+      "reply 2",
+      "reply 4",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-194",
+    "events": [
+      "start 1 5 0 1",
+      "start 5 2 1 1",
+      "reply 1",
+      "start 3 4 1 1",
+      "start 2 3 1 0",
+      "start 4 1 1 1",
+      "switch",
+      "reply 2",
+      "reply 4",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-195",
+    "events": [
+      "start 3 3 1 1",
+      "start 4 5 0 1",
+      "start 2 1 1 1",
+      "reply 4",
+      "reply 2",
+      "start 1 2 1 1",
+      "reply 3",
+      "switch",
+      "start 5 4 1 0",
+      "switch",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-196",
+    "events": [
+      "start 1 4 1 1",
+      "start 2 2 1 1",
+      "reply 2",
+      "start 3 1 0 1",
+      "reply 3",
+      "reply 1",
+      "start 5 5 1 1",
+      "reply 5",
+      "start 4 3 0 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-197",
+    "events": [
+      "start 4 4 0 0",
+      "start 3 1 1 1",
+      "switch",
+      "start 2 3 1 1",
+      "reply 4",
+      "start 1 5 1 1",
+      "reply 3",
+      "reply 2",
+      "start 5 2 1 0",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-198",
+    "events": [
+      "start 2 1 0 0",
+      "start 1 3 1 1",
+      "start 5 4 0 1",
+      "start 3 2 0 1",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "start 4 5 1 1",
+      "reply 4",
+      "switch",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-199",
+    "events": [
+      "start 2 4 1 1",
+      "start 4 2 0 1",
+      "start 5 1 0 1",
+      "start 1 3 0 1",
+      "start 3 5 0 1",
+      "reply 1",
+      "reply 5",
+      "reply 2",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-200",
+    "events": [
+      "start 5 4 1 1",
+      "start 2 1 1 0",
+      "start 4 5 1 0",
+      "start 3 3 0 1",
+      "switch",
+      "reply 5",
+      "reply 2",
+      "start 1 2 1 1",
+      "reply 4",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-201",
+    "events": [
+      "start 5 4 0 1",
+      "switch",
+      "start 1 3 0 1",
+      "start 3 1 1 1",
+      "switch",
+      "reply 3",
+      "start 2 2 1 1",
+      "start 4 5 1 1",
+      "reply 4",
+      "reply 1",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-202",
+    "events": [
+      "start 5 2 1 1",
+      "reply 5",
+      "start 1 5 0 1",
+      "start 2 3 0 0",
+      "reply 1",
+      "start 4 4 1 1",
+      "start 3 1 0 1",
+      "reply 3",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-203",
+    "events": [
+      "start 4 2 1 1",
+      "start 1 3 1 1",
+      "start 2 1 0 1",
+      "start 3 5 1 1",
+      "reply 4",
+      "start 5 4 1 1",
+      "reply 5",
+      "switch",
+      "reply 2",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-204",
+    "events": [
+      "start 4 1 1 1",
+      "start 5 5 1 1",
+      "start 2 3 1 0",
+      "start 3 2 1 1",
+      "start 1 4 0 1",
+      "reply 1",
+      "reply 5",
+      "reply 3",
+      "switch",
+      "reply 4",
+      "switch",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-205",
+    "events": [
+      "start 3 2 1 1",
+      "reply 3",
+      "start 2 1 1 1",
+      "start 1 3 0 1",
+      "reply 1",
+      "start 5 4 0 1",
+      "reply 2",
+      "start 4 5 0 0",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-206",
+    "events": [
+      "start 4 1 0 1",
+      "reply 4",
+      "start 1 2 0 1",
+      "start 2 3 0 1",
+      "switch",
+      "reply 1",
+      "reply 2",
+      "start 3 4 1 0",
+      "start 5 5 0 0",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-207",
+    "events": [
+      "start 4 2 0 1",
+      "start 5 3 0 1",
+      "switch",
+      "switch",
+      "start 1 1 0 1",
+      "start 2 5 0 1",
+      "start 3 4 0 0",
+      "reply 2",
+      "reply 1",
+      "reply 5",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-208",
+    "events": [
+      "start 3 2 1 1",
+      "start 2 4 1 1",
+      "start 4 1 1 1",
+      "reply 4",
+      "reply 3",
+      "start 1 5 0 0",
+      "start 5 3 0 1",
+      "reply 5",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-209",
+    "events": [
+      "start 3 3 1 1",
+      "start 1 4 1 1",
+      "start 5 2 1 1",
+      "reply 1",
+      "reply 5",
+      "reply 3",
+      "start 2 5 0 0",
+      "start 4 1 0 1",
+      "switch",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-210",
+    "events": [
+      "start 1 4 0 0",
+      "start 4 2 0 1",
+      "reply 1",
+      "reply 4",
+      "start 5 5 0 0",
+      "switch",
+      "reply 5",
+      "start 2 1 0 0",
+      "start 3 3 0 0",
+      "reply 2",
+      "switch",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-211",
+    "events": [
+      "start 3 2 0 1",
+      "start 4 4 0 1",
+      "reply 3",
+      "reply 4",
+      "start 1 3 0 0",
+      "start 2 1 1 1",
+      "reply 1",
+      "start 5 5 0 1",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-212",
+    "events": [
+      "start 5 4 1 1",
+      "start 4 5 0 1",
+      "start 1 2 1 0",
+      "switch",
+      "reply 4",
+      "start 2 3 1 1",
+      "start 3 1 1 1",
+      "reply 2",
+      "reply 1",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-213",
+    "events": [
+      "start 2 2 0 1",
+      "start 1 1 0 1",
+      "start 4 3 1 1",
+      "start 3 4 1 0",
+      "start 5 5 1 1",
+      "reply 2",
+      "reply 4",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-214",
+    "events": [
+      "start 4 3 0 1",
+      "start 3 1 1 1",
+      "reply 4",
+      "start 1 5 0 1",
+      "reply 3",
+      "start 2 4 0 1",
+      "start 5 2 0 1",
+      "reply 5",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-215",
+    "events": [
+      "start 2 5 1 1",
+      "start 4 4 1 1",
+      "reply 4",
+      "reply 2",
+      "start 5 1 1 1",
+      "switch",
+      "start 3 3 1 1",
+      "start 1 2 1 1",
+      "reply 3",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-216",
+    "events": [
+      "start 2 1 0 1",
+      "reply 2",
+      "start 3 3 0 1",
+      "reply 3",
+      "start 1 5 1 1",
+      "switch",
+      "start 4 4 1 1",
+      "start 5 2 1 0",
+      "reply 4",
+      "switch",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-217",
+    "events": [
+      "start 3 1 1 1",
+      "start 4 4 0 0",
+      "start 1 5 1 0",
+      "start 2 3 1 1",
+      "reply 3",
+      "reply 1",
+      "reply 4",
+      "start 5 2 0 1",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-218",
+    "events": [
+      "start 5 1 1 1",
+      "start 1 3 1 0",
+      "reply 1",
+      "reply 5",
+      "start 3 4 1 1",
+      "switch",
+      "start 2 2 0 1",
+      "start 4 5 0 0",
+      "reply 3",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-219",
+    "events": [
+      "start 3 2 0 1",
+      "reply 3",
+      "start 4 4 0 1",
+      "start 2 5 1 1",
+      "switch",
+      "reply 4",
+      "switch",
+      "start 5 1 0 1",
+      "start 1 3 1 1",
+      "reply 1",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-220",
+    "events": [
+      "start 2 2 1 0",
+      "reply 2",
+      "start 5 3 1 1",
+      "start 1 5 0 1",
+      "reply 1",
+      "reply 5",
+      "start 3 4 0 1",
+      "start 4 1 1 1",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-221",
+    "events": [
+      "start 2 3 1 1",
+      "reply 2",
+      "start 5 2 1 1",
+      "start 1 4 1 1",
+      "start 3 5 1 0",
+      "switch",
+      "start 4 1 0 1",
+      "reply 1",
+      "reply 4",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-222",
+    "events": [
+      "start 3 2 0 0",
+      "start 4 3 1 1",
+      "start 2 5 1 1",
+      "reply 3",
+      "switch",
+      "start 1 1 0 1",
+      "start 5 4 0 1",
+      "reply 1",
+      "reply 4",
+      "switch",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-223",
+    "events": [
+      "start 4 5 1 1",
+      "start 2 1 0 0",
+      "start 3 4 0 0",
+      "reply 2",
+      "reply 3",
+      "start 1 2 1 1",
+      "start 5 3 0 1",
+      "reply 5",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-224",
+    "events": [
+      "start 3 4 0 1",
+      "reply 3",
+      "start 4 2 0 1",
+      "reply 4",
+      "start 2 5 1 0",
+      "start 5 3 0 1",
+      "reply 5",
+      "switch",
+      "reply 2",
+      "start 1 1 0 1",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-225",
+    "events": [
+      "start 4 1 1 1",
+      "start 2 5 1 0",
+      "start 5 2 1 1",
+      "switch",
+      "start 1 3 0 1",
+      "reply 4",
+      "switch",
+      "start 3 4 0 0",
+      "reply 5",
+      "reply 3",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-226",
+    "events": [
+      "start 3 1 0 1",
+      "reply 3",
+      "start 5 3 1 1",
+      "start 1 2 0 1",
+      "reply 5",
+      "reply 1",
+      "start 2 5 1 1",
+      "start 4 4 1 1",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-227",
+    "events": [
+      "start 1 3 0 1",
+      "start 3 2 0 0",
+      "reply 3",
+      "start 2 5 1 1",
+      "switch",
+      "reply 1",
+      "start 5 4 0 1",
+      "reply 5",
+      "start 4 1 0 1",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-228",
+    "events": [
+      "start 1 1 1 1",
+      "start 3 2 1 1",
+      "reply 1",
+      "switch",
+      "reply 3",
+      "start 4 4 1 1",
+      "reply 4",
+      "switch",
+      "start 5 5 0 1",
+      "start 2 3 0 0",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-229",
+    "events": [
+      "start 1 2 0 1",
+      "start 5 5 0 1",
+      "start 4 1 1 1",
+      "start 3 4 0 1",
+      "reply 1",
+      "start 2 3 1 1",
+      "reply 2",
+      "reply 4",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-230",
+    "events": [
+      "start 5 3 1 0",
+      "start 1 4 1 1",
+      "start 4 2 0 0",
+      "start 2 5 1 0",
+      "start 3 1 1 1",
+      "reply 1",
+      "reply 3",
+      "reply 5",
+      "switch",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-231",
+    "events": [
+      "start 1 4 1 1",
+      "start 4 3 1 1",
+      "switch",
+      "reply 1",
+      "switch",
+      "reply 4",
+      "start 3 5 0 1",
+      "reply 3",
+      "start 2 2 1 1",
+      "reply 2",
+      "start 5 1 1 0",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-232",
+    "events": [
+      "start 4 2 1 0",
+      "start 5 1 1 1",
+      "start 1 5 1 1",
+      "start 3 3 0 0",
+      "start 2 4 1 0",
+      "reply 5",
+      "reply 1",
+      "reply 3",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-233",
+    "events": [
+      "start 3 4 0 1",
+      "reply 3",
+      "start 1 1 1 0",
+      "reply 1",
+      "start 4 3 1 1",
+      "start 2 2 1 1",
+      "switch",
+      "start 5 5 0 1",
+      "reply 5",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-234",
+    "events": [
+      "start 5 2 1 0",
+      "switch",
+      "reply 5",
+      "start 4 1 0 1",
+      "start 2 4 0 1",
+      "switch",
+      "start 1 5 1 1",
+      "start 3 3 1 1",
+      "reply 1",
+      "reply 2",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-235",
+    "events": [
+      "start 5 1 0 0",
+      "reply 5",
+      "start 3 2 0 1",
+      "reply 3",
+      "start 4 5 1 1",
+      "start 1 4 0 0",
+      "reply 4",
+      "reply 1",
+      "start 2 3 1 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-236",
+    "events": [
+      "start 5 2 1 1",
+      "switch",
+      "start 3 1 0 1",
+      "reply 5",
+      "start 2 5 0 1",
+      "reply 2",
+      "start 1 3 0 1",
+      "start 4 4 0 0",
+      "reply 3",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-237",
+    "events": [
+      "start 4 4 1 1",
+      "reply 4",
+      "start 2 1 0 1",
+      "switch",
+      "reply 2",
+      "switch",
+      "start 3 2 1 0",
+      "start 5 3 0 1",
+      "reply 3",
+      "start 1 5 1 1",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-238",
+    "events": [
+      "start 4 3 0 1",
+      "reply 4",
+      "start 2 1 0 0",
+      "start 3 2 1 0",
+      "start 5 5 1 1",
+      "start 1 4 1 1",
+      "reply 3",
+      "reply 1",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-239",
+    "events": [
+      "start 3 2 0 0",
+      "reply 3",
+      "start 4 5 0 1",
+      "start 1 3 0 1",
+      "reply 4",
+      "switch",
+      "start 5 4 1 1",
+      "start 2 1 1 0",
+      "reply 5",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-240",
+    "events": [
+      "start 4 3 1 1",
+      "start 3 4 1 1",
+      "switch",
+      "start 5 1 0 1",
+      "switch",
+      "reply 4",
+      "start 2 5 0 0",
+      "start 1 2 0 1",
+      "reply 1",
+      "reply 2",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-241",
+    "events": [
+      "start 3 1 1 0",
+      "start 2 5 1 1",
+      "start 4 2 1 0",
+      "reply 4",
+      "start 5 4 1 1",
+      "start 1 3 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-242",
+    "events": [
+      "start 5 5 0 1",
+      "start 3 2 1 0",
+      "start 1 3 0 0",
+      "switch",
+      "reply 5",
+      "reply 3",
+      "start 2 4 0 1",
+      "start 4 1 1 1",
+      "reply 4",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-243",
+    "events": [
+      "start 2 2 0 1",
+      "start 4 4 1 1",
+      "start 3 5 1 1",
+      "reply 3",
+      "start 5 3 0 1",
+      "reply 2",
+      "switch",
+      "start 1 1 0 1",
+      "switch",
+      "reply 4",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-244",
+    "events": [
+      "start 1 4 1 0",
+      "reply 1",
+      "start 5 5 0 1",
+      "start 3 3 1 1",
+      "start 2 2 0 1",
+      "reply 2",
+      "start 4 1 1 0",
+      "reply 4",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-245",
+    "events": [
+      "start 2 3 1 1",
+      "start 3 5 0 1",
+      "start 5 1 0 1",
+      "reply 5",
+      "reply 3",
+      "switch",
+      "reply 2",
+      "start 4 4 0 0",
+      "start 1 2 1 0",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-246",
+    "events": [
+      "start 2 4 0 1",
+      "switch",
+      "start 5 2 0 1",
+      "reply 5",
+      "reply 2",
+      "start 4 5 1 1",
+      "reply 4",
+      "start 3 1 0 0",
+      "start 1 3 1 0",
+      "reply 1",
+      "switch",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-247",
+    "events": [
+      "start 4 3 1 1",
+      "reply 4",
+      "start 1 2 1 1",
+      "start 2 1 0 0",
+      "start 5 4 1 1",
+      "reply 1",
+      "reply 2",
+      "start 3 5 1 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-248",
+    "events": [
+      "start 4 4 1 1",
+      "reply 4",
+      "start 2 1 0 0",
+      "start 3 5 1 1",
+      "start 1 2 0 0",
+      "reply 2",
+      "start 5 3 1 1",
+      "switch",
+      "reply 5",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-249",
+    "events": [
+      "start 1 5 0 1",
+      "start 5 1 1 1",
+      "start 3 3 1 1",
+      "reply 1",
+      "reply 3",
+      "start 2 2 1 0",
+      "start 4 4 0 1",
+      "switch",
+      "switch",
+      "reply 5",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-250",
+    "events": [
+      "start 5 2 0 1",
+      "start 2 4 0 1",
+      "reply 2",
+      "reply 5",
+      "start 1 1 1 1",
+      "start 3 5 0 1",
+      "start 4 3 0 1",
+      "reply 1",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-251",
+    "events": [
+      "start 2 1 1 1",
+      "reply 2",
+      "start 1 3 1 1",
+      "reply 1",
+      "start 3 2 1 0",
+      "start 4 5 0 1",
+      "start 5 4 0 0",
+      "switch",
+      "reply 5",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-252",
+    "events": [
+      "start 3 5 0 1",
+      "start 1 4 0 1",
+      "start 4 2 0 1",
+      "start 5 1 1 1",
+      "switch",
+      "switch",
+      "start 2 3 0 1",
+      "reply 4",
+      "reply 2",
+      "reply 5",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-253",
+    "events": [
+      "start 4 4 1 1",
+      "start 5 5 0 1",
+      "reply 4",
+      "start 3 2 1 0",
+      "reply 3",
+      "reply 5",
+      "start 2 3 1 1",
+      "start 1 1 1 1",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-254",
+    "events": [
+      "start 1 3 1 0",
+      "switch",
+      "reply 1",
+      "start 2 5 0 1",
+      "reply 2",
+      "start 3 2 0 1",
+      "reply 3",
+      "start 4 1 1 0",
+      "reply 4",
+      "start 5 4 1 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-255",
+    "events": [
+      "start 2 5 0 1",
+      "reply 2",
+      "start 1 3 1 1",
+      "switch",
+      "start 3 4 0 0",
+      "reply 3",
+      "reply 1",
+      "start 4 1 0 1",
+      "switch",
+      "reply 4",
+      "start 5 2 1 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-256",
+    "events": [
+      "start 1 1 1 1",
+      "start 2 4 1 1",
+      "start 3 2 0 1",
+      "start 4 3 1 1",
+      "reply 2",
+      "reply 3",
+      "start 5 5 1 0",
+      "reply 4",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-257",
+    "events": [
+      "start 2 1 0 1",
+      "reply 2",
+      "start 1 4 0 1",
+      "switch",
+      "reply 1",
+      "start 5 3 0 1",
+      "reply 5",
+      "start 3 5 1 1",
+      "reply 3",
+      "start 4 2 0 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-258",
+    "events": [
+      "start 1 1 0 1",
+      "start 2 3 1 1",
+      "start 3 5 0 1",
+      "switch",
+      "start 5 2 1 1",
+      "start 4 4 1 0",
+      "switch",
+      "reply 4",
+      "reply 5",
+      "reply 1",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-259",
+    "events": [
+      "start 4 1 0 0",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 5 5 0 0",
+      "start 3 2 1 1",
+      "start 1 4 1 1",
+      "reply 3",
+      "reply 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-260",
+    "events": [
+      "start 1 2 0 1",
+      "start 2 4 1 1",
+      "reply 2",
+      "reply 1",
+      "start 4 3 0 1",
+      "switch",
+      "reply 4",
+      "start 5 5 0 1",
+      "start 3 1 1 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-261",
+    "events": [
+      "start 1 2 1 0",
+      "start 4 5 1 1",
+      "switch",
+      "switch",
+      "reply 4",
+      "start 2 3 0 0",
+      "start 5 1 0 0",
+      "start 3 4 1 1",
+      "reply 5",
+      "reply 3",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-262",
+    "events": [
+      "start 1 2 1 0",
+      "start 2 1 1 1",
+      "start 3 4 0 1",
+      "reply 2",
+      "reply 3",
+      "start 4 5 0 0",
+      "start 5 3 0 1",
+      "reply 5",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-263",
+    "events": [
+      "start 4 3 1 0",
+      "reply 4",
+      "start 1 5 0 0",
+      "reply 1",
+      "start 2 2 0 1",
+      "start 5 4 1 1",
+      "start 3 1 1 1",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-264",
+    "events": [
+      "start 1 4 1 1",
+      "start 5 5 1 1",
+      "reply 5",
+      "reply 1",
+      "start 4 1 1 1",
+      "switch",
+      "reply 4",
+      "start 2 3 0 1",
+      "start 3 2 0 0",
+      "reply 3",
+      "switch",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-265",
+    "events": [
+      "start 1 1 1 1",
+      "reply 1",
+      "start 4 4 1 1",
+      "start 2 3 1 0",
+      "reply 4",
+      "start 3 5 0 1",
+      "reply 3",
+      "reply 2",
+      "start 5 2 1 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-266",
+    "events": [
+      "start 1 4 1 1",
+      "reply 1",
+      "start 3 5 0 1",
+      "start 5 1 1 1",
+      "start 2 2 1 1",
+      "switch",
+      "reply 3",
+      "reply 5",
+      "start 4 3 0 1",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-267",
+    "events": [
+      "start 2 4 0 1",
+      "start 3 1 1 1",
+      "switch",
+      "start 1 3 1 1",
+      "switch",
+      "start 4 2 0 1",
+      "reply 2",
+      "reply 4",
+      "start 5 5 1 1",
+      "reply 5",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-268",
+    "events": [
+      "start 3 2 0 1",
+      "start 1 3 1 1",
+      "reply 1",
+      "start 5 1 1 1",
+      "reply 5",
+      "reply 3",
+      "start 4 4 0 1",
+      "start 2 5 1 0",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-269",
+    "events": [
+      "start 2 4 1 1",
+      "switch",
+      "start 4 2 1 1",
+      "reply 4",
+      "start 5 1 1 1",
+      "start 3 5 1 0",
+      "reply 2",
+      "reply 5",
+      "start 1 3 0 1",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-270",
+    "events": [
+      "start 3 4 1 1",
+      "reply 3",
+      "start 2 3 1 1",
+      "start 1 1 1 1",
+      "switch",
+      "reply 2",
+      "reply 1",
+      "start 5 5 0 0",
+      "start 4 2 0 1",
+      "switch",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-271",
+    "events": [
+      "start 5 3 1 1",
+      "start 4 5 1 1",
+      "start 2 1 0 1",
+      "reply 2",
+      "start 1 2 0 1",
+      "start 3 4 0 1",
+      "reply 4",
+      "reply 5",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-272",
+    "events": [
+      "start 5 4 1 1",
+      "reply 5",
+      "start 4 1 0 1",
+      "reply 4",
+      "start 1 3 1 0",
+      "start 2 2 0 1",
+      "start 3 5 1 1",
+      "reply 1",
+      "switch",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-273",
+    "events": [
+      "start 1 5 1 0",
+      "start 2 4 1 1",
+      "switch",
+      "start 4 3 1 1",
+      "reply 4",
+      "start 5 1 0 1",
+      "start 3 2 0 1",
+      "reply 5",
+      "reply 2",
+      "switch",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-274",
+    "events": [
+      "start 5 1 0 1",
+      "start 1 3 1 1",
+      "reply 1",
+      "start 2 2 0 1",
+      "reply 2",
+      "reply 5",
+      "start 3 5 0 1",
+      "reply 3",
+      "start 4 4 1 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-275",
+    "events": [
+      "start 4 3 1 1",
+      "start 3 5 0 0",
+      "switch",
+      "reply 4",
+      "start 1 2 1 1",
+      "reply 3",
+      "start 5 1 1 1",
+      "start 2 4 0 1",
+      "reply 1",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-276",
+    "events": [
+      "start 4 3 1 1",
+      "reply 4",
+      "start 3 5 0 1",
+      "start 2 2 1 1",
+      "start 5 1 1 0",
+      "switch",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "reply 2",
+      "start 1 4 1 1",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-277",
+    "events": [
+      "start 4 4 0 0",
+      "start 2 3 1 1",
+      "start 1 5 0 1",
+      "reply 2",
+      "reply 4",
+      "start 5 2 0 1",
+      "start 3 1 1 1",
+      "reply 5",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-278",
+    "events": [
+      "start 2 2 1 1",
+      "reply 2",
+      "start 3 4 0 1",
+      "reply 3",
+      "start 5 1 0 1",
+      "reply 5",
+      "start 4 5 0 0",
+      "switch",
+      "start 1 3 1 0",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-279",
+    "events": [
+      "start 2 4 1 1",
+      "start 1 1 0 0",
+      "start 4 3 0 0",
+      "reply 4",
+      "start 3 2 0 0",
+      "reply 2",
+      "switch",
+      "start 5 5 0 1",
+      "reply 1",
+      "reply 3",
+      "switch",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-280",
+    "events": [
+      "start 1 4 0 0",
+      "start 5 1 1 1",
+      "start 2 3 1 0",
+      "start 4 2 0 1",
+      "reply 5",
+      "start 3 5 1 0",
+      "reply 4",
+      "reply 3",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-281",
+    "events": [
+      "start 2 4 0 1",
+      "reply 2",
+      "start 5 3 0 1",
+      "start 4 5 1 1",
+      "reply 5",
+      "start 3 1 1 1",
+      "reply 4",
+      "switch",
+      "start 1 2 0 1",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-282",
+    "events": [
+      "start 5 4 1 1",
+      "start 2 2 0 1",
+      "start 4 1 1 1",
+      "start 3 3 1 1",
+      "start 1 5 0 0",
+      "reply 4",
+      "reply 1",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "switch",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-283",
+    "events": [
+      "start 4 1 1 1",
+      "reply 4",
+      "start 2 2 1 0",
+      "reply 2",
+      "start 1 5 0 1",
+      "start 3 3 1 1",
+      "start 5 4 1 1",
+      "reply 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-284",
+    "events": [
+      "start 4 1 0 1",
+      "start 2 5 1 1",
+      "switch",
+      "start 1 2 1 0",
+      "start 3 4 0 1",
+      "reply 4",
+      "reply 2",
+      "reply 3",
+      "start 5 3 1 1",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-285",
+    "events": [
+      "start 3 2 1 1",
+      "start 4 1 0 1",
+      "start 5 4 1 1",
+      "start 2 3 0 0",
+      "start 1 5 0 1",
+      "reply 1",
+      "switch",
+      "reply 5",
+      "reply 2",
+      "reply 4",
+      "switch",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-286",
+    "events": [
+      "start 3 1 0 1",
+      "start 5 4 0 0",
+      "start 2 3 0 1",
+      "start 4 2 0 1",
+      "reply 5",
+      "reply 3",
+      "start 1 5 1 1",
+      "reply 2",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-287",
+    "events": [
+      "start 2 1 0 1",
+      "start 3 3 0 0",
+      "reply 3",
+      "start 5 5 1 1",
+      "start 4 4 1 1",
+      "start 1 2 0 1",
+      "reply 2",
+      "reply 4",
+      "switch",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-288",
+    "events": [
+      "start 1 1 0 1",
+      "reply 1",
+      "start 4 2 1 1",
+      "start 3 4 1 1",
+      "start 5 3 0 1",
+      "start 2 5 1 1",
+      "reply 4",
+      "reply 3",
+      "switch",
+      "reply 2",
+      "switch",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-289",
+    "events": [
+      "start 2 5 1 0",
+      "start 4 1 1 1",
+      "start 3 3 1 0",
+      "start 5 2 1 0",
+      "start 1 4 1 1",
+      "reply 2",
+      "reply 1",
+      "reply 3",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-290",
+    "events": [
+      "start 2 4 1 1",
+      "start 1 1 1 1",
+      "start 5 3 1 1",
+      "start 4 2 0 1",
+      "reply 4",
+      "start 3 5 1 1",
+      "switch",
+      "reply 3",
+      "reply 1",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-291",
+    "events": [
+      "start 4 3 1 0",
+      "reply 4",
+      "start 5 4 1 1",
+      "start 3 2 0 1",
+      "reply 3",
+      "reply 5",
+      "start 1 5 0 1",
+      "switch",
+      "reply 1",
+      "start 2 1 1 1",
+      "switch",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-292",
+    "events": [
+      "start 1 1 0 1",
+      "reply 1",
+      "start 3 5 1 1",
+      "reply 3",
+      "start 4 4 0 1",
+      "start 5 3 1 1",
+      "reply 4",
+      "reply 5",
+      "start 2 2 1 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-293",
+    "events": [
+      "start 4 1 0 1",
+      "reply 4",
+      "start 3 4 1 1",
+      "reply 3",
+      "start 5 3 1 1",
+      "start 1 5 1 0",
+      "switch",
+      "start 2 2 1 1",
+      "reply 2",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-294",
+    "events": [
+      "start 1 4 0 1",
+      "reply 1",
+      "start 5 1 0 1",
+      "start 3 5 1 1",
+      "start 2 2 0 0",
+      "start 4 3 1 0",
+      "reply 2",
+      "reply 4",
+      "switch",
+      "switch",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-295",
+    "events": [
+      "start 4 5 0 1",
+      "start 2 3 0 1",
+      "start 3 4 0 1",
+      "reply 4",
+      "reply 3",
+      "start 1 1 1 0",
+      "start 5 2 0 1",
+      "reply 1",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-296",
+    "events": [
+      "start 4 1 1 1",
+      "start 3 3 1 0",
+      "start 2 2 1 0",
+      "reply 3",
+      "switch",
+      "start 1 5 0 0",
+      "start 5 4 0 0",
+      "reply 5",
+      "reply 1",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-297",
+    "events": [
+      "start 5 5 0 1",
+      "start 2 3 0 1",
+      "switch",
+      "start 4 2 1 1",
+      "reply 5",
+      "reply 4",
+      "reply 2",
+      "start 3 4 0 1",
+      "reply 3",
+      "start 1 1 0 1",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-298",
+    "events": [
+      "start 5 5 1 0",
+      "reply 5",
+      "start 4 2 0 1",
+      "reply 4",
+      "start 3 4 0 1",
+      "reply 3",
+      "start 1 1 1 0",
+      "start 2 3 0 1",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-299",
+    "events": [
+      "start 3 2 0 1",
+      "start 5 1 1 1",
+      "start 4 5 1 1",
+      "switch",
+      "start 2 4 1 1",
+      "reply 3",
+      "start 1 3 0 1",
+      "reply 4",
+      "reply 2",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-300",
+    "events": [
+      "start 4 5 1 1",
+      "switch",
+      "start 3 1 0 1",
+      "start 1 4 0 1",
+      "reply 1",
+      "reply 3",
+      "start 2 2 1 1",
+      "switch",
+      "start 5 3 0 0",
+      "reply 4",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-301",
+    "events": [
+      "start 1 2 1 0",
+      "start 5 4 1 0",
+      "reply 5",
+      "start 4 1 1 0",
+      "start 2 3 1 1",
+      "start 3 5 1 1",
+      "reply 4",
+      "reply 2",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-302",
+    "events": [
+      "start 5 3 0 0",
+      "start 3 4 0 1",
+      "start 1 1 1 0",
+      "reply 5",
+      "start 4 5 0 1",
+      "switch",
+      "start 2 2 1 1",
+      "reply 1",
+      "reply 3",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-303",
+    "events": [
+      "start 2 5 0 1",
+      "start 5 3 0 1",
+      "start 1 1 1 1",
+      "reply 1",
+      "reply 2",
+      "start 3 2 1 0",
+      "start 4 4 1 1",
+      "switch",
+      "reply 5",
+      "switch",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-304",
+    "events": [
+      "start 1 4 0 0",
+      "reply 1",
+      "start 4 5 0 0",
+      "start 3 1 1 0",
+      "start 5 2 0 1",
+      "start 2 3 0 1",
+      "reply 3",
+      "reply 4",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-305",
+    "events": [
+      "start 5 5 0 1",
+      "reply 5",
+      "start 1 3 0 1",
+      "start 2 1 0 0",
+      "switch",
+      "start 4 2 1 1",
+      "start 3 4 0 1",
+      "reply 2",
+      "reply 4",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-306",
+    "events": [
+      "start 3 5 1 1",
+      "start 4 2 1 1",
+      "reply 4",
+      "start 1 3 0 1",
+      "start 2 4 0 1",
+      "switch",
+      "switch",
+      "start 5 1 1 1",
+      "reply 3",
+      "reply 5",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-307",
+    "events": [
+      "start 5 5 0 1",
+      "start 3 3 1 0",
+      "start 4 1 0 1",
+      "start 1 4 0 1",
+      "start 2 2 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 4",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-308",
+    "events": [
+      "start 5 5 0 1",
+      "reply 5",
+      "start 1 3 1 1",
+      "start 3 2 1 1",
+      "start 4 4 1 0",
+      "reply 1",
+      "start 2 1 1 0",
+      "switch",
+      "reply 3",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-309",
+    "events": [
+      "start 4 2 0 1",
+      "reply 4",
+      "start 1 5 1 0",
+      "start 5 1 0 1",
+      "start 2 3 1 0",
+      "reply 2",
+      "start 3 4 1 1",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-310",
+    "events": [
+      "start 2 4 1 1",
+      "start 4 3 1 1",
+      "start 3 1 1 1",
+      "start 5 5 1 1",
+      "start 1 2 0 1",
+      "reply 4",
+      "reply 5",
+      "reply 1",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-311",
+    "events": [
+      "start 5 5 1 0",
+      "start 3 3 0 0",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "start 1 4 1 0",
+      "start 4 1 1 1",
+      "start 2 2 0 0",
+      "reply 2",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-312",
+    "events": [
+      "start 1 2 0 0",
+      "start 2 3 1 0",
+      "switch",
+      "switch",
+      "start 5 1 1 0",
+      "start 3 4 1 1",
+      "reply 3",
+      "reply 2",
+      "start 4 5 1 1",
+      "reply 4",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-313",
+    "events": [
+      "start 3 1 0 1",
+      "reply 3",
+      "start 4 4 1 1",
+      "reply 4",
+      "start 1 5 1 1",
+      "start 5 2 1 1",
+      "start 2 3 1 1",
+      "reply 5",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-314",
+    "events": [
+      "start 2 2 0 1",
+      "switch",
+      "start 5 3 1 1",
+      "reply 2",
+      "reply 5",
+      "start 4 1 1 0",
+      "start 3 5 0 1",
+      "start 1 4 1 0",
+      "reply 3",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-315",
+    "events": [
+      "start 4 5 1 1",
+      "reply 4",
+      "start 5 4 0 1",
+      "start 1 1 0 1",
+      "start 3 3 0 0",
+      "start 2 2 1 1",
+      "switch",
+      "switch",
+      "reply 2",
+      "reply 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-316",
+    "events": [
+      "start 2 2 1 1",
+      "start 4 1 1 1",
+      "start 5 5 1 1",
+      "start 3 3 1 0",
+      "start 1 4 0 1",
+      "reply 2",
+      "reply 4",
+      "reply 5",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-317",
+    "events": [
+      "start 4 5 0 1",
+      "reply 4",
+      "start 5 2 0 1",
+      "switch",
+      "start 3 1 0 1",
+      "reply 3",
+      "reply 5",
+      "start 1 4 0 1",
+      "reply 1",
+      "start 2 3 0 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-318",
+    "events": [
+      "start 1 3 1 1",
+      "start 2 5 0 1",
+      "start 3 4 1 1",
+      "start 5 2 0 1",
+      "reply 5",
+      "start 4 1 0 1",
+      "switch",
+      "reply 1",
+      "reply 4",
+      "switch",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-319",
+    "events": [
+      "start 4 1 0 1",
+      "reply 4",
+      "start 3 5 0 0",
+      "start 5 3 1 1",
+      "reply 5",
+      "reply 3",
+      "start 2 4 0 1",
+      "reply 2",
+      "start 1 2 1 1",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-320",
+    "events": [
+      "start 5 3 1 0",
+      "reply 5",
+      "start 3 4 1 1",
+      "start 2 5 1 1",
+      "reply 2",
+      "start 4 1 1 1",
+      "start 1 2 0 1",
+      "reply 3",
+      "switch",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-321",
+    "events": [
+      "start 4 3 1 1",
+      "reply 4",
+      "start 2 5 1 1",
+      "start 5 1 0 1",
+      "start 1 4 0 1",
+      "start 3 2 1 1",
+      "reply 2",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-322",
+    "events": [
+      "start 5 2 0 0",
+      "start 1 5 1 1",
+      "start 4 3 1 1",
+      "reply 4",
+      "start 2 1 0 1",
+      "start 3 4 0 1",
+      "reply 2",
+      "reply 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-323",
+    "events": [
+      "start 2 3 0 1",
+      "start 3 1 0 1",
+      "start 5 4 0 1",
+      "start 1 2 0 1",
+      "switch",
+      "start 4 5 0 0",
+      "reply 3",
+      "reply 5",
+      "reply 1",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-324",
+    "events": [
+      "start 5 2 0 0",
+      "reply 5",
+      "start 3 1 1 1",
+      "reply 3",
+      "start 2 3 1 1",
+      "start 1 4 1 1",
+      "start 4 5 0 1",
+      "reply 4",
+      "switch",
+      "reply 1",
+      "switch",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-325",
+    "events": [
+      "start 2 5 1 1",
+      "start 5 1 0 1",
+      "reply 2",
+      "start 3 4 0 1",
+      "start 1 3 1 1",
+      "reply 3",
+      "start 4 2 0 0",
+      "reply 5",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-326",
+    "events": [
+      "start 3 2 1 1",
+      "start 1 3 0 1",
+      "start 5 5 1 0",
+      "start 4 4 0 1",
+      "start 2 1 0 1",
+      "switch",
+      "reply 5",
+      "reply 1",
+      "reply 2",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-327",
+    "events": [
+      "start 3 2 1 0",
+      "reply 3",
+      "start 1 4 1 1",
+      "start 5 5 0 1",
+      "switch",
+      "start 2 1 0 1",
+      "switch",
+      "start 4 3 1 1",
+      "reply 4",
+      "reply 5",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-328",
+    "events": [
+      "start 2 5 1 1",
+      "start 4 1 0 1",
+      "start 1 2 1 1",
+      "start 5 4 0 1",
+      "start 3 3 0 1",
+      "reply 1",
+      "reply 4",
+      "reply 3",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-329",
+    "events": [
+      "start 3 2 0 1",
+      "start 2 3 0 1",
+      "start 5 4 1 1",
+      "switch",
+      "start 4 5 0 0",
+      "reply 4",
+      "start 1 1 0 1",
+      "reply 1",
+      "reply 5",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-330",
+    "events": [
+      "start 3 2 0 1",
+      "start 5 3 0 1",
+      "reply 5",
+      "start 4 1 1 0",
+      "start 2 5 0 1",
+      "start 1 4 1 1",
+      "reply 3",
+      "switch",
+      "reply 1",
+      "switch",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-331",
+    "events": [
+      "start 1 3 0 0",
+      "start 2 2 1 1",
+      "start 3 4 1 0",
+      "start 5 1 1 1",
+      "start 4 5 0 1",
+      "reply 4",
+      "reply 2",
+      "reply 5",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-332",
+    "events": [
+      "start 3 3 1 1",
+      "reply 3",
+      "start 1 5 1 1",
+      "reply 1",
+      "start 5 2 0 0",
+      "start 2 4 1 0",
+      "start 4 1 0 1",
+      "reply 2",
+      "switch",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-333",
+    "events": [
+      "start 5 4 0 1",
+      "reply 5",
+      "start 4 5 1 0",
+      "reply 4",
+      "start 3 3 1 0",
+      "start 2 2 1 1",
+      "switch",
+      "reply 2",
+      "start 1 1 0 1",
+      "reply 1",
+      "switch",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-334",
+    "events": [
+      "start 1 5 0 1",
+      "start 2 3 1 1",
+      "reply 2",
+      "reply 1",
+      "start 5 4 0 1",
+      "reply 5",
+      "start 3 1 0 1",
+      "start 4 2 0 1",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-335",
+    "events": [
+      "start 2 1 1 1",
+      "reply 2",
+      "start 3 2 0 1",
+      "start 4 4 1 1",
+      "start 5 5 0 1",
+      "switch",
+      "start 1 3 0 1",
+      "reply 3",
+      "reply 4",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-336",
+    "events": [
+      "start 4 3 1 0",
+      "start 2 2 0 1",
+      "switch",
+      "start 3 4 0 1",
+      "reply 3",
+      "switch",
+      "start 1 5 1 1",
+      "start 5 1 1 1",
+      "reply 4",
+      "reply 2",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-337",
+    "events": [
+      "start 5 5 1 0",
+      "reply 5",
+      "start 3 4 0 0",
+      "reply 3",
+      "start 2 2 1 1",
+      "start 1 3 0 0",
+      "start 4 1 0 0",
+      "reply 1",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-338",
+    "events": [
+      "start 2 1 0 1",
+      "reply 2",
+      "start 4 5 0 1",
+      "start 3 3 1 1",
+      "reply 3",
+      "start 5 2 0 1",
+      "switch",
+      "start 1 4 1 0",
+      "reply 4",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-339",
+    "events": [
+      "start 5 3 1 1",
+      "reply 5",
+      "start 2 2 0 0",
+      "start 1 5 0 0",
+      "start 4 4 1 1",
+      "switch",
+      "start 3 1 1 1",
+      "reply 3",
+      "reply 1",
+      "switch",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-340",
+    "events": [
+      "start 1 5 1 1",
+      "reply 1",
+      "start 2 1 0 1",
+      "start 3 3 0 1",
+      "reply 2",
+      "reply 3",
+      "start 5 4 0 1",
+      "start 4 2 1 0",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-341",
+    "events": [
+      "start 2 1 0 1",
+      "start 1 4 0 1",
+      "start 5 3 1 1",
+      "switch",
+      "start 4 2 1 1",
+      "start 3 5 0 1",
+      "reply 5",
+      "reply 2",
+      "reply 4",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-342",
+    "events": [
+      "start 5 4 1 1",
+      "start 2 3 1 1",
+      "start 3 5 0 1",
+      "switch",
+      "start 1 1 0 1",
+      "reply 5",
+      "switch",
+      "start 4 2 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-343",
+    "events": [
+      "start 1 2 0 0",
+      "reply 1",
+      "start 3 5 1 1",
+      "reply 3",
+      "start 2 3 1 0",
+      "reply 2",
+      "start 5 1 1 1",
+      "start 4 4 0 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-344",
+    "events": [
+      "start 5 5 0 1",
+      "switch",
+      "start 1 1 0 1",
+      "start 3 3 1 1",
+      "start 4 2 1 1",
+      "reply 5",
+      "start 2 4 1 0",
+      "reply 3",
+      "reply 2",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-345",
+    "events": [
+      "start 3 4 0 0",
+      "reply 3",
+      "start 4 3 1 0",
+      "reply 4",
+      "start 5 2 0 1",
+      "start 1 1 1 1",
+      "start 2 5 1 0",
+      "switch",
+      "reply 1",
+      "reply 2",
+      "switch",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-346",
+    "events": [
+      "start 3 1 1 1",
+      "start 2 3 0 1",
+      "reply 2",
+      "start 4 2 0 1",
+      "start 1 5 0 1",
+      "reply 1",
+      "reply 4",
+      "start 5 4 0 1",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-347",
+    "events": [
+      "start 1 2 1 0",
+      "reply 1",
+      "start 5 3 1 1",
+      "start 3 4 0 1",
+      "reply 3",
+      "start 2 1 0 0",
+      "start 4 5 1 1",
+      "switch",
+      "reply 2",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-348",
+    "events": [
+      "start 3 2 0 1",
+      "start 2 4 0 1",
+      "start 5 3 0 0",
+      "reply 3",
+      "switch",
+      "start 4 5 1 1",
+      "start 1 1 1 1",
+      "switch",
+      "reply 2",
+      "reply 1",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-349",
+    "events": [
+      "start 1 3 1 1",
+      "reply 1",
+      "start 5 1 1 1",
+      "reply 5",
+      "start 2 4 0 1",
+      "reply 2",
+      "start 3 2 0 0",
+      "start 4 5 0 1",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-350",
+    "events": [
+      "start 3 3 1 1",
+      "start 2 5 1 1",
+      "start 5 2 1 1",
+      "reply 3",
+      "switch",
+      "start 4 1 0 0",
+      "start 1 4 0 1",
+      "reply 1",
+      "reply 4",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-351",
+    "events": [
+      "start 5 3 1 1",
+      "reply 5",
+      "start 4 2 0 1",
+      "reply 4",
+      "start 3 4 1 0",
+      "switch",
+      "reply 3",
+      "start 1 1 0 0",
+      "switch",
+      "reply 1",
+      "start 2 5 1 0",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-352",
+    "events": [
+      "start 2 5 1 1",
+      "start 3 1 0 1",
+      "reply 2",
+      "start 4 4 1 1",
+      "start 1 2 1 1",
+      "reply 4",
+      "reply 3",
+      "start 5 3 1 1",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-353",
+    "events": [
+      "start 1 2 0 0",
+      "start 5 3 1 1",
+      "start 4 5 0 1",
+      "switch",
+      "start 2 1 1 1",
+      "reply 1",
+      "start 3 4 1 0",
+      "reply 5",
+      "reply 4",
+      "reply 2",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-354",
+    "events": [
+      "start 3 2 1 1",
+      "start 4 4 1 1",
+      "start 5 1 1 1",
+      "reply 4",
+      "start 2 5 1 1",
+      "switch",
+      "start 1 3 1 1",
+      "reply 1",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-355",
+    "events": [
+      "start 3 2 1 0",
+      "start 5 3 1 1",
+      "start 2 1 0 0",
+      "start 4 5 0 0",
+      "start 1 4 0 0",
+      "reply 3",
+      "reply 2",
+      "reply 4",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-356",
+    "events": [
+      "start 2 5 0 0",
+      "switch",
+      "reply 2",
+      "start 4 2 0 0",
+      "start 5 4 1 1",
+      "start 3 3 0 1",
+      "reply 3",
+      "start 1 1 1 1",
+      "reply 5",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-357",
+    "events": [
+      "start 3 2 0 0",
+      "start 2 4 1 1",
+      "reply 3",
+      "start 1 3 1 1",
+      "start 4 1 0 1",
+      "reply 1",
+      "reply 4",
+      "start 5 5 1 0",
+      "switch",
+      "switch",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-358",
+    "events": [
+      "start 5 1 0 1",
+      "start 1 2 1 1",
+      "start 4 3 0 0",
+      "start 3 5 1 1",
+      "start 2 4 0 0",
+      "reply 3",
+      "reply 4",
+      "reply 5",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-359",
+    "events": [
+      "start 5 4 1 0",
+      "switch",
+      "start 2 3 1 1",
+      "start 3 2 1 1",
+      "reply 2",
+      "reply 5",
+      "reply 3",
+      "start 4 5 1 1",
+      "start 1 1 1 1",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-360",
+    "events": [
+      "start 4 4 0 1",
+      "start 1 1 1 1",
+      "start 2 3 0 0",
+      "start 5 2 1 1",
+      "start 3 5 0 1",
+      "reply 4",
+      "switch",
+      "reply 3",
+      "switch",
+      "reply 2",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-361",
+    "events": [
+      "start 4 5 0 0",
+      "start 3 1 1 0",
+      "start 1 4 0 0",
+      "start 2 2 1 1",
+      "start 5 3 1 0",
+      "reply 5",
+      "reply 2",
+      "reply 1",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-362",
+    "events": [
+      "start 4 5 1 1",
+      "start 1 3 1 0",
+      "start 3 4 1 1",
+      "start 2 2 1 1",
+      "reply 2",
+      "switch",
+      "start 5 1 0 1",
+      "reply 5",
+      "reply 1",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-363",
+    "events": [
+      "start 3 5 0 1",
+      "reply 3",
+      "start 4 4 1 1",
+      "start 1 1 1 1",
+      "start 2 2 1 0",
+      "start 5 3 0 1",
+      "switch",
+      "reply 1",
+      "reply 2",
+      "reply 5",
+      "switch",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-364",
+    "events": [
+      "start 4 1 1 0",
+      "reply 4",
+      "start 3 3 1 1",
+      "start 5 4 0 1",
+      "start 1 5 0 0",
+      "start 2 2 0 1",
+      "reply 5",
+      "reply 3",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-365",
+    "events": [
+      "start 1 1 0 1",
+      "start 3 3 0 1",
+      "reply 3",
+      "start 2 2 0 1",
+      "switch",
+      "reply 2",
+      "start 4 4 1 1",
+      "start 5 5 0 1",
+      "reply 4",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-366",
+    "events": [
+      "start 3 4 0 1",
+      "reply 3",
+      "start 1 1 1 1",
+      "start 2 5 0 1",
+      "start 5 3 1 1",
+      "start 4 2 1 1",
+      "reply 4",
+      "reply 5",
+      "switch",
+      "switch",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-367",
+    "events": [
+      "start 5 4 1 1",
+      "reply 5",
+      "start 2 1 0 1",
+      "start 3 3 1 1",
+      "start 4 2 1 1",
+      "start 1 5 1 1",
+      "reply 4",
+      "reply 2",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-368",
+    "events": [
+      "start 3 4 0 0",
+      "reply 3",
+      "start 1 1 1 1",
+      "start 2 2 1 1",
+      "switch",
+      "reply 2",
+      "start 5 5 0 1",
+      "start 4 3 1 1",
+      "reply 5",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-369",
+    "events": [
+      "start 4 1 0 1",
+      "start 3 4 0 1",
+      "reply 3",
+      "reply 4",
+      "start 1 2 0 0",
+      "start 2 5 0 1",
+      "start 5 3 1 1",
+      "switch",
+      "reply 2",
+      "switch",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-370",
+    "events": [
+      "start 5 2 1 1",
+      "reply 5",
+      "start 4 5 0 1",
+      "reply 4",
+      "start 3 3 1 1",
+      "reply 3",
+      "start 1 1 1 0",
+      "reply 1",
+      "start 2 4 1 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-371",
+    "events": [
+      "start 1 2 1 1",
+      "switch",
+      "start 2 3 0 1",
+      "reply 1",
+      "start 3 1 0 1",
+      "reply 2",
+      "start 5 5 1 0",
+      "reply 3",
+      "reply 5",
+      "start 4 4 1 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-372",
+    "events": [
+      "start 2 3 0 1",
+      "reply 2",
+      "start 5 5 1 1",
+      "start 3 4 1 1",
+      "reply 5",
+      "start 4 1 1 1",
+      "reply 3",
+      "start 1 2 1 1",
+      "switch",
+      "reply 4",
+      "switch",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-373",
+    "events": [
+      "start 1 5 1 1",
+      "reply 1",
+      "start 4 4 0 1",
+      "start 2 2 1 1",
+      "start 5 1 0 1",
+      "reply 4",
+      "start 3 3 1 1",
+      "reply 5",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-374",
+    "events": [
+      "start 5 1 1 1",
+      "reply 5",
+      "start 1 5 0 1",
+      "start 2 2 0 1",
+      "start 4 4 0 1",
+      "reply 1",
+      "start 3 3 0 1",
+      "switch",
+      "reply 3",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-375",
+    "events": [
+      "start 1 3 0 1",
+      "start 4 1 1 1",
+      "switch",
+      "switch",
+      "start 2 5 1 0",
+      "start 3 2 0 1",
+      "start 5 4 0 1",
+      "reply 1",
+      "reply 5",
+      "reply 3",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-376",
+    "events": [
+      "start 5 3 0 1",
+      "reply 5",
+      "start 4 1 0 0",
+      "reply 4",
+      "start 1 4 0 0",
+      "reply 1",
+      "start 3 5 1 1",
+      "reply 3",
+      "start 2 2 1 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-377",
+    "events": [
+      "start 4 2 0 0",
+      "reply 4",
+      "start 5 4 0 1",
+      "start 2 3 1 1",
+      "start 3 5 1 1",
+      "start 1 1 1 0",
+      "reply 2",
+      "reply 1",
+      "switch",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-378",
+    "events": [
+      "start 3 3 0 0",
+      "start 1 1 1 0",
+      "switch",
+      "start 4 4 0 1",
+      "reply 1",
+      "switch",
+      "start 5 2 0 0",
+      "start 2 5 0 1",
+      "reply 5",
+      "reply 2",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-379",
+    "events": [
+      "start 2 4 1 1",
+      "reply 2",
+      "start 3 1 0 1",
+      "start 4 5 1 1",
+      "start 1 2 0 1",
+      "start 5 3 0 1",
+      "reply 5",
+      "reply 4",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-380",
+    "events": [
+      "start 2 1 1 1",
+      "start 3 3 1 0",
+      "start 1 4 1 0",
+      "reply 1",
+      "reply 3",
+      "start 4 5 1 1",
+      "switch",
+      "reply 2",
+      "reply 4",
+      "start 5 2 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-381",
+    "events": [
+      "start 3 1 0 1",
+      "start 5 3 1 1",
+      "switch",
+      "start 2 2 1 0",
+      "reply 2",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "start 4 5 1 1",
+      "start 1 4 1 0",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-382",
+    "events": [
+      "start 3 1 1 1",
+      "reply 3",
+      "start 1 3 0 1",
+      "start 5 4 1 1",
+      "start 2 2 0 1",
+      "start 4 5 1 1",
+      "reply 2",
+      "reply 5",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-383",
+    "events": [
+      "start 3 5 1 1",
+      "switch",
+      "reply 3",
+      "start 1 3 1 0",
+      "start 4 1 0 1",
+      "start 5 4 1 0",
+      "start 2 2 0 0",
+      "reply 4",
+      "reply 2",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-384",
+    "events": [
+      "start 4 4 0 1",
+      "start 2 5 0 1",
+      "reply 4",
+      "start 5 1 1 1",
+      "reply 2",
+      "switch",
+      "start 1 3 1 0",
+      "start 3 2 0 1",
+      "reply 3",
+      "switch",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-385",
+    "events": [
+      "start 2 1 1 0",
+      "reply 2",
+      "start 3 4 1 1",
+      "start 5 5 1 1",
+      "start 4 2 0 0",
+      "reply 4",
+      "reply 3",
+      "start 1 3 1 1",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-386",
+    "events": [
+      "start 1 5 0 1",
+      "start 4 4 0 1",
+      "start 2 3 1 1",
+      "reply 4",
+      "start 5 1 1 1",
+      "start 3 2 1 1",
+      "switch",
+      "reply 1",
+      "reply 2",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-387",
+    "events": [
+      "start 2 1 0 1",
+      "start 4 4 0 1",
+      "switch",
+      "start 5 5 0 1",
+      "start 1 3 0 0",
+      "start 3 2 1 0",
+      "reply 4",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-388",
+    "events": [
+      "start 1 1 0 1",
+      "start 2 4 1 1",
+      "start 4 2 1 0",
+      "start 5 5 1 1",
+      "reply 4",
+      "start 3 3 0 1",
+      "reply 3",
+      "reply 2",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-389",
+    "events": [
+      "start 3 4 0 1",
+      "start 5 1 1 1",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "start 1 2 1 0",
+      "reply 1",
+      "start 4 3 1 1",
+      "start 2 5 0 0",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-390",
+    "events": [
+      "start 4 3 1 1",
+      "reply 4",
+      "start 2 4 0 1",
+      "switch",
+      "start 5 2 1 1",
+      "start 3 1 0 1",
+      "start 1 5 0 1",
+      "switch",
+      "reply 2",
+      "reply 3",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-391",
+    "events": [
+      "start 4 3 1 1",
+      "start 3 5 0 1",
+      "reply 3",
+      "start 1 1 1 1",
+      "reply 1",
+      "reply 4",
+      "start 5 2 1 1",
+      "reply 5",
+      "start 2 4 1 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-392",
+    "events": [
+      "start 3 4 0 1",
+      "reply 3",
+      "start 4 5 0 1",
+      "start 1 1 0 1",
+      "start 2 2 1 0",
+      "reply 4",
+      "switch",
+      "reply 2",
+      "start 5 3 0 1",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-393",
+    "events": [
+      "start 2 3 0 1",
+      "switch",
+      "start 1 4 1 1",
+      "start 4 1 0 1",
+      "start 5 5 1 0",
+      "start 3 2 1 1",
+      "reply 4",
+      "reply 5",
+      "reply 2",
+      "switch",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-394",
+    "events": [
+      "start 1 4 1 1",
+      "reply 1",
+      "start 2 1 1 1",
+      "start 3 5 0 1",
+      "reply 3",
+      "reply 2",
+      "start 5 3 0 0",
+      "reply 5",
+      "start 4 2 1 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-395",
+    "events": [
+      "start 1 2 1 1",
+      "reply 1",
+      "start 4 5 0 1",
+      "start 2 3 0 1",
+      "start 5 1 0 1",
+      "switch",
+      "start 3 4 0 1",
+      "reply 4",
+      "reply 3",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-396",
+    "events": [
+      "start 4 5 1 1",
+      "start 1 1 0 1",
+      "start 3 4 1 1",
+      "start 2 3 0 1",
+      "reply 3",
+      "reply 4",
+      "switch",
+      "start 5 2 1 0",
+      "reply 2",
+      "switch",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-397",
+    "events": [
+      "start 3 2 0 1",
+      "reply 3",
+      "start 2 4 1 1",
+      "start 1 3 0 0",
+      "reply 2",
+      "reply 1",
+      "start 5 1 0 1",
+      "start 4 5 0 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-398",
+    "events": [
+      "start 5 2 0 1",
+      "start 1 1 0 1",
+      "start 3 3 0 1",
+      "switch",
+      "start 2 4 1 1",
+      "start 4 5 1 1",
+      "reply 2",
+      "reply 3",
+      "reply 4",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-399",
+    "events": [
+      "start 5 3 0 1",
+      "switch",
+      "start 4 5 0 1",
+      "start 2 2 0 1",
+      "start 1 1 1 1",
+      "reply 4",
+      "switch",
+      "start 3 4 1 1",
+      "reply 5",
+      "reply 3",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-400",
+    "events": [
+      "start 4 4 0 0",
+      "start 5 2 0 1",
+      "start 3 1 1 0",
+      "start 2 3 1 0",
+      "reply 4",
+      "start 1 5 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-401",
+    "events": [
+      "start 3 1 1 1",
+      "start 1 4 0 1",
+      "start 2 2 0 1",
+      "start 5 3 0 1",
+      "switch",
+      "start 4 5 1 1",
+      "reply 2",
+      "reply 3",
+      "reply 1",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-402",
+    "events": [
+      "start 5 4 1 1",
+      "reply 5",
+      "start 3 2 0 0",
+      "switch",
+      "reply 3",
+      "start 2 5 0 1",
+      "start 1 1 0 1",
+      "reply 1",
+      "switch",
+      "reply 2",
+      "start 4 3 1 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-403",
+    "events": [
+      "start 3 1 1 1",
+      "start 5 5 0 0",
+      "reply 3",
+      "reply 5",
+      "start 1 2 0 0",
+      "start 4 4 1 0",
+      "start 2 3 1 1",
+      "reply 2",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-404",
+    "events": [
+      "start 4 4 1 0",
+      "switch",
+      "reply 4",
+      "start 5 2 0 0",
+      "start 3 3 1 0",
+      "start 1 1 0 1",
+      "start 2 5 1 1",
+      "reply 3",
+      "reply 1",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-405",
+    "events": [
+      "start 4 4 1 1",
+      "start 3 5 0 0",
+      "start 1 2 0 1",
+      "start 2 3 1 1",
+      "reply 3",
+      "reply 4",
+      "switch",
+      "start 5 1 0 0",
+      "reply 1",
+      "switch",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-406",
+    "events": [
+      "start 3 3 0 1",
+      "reply 3",
+      "start 1 4 1 1",
+      "start 4 5 0 1",
+      "reply 4",
+      "start 2 1 0 1",
+      "reply 2",
+      "start 5 2 1 1",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-407",
+    "events": [
+      "start 1 3 0 1",
+      "start 3 1 1 1",
+      "start 5 4 1 1",
+      "start 2 2 1 1",
+      "reply 2",
+      "reply 5",
+      "start 4 5 0 0",
+      "reply 4",
+      "switch",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-408",
+    "events": [
+      "start 2 5 1 1",
+      "switch",
+      "start 5 3 0 0",
+      "start 4 4 0 1",
+      "start 1 2 0 0",
+      "reply 2",
+      "reply 5",
+      "start 3 1 0 1",
+      "reply 4",
+      "switch",
+      "reply 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-409",
+    "events": [
+      "start 4 2 0 1",
+      "start 2 5 1 1",
+      "reply 4",
+      "reply 2",
+      "start 3 1 1 1",
+      "start 1 3 1 1",
+      "start 5 4 0 1",
+      "reply 5",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-410",
+    "events": [
+      "start 5 1 1 1",
+      "start 4 5 0 1",
+      "start 1 3 0 0",
+      "reply 4",
+      "start 3 2 1 1",
+      "switch",
+      "reply 3",
+      "start 2 4 0 1",
+      "reply 5",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-411",
+    "events": [
+      "start 1 3 0 1",
+      "start 2 5 1 1",
+      "reply 1",
+      "start 3 4 0 1",
+      "start 4 1 1 1",
+      "reply 2",
+      "switch",
+      "switch",
+      "reply 4",
+      "start 5 2 0 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-412",
+    "events": [
+      "start 5 3 1 1",
+      "reply 5",
+      "start 1 1 0 1",
+      "start 3 2 1 1",
+      "reply 3",
+      "start 4 5 1 0",
+      "start 2 4 0 1",
+      "reply 1",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-413",
+    "events": [
+      "start 1 2 1 1",
+      "switch",
+      "start 4 5 1 1",
+      "start 2 1 0 0",
+      "reply 1",
+      "start 5 4 0 1",
+      "start 3 3 1 1",
+      "reply 5",
+      "reply 4",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-414",
+    "events": [
+      "start 1 1 0 0",
+      "reply 1",
+      "start 4 3 1 0",
+      "start 3 5 0 0",
+      "switch",
+      "start 5 2 0 1",
+      "start 2 4 0 1",
+      "reply 3",
+      "reply 2",
+      "reply 5",
+      "switch",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-415",
+    "events": [
+      "start 4 2 1 1",
+      "start 5 5 1 1",
+      "start 2 1 1 0",
+      "start 1 4 0 1",
+      "reply 4",
+      "start 3 3 1 0",
+      "reply 1",
+      "reply 5",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-416",
+    "events": [
+      "start 3 3 1 0",
+      "start 1 1 1 1",
+      "start 4 2 1 1",
+      "reply 1",
+      "reply 4",
+      "start 5 4 0 1",
+      "start 2 5 0 1",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-417",
+    "events": [
+      "start 2 2 1 0",
+      "reply 2",
+      "start 5 5 0 1",
+      "reply 5",
+      "start 1 1 0 1",
+      "start 3 4 1 1",
+      "start 4 3 0 1",
+      "reply 3",
+      "switch",
+      "switch",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-418",
+    "events": [
+      "start 5 1 1 1",
+      "reply 5",
+      "start 3 4 0 1",
+      "reply 3",
+      "start 4 2 1 1",
+      "start 2 5 0 1",
+      "start 1 3 1 1",
+      "reply 1",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-419",
+    "events": [
+      "start 4 3 1 1",
+      "start 5 1 1 1",
+      "reply 5",
+      "start 3 4 1 1",
+      "start 2 2 0 1",
+      "start 1 5 0 1",
+      "switch",
+      "reply 3",
+      "reply 4",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-420",
+    "events": [
+      "start 4 5 1 1",
+      "start 1 3 0 1",
+      "start 2 4 1 1",
+      "start 3 1 1 1",
+      "start 5 2 1 1",
+      "reply 4",
+      "reply 1",
+      "switch",
+      "reply 3",
+      "switch",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-421",
+    "events": [
+      "start 4 2 1 1",
+      "start 1 3 0 1",
+      "start 3 1 0 1",
+      "reply 1",
+      "reply 4",
+      "start 2 4 1 1",
+      "reply 3",
+      "start 5 5 1 1",
+      "reply 2",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-422",
+    "events": [
+      "start 2 3 0 1",
+      "start 5 2 0 1",
+      "start 3 5 0 1",
+      "start 4 1 0 1",
+      "reply 5",
+      "start 1 4 1 1",
+      "reply 3",
+      "switch",
+      "reply 1",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-423",
+    "events": [
+      "start 5 1 1 1",
+      "start 3 4 1 1",
+      "switch",
+      "start 1 2 0 1",
+      "start 4 3 0 0",
+      "switch",
+      "start 2 5 1 0",
+      "reply 3",
+      "reply 1",
+      "reply 5",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-424",
+    "events": [
+      "start 4 5 0 1",
+      "start 2 1 0 0",
+      "reply 2",
+      "reply 4",
+      "start 3 2 0 1",
+      "start 1 3 0 1",
+      "start 5 4 0 0",
+      "reply 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-425",
+    "events": [
+      "start 3 1 0 1",
+      "switch",
+      "start 4 4 0 1",
+      "start 2 2 1 1",
+      "reply 3",
+      "start 1 5 0 1",
+      "start 5 3 1 0",
+      "reply 5",
+      "reply 1",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-426",
+    "events": [
+      "start 4 1 1 1",
+      "reply 4",
+      "start 3 3 1 1",
+      "start 2 5 1 1",
+      "start 5 2 1 1",
+      "reply 3",
+      "reply 2",
+      "switch",
+      "start 1 4 0 1",
+      "reply 1",
+      "switch",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-427",
+    "events": [
+      "start 2 1 1 1",
+      "start 4 3 1 1",
+      "reply 2",
+      "start 3 4 0 0",
+      "start 5 2 0 1",
+      "start 1 5 0 1",
+      "reply 5",
+      "reply 4",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-428",
+    "events": [
+      "start 2 4 1 1",
+      "start 5 5 1 1",
+      "start 4 3 0 0",
+      "start 1 1 0 1",
+      "reply 5",
+      "reply 4",
+      "start 3 2 1 1",
+      "switch",
+      "reply 3",
+      "reply 1",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-429",
+    "events": [
+      "start 5 5 1 1",
+      "start 2 3 1 1",
+      "start 4 4 1 1",
+      "switch",
+      "start 3 2 0 0",
+      "start 1 1 0 1",
+      "reply 1",
+      "reply 2",
+      "reply 5",
+      "switch",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-430",
+    "events": [
+      "start 1 1 1 1",
+      "start 4 5 0 1",
+      "reply 1",
+      "reply 4",
+      "start 3 2 1 1",
+      "start 2 4 1 0",
+      "reply 3",
+      "reply 2",
+      "start 5 3 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-431",
+    "events": [
+      "start 1 2 1 1",
+      "reply 1",
+      "start 4 1 1 1",
+      "switch",
+      "start 3 4 1 0",
+      "start 2 3 0 1",
+      "start 5 5 1 0",
+      "reply 4",
+      "reply 5",
+      "reply 3",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-432",
+    "events": [
+      "start 2 3 0 1",
+      "switch",
+      "start 3 5 1 1",
+      "reply 2",
+      "reply 3",
+      "switch",
+      "start 5 2 0 1",
+      "start 1 4 1 1",
+      "reply 1",
+      "start 4 1 0 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-433",
+    "events": [
+      "start 4 1 1 1",
+      "start 5 4 1 1",
+      "reply 5",
+      "reply 4",
+      "start 1 5 0 1",
+      "reply 1",
+      "start 2 2 1 1",
+      "reply 2",
+      "start 3 3 0 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-434",
+    "events": [
+      "start 3 4 0 0",
+      "start 4 3 1 1",
+      "reply 3",
+      "start 5 1 0 1",
+      "start 2 5 0 0",
+      "start 1 2 1 1",
+      "reply 5",
+      "switch",
+      "reply 1",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-435",
+    "events": [
+      "start 4 2 1 1",
+      "start 3 4 0 1",
+      "reply 3",
+      "reply 4",
+      "start 5 1 0 1",
+      "switch",
+      "start 2 5 1 0",
+      "switch",
+      "start 1 3 1 1",
+      "reply 1",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-436",
+    "events": [
+      "start 3 4 1 1",
+      "start 1 1 1 1",
+      "reply 3",
+      "start 4 5 0 0",
+      "start 2 2 1 1",
+      "start 5 3 1 1",
+      "reply 4",
+      "reply 2",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-437",
+    "events": [
+      "start 3 1 1 1",
+      "switch",
+      "start 2 5 0 1",
+      "reply 2",
+      "start 5 2 1 1",
+      "reply 5",
+      "start 4 4 1 1",
+      "reply 3",
+      "start 1 3 1 0",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-438",
+    "events": [
+      "start 1 3 1 1",
+      "start 2 4 0 1",
+      "start 3 5 0 0",
+      "start 4 2 0 1",
+      "switch",
+      "reply 4",
+      "reply 2",
+      "start 5 1 1 0",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-439",
+    "events": [
+      "start 2 5 0 1",
+      "reply 2",
+      "start 1 1 1 1",
+      "start 4 2 0 0",
+      "reply 1",
+      "reply 4",
+      "start 3 4 1 0",
+      "reply 3",
+      "start 5 3 0 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-440",
+    "events": [
+      "start 2 1 1 1",
+      "start 3 3 1 1",
+      "reply 3",
+      "start 4 5 0 1",
+      "switch",
+      "start 1 4 1 1",
+      "start 5 2 1 1",
+      "reply 1",
+      "reply 4",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-441",
+    "events": [
+      "start 5 5 1 0",
+      "reply 5",
+      "start 2 3 1 1",
+      "start 1 2 1 1",
+      "switch",
+      "reply 2",
+      "start 3 1 0 1",
+      "reply 3",
+      "start 4 4 1 1",
+      "switch",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-442",
+    "events": [
+      "start 5 4 0 0",
+      "start 2 2 1 1",
+      "start 1 1 0 1",
+      "reply 5",
+      "reply 1",
+      "reply 2",
+      "start 3 5 1 1",
+      "start 4 3 1 1",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-443",
+    "events": [
+      "start 4 1 1 1",
+      "reply 4",
+      "start 5 4 0 1",
+      "reply 5",
+      "start 2 3 1 1",
+      "start 1 2 0 1",
+      "start 3 5 1 1",
+      "switch",
+      "reply 3",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-444",
+    "events": [
+      "start 1 3 1 1",
+      "start 5 2 0 1",
+      "start 3 1 0 1",
+      "start 2 5 0 1",
+      "reply 3",
+      "start 4 4 1 1",
+      "reply 4",
+      "switch",
+      "switch",
+      "reply 5",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-445",
+    "events": [
+      "start 2 3 1 0",
+      "reply 2",
+      "start 5 1 0 1",
+      "reply 5",
+      "start 1 4 1 1",
+      "reply 1",
+      "start 4 2 0 0",
+      "start 3 5 0 1",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-446",
+    "events": [
+      "start 2 4 1 0",
+      "switch",
+      "reply 2",
+      "start 4 5 0 1",
+      "start 3 2 1 0",
+      "reply 3",
+      "reply 4",
+      "start 5 1 1 1",
+      "start 1 3 1 1",
+      "reply 1",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-447",
+    "events": [
+      "start 1 4 0 1",
+      "reply 1",
+      "start 5 5 0 0",
+      "reply 5",
+      "start 2 2 0 1",
+      "start 3 1 1 1",
+      "start 4 3 1 0",
+      "switch",
+      "reply 2",
+      "reply 3",
+      "switch",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-448",
+    "events": [
+      "start 4 5 0 1",
+      "start 1 1 0 0",
+      "start 3 3 0 1",
+      "reply 4",
+      "start 2 4 0 1",
+      "reply 2",
+      "start 5 2 1 0",
+      "reply 5",
+      "reply 3",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-449",
+    "events": [
+      "start 3 2 1 1",
+      "start 2 3 0 1",
+      "start 1 4 1 1",
+      "reply 3",
+      "start 5 5 0 1",
+      "switch",
+      "start 4 1 0 1",
+      "reply 5",
+      "reply 4",
+      "reply 2",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-450",
+    "events": [
+      "start 1 1 1 1",
+      "start 5 2 0 1",
+      "reply 5",
+      "reply 1",
+      "start 2 3 1 1",
+      "reply 2",
+      "start 3 4 1 1",
+      "switch",
+      "reply 3",
+      "switch",
+      "start 4 5 0 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-451",
+    "events": [
+      "start 5 1 1 0",
+      "reply 5",
+      "start 2 4 1 1",
+      "start 1 3 1 1",
+      "reply 2",
+      "reply 1",
+      "start 4 5 0 0",
+      "start 3 2 0 1",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-452",
+    "events": [
+      "start 1 2 0 1",
+      "start 5 3 0 0",
+      "start 4 1 1 1",
+      "start 2 5 0 1",
+      "start 3 4 0 0",
+      "reply 2",
+      "switch",
+      "reply 4",
+      "reply 3",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-453",
+    "events": [
+      "start 3 5 0 1",
+      "switch",
+      "reply 3",
+      "start 5 4 0 1",
+      "start 4 2 0 1",
+      "start 2 1 1 1",
+      "start 1 3 1 0",
+      "switch",
+      "reply 4",
+      "reply 1",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-454",
+    "events": [
+      "start 5 1 0 0",
+      "start 3 5 0 1",
+      "reply 3",
+      "start 2 3 1 1",
+      "start 4 2 1 1",
+      "start 1 4 1 0",
+      "reply 1",
+      "reply 5",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-455",
+    "events": [
+      "start 4 1 1 0",
+      "switch",
+      "start 3 3 0 1",
+      "reply 4",
+      "start 2 2 1 1",
+      "reply 2",
+      "start 5 5 1 0",
+      "start 1 4 1 1",
+      "reply 1",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-456",
+    "events": [
+      "start 3 4 1 1",
+      "start 4 3 0 1",
+      "start 5 2 0 0",
+      "start 2 1 1 1",
+      "reply 2",
+      "start 1 5 1 1",
+      "reply 1",
+      "switch",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-457",
+    "events": [
+      "start 4 4 1 1",
+      "start 3 3 0 1",
+      "start 1 2 1 1",
+      "start 5 5 0 1",
+      "start 2 1 0 0",
+      "reply 4",
+      "reply 2",
+      "reply 1",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-458",
+    "events": [
+      "start 5 4 0 1",
+      "start 4 2 0 0",
+      "start 2 5 1 0",
+      "reply 2",
+      "switch",
+      "start 1 3 1 1",
+      "start 3 1 0 1",
+      "reply 1",
+      "reply 4",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-459",
+    "events": [
+      "start 3 2 1 1",
+      "reply 3",
+      "start 2 4 0 0",
+      "switch",
+      "switch",
+      "start 1 5 1 1",
+      "reply 2",
+      "start 4 1 1 1",
+      "start 5 3 0 1",
+      "reply 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-460",
+    "events": [
+      "start 5 2 1 1",
+      "start 2 4 0 0",
+      "reply 5",
+      "reply 2",
+      "start 4 1 0 1",
+      "reply 4",
+      "start 1 3 0 0",
+      "reply 1",
+      "start 3 5 1 1",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-461",
+    "events": [
+      "start 2 1 0 1",
+      "reply 2",
+      "start 1 4 1 1",
+      "reply 1",
+      "start 5 2 1 1",
+      "switch",
+      "reply 5",
+      "start 4 5 0 0",
+      "reply 4",
+      "start 3 3 1 0",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-462",
+    "events": [
+      "start 3 2 1 1",
+      "start 5 1 0 0",
+      "start 4 5 0 1",
+      "start 2 4 0 1",
+      "reply 2",
+      "reply 5",
+      "switch",
+      "reply 3",
+      "reply 4",
+      "switch",
+      "start 1 3 0 1",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-463",
+    "events": [
+      "start 3 3 0 1",
+      "start 2 1 0 1",
+      "start 1 5 1 1",
+      "start 5 4 0 1",
+      "start 4 2 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 2",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-464",
+    "events": [
+      "start 4 4 0 0",
+      "start 2 1 0 1",
+      "reply 2",
+      "switch",
+      "start 3 5 1 0",
+      "start 5 3 0 1",
+      "reply 4",
+      "reply 5",
+      "reply 3",
+      "start 1 2 0 0",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-465",
+    "events": [
+      "start 2 2 0 1",
+      "switch",
+      "start 4 5 1 0",
+      "reply 2",
+      "reply 4",
+      "start 1 3 1 1",
+      "start 3 1 0 1",
+      "switch",
+      "start 5 4 0 1",
+      "reply 3",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-466",
+    "events": [
+      "start 4 5 1 1",
+      "start 5 1 0 1",
+      "reply 4",
+      "start 1 3 1 0",
+      "reply 1",
+      "start 2 4 1 1",
+      "start 3 2 1 1",
+      "reply 2",
+      "reply 5",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-467",
+    "events": [
+      "start 5 4 1 0",
+      "reply 5",
+      "start 4 3 1 1",
+      "start 2 2 1 1",
+      "reply 2",
+      "start 1 1 1 0",
+      "start 3 5 1 1",
+      "switch",
+      "reply 1",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-468",
+    "events": [
+      "start 5 1 0 1",
+      "reply 5",
+      "start 4 2 0 1",
+      "start 1 4 1 0",
+      "reply 1",
+      "start 3 3 1 1",
+      "switch",
+      "start 2 5 0 1",
+      "switch",
+      "reply 2",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-469",
+    "events": [
+      "start 1 3 0 0",
+      "start 2 2 0 1",
+      "start 4 5 0 1",
+      "start 3 4 0 1",
+      "reply 2",
+      "reply 4",
+      "start 5 1 1 1",
+      "reply 3",
+      "reply 5",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-470",
+    "events": [
+      "start 1 5 0 1",
+      "start 3 4 1 1",
+      "switch",
+      "start 4 2 1 1",
+      "start 5 3 1 1",
+      "start 2 1 0 0",
+      "reply 3",
+      "reply 1",
+      "reply 4",
+      "reply 5",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-471",
+    "events": [
+      "start 3 4 1 1",
+      "reply 3",
+      "start 2 5 0 1",
+      "start 4 2 1 1",
+      "start 1 1 0 1",
+      "switch",
+      "start 5 3 1 0",
+      "reply 5",
+      "switch",
+      "reply 2",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-472",
+    "events": [
+      "start 1 3 1 1",
+      "reply 1",
+      "start 3 4 1 1",
+      "start 5 1 1 1",
+      "start 2 5 0 1",
+      "start 4 2 1 1",
+      "reply 2",
+      "reply 4",
+      "reply 3",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-473",
+    "events": [
+      "start 5 1 0 1",
+      "reply 5",
+      "start 1 2 0 0",
+      "start 2 5 1 1",
+      "switch",
+      "reply 1",
+      "start 3 3 0 0",
+      "start 4 4 1 0",
+      "reply 3",
+      "reply 2",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-474",
+    "events": [
+      "start 3 1 0 1",
+      "start 5 4 1 0",
+      "start 4 3 1 0",
+      "reply 3",
+      "start 1 2 0 1",
+      "switch",
+      "start 2 5 0 1",
+      "reply 2",
+      "switch",
+      "reply 5",
+      "reply 4",
+      "reply 1"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-475",
+    "events": [
+      "start 5 5 0 0",
+      "reply 5",
+      "start 1 3 0 1",
+      "reply 1",
+      "start 4 1 1 1",
+      "start 2 4 0 0",
+      "start 3 2 0 0",
+      "reply 3",
+      "reply 4",
+      "reply 2"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-476",
+    "events": [
+      "start 1 5 1 1",
+      "reply 1",
+      "start 2 1 0 1",
+      "switch",
+      "reply 2",
+      "start 4 4 0 1",
+      "start 5 2 0 1",
+      "reply 5",
+      "start 3 3 0 1",
+      "reply 4",
+      "reply 3"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-477",
+    "events": [
+      "start 4 5 0 1",
+      "start 1 2 0 0",
+      "switch",
+      "start 3 3 0 1",
+      "start 5 1 1 1",
+      "reply 4",
+      "start 2 4 1 1",
+      "reply 2",
+      "reply 1",
+      "reply 3",
+      "switch",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-478",
+    "events": [
+      "start 1 2 1 1",
+      "start 3 4 1 1",
+      "start 2 3 0 1",
+      "start 4 1 0 1",
+      "reply 3",
+      "reply 2",
+      "reply 1",
+      "start 5 5 0 1",
+      "reply 5",
+      "reply 4"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-479",
+    "events": [
+      "start 2 3 1 1",
+      "start 3 1 0 1",
+      "switch",
+      "reply 2",
+      "start 5 2 0 1",
+      "reply 3",
+      "start 1 4 0 1",
+      "start 4 5 1 1",
+      "reply 1",
+      "reply 4",
+      "reply 5"
+    ],
+    "public": false
+  },
+  {
+    "name": "held-480",
+    "events": [
+      "start 5 3 1 1",
+      "switch",
+      "switch",
+      "reply 5",
+      "start 2 1 0 0",
+      "reply 2",
+      "start 3 5 0 1",
+      "start 1 2 0 0",
+      "start 4 4 0 1",
+      "reply 3",
+      "reply 1",
+      "reply 4"
+    ],
+    "public": false
+  }
+]

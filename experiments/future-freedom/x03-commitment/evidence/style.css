@@ -1,0 +1,45 @@
+.controls label{display:grid;grid-template-columns:1fr auto;gap:6px;flex:1 0 148px;font-size:16px}
+.controls .range-value,.count{color:var(--red);font:13px/1.7 var(--mono)}
+.controls select,.controls input{grid-column:1/-1;width:100%;align-self:center}
+#briefbox{margin:12px 0 16px}
+#briefbox .row{gap:7px}
+#reveal{color:var(--paper);background:var(--red);border-color:var(--red)}
+#diagram{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:15px;border-block:1px solid var(--line)}
+.view{padding:17px 23px 18px 0}
+.view+.view{padding-left:23px;padding-right:0;border-left:1px solid var(--line)}
+.view svg{width:100%;display:block;max-width:478px;margin:8px auto}
+.view text{font:14px var(--mono);fill:var(--ink)}
+.view text.letter{font:italic 24px var(--serif)}
+.view .wire{stroke-width:1.7;fill:none;stroke-dasharray:4 5;stroke:var(--line)}
+.view .wire.alive{stroke:var(--green);stroke-dasharray:500;animation:plot .44s ease-out}
+.view .wire.chosen{stroke:var(--red);stroke-width:2.8}
+@keyframes plot{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}
+.pick{display:flex;gap:5px;margin-bottom:12px}
+.pick button{flex:auto;padding:8px 6px}
+.trace{display:grid;gap:5px}
+.trace p{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;font:12px var(--mono)}
+.trace .hit{color:var(--green)}
+.trace .miss{color:var(--muted)}
+#message{margin-top:16px}
+.explain{margin:10px 0 16px;max-width:76ch}
+#sweep{display:grid;gap:4px;grid-template-columns:minmax(74px,1.2fr) repeat(6,minmax(0,1fr));align-items:center}
+#sweep button{padding-inline:0}
+#sweep .tile{text-align:center;padding:8px;background:var(--wash);font:19px var(--mono);color:var(--muted)}
+#sweep .c1{background:#edccae;color:var(--ink)}
+#sweep .c2{background:var(--green);color:var(--paper)}
+#sweep .now{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--paper)}
+#caption{margin:12px 0 20px}
+@media(max-width:770px){
+  #diagram{display:block}
+  .view,.view+.view{padding:15px 0;border-left:0}
+  .view+.view{border-top:1px solid var(--line)}
+  .view svg{max-width:410px}
+  .controls label{flex-basis:40%}
+}
+@media(max-width:420px){
+  .controls label{flex-basis:100%}
+  .view .row{gap:5px}
+  .view h3{font-size:21px}
+  .pick button,.trace p{font-size:11px}
+  .view text{font-size:16px}
+}

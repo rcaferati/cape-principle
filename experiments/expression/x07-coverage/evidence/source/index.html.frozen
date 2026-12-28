@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>07 · The illusion of equal freedom · CAPE</title>
+  <link rel="stylesheet" href="../journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../journal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body data-study="07">
+<main>
+  <h1>Same score, <em>different choices?</em></h1>
+  <p class="intro">Two catalogs hold the same eight documents. A read opens the next page of two, starting at page one. Compare how many documents you can reach with how often you get the one you need.</p>
+  <section class="controls" aria-label="Comparison settings">
+    <div>
+      <span class="small">Page reads</span>
+      <div id="budgets" role="group" aria-label="Page read allowance"></div>
+    </div>
+    <label>Requests for A–D <span class="range-value" aria-hidden="true" id="share"></span>
+      <input type="range" id="priority" min="0" max="100" value="80">
+    </label>
+    <div class="adjust">
+      <button id="reverse">Reverse priorities</button>
+      <button id="uniform">Equal weights</button>
+    </div>
+  </section>
+  <div class="row">
+    <div class="small legend"><span>Original</span><span>Reordered</span></div>
+    <span class="small" id="workload"></span>
+  </div>
+  <section class="charts" aria-label="Coverage by read allowance">
+    <figure>
+      <figcaption>Documents within reach</figcaption>
+      <div id="uniform-curve"></div>
+      <p id="count" class="small"></p>
+    </figure>
+    <figure>
+      <figcaption>Requests fulfilled</figcaption>
+      <div id="weighted-curve"></div>
+      <p id="fulfilled" class="small"></p>
+    </figure>
+  </section>
+  <section aria-labelledby="matrix-title">
+    <div class="row">
+      <h2 id="matrix-title">Read cost per document</h2>
+      <div class="adjust">
+        <button id="previous" aria-label="Previous layout">←</button>
+        <span class="small" id="rank"></span>
+        <button id="next" aria-label="Next layout">→</button>
+      </div>
+    </div>
+    <div class="row orders">
+      <span class="small" id="pages"></span>
+      <div class="adjust" id="presets" role="group" aria-label="Reordered layout">
+        <button data-layout="EFGHABCD">Swap halves</button>
+        <button data-layout="AEBFCGDH">Mix groups</button>
+        <button data-layout="CDABGHEF">Within groups</button>
+        <button data-layout="ABCDEFGH">Original</button>
+      </div>
+    </div>
+    <p class="small">Filled cells fit the budget. Pick a letter to request only that document. Pick it again to restore the workload.</p>
+    <table>
+      <thead><tr id="letters"><th scope="col">Target</th></tr></thead>
+      <tbody id="matrix"></tbody>
+    </table>
+    <div id="sets"></div>
+  </section>
+  <p class="insight" id="finding" aria-live="polite"></p>
+  <details>
+    <summary>Where the difference comes from</summary>
+    <p>Each colored line shows the share of requests served at a given read allowance. A dashed line on top of a solid line means they agree. The first plot gives each document equal weight. The second uses the selected workload. The page order stays fixed across both.</p>
+    <p>The priority slider divides requests between A–D and E–H, equally within each group. Choose <b>Within groups</b> and one read. Changing the slider cannot break the tie. Select A to expose a difference.</p>
+    <p>Both catalogs must start at page one on each attempt. They can stop once they find the requested document. There are no jumps, cached results or extra charges for reading the page contents. Swapping two documents on one page changes no costs. The arrows traverse all 2,520 distinct page assignments.</p>
+  </details>
+</main>
+</body>
+</html>

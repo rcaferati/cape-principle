@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next Decision · CAPE Field Studies</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="sources.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav aria-label="Sections">
+  <a class="brand" href="#top"><svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+  <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+  <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+  </svg><span>CAPE <i>Field Studies</i></span></a>
+  <div><a href="#timing">Timing</a><a href="#replay">Replay</a><a href="#budget">Budgets</a><a href="#probes">Checks</a><a href="#method">Method</a></div>
+</nav>
+<noscript>Enable JavaScript to explore this offline study.</noscript>
+<header>
+  <div>
+    <p class="kicker">Case study 02 &nbsp;/&nbsp; The cost of side effects &nbsp;/&nbsp; S05</p>
+    <h1>The <i>Next Decision</i></h1>
+    <p class="lede">Five proposed edits. Only one keeps every required update on the right account. When can a checker’s verdict still change the outcome?</p>
+  </div>
+  <figure id="hourglass" aria-hidden="true"></figure>
+</header>
+<section id="timing" aria-label="Feedback timing comparison">
+  <div class="controls">
+    <div><span class="micro">Edit limit</span><div id="writes" class="pair" role="group" aria-label="Edit limit"></div></div>
+    <div><span class="micro">Check limit</span><div id="checks" class="pair" role="group" aria-label="Check limit"></div></div>
+    <div><span class="micro">What gets checked</span><div class="pair modes" role="group" aria-label="What gets checked">
+      <button data-scope="history">Every step</button><button data-scope="endpoint">Final value</button>
+    </div></div>
+    <div><span class="micro">Use the verdict</span><div class="pair modes" role="group" aria-label="Use the verdict">
+      <button data-policy="follow">Act on it</button><button data-policy="ignore">Ignore it</button>
+    </div></div>
+  </div>
+  <div class="context"><span id="scope"></span><button id="reset">Reset ↺</button></div>
+  <div id="outcomes"></div>
+  <div class="legend"><span class="swatch clean">Correct on first edit</span><span class="swatch recover">Correct after repair</span><span class="swatch fail">Incorrect at the end</span><span>One mark per proposal order</span></div>
+  <p class="finding" id="lesson" aria-live="polite"></p>
+  <div class="guided"><span class="kicker">Compare</span>
+    <button data-preset="equal">One check, one edit</button>
+    <button data-preset="repair">Room to repair</button>
+    <button data-preset="weak">Final value only</button>
+    <button data-preset="idle">Ignored feedback</button>
+    <a href="#replay">Replay an order ↓</a>
+  </div>
+  <details><summary>How to read this comparison</summary>
+    <p>The same scripted controller receives all 120 possible orders of five implementations from S04. It can ask for a pass or fail verdict on the next proposal. Each check runs two cases. Each edit replaces a simulated implementation.</p>
+    <p>When it acts on a failure, it advances to the next proposal if it can. If no verdict is available, it takes the current proposal and stops. The independent scorer tests every choice against 40,318 other cases after the controller locks its answer.</p>
+    <p>Each group of marks contains the 24 orders in which the correct proposal occupies that position. Select a mark to replay the corresponding order. All totals count the same 120 orders, once per language.</p>
+  </details>
+</section>
+<section class="chapter" id="replay">
+  <p class="kicker">Plate I &nbsp; / &nbsp; Recorded decisions</p>
+  <h2>Where the paths <i>diverge</i></h2>
+  <p class="lede">A check returns one bit of information. An edit applies a proposal. Follow the same queue through all three timings to see what the controller could still change.</p>
+  <div class="context"><span class="micro" id="status"></span>
+    <div class="pair languages" role="group" aria-label="Recording language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div>
+    <a href="#timing">Change limits ↑</a>
+  </div>
+  <div class="transport">
+    <div class="pair"><button id="previous" aria-label="Previous order">←</button><button id="next" aria-label="Next order">→</button></div>
+    <label>Order <input type="number" id="rank" min="1" max="120" aria-label="Order number"> of 120</label>
+    <div id="queue" role="group" aria-label="Select two proposals to swap"></div>
+    <button id="play" class="primary">Replay</button>
+  </div>
+  <div class="guided"><span class="kicker">Try</span>
+    <button data-example="equal">Equal work</button><button data-example="long">Four repairs</button>
+    <button data-example="weak">A misleading pass</button><button data-example="early">Correct first</button>
+  </div>
+  <div id="paths"></div>
+  <div class="scrubber"><button id="back" aria-label="Previous event">←</button><input type="range" id="event" min="0" max="10" aria-label="Action step"><button id="advance" aria-label="Next event">→</button><output for="event" id="stage"></output></div>
+  <div class="legend"><span><b>○</b> Check</span><span><b>□</b> Apply</span><span class="ok">✓ Passed</span><span class="bad">× Failed</span><span>Checks use public cases. Edits show the independent score.</span></div>
+  <p id="explain" aria-live="polite"></p>
+  <p class="fine">Select two letters above to swap their positions, or select an event to inspect it. Steps count actions in each row. No elapsed time is implied.</p>
+  <details><summary>Inspect decision and checker costs for all 120 orders</summary>
+    <table><thead><tr><th>Measure</th><th>Before</th><th>After</th><th>Scorer only</th></tr></thead><tbody id="metrics"></tbody></table>
+    <p>Each consultation executes two seven-reply cases, even if the first fails. The scorer runs one separate check per locked answer. Its work and the exhaustive program evaluations are excluded from the controller’s budget.</p>
+  </details>
+</section>
+<section class="chapter" id="budget">
+  <p class="kicker">Plate II &nbsp; / &nbsp; Every budget</p>
+  <h2>When can a retry <i>catch up?</i></h2>
+  <p class="lede">Count correct endings or orders with no faulty edit out of 120. Read across to allow more checks, or down to allow more edits. Select any cell to load its limits in the comparison.</p>
+  <div class="context"><span class="micro" id="matrixStatus"></span><div class="pair modes" role="group" aria-label="Outcome shown">
+    <button data-field="success">Correct ending</button><button data-field="clean">No faulty edit</button>
+  </div></div>
+  <div id="grids"></div>
+  <p class="finding" id="gridNote"></p>
+  <details><summary>What if we reserve one budget for both actions?</summary>
+    <p>In this separate calculation each reserved check and each reserved edit costs one unit. The table shows the best full-history result among the tested limits with that total capacity, using a controller that acts on feedback.</p>
+    <table><thead><tr><th>Units</th><th>Before</th><th>After</th><th>Scorer only</th></tr></thead><tbody id="frontier"></tbody></table>
+    <p>This is a hypothetical price per reserved action. Actual calls, response time and monetary cost are separate measures.</p>
+  </details>
+</section>
+<section class="chapter" id="probes">
+  <p class="kicker">Plate III &nbsp; / &nbsp; The five implementations</p>
+  <h2>What does a pass <i>promise?</i></h2>
+  <p class="lede">The display should publish every new high from the active account and ignore the previous account. Compare each proposal on the two public cases and see how it fares on the remaining cases.</p>
+  <div id="choices" class="pair" role="group" aria-label="Implementation to inspect"></div>
+  <div id="inspect"></div>
+  <div class="legend"><span class="swatch clean">As required</span><span class="swatch fail">Mismatch</span><span>0 means empty</span></div>
+  <div id="heldout"></div>
+  <details id="code"><summary>Inspect the exact checker and proposal sources</summary>
+    <div class="context">
+      <select id="file" aria-label="Source file"><option value="fixture">Checker and controller</option><option value="proposal">Selected proposal</option></select>
+      <span id="filename" class="micro"></span>
+      <div class="pair languages" role="group" aria-label="Source language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div>
+    </div>
+    <pre id="source" tabindex="0"></pre>
+  </details>
+</section>
+<section class="chapter" id="method">
+  <p class="kicker">Notebook &nbsp; / &nbsp; Independent verification</p>
+  <h2>Before the <i>first run</i></h2>
+  <p class="lede">Ten forecasts and thirteen inputs were frozen together. An independent Python verifier reconstructed the programs from eligible prefixes and solved each controller’s stopping position directly.</p>
+  <div id="audit"></div>
+  <details><summary>Compare frozen predictions and observations</summary>
+    <p>Each prediction requires an exact match. Timing vectors follow Before, After and Scorer only. Budget vectors run from smallest to largest.</p>
+    <div id="predictions"></div>
+  </details>
+  <details><summary>Check the commitment and export the evidence</summary>
+    <p>The local SHA-256 commitment covers 13 inputs. The JavaScript and strict TypeScript controls ran separately. A deliberate revision type error produced diagnostic TS2322.</p>
+    <code id="digest"></code>
+    <button class="primary" id="download">Save recorded evidence ↓</button>
+  </details>
+  <p class="fine">This experiment uses scripted decisions and simulated edits. It establishes exact results for these proposals, probes and rules. Coding agents, real deployments and production error rates remain untested.</p>
+</section>
+<footer><span>CAPE &nbsp; / &nbsp; Field Studies &nbsp; · &nbsp; S05</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

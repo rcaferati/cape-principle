@@ -1,0 +1,841 @@
+[
+  {
+    "n": 2,
+    "targets": 2,
+    "start": "AB",
+    "memberships": 12,
+    "full": {
+      "swap": 1,
+      "move": 1,
+      "both": 1
+    },
+    "peak": 0,
+    "peakBudgets": [
+      0,
+      1
+    ],
+    "mixedSum": 0,
+    "distinctMixed": 0,
+    "budgets": [
+      {
+        "b": 0,
+        "reach": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "added": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "groups": {
+          "either": 1,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 1
+        }
+      },
+      {
+        "b": 1,
+        "reach": {
+          "swap": 2,
+          "move": 2,
+          "both": 2
+        },
+        "added": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "groups": {
+          "either": 2,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 0
+        }
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "targets": 6,
+    "start": "ABC",
+    "memberships": 54,
+    "full": {
+      "swap": 2,
+      "move": 2,
+      "both": 1
+    },
+    "peak": 0,
+    "peakBudgets": [
+      0,
+      1,
+      2
+    ],
+    "mixedSum": 0,
+    "distinctMixed": 0,
+    "budgets": [
+      {
+        "b": 0,
+        "reach": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "added": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "groups": {
+          "either": 1,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 5
+        }
+      },
+      {
+        "b": 1,
+        "reach": {
+          "swap": 4,
+          "move": 5,
+          "both": 6
+        },
+        "added": {
+          "swap": 3,
+          "move": 4,
+          "both": 5
+        },
+        "groups": {
+          "either": 3,
+          "swapOnly": 1,
+          "moveOnly": 2,
+          "mixed": 0,
+          "out": 0
+        }
+      },
+      {
+        "b": 2,
+        "reach": {
+          "swap": 6,
+          "move": 6,
+          "both": 6
+        },
+        "added": {
+          "swap": 2,
+          "move": 1,
+          "both": 0
+        },
+        "groups": {
+          "either": 6,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 0
+        }
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "targets": 24,
+    "start": "ABCD",
+    "memberships": 288,
+    "full": {
+      "swap": 3,
+      "move": 3,
+      "both": 2
+    },
+    "peak": 0,
+    "peakBudgets": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "mixedSum": 0,
+    "distinctMixed": 0,
+    "budgets": [
+      {
+        "b": 0,
+        "reach": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "added": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "groups": {
+          "either": 1,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 23
+        }
+      },
+      {
+        "b": 1,
+        "reach": {
+          "swap": 7,
+          "move": 10,
+          "both": 13
+        },
+        "added": {
+          "swap": 6,
+          "move": 9,
+          "both": 12
+        },
+        "groups": {
+          "either": 4,
+          "swapOnly": 3,
+          "moveOnly": 6,
+          "mixed": 0,
+          "out": 11
+        }
+      },
+      {
+        "b": 2,
+        "reach": {
+          "swap": 18,
+          "move": 23,
+          "both": 24
+        },
+        "added": {
+          "swap": 11,
+          "move": 13,
+          "both": 11
+        },
+        "groups": {
+          "either": 17,
+          "swapOnly": 1,
+          "moveOnly": 6,
+          "mixed": 0,
+          "out": 0
+        }
+      },
+      {
+        "b": 3,
+        "reach": {
+          "swap": 24,
+          "move": 24,
+          "both": 24
+        },
+        "added": {
+          "swap": 6,
+          "move": 1,
+          "both": 0
+        },
+        "groups": {
+          "either": 24,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 0
+        }
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "targets": 120,
+    "start": "ABCDE",
+    "memberships": 1800,
+    "full": {
+      "swap": 4,
+      "move": 4,
+      "both": 3
+    },
+    "peak": 20,
+    "peakBudgets": [
+      2
+    ],
+    "mixedSum": 20,
+    "distinctMixed": 20,
+    "budgets": [
+      {
+        "b": 0,
+        "reach": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "added": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "groups": {
+          "either": 1,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 119
+        }
+      },
+      {
+        "b": 1,
+        "reach": {
+          "swap": 11,
+          "move": 17,
+          "both": 23
+        },
+        "added": {
+          "swap": 10,
+          "move": 16,
+          "both": 22
+        },
+        "groups": {
+          "either": 5,
+          "swapOnly": 6,
+          "moveOnly": 12,
+          "mixed": 0,
+          "out": 97
+        }
+      },
+      {
+        "b": 2,
+        "reach": {
+          "swap": 46,
+          "move": 78,
+          "both": 110
+        },
+        "added": {
+          "swap": 35,
+          "move": 61,
+          "both": 87
+        },
+        "groups": {
+          "either": 34,
+          "swapOnly": 12,
+          "moveOnly": 44,
+          "mixed": 20,
+          "out": 10
+        }
+      },
+      {
+        "b": 3,
+        "reach": {
+          "swap": 96,
+          "move": 119,
+          "both": 120
+        },
+        "added": {
+          "swap": 50,
+          "move": 41,
+          "both": 10
+        },
+        "groups": {
+          "either": 95,
+          "swapOnly": 1,
+          "moveOnly": 24,
+          "mixed": 0,
+          "out": 0
+        }
+      },
+      {
+        "b": 4,
+        "reach": {
+          "swap": 120,
+          "move": 120,
+          "both": 120
+        },
+        "added": {
+          "swap": 24,
+          "move": 1,
+          "both": 0
+        },
+        "groups": {
+          "either": 120,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 0
+        }
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "targets": 720,
+    "start": "ABCDEF",
+    "memberships": 12960,
+    "full": {
+      "swap": 5,
+      "move": 5,
+      "both": 4
+    },
+    "peak": 90,
+    "peakBudgets": [
+      2
+    ],
+    "mixedSum": 168,
+    "distinctMixed": 168,
+    "budgets": [
+      {
+        "b": 0,
+        "reach": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "added": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "groups": {
+          "either": 1,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 719
+        }
+      },
+      {
+        "b": 1,
+        "reach": {
+          "swap": 16,
+          "move": 26,
+          "both": 36
+        },
+        "added": {
+          "swap": 15,
+          "move": 25,
+          "both": 35
+        },
+        "groups": {
+          "either": 6,
+          "swapOnly": 10,
+          "moveOnly": 20,
+          "mixed": 0,
+          "out": 684
+        }
+      },
+      {
+        "b": 2,
+        "reach": {
+          "swap": 101,
+          "move": 207,
+          "both": 341
+        },
+        "added": {
+          "swap": 85,
+          "move": 181,
+          "both": 305
+        },
+        "groups": {
+          "either": 57,
+          "swapOnly": 44,
+          "moveOnly": 150,
+          "mixed": 90,
+          "out": 379
+        }
+      },
+      {
+        "b": 3,
+        "reach": {
+          "swap": 326,
+          "move": 588,
+          "both": 718
+        },
+        "added": {
+          "swap": 225,
+          "move": 381,
+          "both": 377
+        },
+        "groups": {
+          "either": 274,
+          "swapOnly": 52,
+          "moveOnly": 314,
+          "mixed": 78,
+          "out": 2
+        }
+      },
+      {
+        "b": 4,
+        "reach": {
+          "swap": 600,
+          "move": 719,
+          "both": 720
+        },
+        "added": {
+          "swap": 274,
+          "move": 131,
+          "both": 2
+        },
+        "groups": {
+          "either": 599,
+          "swapOnly": 1,
+          "moveOnly": 120,
+          "mixed": 0,
+          "out": 0
+        }
+      },
+      {
+        "b": 5,
+        "reach": {
+          "swap": 720,
+          "move": 720,
+          "both": 720
+        },
+        "added": {
+          "swap": 120,
+          "move": 1,
+          "both": 0
+        },
+        "groups": {
+          "either": 720,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 0
+        }
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "targets": 5040,
+    "start": "ABCDEFG",
+    "memberships": 105840,
+    "full": {
+      "swap": 6,
+      "move": 6,
+      "both": 4
+    },
+    "peak": 1350,
+    "peakBudgets": [
+      3
+    ],
+    "mixedSum": 1838,
+    "distinctMixed": 1770,
+    "budgets": [
+      {
+        "b": 0,
+        "reach": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "added": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "groups": {
+          "either": 1,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 5039
+        }
+      },
+      {
+        "b": 1,
+        "reach": {
+          "swap": 22,
+          "move": 37,
+          "both": 52
+        },
+        "added": {
+          "swap": 21,
+          "move": 36,
+          "both": 51
+        },
+        "groups": {
+          "either": 7,
+          "swapOnly": 15,
+          "moveOnly": 30,
+          "mixed": 0,
+          "out": 4988
+        }
+      },
+      {
+        "b": 2,
+        "reach": {
+          "swap": 197,
+          "move": 458,
+          "both": 821
+        },
+        "added": {
+          "swap": 175,
+          "move": 421,
+          "both": 769
+        },
+        "groups": {
+          "either": 86,
+          "swapOnly": 111,
+          "moveOnly": 372,
+          "mixed": 252,
+          "out": 4219
+        }
+      },
+      {
+        "b": 3,
+        "reach": {
+          "swap": 932,
+          "move": 2279,
+          "both": 3974
+        },
+        "added": {
+          "swap": 735,
+          "move": 1821,
+          "both": 3153
+        },
+        "groups": {
+          "either": 587,
+          "swapOnly": 345,
+          "moveOnly": 1692,
+          "mixed": 1350,
+          "out": 1066
+        }
+      },
+      {
+        "b": 4,
+        "reach": {
+          "swap": 2556,
+          "move": 4611,
+          "both": 5040
+        },
+        "added": {
+          "swap": 1624,
+          "move": 2332,
+          "both": 1066
+        },
+        "groups": {
+          "either": 2363,
+          "swapOnly": 193,
+          "moveOnly": 2248,
+          "mixed": 236,
+          "out": 0
+        }
+      },
+      {
+        "b": 5,
+        "reach": {
+          "swap": 4320,
+          "move": 5039,
+          "both": 5040
+        },
+        "added": {
+          "swap": 1764,
+          "move": 428,
+          "both": 0
+        },
+        "groups": {
+          "either": 4319,
+          "swapOnly": 1,
+          "moveOnly": 720,
+          "mixed": 0,
+          "out": 0
+        }
+      },
+      {
+        "b": 6,
+        "reach": {
+          "swap": 5040,
+          "move": 5040,
+          "both": 5040
+        },
+        "added": {
+          "swap": 720,
+          "move": 1,
+          "both": 0
+        },
+        "groups": {
+          "either": 5040,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 0
+        }
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "targets": 40320,
+    "start": "ABCDEFGH",
+    "memberships": 967680,
+    "full": {
+      "swap": 7,
+      "move": 7,
+      "both": 5
+    },
+    "peak": 11680,
+    "peakBudgets": [
+      4
+    ],
+    "mixedSum": 19588,
+    "distinctMixed": 18422,
+    "budgets": [
+      {
+        "b": 0,
+        "reach": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "added": {
+          "swap": 1,
+          "move": 1,
+          "both": 1
+        },
+        "groups": {
+          "either": 1,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 40319
+        }
+      },
+      {
+        "b": 1,
+        "reach": {
+          "swap": 29,
+          "move": 50,
+          "both": 71
+        },
+        "added": {
+          "swap": 28,
+          "move": 49,
+          "both": 70
+        },
+        "groups": {
+          "either": 8,
+          "swapOnly": 21,
+          "moveOnly": 42,
+          "mixed": 0,
+          "out": 40249
+        }
+      },
+      {
+        "b": 2,
+        "reach": {
+          "swap": 351,
+          "move": 891,
+          "both": 1681
+        },
+        "added": {
+          "swap": 322,
+          "move": 841,
+          "both": 1610
+        },
+        "groups": {
+          "either": 121,
+          "swapOnly": 230,
+          "moveOnly": 770,
+          "mixed": 560,
+          "out": 38639
+        }
+      },
+      {
+        "b": 3,
+        "reach": {
+          "swap": 2311,
+          "move": 6996,
+          "both": 14897
+        },
+        "added": {
+          "swap": 1960,
+          "move": 6105,
+          "both": 13216
+        },
+        "groups": {
+          "either": 1070,
+          "swapOnly": 1241,
+          "moveOnly": 5926,
+          "mixed": 6660,
+          "out": 25423
+        }
+      },
+      {
+        "b": 4,
+        "reach": {
+          "swap": 9080,
+          "move": 24553,
+          "both": 38710
+        },
+        "added": {
+          "swap": 6769,
+          "move": 17557,
+          "both": 23813
+        },
+        "groups": {
+          "either": 6603,
+          "swapOnly": 2477,
+          "moveOnly": 17950,
+          "mixed": 11680,
+          "out": 1610
+        }
+      },
+      {
+        "b": 5,
+        "reach": {
+          "swap": 22212,
+          "move": 38890,
+          "both": 40320
+        },
+        "added": {
+          "swap": 13132,
+          "move": 14337,
+          "both": 1610
+        },
+        "groups": {
+          "either": 21470,
+          "swapOnly": 742,
+          "moveOnly": 17420,
+          "mixed": 688,
+          "out": 0
+        }
+      },
+      {
+        "b": 6,
+        "reach": {
+          "swap": 35280,
+          "move": 40319,
+          "both": 40320
+        },
+        "added": {
+          "swap": 13068,
+          "move": 1429,
+          "both": 0
+        },
+        "groups": {
+          "either": 35279,
+          "swapOnly": 1,
+          "moveOnly": 5040,
+          "mixed": 0,
+          "out": 0
+        }
+      },
+      {
+        "b": 7,
+        "reach": {
+          "swap": 40320,
+          "move": 40320,
+          "both": 40320
+        },
+        "added": {
+          "swap": 5040,
+          "move": 1,
+          "both": 0
+        },
+        "groups": {
+          "either": 40320,
+          "swapOnly": 0,
+          "moveOnly": 0,
+          "mixed": 0,
+          "out": 0
+        }
+      }
+    ]
+  }
+]

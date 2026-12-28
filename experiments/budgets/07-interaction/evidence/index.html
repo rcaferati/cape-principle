@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CAPE 07 · Do the gains multiply?</title>
+  <link rel="stylesheet" href="../../06-upgrades/evidence/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../06-upgrades/evidence/model.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main>
+  <header><span>CAPE &nbsp; / &nbsp; Experiment 07</span><span>Creative Agency, Predictable Execution</span></header>
+  <h1>Do the gains <em>multiply?</em></h1>
+  <p class="intro">A better agent finds the right width for each title in fewer checks. A better interface preserves more settings automatically. Measure each improvement on its own, then put them together at the same budget.</p>
+  <noscript>Enable JavaScript to run the experiment offline.</noscript>
+
+  <section class="controls" aria-label="Operating budget and two upgrades">
+    <div>
+      <label for="budget">Budget per attempt <output id="b" for="budget">50</output></label>
+      <input type="range" id="budget" min="0" max="120" step="1" value="50">
+      <div class="row"><span class="small" id="inspections"></span>
+        <label class="small full"><input type="checkbox" id="full"> To 1,560</label>
+      </div>
+    </div>
+    <div class="red">
+      <label for="agent">Agent improvement <output id="a" for="agent">60%</output></label>
+      <input type="range" id="agent" min="0" max="60" step="10" value="60">
+      <span class="small" id="checks"></span>
+    </div>
+    <div class="green">
+      <label for="automatic">Interface improvement <output id="p" for="automatic">99%</output></label>
+      <input type="range" id="automatic" min="0" max="100" step="1" value="99">
+      <span class="small">Share of settings preserved automatically</span>
+    </div>
+  </section>
+
+  <section class="study" aria-label="Measurements and predictions">
+    <figure>
+      <div class="row">
+        <h2 id="plotHeading">Combined coverage</h2>
+        <div class="switch" role="group" aria-label="Scale of comparison">
+          <button type="button" data-view="discrete" aria-pressed="true">Whole sizes</button>
+          <button type="button" data-view="continuous" aria-pressed="false">Continuous</button>
+        </div>
+      </div>
+      <div class="row small axis"><span id="axis"></span><span>Drag to vary the interface</span></div>
+      <svg id="chart" role="img" aria-labelledby="plotHeading description"></svg>
+      <figcaption>
+        <span class="joint">● Both <strong id="actual"></strong></span>
+        <span class="add">■ Additive <strong id="additive"></strong></span>
+        <span class="mult">◆ Multiplicative <strong id="multiplicative"></strong></span>
+      </figcaption>
+    </figure>
+    <aside>
+      <h2>Four runs, one budget</h2>
+      <p class="explain" id="modeNote"></p>
+      <table>
+        <thead><tr><th scope="col">Upgrade</th><th scope="col" id="metric">Covered</th><th scope="col">Gain</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Original</th><td id="original"></td><td>—</td></tr>
+          <tr><th scope="row">Agent only</th><td id="agentCount"></td><td id="agentGain"></td></tr>
+          <tr><th scope="row">Interface only</th><td id="toolCount"></td><td id="toolGain"></td></tr>
+          <tr class="joint"><th scope="row">Both</th><td id="jointCount"></td><td id="jointGain"></td></tr>
+        </tbody>
+      </table>
+      <div class="math">
+        <div class="add"><span>Add gains</span><span id="sum"></span></div>
+        <div class="mult"><span>Multiply factors</span><span id="product"></span></div>
+      </div>
+    </aside>
+  </section>
+  <section class="insight" aria-live="polite" aria-atomic="true" role="status">
+    <div><span class="label" id="status"></span><h2 id="verdict"></h2></div>
+    <p id="note"></p>
+  </section>
+  <section class="cases">
+    <div>
+      <span class="label">Controlled comparison</span>
+      <h2>One change, four outcomes</h2>
+      <p class="explain">At 29 units and 60% less search work, change only the percentage of settings preserved.</p>
+    </div>
+    <div class="examples" role="group" aria-label="Examples at 29 units with the same agent">
+      <button type="button" data-example="10">10%<span>Below both</span></button>
+      <button type="button" data-example="40">40%<span>Additive</span></button>
+      <button type="button" data-example="50">50%<span>Multiplicative</span></button>
+      <button type="button" data-example="60">60%<span>Above both</span></button>
+    </div>
+  </section>
+  <div class="other">
+    <span class="small">Other comparisons</span>
+    <button type="button" data-preset="equal">Equal cuts · 60%</button>
+    <button type="button" data-preset="default">High preservation · 99%</button>
+    <button type="button" data-preset="ceiling">Coverage ceiling</button>
+  </div>
+
+  <section class="breakdown">
+    <div class="row">
+      <div><span class="label">120 whole packet sizes</span><h2>What can only the pair do?</h2></div>
+      <p class="equation" id="balance"></p>
+    </div>
+    <p class="explain" id="explanation"></p>
+    <div class="strip" id="strip" role="img" aria-label="Packet sizes grouped by which upgrades can solve them"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section class="cost">
+    <div class="row">
+      <div><span class="label">One packet</span><h2>Do the inspection savings add up?</h2></div>
+      <div class="target">
+        <label for="demand">Titles in the packet <output id="d" for="demand">100</output></label>
+        <input type="range" id="demand" min="1" max="120" step="1" value="100">
+      </div>
+    </div>
+    <div class="row key">
+      <div><i class="work"></i>Search <i class="extra"></i>Settings</div>
+      <span id="available"></span>
+    </div>
+    <div id="bars"></div>
+    <p id="reason" aria-live="polite"></p>
+  </section>
+  <details>
+    <summary>Why does the interface change the value of the agent?</summary>
+    <p>Search work grows with the number of titles. Setting reads grow with the number of ordered pairs. Preserving more settings lets the agent tackle larger packets. A faster search now saves inspections on more titles. The interface also becomes more valuable when the faster agent can handle larger packets.</p>
+    <p>Switch to <strong>Continuous</strong> to allow fractional packet sizes and remove the ceiling of 120. In this idealized model, two positive upgrades at a positive budget always beat the product of their separate coverage factors. Whole packet sizes and the ceiling can change that conclusion. The predictions stay unrounded and uncapped for comparison.</p>
+  </details>
+  <details>
+    <summary>What do addition and multiplication predict?</summary>
+    <p>Call the original coverage O, the agent-only result A and the interface-only result I. Adding separate gains predicts A + I − O. Multiplying the two factors A/O and I/O and applying them to the original predicts A × I / O. When O is zero the factors are undefined.</p>
+    <p>These are reference predictions. A fractional prediction can fall between two achievable counts. A prediction above 120 exceeds the set of objectives. We compare exact values before rounding for display.</p>
+  </details>
+  <details>
+    <summary>How is the experiment verified?</summary>
+    <p>Each title has ten ordered widths. Find the narrowest one that fits or report that none fits. All wider widths work once one fits. The original agent proceeds in order. The upgraded agent switches to binary search, either immediately or after trying a few widths. When no title fits, all seven strategies do their maximum work.</p>
+    <p>The document has one independent setting per ordered pair of titles, including self-pairs. The interface preserves the selected percentage, rounded down to whole settings. The agent must read and return every remaining setting. A width check and a setting read each cost one inspection. Ten inspections cost one budget unit. Arithmetic and submission are free.</p>
+    <p id="verified"></p>
+    <p>These results concern task-specific efficiency under a fixed operating budget. They do not estimate general intelligence, implementation costs or creative quality.</p>
+  </details>
+  <footer>
+    <a href="../../06-upgrades/evidence/index.html">← CAPE 06 · Improve the agent or the interface?</a>
+    <div><a href="README.md">Derivation</a> · <a href="model.js">Model</a> · <a href="model.test.mjs">Tests</a></div>
+  </footer>
+</main>
+</body>
+</html>

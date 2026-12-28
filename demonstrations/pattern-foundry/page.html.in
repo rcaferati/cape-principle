@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>@@TITLE@@ · The Pattern Foundry · CAPE</title>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body class="@@PAGE@@">
+<div class="page">
+<nav aria-label="Pattern Foundry views">
+  <div class="mark">
+    <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M19 19C19 11 4 13 8 3C18 1 17 11 19 19M21 19Q22 2 32 3Q36 12 21 19M19 21Q18 36 8 37Q4 28 19 21M21 21Q37 23 32 37Q22 36 21 21M1 20Q9 12 18 20Q9 28 1 20M39 20Q31 12 22 20Q31 28 39 20M20 1Q17 11 20 16Q23 11 20 1M20 39Q17 29 20 24Q23 29 20 39"/></svg>
+    CAPE <span>Creative agency</span>
+  </div>
+  <div class="navlinks">@@NAV@@</div>
+</nav>
+<header>
+ <div><p class="label red">Demonstration 02 &nbsp; / &nbsp; @@KICKER@@</p><h1>@@HEAD@@</h1></div>
+ <p>@@DECK@@</p>
+</header>
+<noscript>Enable JavaScript for the controls or read the <a href="README.md">mathematical derivation</a>.</noscript>
+<main>
+ <section id="experiment" aria-label="Interactive comparison">
+  <div class="bar">
+   <div class="switch" role="group" aria-label="Creative brief">@@BRIEFS@@</div>
+   <div class="budget">
+    <label class="label" for="budget">Budget</label>
+    <button id="less" aria-label="Decrease budget">−</button>
+    <input id="budget" type="range" min="0" max="16" value="4">
+    <button id="more" aria-label="Increase budget">+</button>
+    <span id="budgetText">4 ops</span>
+    <button id="reset" class="plain">Reset ↺</button>
+   </div>
+  </div>
+  @@MAIN@@
+ </section>
+ @@EXTRA@@
+ <section class="notes">
+  <div>
+   <span class="label red">A measure of opportunity</span>
+   <h2>What can you <em>choose?</em></h2>
+   <p>Each pattern is a separate intention. Start with a blank canvas and count how many different targets have at least one plan within budget. Each target gets the whole allowance.</p>
+   <p>Every result is predictable. The planner sees the target in advance and always finds a shortest route. This isolates the price of expressing an idea. It makes no judgment about artistic merit or a real agent’s skill.</p>
+  </div>
+  <div>
+   <details><summary>The rules of each brush</summary>
+    <p>One operation flips the chosen cells. Filled becomes empty and empty becomes filled. A flips one cell anywhere. B flips two cells opposite each other under a half turn, or one cell in the bottom half. Each has 16 possible strokes.</p>
+    <p>C starts with A. It can spend one operation to switch to B once, keeping the marks already made. There is no return switch. Planning and checking cost zero here.</p>
+   </details>
+   <details><summary>Why the two briefs reverse the result</summary>
+    <p>There are eight opposite pairs and eight positions above the fold. Each brief permits any nonempty subset of its eight choices, giving 2⁸ − 1 = 255 targets.</p>
+    <p>With k chosen positions, an emblem costs 2k, k and k + 1 operations for A, B and C. A poster costs k, 2k and k. Each upper B stroke on a poster needs a lower correction. The lower half must be clear at the end.</p>
+    <p>At four operations, choosing up to two positions gives 8 + 28 = 36 targets. Up to three gives 92. Up to four gives 162. This is the source of the 4.5× reversal.</p>
+   </details>
+   <details><summary>How to price any drawing</summary>
+    <p>Count filled cells n, filled upper cells u, pairs with unequal halves x, and occupied pairs m. A costs n. B costs u + x because the upper marks force the pair strokes and each disagreement costs a correction.</p>
+    <p>C costs min(n, 1 + m). A switch requires at least one stroke per occupied pair. First draw the singletons, then switch and add the double marks. This meets the lower bound.</p>
+   </details>
+   <details><summary>How the counts were checked</summary>
+    <p>We froze the predictions before searching every legal state in breadth-first order. An independent Python program recomputed each minimum from the eight pairs. Both methods agree for 196,608 costs. The overlap analysis came afterward.</p>
+    <p><a href="README.md">Full derivation</a> · <a href="PLAN.md">Frozen plan</a> · <a href="results.json">Recorded counts</a></p>
+   </details>
+  </div>
+ </section>
+</main>
+<footer><span>CAPE &nbsp; / &nbsp; The Pattern Foundry</span><a href="@@OTHER@@" class="other">@@GO@@ ↗</a></footer>
+</div>
+<script>
+'use strict'
+@@MODEL@@
+@@SHARED@@
+@@SCRIPT@@
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {"id":"P1","kind":"bound","name":"Savings outside the architecture bounds","key":"outside","lo":0,"hi":0},
+  {"id":"P2","kind":"bound","name":"Savings above 8, 5 or 4 for L, G or I respectively (opening jump only)","key":"openingViolations","lo":0,"hi":0},
+  {"id":"P3","kind":"control","name":"Constructed boundary controls passing","key":"controlsPassed","lo":4,"hi":4},
+  {"id":"P4","kind":"forecast","name":"Briefs helped by saving L for use at departure","key":"helped","lo":36,"hi":80},
+  {"id":"P5","kind":"forecast","name":"Briefs realizing the full 8-call saving at departure from L","key":"full","lo":4,"hi":24},
+  {"id":"P6","kind":"forecast","name":"Families reaching both endpoints of the L departure interval","key":"familiesTight","lo":2,"hi":3},
+  {"id":"P7","kind":"forecast","name":"Briefs breaking the 4-call opening limit with one later jump to I","key":"laterBreaches","lo":12,"hi":48},
+  {"id":"P8","kind":"forecast","name":"Briefs exceeding the corresponding one-use ceiling with repeated access at any site","key":"repeatBreaches","lo":10,"hi":48},
+  {"id":"P9","kind":"forecast","name":"Family and price decisions with excess regret above zero at L departure","key":"priceErrors","lo":2,"hi":10},
+  {"id":"P10","kind":"forecast","name":"Site and rule pairs whose ten-leg ceiling is attained on the held-out set","key":"tightPairs","lo":4,"hi":6}
+]

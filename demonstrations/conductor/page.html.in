@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>@@TITLE@@ · The Conductor · CAPE</title>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body class="@@PAGE@@">
+<div class="page">
+<nav>
+ <div class="brand">
+  <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M19 19C19 11 4 13 8 3C18 1 17 11 19 19M21 19Q22 2 32 3Q36 12 21 19M19 21Q18 36 8 37Q4 28 19 21M21 21Q37 23 32 37Q22 36 21 21M1 20Q9 12 18 20Q9 28 1 20M39 20Q31 12 22 20Q31 28 39 20M20 1Q17 11 20 16Q23 11 20 1M20 39Q17 29 20 24Q23 29 20 39"/></svg>
+  CAPE <span class="label">Demonstration 03</span>
+ </div>
+ <div class="links">@@NAV@@</div>
+</nav>
+<header>
+ <div><p class="label accent">@@KICKER@@</p><h1>@@HEAD@@</h1></div>
+ <p>@@DECK@@</p>
+</header>
+<noscript>Enable JavaScript or read the <a href="README.md">mathematical derivation</a>.</noscript>
+<main>
+<section class="instrument">
+ @@BAR@@
+ <div class="sound">
+  <div class="auditions">@@SOUND@@</div>
+  <div class="master">
+    <span id="playing" role="status">96 BPM · 4/4</span>
+    <div id="ticks" aria-hidden="true"></div>
+    <button id="stop" disabled>■ Stop</button>
+    <label class="volume"><span class="label">Vol</span><input id="volume" aria-label="Playback volume" type="range" min="0" max="100" value="70"></label>
+  </div>
+ </div>
+ @@PANEL@@
+</section>
+@@BELOW@@
+<section class="notes">
+ <div><p class="label accent">The experiment</p><h2>Which choices <em>survive?</em></h2>
+ <p>A score is possible if at least one program and delivery order produce it. It is reliable if a single program delivers it under every permitted order. Each target gets its own budget.</p>
+ <p>This measures what an ideal planner can guarantee. Sound illustrates the changes. Exact six-part settings determine the score.</p></div>
+ <div>
+ <details><summary>What changes between A, B, C and D?</summary>
+ <p>A sets individual tracks. B also sets the entire ensemble with one command. Both apply writes in arrival order. C and D use those same respective vocabularies but restore submission order before applying the writes.</p>
+ <p>Every indexed command arrives exactly once before playback. No one sees a reply before submitting the next command. The experiment judges the score at the next bar. Each command costs one operation.</p></details>
+ <details><summary>Where does the interaction come from?</summary>
+ <p>At three operations with no ordering fee, A and C each guarantee 693 scores. B adds three uniform scores. D also guarantees 459 arrangements that mix an ensemble change with individual exceptions.</p>
+ <p>In reliable counts the interaction is D − B − C + A. With no fee this gives 1,155 − 696 − 693 + 693 = 459. The result depends on the budget, ordering fee and vocabulary.</p></details>
+ <details><summary>What am I hearing?</summary>
+ <p>Each digit from 0 to 3 selects an original phrase for one instrument. Read from kick through snare, hi-hat, bass, piano and strings. Zero plays the opening phrase. The opening score 000000 is excluded from the 4,095 alternatives.</p>
+ <p>Each preview plays two bars of locally synthesized stereo audio. Press Stop or Escape to end playback. The experiment uses simulated message orders, independent of audio timing.</p></details>
+ <details><summary>How were the results verified?</summary>
+ <p>We sealed the forecast and collector, then replayed @@DELIVERIES@@ deliveries across four architectures at budgets up to three. An independent Python audit reconstructed every minimum price, the two fee policies and all six example deliveries in B and D.</p>
+ <p><a href="README.md">Derivation</a> · <a href="PLAN.md">Frozen protocol</a> · <a href="results.json">Results</a> · <a href="verify.py">Verifier</a></p></details>
+ </div>
+</section>
+</main>
+<footer><span>CAPE &nbsp; / &nbsp; The Conductor</span><a href="README.md">Read the derivation ↗</a></footer>
+</div>
+<script>
+'use strict'
+@@MODEL@@
+@@PLANS@@
+@@AUDIO@@
+@@SHARED@@
+@@SCRIPT@@
+</script>
+</body>
+</html>

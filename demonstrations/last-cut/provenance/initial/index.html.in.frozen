@@ -1,0 +1,30 @@
+<section class="desk">
+ <section class="fabric">
+  <div class="rail"><span class="tag" id="plateTitle">Roll no. 01</span><div id="pieces" role="group" aria-label="Choose a piece"></div></div>
+  <div id="atelier">
+   <canvas id="cloth" aria-label="Silk and cutting ruler. Drag to place the selected length or use the slider below."></canvas>
+   <div class="station">
+    <div class="between"><label for="start">Banner position</label><output id="span"></output></div>
+    <div class="range"><button id="left" aria-label="Move left by one metre">−</button><input type="range" id="start" step="1" min="0" max="10" value="4"><button id="right" aria-label="Move right by one metre">+</button></div>
+    <div class="choices" id="presets" aria-label="Preset cut positions"></div>
+   </div>
+  </div>
+  <div id="salon" hidden>
+   <div id="gallery"></div>
+   <div id="answer" aria-live="polite"></div>
+  </div>
+ </section>
+ <aside class="ledger">
+  <div class="between"><div class="eyebrow" id="day"></div><span id="phase" class="tag"></span></div>
+  <h2 id="order"></h2>
+  <p id="brief"></p>
+  <div id="promise" hidden></div>
+  <div id="offcuts"><p class="tag" id="stockLabel"></p><div id="remaining"></div></div>
+  <dl class="list" id="tally"></dl>
+  <div id="commitment" aria-live="polite"></div>
+  <button class="primary" id="deliver"></button>
+  <button class="textlink" id="second"></button>
+ </aside>
+</section>
+<div class="below"><span id="help"></span><button class="textlink" id="reset">↺ &nbsp; Start over</button></div>
+<blockquote>Freedom can be consumed by the very actions through which it is exercised.</blockquote>

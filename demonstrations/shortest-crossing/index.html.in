@@ -1,0 +1,34 @@
+<div class="boardgrid">
+ <section class="mapArea">
+  <div class="toolbar row">
+   <label><span class="label">Railway</span> <select id="network"></select></label>
+   <button class="link" id="twin">Switch to twin map ⇄</button>
+  </div>
+  <div id="map" class="map"></div>
+  <div class="legend row"><span class="hot">Best route</span><span class="open">Open path</span><span class="cold">Unchecked</span><span class="done">Explored</span><small>Travel minutes</small></div>
+  <div class="journey row"><div><div class="label">Best journey found</div><h3 id="route"></h3></div><div id="journeyTime"></div></div>
+  <details><summary>Read all travel times</summary><div class="edges" id="edges"></div></details>
+ </section>
+ <aside class="ticket">
+  <div class="row"><span class="label">Passenger’s request</span><span id="case" class="label"></span></div>
+  <div id="brief" class="seg" role="group" aria-label="Objective"></div>
+  <h2 id="request"></h2>
+  <div class="row fliprow"><div id="flip" aria-hidden="true"></div><div><div class="label" id="clockLabel"></div><div id="clockNote"></div></div></div>
+  <div class="row label sub"><span id="boundary"></span><span id="spent"></span></div>
+  <div id="pending"></div>
+  <div class="row fee">
+   <span class="label" id="priceTitle">Units per bound check</span>
+   <div id="price" class="seg" role="group" aria-labelledby="priceTitle"></div>
+  </div>
+  <div id="decision">
+   <div id="quote" aria-live="polite" aria-atomic="true"></div>
+   <button id="stop" class="primary" aria-describedby="quote"></button>
+   <button id="advance" class="secondary"></button>
+  </div>
+  <section id="verdict" aria-live="polite" hidden></section>
+  <div class="row end"><button class="link" id="back">← One step back</button><button class="link" id="reset">Start over ↻</button></div>
+ </aside>
+</div>
+<div class="lesson"><div><div class="label red">One decision, two requests</div><h2>When is a journey good enough?</h2></div>
+ <div><p id="hint"></p><p class="small">Each expansion inspects every outgoing leg from one path. Planning work is counted separately from the minutes a passenger travels.</p></div>
+</div>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE · The Same Agent · CAPE 08</title>
+<style>@@STYLE</style></head><body class="@@ID">
+<main>
+<nav aria-label="Demonstration pages">
+<a class="brand" href="index.html" data-page="index">
+<svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" aria-hidden="true">
+<path d="M1 10 15 2 29 10H1ZM4 8h22M2 13h26M5 14v12m3 0V14m5 0v12m4 0V14m5 0v12m3 0V14M3 27h24M1 30h28" stroke-width="1.6"/></svg>
+CAPE <small>Study 08</small></a>
+<div class="links">@@NAV</div>
+</nav>
+<header><div><div class="label accent">@@KICKER</div><h1>@@HEAD</h1></div><p>@@DECK</p></header>
+@@CONTENT
+<footer><div class="row"><button id="reset" class="plain">↺ Reset view</button><a href="README.md">Methods &amp; findings</a></div><a class="next" href="@@NEXT.html" data-page="@@NEXT">@@UP ↗</a></footer>
+</main>
+<script>'use strict'
+@@JS
+</script>
+</body></html>

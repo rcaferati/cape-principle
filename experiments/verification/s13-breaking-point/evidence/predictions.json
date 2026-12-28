@@ -1,0 +1,147 @@
+[
+  {
+    "id": "conflicts",
+    "claim": "Public tables containing contradictory full-information verdicts",
+    "expected": 0
+  },
+  {
+    "id": "original",
+    "claim": "Maximum depth of an original-rule table",
+    "expected": 0
+  },
+  {
+    "id": "empty",
+    "claim": "Proposed depth with no writers",
+    "expected": 0
+  },
+  {
+    "id": "one",
+    "claim": "Proposed depth with one writer",
+    "expected": 2
+  },
+  {
+    "id": "two",
+    "claim": "Proposed depth with two coupled writers",
+    "expected": 4
+  },
+  {
+    "id": "three",
+    "claim": "Proposed depth with three coupled writers",
+    "expected": 6
+  },
+  {
+    "id": "four",
+    "claim": "Proposed depth with four coupled writers",
+    "expected": 8
+  },
+  {
+    "id": "five",
+    "claim": "Proposed depth with five coupled writers",
+    "expected": 10
+  },
+  {
+    "id": "unrelated",
+    "claim": "Maximum proposed depth after adding unrelated modules",
+    "expected": 2
+  },
+  {
+    "id": "private",
+    "claim": "Maximum proposed depth after adding private writers",
+    "expected": 2
+  },
+  {
+    "id": "cross0",
+    "claim": "First coupled size exceeding budget 0, proposed",
+    "expected": 1
+  },
+  {
+    "id": "cross4",
+    "claim": "First coupled size exceeding budget 4, proposed",
+    "expected": 3
+  },
+  {
+    "id": "cross5",
+    "claim": "First coupled size exceeding budget 5, proposed",
+    "expected": 3
+  },
+  {
+    "id": "cross9",
+    "claim": "First coupled size exceeding budget 9, proposed",
+    "expected": 5
+  },
+  {
+    "id": "cross10",
+    "claim": "Coupled sizes exceeding budget 10, proposed",
+    "expected": 0
+  },
+  {
+    "id": "persistent",
+    "claim": "Proposed budgets with a crossing that persists through size 5",
+    "expected": 10
+  },
+  {
+    "id": "fit",
+    "claim": "Five coupled, proposed, certificates fitting five questions",
+    "expected": 1024
+  },
+  {
+    "id": "pass5",
+    "claim": "Five coupled, proposed, passes resolved by the named tree at budget 5",
+    "expected": 32
+  },
+  {
+    "id": "fail5",
+    "claim": "Five coupled, proposed, failures resolved by the named tree at budget 5",
+    "expected": 608
+  },
+  {
+    "id": "open5",
+    "claim": "Five coupled, proposed, unresolved by the named tree at budget 5",
+    "expected": 384
+  },
+  {
+    "id": "open9",
+    "claim": "Five coupled, proposed, unresolved by the named tree at budget 9",
+    "expected": 2
+  },
+  {
+    "id": "hiddenPass",
+    "claim": "Five coupled, proposed, first unresolved pass at budget 9",
+    "expected": 1023
+  },
+  {
+    "id": "hiddenFail",
+    "claim": "Five coupled, proposed, matching unresolved failure at budget 9",
+    "expected": 511
+  },
+  {
+    "id": "open10",
+    "claim": "Five coupled, proposed, unresolved at budget 10",
+    "expected": 0
+  },
+  {
+    "id": "fixedMin",
+    "claim": "Five coupled, proposed, smallest unresolved count across fixed nine-bit sets",
+    "expected": 162
+  },
+  {
+    "id": "fixedMax",
+    "claim": "Five coupled, proposed, largest unresolved count across fixed nine-bit sets",
+    "expected": 162
+  },
+  {
+    "id": "gap",
+    "claim": "Five coupled, proposed, largest excess of questions used over a minimum certificate",
+    "expected": 8
+  },
+  {
+    "id": "wrong",
+    "claim": "Misclassified configurations at completion across all tables",
+    "expected": 0
+  },
+  {
+    "id": "agreement",
+    "claim": "Public tables with any cross-language disagreement",
+    "expected": 0
+  }
+]

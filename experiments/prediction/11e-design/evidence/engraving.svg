@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="520" height="255" viewBox="0 0 520 255" fill="none"
+     stroke="#402b21" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="etch" patternUnits="userSpaceOnUse" width="7" height="12" patternTransform="rotate(36)">
+      <path d="M1 0V12M3.2 0V12M5.6 0V9.4" stroke="#563523" stroke-width=".75"/>
+    </pattern>
+    <pattern id="shade" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(-41)">
+      <path d="M1 0V5M3.4 0V5M0 1H5" stroke="#453026" stroke-width=".7"/>
+    </pattern>
+    <pattern id="silk" patternUnits="userSpaceOnUse" width="8" height="7">
+      <path d="M0 1H8M0 3H5M0 5H8" stroke="#ad7a43" stroke-width=".5"/>
+      <path d="M7 3h.4" stroke="#b37c47" stroke-width=".75"/>
+    </pattern>
+    <pattern id="graver" patternUnits="userSpaceOnUse" width="5" height="11" patternTransform="rotate(-29)">
+      <path d="M1 0V11M3.5 0V11" stroke="#fce4ab" stroke-width=".67"/>
+    </pattern>
+    <pattern id="cloth" patternUnits="userSpaceOnUse" width="6" height="8" patternTransform="rotate(59)">
+      <path d="M1 0V8M3 0V8M5 0V8M0 4H6" stroke="#143933" stroke-width=".78"/>
+    </pattern>
+    <pattern id="ground" patternUnits="userSpaceOnUse" width="10" height="4">
+      <path d="M0 1H10M0 3H6" stroke-width=".64" stroke="#825036"/>
+    </pattern>
+    <clipPath id="ivory">
+      <ellipse rx="64.5" ry="80"/>
+    </clipPath>
+    <clipPath id="enamel">
+      <ellipse rx="41" ry="51"/>
+    </clipPath>
+    <g id="boss" stroke-width=".83">
+      <path fill="#db9b4a" d="M0-6L2-4Q5-5 4-2L6 0L4 2Q5 5 2 4L0 6L-2 4Q-5 5-4 2L-6 0L-4-2Q-5-5-2-4Z"/>
+      <path d="M-4-3L4 3M-4 3L4-3M0-5V5M-5 0H5"/>
+      <circle r="2.55" fill="#ffe2a2"/>
+      <circle r="1.25" fill="#c27733" cx=".7" cy=".6" stroke="none"/>
+    </g>
+    <!-- A pair of curled leaves, chased into the corners of the oval. -->
+    <g id="scroll" stroke-width="1.12">
+      <path d="M0 2Q3-7 11-9C16-11 20-9 20-6C20-2 16 0 13-2C11-3 12-6 14-6C9-6 6 0 0 2Z" fill="#e1a952"/>
+      <path d="M2 0Q10-11 17-8M14-6C17-8 19-5 16-4" stroke="#ffeba2" stroke-width="1.35"/>
+      <path d="M2 0C11-11 19-9 18-5Q17-2 15-3M13-5Q16-7 16-5M6-1L12-5" stroke-width=".76"/>
+      <path d="M8-1Q17 0 21-6Q25-12 32-11Q30-10 28-7Q33-9 39-7Q31-6 27-3Q20 3 8-1Z" fill="#edbf70"/>
+      <path d="M12-.5Q23 1 27-7M17-2L23-4M28-6L34-7M22-4L26-9M18-.5L25-3M25-3L30-5" stroke-width=".72"/>
+      <path d="M23-6Q27-10 29-10M27-5L32-7" stroke="#fff2bf" stroke-width="1.3"/>
+    </g>
+  </defs>
+
+  <!-- Table, with short engraved strokes where the light catches the grain. -->
+  <path d="M12 191L84 177L214 172L424 181L494 196L460 205L504 210L368 226L312 224L129 235L50 216Z"
+        stroke="none" fill="url(#ground)" opacity=".84"/>
+  <path d="M14 185H112M5 191H45M39 197H96M10 188H27M13 199H19M35 207H73M42 208H51M54 211H112M71 216H106M90 221H152M108 227H184M164 232H268M103 232H136M153 235H203M281 228H372M304 231H351M361 231H370M413 217H490M385 214H458M462 211H513M474 207H486M467 195H502M465 192H494M437 189H477M491 199H512M474 202H497M121 225H141"
+        stroke="#754831" stroke-width=".85"/>
+  <path d="M58 193L110 159L231 154L286 192L406 178L486 197L460 205L344 211L250 205L167 229L101 215Z"
+        stroke="none" fill="url(#etch)"/>
+
+  <!-- The easel and its two cast feet. -->
+  <g stroke-width="1.45">
+    <path d="M413 99L432 98L479 195L466 198L453 195L411 124Z" fill="#9e5f35"/>
+    <path d="M425 112L466 198L453 195L413 118Z" fill="url(#shade)"/>
+    <path d="M432 111L471 193M468 194L436 125" stroke="#f4c775" stroke-width="1"/>
+    <path d="M415 165Q410 180 442 199L461 190L457 185L444 190L425 167Z" fill="#74442a"/>
+    <path d="M381 190Q408 184 424 174L418 183C412 195 416 205 422 207Q427 209 426 213L408 214Q405 211 408 208Q409 206 405 200Q400 194 381 195Z" fill="#e5ac54"/>
+    <path d="M407 210L422 209M411 208Q407 193 396 193M416 188Q409 193 416 206M407 198L413 194M409 201L414 197M411 204L415 200" stroke-width=".88"/>
+    <path d="M327 186Q296 187 288 203L286 208H302L304 203Q309 198 324 198Z" fill="#c18445"/>
+  </g>
+
+  <!-- A brass portrait miniature with a beaded fillet and pierced crest. -->
+  <g transform="translate(365 114) rotate(7)">
+    <ellipse cx="4" cy="1" rx="83" ry="98" fill="#965433" stroke-width="2"/>
+    <ellipse cx="4" cy="1" rx="83" ry="98" fill="url(#shade)"/>
+    <ellipse rx="82.5" ry="98" fill="#edbc6b" stroke-width="1.85"/>
+    <ellipse rx="80" ry="95.5" stroke="#fff3bf" stroke-width="2.1"/>
+    <ellipse rx="78.5" ry="94" fill="#a76632" stroke-width="1.25"/>
+    <ellipse rx="76" ry="91.5" stroke="#5c341d" stroke-dasharray=".5 4.45" stroke-width="4.6"/>
+    <ellipse rx="76" ry="91.5" stroke="#f1c774" stroke-dasharray=".5 4.45" stroke-width="3.2"/>
+    <ellipse rx="73" ry="88.5" fill="#dda652" stroke-width="1.3"/>
+    <ellipse rx="71" ry="86.4" fill="url(#etch)" stroke="#ffe5a2" stroke-width="1.2"/>
+    <ellipse rx="67.8" ry="83.3" fill="#ffdfa0" stroke-width="1.1"/>
+    <ellipse rx="65" ry="80.5" fill="#fff3d7" stroke-width="1.75"/>
+    <path d="M-61-56A79 95 0 0 1-24-90M14-93A79 95 0 0 1 41-81M-79 7A79 95 0 0 1-70-43M72 39A79 95 0 0 1 44 79M22 91Q-3 99-20 92" stroke="#6b3c24" stroke-width=".94"/>
+    <g clip-path="url(#ivory)">
+      <ellipse rx="64.5" ry="80.5" fill="#f6e3bd"/>
+      <ellipse cx="3.5" cy="4" rx="63" ry="79" fill="#fff5df" stroke="#c59b66"/>
+      <ellipse rx="64" ry="80" fill="url(#silk)" stroke="none" opacity=".66"/>
+      <ellipse rx="58" ry="73" stroke-width=".74" stroke="#a06535"/>
+      <ellipse rx="56.5" ry="71.5" stroke="#b2895e" stroke-dasharray="1 2.4" stroke-width=".65"/>
+
+      <!-- Left profile, with a long cut under the chin. -->
+      <path d="M-50 64C-42 53-26 48-17 39Q-10 32-12 19L-24 22C-30 23-32 20-31 16Q-30 13-34 12Q-37 10-33 8Q-38 8-35 5L-33 2L-34-2C-40-2-42-3-39-6Q-33-12-30-19Q-29-21-31-25Q-33-31-25-45Q-14-64 9-58Q38-54 35-26Q36-6 20 9Q19 22 27 32L52 47L62 87H-57Z"
+            fill="#164940" stroke="#16322f" stroke-width="1.7"/>
+      <path d="M-30-25Q-29-20-33-16L-36-13Q-31-13-27-19L-21-23Z" fill="#164940" stroke="#16322f" stroke-width="1.1"/>
+      <path d="M-27-33Q-24-45-8-50L2-31Q-5-22-2-16L-7-7Q-14-3-16 4L-13 10L-27 14L-21 10Q-24 8-20 1Q-18-7-21-14L-15-21Z" stroke="none" fill="#266153"/>
+      <path d="M-25-29Q-14-33-8-25L-19-27L-28-25ZM-29-20Q-22-17-13-20Q-18-17-23-16Z" fill="#8ca990" stroke="none"/>
+      <path d="M-31-25Q-16-35-11-25M-28-20Q-24-17-16-19M-26-19L-23-15L-20-18M-37-4L-32-5L-29-4M-34 8Q-30 8-27 7M-33 12L-29 11M-28 15L-24 14" stroke="#112f29" stroke-width="1.15"/>
+      <path d="M-29-29Q-26-37-23-38M-30-23Q-25-26-20-25M-28-20L-23-19L-17-21M-28-15L-37-6M-36-3L-33-3M-32 3L-34 5M-32 9L-30 9M-30 17Q-32 22-23 20" stroke="#e0ca91" stroke-width=".87"/>
+      <path d="M-22-12Q-18-14-13-14M-20-10L-13-12M-17-9L-12-10M-15-7L-12-8M-13-5L-11-6M-21 17Q-12 16-3 7M-17 18Q-7 15 1 5M-13 19Q-6 16 2 7M-10 20Q-3 17 3 10M-8 21L1 15" stroke="#71a08b" stroke-width=".72"/>
+      <path d="M-12 20Q3 16 8 2Q9 26 24 32L4 40L-18 50L-35 51Q-8 41-12 20Z" fill="url(#graver)" stroke="#12332c" stroke-width="1"/>
+      <path d="M3 8Q-1 29-20 43Q-7 39 1 31L9 16M18 7Q15 20 24 31" stroke="#13372f" stroke-width="1.85"/>
+
+      <!-- The coil, comb and swept waves. -->
+      <path d="M25-44C34-61 46-54 47-46Q56-42 53-33Q58-25 50-20Q48-9 35-13L26-12Z" fill="#143e38" stroke="#182f2b" stroke-width="1.7"/>
+      <path d="M28-39Q39-57 46-45C53-33 49-20 37-16M33-43Q42-52 45-44C50-33 47-23 39-20M36-42Q43-50 45-37Q47-29 42-25M32-41Q39-40 37-34M34-44Q45-44 42-33M46-46Q55-38 51-30M52-31Q52-22 45-20M44-15Q51-17 51-23M38-17Q44-19 47-23" stroke="#7fa58c" stroke-width="1"/>
+      <path d="M29-47Q37-52 42-51M44-47Q48-41 47-36M39-43Q42-42 43-39M50-24L46-21M41-14L45-15" stroke="#ffdb8e" stroke-width="1.15"/>
+      <path d="M26-42Q39-44 40-30Q40-19 32-11L26-12L31-30Z" fill="#c28740"/>
+      <path d="M33-42Q43-28 31-14M28-39L34-40M31-19L37-22M30-16L34-18" stroke="#ffe497" stroke-width="1.2"/>
+      <path d="M-27-36C-35-39-29-51-23-51Q-19-60-10-60Q-3-67 7-62C16-63 22-58 24-55Q35-51 33-39Q39-28 33-15C33-7 28-5 27-1C26 3 25 6 30 5C32 3 29 1 28 3C30-3 36 4 30 8C24 11 20 5 20 1Q14 7 7 4Q-4 0-6-15Q-7-26-15-31Q-23-36-19-44Q-23-42-24-36Q-29-27-33-34Z" fill="#153e37" stroke="#12332f" stroke-width="1.35"/>
+      <path d="M-24-48Q-18-58-8-57C5-55 10-42 30-45M-17-56C-2-63 11-46 26-47M-8-59C5-60 15-48 23-50M0-60Q8-61 17-55M8-60Q19-60 23-53M15-58L22-54M23-53Q29-51 30-48M-26-47Q-18-54-10-52C3-50 9-36 32-41M-19-50C-6-55 1-31 29-36M-14-47C-2-42 4-31 29-34M-17-45C-10-39 4-26 26-30M-16-41Q6-23 25-26M-13-36Q5-20 26-23M-8-31Q6-20 19-20M-6-26Q3-19 7-18M11-18Q22-18 29-22M14-15Q21-13 28-19M14-12Q23-11 29-16M14-9Q20-7 26-12M14-6Q21-4 26-8M12-3Q21-1 23-4M-29-38Q-29-47-22-48M-26-39Q-27-43-22-46M-30-35Q-27-32-24-38M26 7Q23 3 26-4" stroke="#6d9881" stroke-width=".94"/>
+      <path d="M-18-55Q-10-59-1-54M-9-60Q-2-60 4-56M-4-48L5-42M-9-44L-1-38M2-35L11-31M-6-37L2-32M-5-32L7-25M17-40Q24-39 29-41M16-22L22-22M19-16L25-18M17-10L21-10M-27-45L-24-47" stroke="#e5cd90" stroke-width="1.07"/>
+      <path d="M-8-60Q10-66 25-43Q35-29 25-8" stroke="#edcc87" stroke-width="1.1"/>
+      <path d="M-9-60Q10-68 27-44Q37-29 25-8" stroke="#ffe3a9" stroke-width="2.85" stroke-dasharray=".5 3.6"/>
+      <path d="M-7-24Q-4-19-5-13C-5-7-1-7-1-3C-1 0-6 1-7-2Q-6 3-2 2Q2 1 2-4Q0-13 2-15Z" fill="#143d36" stroke-width=".86"/>
+      <path d="M-3-18Q-4-10-1-9M-2-8Q1-2-3 0M4-9C0-19 13-20 12-10Q11-5 8-3Q5-2 4-6M5-11Q6-17 9-13L7-9" stroke="#9ab699" stroke-width="1"/>
+      <circle cx="7" cy="-3" r="2.3" fill="#e5b260"/>
+      <path d="M7-1C6 3 3 5 5 8Q7 11 9 8C11 6 8 2 7-1Z" fill="#ffd98d"/>
+      <path d="M6 7V5M7-4H6" stroke="#fff8d7" stroke-width="1.5"/>
+
+      <!-- Pleated velvet, clasp and pearls. -->
+      <path d="M-45 61Q-26 45-9 44Q13 41 21 25L42 37L56 52L38 84H-54Z" fill="#24594e" stroke="#13322e" stroke-width="1.8"/>
+      <path d="M-28 48Q9 48 24 28Q29 30 34 31Q21 39 16 46Q6 59-25 62Q-6 59 0 49Q-14 53-28 48ZM40 36Q8 70-43 68L-41 81H57Z" fill="url(#cloth)" stroke="#123732" stroke-width=".88"/>
+      <path d="M-37 56Q-15 50-5 51M-36 58L-18 54M-43 61Q-19 55-14 57M-42 63L-21 59M-34 64Q2 63 17 46M-37 66Q-16 65-4 62M-19 69Q13 64 30 43M-21 71Q11 68 35 43M0 72Q22 67 37 48M21 66L38 52M-10 75L12 70M41 48L46 49M13 40Q19 37 22 33" stroke="#9fb795" stroke-width=".85"/>
+      <path d="M-12 34Q3 38 20 22" stroke="#e4b86e" stroke-width=".98"/>
+      <path d="M-16 38Q5 44 22 25" stroke="#ffe4ab" stroke-width="2.65" stroke-dasharray=".5 3.7"/>
+      <path d="M-37 55C-7 42 6 54 33 30M-18 61Q20 49 34 33" stroke="#e9c272" stroke-width="1.2"/>
+      <use xlink:href="#boss" transform="translate(29 38) scale(1.25)"/>
+    </g>
+    <g transform="translate(0 -92)">
+      <use xlink:href="#scroll" transform="rotate(21)"/>
+      <use xlink:href="#scroll" transform="scale(-1 1) rotate(21)"/>
+      <path d="M0 3Q-5-5-13-10Q-13-15-8-13L-5-9Q-5-17 0-19Q5-17 5-9L8-13Q13-15 13-10Q5-5 0 3Z" fill="#dc9847" stroke-width="1.25"/>
+      <path d="M0-16V-5M-10-11L-5-6M10-11L5-6M-3-12L-2-8M3-12L2-8" stroke-width=".86"/>
+      <use xlink:href="#boss" transform="scale(1.45)"/>
+      <circle r="2.8" fill="#b4472b"/>
+      <circle cx="-.9" cy="-1.2" r=".85" stroke="none" fill="#fff7d0"/>
+    </g>
+    <g transform="translate(0 92)">
+      <use xlink:href="#scroll" transform="scale(1 -1) rotate(21)"/>
+      <use xlink:href="#scroll" transform="scale(-1 -1) rotate(21)"/>
+      <use xlink:href="#boss" transform="scale(1.5)"/>
+    </g>
+    <g transform="translate(76 0)">
+      <g id="sides">
+      <use xlink:href="#scroll" transform="rotate(103) scale(.87)"/>
+      <use xlink:href="#scroll" transform="scale(1 -1) rotate(103) scale(.87)"/>
+      <use xlink:href="#boss" transform="scale(1.26)"/>
+    </g>
+    </g>
+    <use xlink:href="#sides" transform="translate(-76 0) scale(-1 1)"/>
+  </g>
+
+  <!-- A second portrait in a dark, gilt-edged locket. -->
+  <g transform="translate(211 93) rotate(-9)">
+    <path d="M43 12L55 13L66 86H54Z" fill="#854a31" stroke-width="1.65"/>
+    <path d="M46 11L55 13L66 86H54Z" fill="url(#shade)"/>
+    <ellipse cy="-70" rx="9" ry="9.5" stroke-width="1.4" fill="#edb459"/>
+    <ellipse cy="-70" rx="6" ry="6.5" stroke-width="1.1" fill="#fffaf2"/>
+    <path d="M-6-72Q-4-78 2-77" stroke="#fff1bc" stroke-width="1.1"/>
+    <path d="M-5-69H5L9-60H-9Z" fill="#c48942"/>
+    <ellipse cx="3" cy="1" rx="54.5" ry="65" fill="#834627" stroke-width="1.7"/>
+    <ellipse cx="3" cy="1" rx="54.5" ry="65" fill="url(#shade)"/>
+    <ellipse rx="54" ry="64" fill="#dba75f" stroke-width="1.8"/>
+    <ellipse rx="52" ry="62" fill="#215447" stroke-width=".95"/>
+    <ellipse rx="50" ry="60" fill="url(#cloth)" stroke="#efc785" stroke-width="1.4"/>
+    <ellipse rx="47" ry="57" stroke="#e9b867" stroke-dasharray=".4 4.35" stroke-width="2.3"/>
+    <ellipse rx="44.8" ry="54.8" fill="#ffd88d" stroke-width="1.2"/>
+    <ellipse rx="42.5" ry="52.5" fill="#986135" stroke-width="1"/>
+    <g clip-path="url(#enamel)">
+      <ellipse rx="41" ry="51" fill="#fbeacc"/>
+      <ellipse rx="41" ry="51" fill="url(#silk)" opacity=".73"/>
+      <ellipse rx="37" ry="47" stroke="#b57f48" stroke-width=".68"/>
+      <path d="M-35 41Q-11 26-11 11L-18 0L-18-22Q-10-38 7-30C17-28 19-22 20-17Q24-12 21-10L22-8L29 1Q30 4 23 4L23 7L25 10L23 11Q26 16 21 16L23 20Q19 27 14 25L7 23L6 30L31 44L25 55H-35Z" fill="#763928" stroke-width="1.3"/>
+      <path d="M18-14L11-15L3-12L9-18Q14-20 18-14M20-10L14-9L7-11Q11-8 17-8Z" fill="#d9965c" stroke-width=".8"/>
+      <path d="M19-13Q13-16 9-12M22-10L15-11L10-10M21-8L16-8L14-10M25 3L21 2L19 4M24 8Q22 7 18 8" stroke-width="1.14"/>
+      <path d="M17-22L20-15M22-7L27 1M24 2L22 2M17-9L12-10M13-6L8-5M14-4L7-2M12-1L7 1M11 2L8 3" stroke="#efbc72" stroke-width=".83"/>
+      <path d="M18-24Q12-18 3-20Q8-15 3-9L4-2L1 3L-2-1Q-7-6-9-2Q-11 3-6 8L-9 15Q-14 12-18 13L-16 10Q-21 12-21 7Q-24 8-24 4Q-28 2-25-3C-31-6-25-11-26-13Q-29-19-24-21Q-26-29-19-30Q-19-36-13-35Q-11-40-5-37Q1-42 6-38Q12-39 14-35Q24-38 21-29Q25-25 20-22Z" fill="#512f25" stroke-width="1.1"/>
+      <path d="M-6 7Q-1 9 0 1Q6 0 9 5L16 4Q22 4 27 10L22 10L19 9Q14 9 16 12Q21 13 24 11Q23 19 27 24Q21 24 21 28L18 25L14 28L11 25L7 26Q-2 20-6 7Z" fill="#532c20" stroke-width="1"/>
+      <path d="M-15-32Q-11-35-7-31Q-5-28 1-29Q6-29 6-34M-6-36Q0-32 3-34M0-37Q8-39 8-33Q8-27 16-28Q21-29 19-33Q17-35 15-32M12-35Q8-29 16-30M-22-25Q-20-30-15-29Q-9-28-12-25Q-15-22-16-26M-12-31Q-7-29-7-25Q-3-22 2-24M3-29Q10-23 17-26M-13-21Q-7-24-5-19Q-4-15 1-17M-23-19Q-19-24-16-20Q-13-17-17-15Q-21-14-19-18M-22-15Q-24-9-18-10Q-14-10-13-14Q-12-17-8-14M-24-7Q-21-3-16-6Q-15-2-10-5M-23-3Q-24 3-19 3Q-15 3-16 0M-20 6Q-17 9-14 4M-14 9L-11 5M-9-11Q-6-8-2-11Q1-12 1-8M-8 2Q-8-6-3-1L-4 3M-6 3L-4 6M-3 9L5 20M1 9L7 17M4 8L9 13M6 6L12 10M11 7L17 6L24 9M9 15L12 23M12 14L15 21M16 16L18 23M19 16L22 21" stroke="#d39862" stroke-width=".83"/>
+      <path d="M-9 13L1 28L8 25L16 40L-7 38Z" fill="#ffedca"/>
+      <path d="M-5 21L4 33L9 30M7 28L9 34L15 35" stroke-width=".8"/>
+      <path d="M-39 42L-15 19L-14 15L-7 16L4 32L11 31L14 36L15 33L19 36L22 39L37 45L40 56H-44Z" fill="#183e38" stroke-width="1.4"/>
+      <path d="M-13 19L-4 20L9 44L-10 31L-5 28L-18 28Z" fill="#387267"/>
+      <path d="M-31 41L-17 30M-25 40L-17 33M-21 41L-13 33M-15 39L-11 36M-11 21L2 36M-9 31L6 43M14 35L17 43M19 39L23 43" stroke="#f0c47c" stroke-width=".9"/>
+    </g>
+    <use xlink:href="#boss" transform="translate(0 -59) scale(.91)"/>
+    <use xlink:href="#boss" transform="translate(49 0) scale(.82)"/>
+    <use xlink:href="#boss" transform="translate(-49 0) scale(.82)"/>
+  </g>
+
+  <!-- The cut quill and brass neck of a little glass inkstand. -->
+  <g transform="translate(-15 0)" stroke-width="1.3">
+    <path d="M97 144C94 124 74 119 56 108L67 110C47 103 37 89 32 74L44 84C32 68 25 43 22 21Q51 29 66 51L61 38Q76 52 84 74L83 60Q96 75 95 101L100 92Q104 114 99 126L109 146Z" fill="#88a897"/>
+    <path d="M24 24C41 45 70 75 96 127Q81 114 56 108L66 110Q40 94 32 74L44 84Q30 63 24 24Z" fill="#286358" stroke="none"/>
+    <path d="M24 23C59 43 76 76 94 110L94 99L99 95Q104 120 98 127Q82 83 24 23Z" fill="url(#cloth)" stroke="none"/>
+    <path d="M27 29Q48 40 55 48M33 32L49 41M45 39L59 51M54 46L64 55M49 53L63 62M57 60L68 66M63 63L73 72M64 54L77 73M72 58L79 70M67 70L78 82M72 79L84 91M78 85L89 105M84 87L91 106M86 72L90 88M89 74L92 85M94 106L96 119M98 102L97 114M34 56L57 70M39 66L63 80M43 74L70 87M53 86L78 99M49 92L78 105M65 105L89 117" stroke="#20443e" stroke-width=".9"/>
+    <path d="M29 37L45 51M32 45L53 62M34 51L56 68M37 59L51 70M46 69L63 81M43 73L61 85M51 82L72 94M38 84L58 98M50 90L78 104M61 100L83 111M74 110L89 118M41 39L52 48M60 55L69 68M68 55L81 74M79 73L85 86M88 81L92 98M94 103L97 119" stroke="#fff2cf" stroke-width=".84"/>
+    <path d="M109 151Q88 96 28 30Q82 84 115 149Z" fill="#f5d590" stroke-width="1.08"/>
+    <path d="M91 138L91 130H119V138Q138 142 139 151L141 171L66 174L69 151Q70 141 91 138Z" fill="#eddbb6"/>
+    <path d="M78 146Q109 140 133 145L139 151L140 176L68 178L70 153Z" fill="#25594d"/>
+    <path d="M78 146Q107 144 139 149L139 166L73 170Z" fill="url(#cloth)"/>
+    <path d="M89 126Q105 123 120 126V133Q103 136 89 133Z" fill="#ddb069"/>
+    <path d="M89 128Q105 131 120 128M111 130V133M114 130V133M117 130V133M116 135V139L132 143M96 135L94 139L84 142M93 131L99 132" stroke-width=".82"/>
+    <path d="M74 158L76 150L86 145M80 152L82 149L89 147M92 127H105" stroke="#fff1bc" stroke-width="1.9"/>
+  </g>
+
+  <!-- Morocco boards and the fore edges of the gathered sections. -->
+  <path d="M20 196L99 146L213 149L345 148L346 163L309 218L178 226Q164 238 145 227L24 217Z" fill="#153931" stroke-width="2"/>
+  <path d="M20 198L99 146L213 149L345 148L346 163L308 215L177 223Q166 235 145 224L24 214Z" fill="#326c5b" stroke-width="1.4"/>
+  <path d="M23 214L148 223Q162 233 177 222L307 215L345 162" stroke="#efba65" stroke-width="1.4"/>
+  <path d="M26 200L154 210L308 200L340 149L341 161L303 211Q210 201 171 221L152 221Q140 207 29 212Z" fill="#e3bb7d" stroke-width="1.45"/>
+  <path d="M28 206Q137 202 151 217L151 221Q128 208 29 212ZM174 215Q208 196 304 206L341 151L341 161L303 211Q219 202 171 221Z" fill="url(#etch)" stroke="none"/>
+  <path d="M32 209Q130 204 151 218M40 205Q135 199 148 214M85 208Q132 208 146 215M177 217Q211 200 302 208L337 157M236 201Q261 200 303 205L339 151M181 216Q207 207 239 206M262 206L291 208M303 209L302 202M316 189L334 162M308 205L325 181" stroke="#775030" stroke-width=".78"/>
+  <path d="M36 211Q112 205 139 215M185 216Q224 202 294 209M329 166L305 201" stroke="#fff1c9" stroke-width="1.13"/>
+  <path d="M25 202L106 145Q202 131 217 152Q252 137 339 149L303 204Q194 193 169 218L154 218Q133 198 25 205Z" fill="#f9e8c9" stroke-width="1.35"/>
+  <path d="M26 200L105 144Q188 130 217 151L162 216Q133 191 26 200Z" fill="#fff4de" stroke-width="1.38"/>
+  <path d="M26 200Q132 188 162 216L217 151Q195 133 150 140Q174 139 191 149L135 197Q85 188 26 200Z" fill="url(#silk)" stroke-width=".64"/>
+  <path d="M217 151Q239 131 339 147L303 201Q194 188 162 216Z" fill="#fff6e1" stroke-width="1.45"/>
+  <path d="M164 215L217 151Q243 136 278 141Q247 145 243 153L205 197Q184 200 164 215Z" fill="url(#silk)" stroke="none"/>
+  <path d="M145 203L203 147Q211 147 217 151L162 215Z" fill="url(#etch)" stroke="none"/>
+  <path d="M174 210L225 151L233 147L188 204Z" fill="url(#etch)" stroke="none"/>
+  <path d="M155 209L212 150M152 206L193 165M185 199L225 151M171 208L219 152" stroke-width=".8" stroke="#884e2e"/>
+
+  <!-- Hairline rules on the album mounts. -->
+  <path d="M46 194L109 148Q157 139 196 148L142 197Q105 189 46 194ZM194 200L238 150Q262 143 327 151L298 195Q244 187 194 200Z" stroke="#aa6939" stroke-width=".94"/>
+  <path d="M52 192L111 149Q154 141 191 149L141 195Q104 187 52 192ZM200 197L240 151Q261 145 323 152L296 193Q245 185 200 197Z" stroke="#aa6939" stroke-width=".54"/>
+  <defs>
+    <g id="mount">
+      <ellipse rx="18.7" ry="23.1" fill="#e8bb74" stroke-width="1.48"/>
+      <ellipse rx="16.8" ry="21" fill="#fff5da" stroke-width=".91"/>
+      <ellipse rx="15.6" ry="19.8" fill="url(#silk)" stroke="#b1804c" stroke-width=".73"/>
+      <path d="M-14 15Q-10 23 0 23M15 10Q14 18 6 21M-17-3Q-14-16-7-19" stroke-width="1.2" stroke="#fff3ce"/>
+    </g>
+    <g id="bonnet">
+      <g transform="skewX(11)">
+      <path d="M-10 14Q-5 13-3 7L-8 7Q-10 6-9 3L-10 1L-9-1L-12-2L-9-6Q-11-13-4-15Q1-19 6-14C13-10 12-2 7 1L8 7L5 6Q5 9 12 12Q4 23-10 14Z"/>
+      <path d="M-9-7Q0-10 1-14Q4-10 2-4Q5-7 6-4L5-2M1 0Q0 4 6 6M-4 10Q0 14 5 8M-7 12Q-1 18 8 10M-2 17L5 14" stroke="#f1c882" fill="none" stroke-width="1.1"/>
+      </g>
+    </g>
+    <g id="collar">
+      <g transform="skewX(11)">
+      <path d="M-12 12Q-9 9-9 6L-6 5L-8-1Q-12-3-10-7Q-12-9-9-12Q-10-16-5-16Q-4-19 0-17Q5-19 7-15Q12-14 8-10L9-5L12-1L10 0L10 3L9 4L9 8L4 7L5 11L12 13Q0 23-12 12Z"/>
+      <path d="M-8-8Q-3-10-4-13Q1-9 7-12M-9-11L-7-15M-5-6L-1-3L1-7M-3-2L1 3M-8 7L2 16L0 11L4 10M-5 12L-1 16" stroke="#ffdb97" fill="none" stroke-width="1.16"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="matrix(.99 -.04 -.53 .68 105 168)">
+    <use xlink:href="#mount"/>
+    <use xlink:href="#bonnet" fill="#255548"/>
+    <path d="M-8 26H8M-12 28H-2M2 28H10" stroke="#965333" stroke-width="1.1"/>
+  </g>
+  <g transform="matrix(1 .075 -.53 .72 145 168)">
+    <use xlink:href="#mount"/>
+    <use xlink:href="#collar" fill="#7f3d27"/>
+    <path d="M-8 26H9M-10 28H-6M-3 28H10" stroke="#965333" stroke-width="1.1"/>
+  </g>
+  <g transform="matrix(1 -.05 -.48 .71 242 168)">
+    <use xlink:href="#mount"/>
+    <g transform="skewX(19) scale(-1 1)">
+      <use xlink:href="#collar" fill="#265b50"/>
+      <path d="M-8-10Q-11-18-5-18L6-16L12-11L9-10L3-12Q1-4-8-10Z" fill="#265b50"/>
+    </g>
+    <path d="M-8 26H8M-11 28H0M4 28H9" stroke="#965333" stroke-width="1.1"/>
+  </g>
+  <g transform="matrix(1 .045 -.39 .71 286 168)">
+    <use xlink:href="#mount"/>
+    <g transform="skewX(19) scale(-1 1)">
+      <use xlink:href="#bonnet" fill="#7f3d27"/>
+      <circle cx="8" cy="-10" r="4.8" fill="#7f3d27"/>
+      <path d="M6-12Q11-13 10-9M3-13Q7-12 5-6" stroke="#f7ce82" stroke-width="1.1"/>
+    </g>
+    <path d="M-8 26H8M-12 28H3M5 28H10" stroke="#965333" stroke-width="1.1"/>
+  </g>
+
+  <!-- The silk bookmark curls back on itself at the foot of the spine. -->
+  <path d="M132 244H218M157 248H203M185 251H197M225 245H243M235 241H283M255 247H290M277 243H309" stroke="#8e5735" stroke-width=".81"/>
+  <path d="M188 246Q210 244 252 229L283 232L276 240L201 249Z" fill="url(#etch)" stroke="none"/>
+  <path d="M158 216L167 214C159 230 175 232 202 234Q237 237 268 223L295 237L277 236L280 244Q254 235 232 240Q203 248 174 241Q146 234 158 216Z" fill="#c7492b" stroke="#592c20" stroke-width="1.4"/>
+  <path d="M166 216Q156 233 198 234Q224 239 252 226L269 223Q256 227 252 237L227 241L182 238Q152 235 166 216Z" fill="#8d2b1c" stroke-width=".8"/>
+  <path d="M157 218Q155 238 191 237C225 239 240 213 268 223Q253 224 252 237Q242 234 218 244Q179 253 159 235Q152 228 157 218Z" fill="#ce4c2e" stroke="#62291b" stroke-width="1.21"/>
+  <path d="M158 227Q166 250 208 243C224 241 241 227 254 229M165 223L168 227M188 239Q210 240 230 229M267 226L286 234" stroke="#ffbb79" stroke-width="1.16"/>
+  <path d="M160 218L158 225M163 220L161 229M165 223L164 231M168 227L167 233M173 230L172 234M232 232L231 238M237 229L236 234M241 226L240 231M246 225L244 229M252 224L250 227M260 229L271 234M255 234L264 236" stroke="#692a1a" stroke-width=".8"/>
+
+  <!-- A fine brass dip nib in a lacquered holder. -->
+  <path d="M299 244H366M324 247H347M371 241H401M410 238H428M431 234H461M462 231H475M483 227H501M351 243L483 228" stroke="#835a3c" stroke-width=".75"/>
+  <path d="M318 244L482 222L498 225L351 245Z" fill="url(#etch)" stroke="none"/>
+  <g transform="translate(317 241) rotate(-7.8)">
+    <path d="M30-5Q53-9 68-6Q146-3 190-2Q195 0 190 2Q144 4 68 6Q45 9 30 5Z" fill="#205449" stroke-width="1.45"/>
+    <path d="M42 0L190 1L66 6L39 5Z" fill="url(#cloth)" stroke-width=".75"/>
+    <path d="M49-4Q57-6 81-4L157-2M163-2H179" stroke="#afc6a0" stroke-width="1.15"/>
+    <path d="M33-5L19-5Q13-4 10-2L0 0Q11 2 17 5H33Z" fill="#eaba6e" stroke-width="1.25"/>
+    <path d="M1 0H20Q24-3 24 0Q24 3 20 0M24 1L31 2M16 2L26 4M15-3L27-3" stroke-width=".92"/>
+    <path d="M30-6H43V6H30ZM46-6H49V6H46ZM62-7H66V7H62Z" fill="#de9f4e" stroke-width="1.04"/>
+    <path d="M32-6V6M40-6V6M37 1V5M35 2V5M42 2H31M64-6V-1" stroke-width=".83"/>
+    <path d="M34-4H39M47-4V-1M64-5V-2" stroke="#ffebad" stroke-width="1.36"/>
+  </g>
+</svg>

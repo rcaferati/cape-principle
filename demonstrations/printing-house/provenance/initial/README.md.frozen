@@ -1,0 +1,159 @@
+# The Printing House
+
+*The CAPE Principle · Demonstration 06 · A correction to the atlas*
+
+**[01 · The Proof Table](index.html)** · **[02 · The Cabinet of Plates](cabinet.html)** · **[03 · The Cost of a Correction](cost.html)**
+
+[Protocol](PLAN.md) · [Frozen predictions](predictions.json) · [Recorded results](results.json) · [Receipt](receipt.json) · [Independent verification](verify.py)
+
+> Change the year to 1897. Leave every plate exactly as approved.
+
+Six engravings are ready to print. Five have the same border. The butterfly on Plate IV has a border of its own. The only error is on the title page.
+
+**How much of the atlas must the editor send back to change a single digit?**
+
+One press required seven values to correct the year. Another could produce **4,096 times as many editions** and required just **one value** for the same correction. Two more presses let us separate the design decisions behind those numbers.
+
+## Try the three views
+
+Open the pages locally in a browser. They work offline. Keep them together for navigation.
+
+1. **[The Proof Table](index.html)** lets you make the correction. Before printing, predict which fields the press needs. Look for the butterfly after the proof comes back.
+2. **[The Cabinet of Plates](cabinet.html)** lets you request an unusual border. Switch to a smaller palette with the same design in mind. Which choices can the press still honor?
+3. **[The Cost of a Correction](cost.html)** lets you vary how much of the atlas needs to change. Try charging for a full check, then give a replacement press the ability to copy an approved revision.
+
+## Four presses, two independent decisions
+
+The printer chooses the range of borders available on each plate and the way an editor submits a revision. **Replacement** requires every editable value in a fixed order. A **patch** names the fields to change. The press retains all other values from the approved revision.
+
+The editor can see the same starting atlas on every press. Each submission carries a revision guard. The press either applies the whole submission to the approved revision or rejects it without changing the atlas. A separate judge compares the resulting year, borders, illustrations, captions and plate order with the brief.
+
+| Press | Borders per plate | Six-plate editions at one year | Values for the date correction | Can add border 7? |
+| --- | ---: | ---: | ---: | :---: |
+| A · Restricted replacement | 2 | 64 | 7 | No |
+| B · Restricted editing | 2 | 64 | 1 | No |
+| C · Complete replacement | 8 | 262,144 | 7 | Yes |
+| D · Selective editing | 8 | 262,144 | 1 | Yes |
+
+**Compare B with D.** Both accept the same one-field correction. Only D can fulfill a later request for border 7. **Compare C with D.** They support every one of the same editions. D lets the editor leave all six existing borders out of the correction.
+
+### A correct date can hide a damaged plate
+
+In two [controls](results.json), the editor supplied the correct year and cleared Plate IV's special border. Both replacement and patch accepted the instructions. Both failed the brief. A patch protects a field the editor leaves out. It still executes an explicit mistake.
+
+The six rejected controls left the approved atlas untouched. They tested a missing replacement value, a stale revision, an unsupported border, a duplicate assignment, an unknown field and a stale copy source. An exact copy and an authorized full redesign both passed.
+
+## How many editions can the editor request?
+
+Let $n$ be the number of labelled plates and $q$ the number of distinct borders for each plate. At a fixed year the first plate allows $q$ choices. Each of them can accompany any of $q$ choices for the second, and so on. Plate order matters. Exchanging the butterfly's border with the fern's creates a different edition.
+
+$$
+E(q,n)=q^n,\qquad \log_2 E=n\log_2 q.
+$$
+
+The count includes the approved edition. Allowing either 1896 or 1897 doubles it. Illustrations and captions stay fixed. The count assumes each border is distinguishable and can be chosen independently on every plate.
+
+Increasing the palette from two to eight borders multiplies the range by $4^n$. Both palettes can reproduce the original. To separate **preserving an exception** from **creating one**, a second brief asks for border 7 on Plate IV, or on the last plate in a smaller atlas. The restricted palette contains only borders 0 and 1. No amount of additional typing can give it border 7.
+
+## How many values must the editor supply?
+
+The atlas has $m=n+1$ editable fields including the year. Let $k$ count the fields whose target values differ from the approved revision. For a representable target, the minimum numbers of supplied values are
+
+$$
+W_R=m,\qquad W_P=k.
+$$
+
+**Replacement.** A missing position makes the submission incomplete. Listing all $m$ target values suffices. Exactly $m-k$ of those values repeat decisions that have already been approved.
+
+**Patch.** An omitted field keeps its old value. Omitting any of the $k$ differences would therefore produce the wrong atlas. Naming just those differences suffices. The press can retain $m-k$ fields without the editor resupplying them.
+
+For the date alone, $k=1$ for every atlas. For a complete redesign, $k=m$ and both contracts require the same number of values. If the target is already approved, the patch can be empty. These minima concern one submitted revision. An editor allowed to skip submission altogether could simply leave an unchanged atlas alone.
+
+The experiment covered one through twelve plates. Each atlas had one target for every edit size from 1 through $n+1$, yielding **90 targets**. All passed on both palettes with each route, including the optional copy operation. The twelve full redesigns tied on supplied values.
+
+### How much travels over the wire?
+
+The [record format](RECORD.md) uses compact UTF-8 JSON. In the date correction the year occupies index 0. The first number after the route letter guards revision 1. An optional copy operation, X, also names revision 1 as its source.
+
+| Route | Six-plate date correction | Bytes |
+| --- | --- | ---: |
+| R · Replace | `["R",1,1897,0,0,0,1,0,0]` | 24 |
+| P · Patch | `["P",1,[0,1897]]` | 16 |
+| X · Copy and override | `["X",1,1,[0,1897]]` | 18 |
+
+In the correction sweep the editor changes the year and flips the first $k-1$ borders. All border identifiers fit in one digit. Each replacement border adds a comma and one digit. Each extra patch pair such as `,[1,0]` costs six bytes, with one more byte for each index from 10 onward. For $1\le n\le12$ and $1\le k\le n+1$ this gives
+
+$$
+L_R=12+2n,\qquad L_P=16+6(k-1)+\max(0,k-10),\qquad L_X=L_P+2.
+$$
+
+**Fewer values can take more bytes.** For six plates, changing the year and the first two borders took three values and 28 bytes by patch. Replacement took seven values and 24 bytes. It never sends a field index. This comparison comes from inspecting the recorded sweep after collection. A different encoding could change it.
+
+## What work moves into the press?
+
+Suppose a replacement press can optionally copy the entire approved revision and then apply named overrides. X asks the editor for $k$ values and one source reference. It copies all $m$ fields before writing the $k$ overrides. A patch writes $k$ fields in place. Replacement writes $m$. These are logical operations on the press. The simulator keeps immutable snapshots for replay and excludes its own memory allocations from the count.
+
+The price experiment charges one unit per supplied value, reference and validation. Let $v=k$ when checking only the supplied changes on P and X, or $v=m$ for a full check. Checking only supplied changes assumes that unchanged fields were approved and have no dependencies invalidated by this edit. Replacement always checks all $m$ values.
+
+Add a setup fee $f$ to each patch and a price $c$ per copied field to X. Each validation reads one resulting field. X also reads the $m$ source fields. Other work, including ordinary writes, has no extra price in this model.
+
+$$
+C_R=2m,\qquad C_P=k+v+f,\qquad C_X=k+1+v+cm.
+$$
+
+Without X the patch ties replacement at $f_*=2m-k-v$. With X available the editor can use the cheaper of R and X, so
+
+$$
+f_*=\min(2m-k-v,\ 1+cm).
+$$
+
+Below that fee the patch is cheaper. Above it the replacement press has a cheaper route. This makes it possible to ask whether a change in the interface reduced total priced work or moved part of it into a service.
+
+For the six-plate date correction with full validation, R costs 14 units and P costs $8+f$. The two tie at a fee of **6**. At a fee of 8, replacement wins 14 to 16. Enable X with a zero copying price and it costs 9 units, lowering the break-even fee to **1**. The press still copies all seven fields, even when that work is free to the editor.
+
+The [price grid](RECORD.md) covers 504 combinations of seven edit sizes, nine setup fees, two validation policies, two copy availability settings and two copying prices. Settings outside this six-plate grid are interactive extensions.
+
+## A separate way to check the minima
+
+For each small atlas the year can be absent or take either value. Each border can be absent or take one of $q$ values. That yields $3(q+1)^n$ forms per route. A complete replacement allows exactly $2q^n$ forms. P and X also accept redundant assignments and omissions. All three can produce the same $2q^n$ distinct results.
+
+Group those results by their minimum number of supplied values. For a named edit the year can stay or change, contributing $1+z$. Each border can stay or change to one of $q-1$ alternatives, contributing $1+(q-1)z$. The coefficient of $z^j$ counts results requiring exactly $j$ values.
+
+$$
+H_P(z)=H_X(z)=(1+z)(1+(q-1)z)^n,\qquad H_R(z)=2q^n z^{n+1}.
+$$
+
+X's extra reference is counted separately. These polynomials provide a check on the distribution of minima across all outcomes, including the approved atlas.
+
+For one through three plates, the collector examined **7,722 forms** across the two palettes and three routes. It excluded 1,378 incomplete replacement forms before serialization. The recorded minima matched for all 3,588 outcomes counted separately by size, palette and route. The same edition can occur in multiple groups.
+
+## What this demonstrates
+
+> **Maximize the complexity an agent can express. Minimize the complexity it must manage.**
+
+For a fixed date correction, the range of possible editions can grow exponentially while the editor supplies one value. A richer palette lets the editor express a new intention. A narrower write lets the editor leave earlier intentions alone. A tool designer can choose both.
+
+Before simplifying a tool, try a routine correction, an intentional exception and a complete redesign. Measure what the caller must specify, what the executor does and which choices survive. A full independent comparison of every plate can still grow with the atlas.
+
+The [CAPE reference](../../PRINCIPLES.md#make-complexity-optional) asks how much complexity a tool makes optional. This construction measures explicit field assignments, a particular encoding and stipulated charges. It does not measure a worker's reasoning, the quality of an illustration or the frequency of real editing mistakes.
+
+## Reproduce and audit
+
+The [manifest](freeze.sha256) covers the protocol, record format, predictions, [engine](press.mjs), [collector](run.mjs) and [lock utility](lock.mjs). The [local seal](lock.json) records 23 December 2026 at 18:55:52.887 UTC. [Collection began](run-start.json) at 18:55:58.661 UTC. These local timestamps have no external attestation.
+
+The collector stored the observations before comparing them with the [frozen predictions](predictions.json). The [receipt](receipt.json) records zero forecast discrepancies. The [independent audit](verify.py) checks the records separately. The [negative controls](test_verify.py) exercise the audit on altered records.
+
+The compact record stores the editable fields. A [supplementary snapshot test](test_identity.py) replays 540 successful corrections and ten controls through the sealed executor. It compares each input before and after submission and checks the complete output against a separately constructed atlas, including each illustration identifier, caption identifier, position and revision. These identities belong to the model. The artwork is illustrative.
+
+Run these checks from this folder with Node and Python 3. They need no model or network access.
+
+```sh
+node lock.mjs
+node run.mjs --check
+python3 -B verify.py
+python3 -B -m unittest test_verify.py test_identity.py
+node --test press.test.mjs
+node pack.mjs --check
+```
+
+Use `node pack.mjs --build` to regenerate the offline pages. Run `node check-pages.mjs` with local Playwright and Chromium for the browser checks.

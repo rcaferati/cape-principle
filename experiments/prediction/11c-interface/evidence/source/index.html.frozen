@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Seventh Call · CAPE 11C</title>
+<link rel="stylesheet" href="../adversarial/journal.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="plates.js"></script>
+<script defer src="evidence.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav class="cape-nav" aria-label="CAPE research">
+  <a href="../../AGENT_DESIGN_PRINCIPLE.md" class="cape-brand">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+      <defs><ellipse id="leaf" cx="20" cy="20" rx="7" ry="18.5"/></defs>
+      <use href="#leaf"/><use href="#leaf" transform="rotate(22.5 20 20)"/><use href="#leaf" transform="rotate(45 20 20)"/>
+      <use href="#leaf" transform="rotate(67.5 20 20)"/><use href="#leaf" transform="rotate(90 20 20)"/>
+      <use href="#leaf" transform="rotate(112.5 20 20)"/><use href="#leaf" transform="rotate(135 20 20)"/>
+      <use href="#leaf" transform="rotate(157.5 20 20)"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+    </svg>
+    <span>CAPE <em>Experiments</em></span>
+  </a>
+  <div class="links"><a href="#replay">Job replay ↓</a><a href="#audit">Verification ↓</a><a href="FORECAST.md">Frozen forecast ↗</a></div>
+</nav>
+
+<noscript>Enable JavaScript to replay the jobs, or read the <a href="README.md">results</a>.</noscript>
+<div role="alert" hidden id="warning"></div>
+<header>
+  <div>
+    <div class="label">11C &nbsp;/&nbsp; Changing the interface</div>
+    <h1>The Seventh <em>Call</em></h1>
+    <p class="intro">One agent, seven calls per job. If the interface saves a call on format conversion, which jobs can the agent now finish?</p>
+    <div class="toggle" role="group" aria-label="Task family">
+      <button data-family="book" aria-pressed="true">Bookbinding</button>
+      <button data-family="clock" aria-pressed="false">Observatory clocks</button>
+    </div>
+  </div>
+  <figure aria-hidden="true" id="plate"></figure>
+</header>
+<section id="compare">
+  <div class="row line"><h2 id="headline"></h2>
+    <div class="legend small"><span>Delivered</span><span>Gap</span><span>Unreachable</span></div>
+  </div>
+  <div id="choices" role="group" aria-label="Compare conversion costs"></div>
+  <div class="explain" aria-live="polite"><div id="effect"></div><p id="interpret"></p><div id="guarantee"></div></div>
+  <p class="footnote">Sprint chooses the most promising initial draft. The gap is the share an optimal controller can deliver beyond Sprint. Both must pass the same publication audit. Each panel contains 648 jobs, with plain requests weighted four times as heavily as extended ones.</p>
+</section>
+<section id="threshold">
+  <div class="row"><span class="label">I &nbsp;/&nbsp; The threshold</span><div class="toggle" role="group" aria-label="Task family in the histogram">
+    <button data-family="book">Books</button><button data-family="clock">Clocks</button>
+  </div></div>
+  <div class="analyse">
+    <div><h2>Which jobs cross <em>the line?</em></h2><p id="why"></p>
+    <p class="footnote" id="exception"></p></div>
+    <figure><figcaption class="small" id="histLabel"></figcaption><div id="hist"></div>
+    <div class="small chartNote">Calls needed with separate conversion · Select a bar to replay a job</div></figure>
+  </div>
+</section>
+<section id="replay">
+  <div class="row"><span class="label">II &nbsp;/&nbsp; One job, three interfaces</span><div class="stepper">
+    <button id="prev" aria-label="Previous job">←</button>
+    <label class="small">Job <input type="number" id="number" min="1" max="648" value="220"> / 648</label>
+    <button id="next" aria-label="Next job">→</button>
+  </div></div>
+  <div class="row jobTitle"><h2 id="jobTitle"></h2><div id="examples"></div></div>
+  <p id="brief"></p>
+  <div id="timeline"></div>
+  <div class="row inspect"><div id="cursor" aria-live="polite"></div><div id="state"></div></div>
+  <div class="footnote" id="notes"></div>
+  <details><summary>How Sprint chooses and pays</summary>
+    <p id="decision"></p>
+    <p>Sprint scores one point per correct position and one for matching the requested format. The first highest score in presentation order wins. The batch is visible, but the cached address may be stale. Sprint doesn’t price conversion or anticipate how the draft will change when it settles.</p>
+    <p>Stage, settle, publish and audit cost four calls together. Add the repair count, any conversion calls and two more for a stale address. Publication and its audit must both fit. If a stale submission is rejected, its audit reveals the current address. Retrying also needs a complete pair.</p>
+    <p id="repair"></p>
+    <p>Only route X on a plain request needs conversion. At zero extra calls the host flattens and reseals inside the last repair or settlement. A private draft may be unsealed temporarily. The archive always stays sealed.</p>
+  </details>
+  <details><summary>What could a better decision recover?</summary>
+    <p>Best cached chooses the route that succeeds under the most address shifts, without seeing the actual shift. Optimal first checks the address privately. Both still have seven calls. Each entry shows the route and the outcome on this job.</p>
+    <div class="tableShell" tabindex="0" role="region" aria-label="Controllers on the selected job">
+      <table><thead><tr><th>Conversion</th><th>Sprint</th><th>Best cached</th><th>Optimal</th></tr></thead><tbody id="alternatives"></tbody></table>
+    </div>
+  </details>
+</section>
+<section id="audit">
+  <div class="label">III &nbsp;/&nbsp; Predictions and evidence</div>
+  <h2>Does the result <em>transfer?</em></h2>
+  <p class="intro">The same calculation predicted both tasks exactly. Copying the bookbinding gains to clocks missed by 16.67 percentage points on average. Predicting no improvement on clocks missed by 14.44.</p>
+  <div class="tableShell" tabindex="0" role="region" aria-label="Frozen and observed scores by task and price">
+    <table><thead><tr><th>Task</th><th>Extra calls</th><th>Forecast</th><th>Delivered</th><th>Best cached</th><th>Optimal</th><th>Gap</th><th>Guaranteed</th><th>Calls / job</th></tr></thead><tbody id="data"></tbody></table>
+  </div>
+  <p class="footnote">Delivery is the weighted mean. A brief is guaranteed only if Sprint succeeds in all six combinations of address shift and batch. Best cached optimizes the route with Sprint’s address. Optimal also checks the address privately. Its ceiling on clocks is 96.67% because some extended requests need five repairs.</p>
+  <details><summary>Prediction errors and paired jobs</summary>
+    <p>Both changes are observed differences from separate conversion. Errors are forecast minus observation, in percentage points. The ceiling is constant within each family, so the gap change is the negative of the delivery change.</p>
+    <div class="tableShell" tabindex="0" role="region" aria-label="Forecast errors"><table>
+    <thead><tr><th>Change</th><th>Predictor</th><th>Delivery Δ</th><th>Gap Δ</th><th>Delivery error</th><th>Gap error</th><th>Absolute error</th></tr></thead>
+    <tbody id="scores"></tbody></table></div>
+    <p id="paired"></p>
+  </details>
+  <details><summary>What was held fixed?</summary>
+    <p>The two-call book result was known from A4. Both cheaper book forecasts were written before this study. The linked clocks are a new, deliberately constructed test of a plateau. Their rules were known when the forecasts were made. This tests the calculation for a specified policy. It cannot tell us how an unfamiliar agent will behave.</p>
+    <p>The predictor counts inversions or differences between dials. The simulator moves pages and dials. A separate verifier reads the frozen tables and searches backwards from the goal, then checks each decision, public write and audit.</p>
+  </details>
+  <div id="proof"></div>
+  <p class="small" id="seal"></p>
+</section>
+<footer class="cape-links">
+  <div><a href="README.md">Study notes ↗</a><a href="FREEZE.md">Protocol ↗</a><a href="predictions.json">Predictions ↗</a><a href="results.json">Results ↗</a><a href="verify.mjs">Verifier ↗</a></div>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</main>
+</body>
+</html>

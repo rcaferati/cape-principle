@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>09 · The value of memory · CAPE</title>
+  <link rel="stylesheet" href="../../../../docs/series/explorations/journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../../../docs/series/explorations/journal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body data-study="09">
+<main>
+  <h1>When does memory <em>pay?</em></h1>
+  <p class="intro">Copy the current value of an entry into a new row, nine times. Each edit checks the source before it commits. Reusing a stale copy wastes calls, even when the guard catches the mistake.</p>
+  <noscript>Enable JavaScript to run the four policies.</noscript>
+  <div class="controls parameters">
+    <label>Read calls
+      <select id="pages"><option>1</option><option>2</option><option selected>4</option><option>8</option></select>
+    </label>
+    <label>Edit calls
+      <select id="edit"><option>1</option><option>2</option><option selected>4</option></select>
+    </label>
+    <label>Version check calls
+      <select id="probe"><option>0</option><option selected>1</option><option>2</option><option>4</option></select>
+    </label>
+    <label class="allowance">Call budget <span class="range-value" aria-hidden="true" id="spent"></span>
+      <input id="budget" type="range" min="0" max="73" value="40">
+    </label>
+    <button id="reset">Reset</button>
+  </div>
+  <div id="presets" role="group" aria-label="Request sequence">
+    <button data-word="unique">No reuse</button>
+    <button data-word="stable">Stable</button>
+    <button data-word="churn">Always stale</button>
+    <button data-word="unrelated">Other edits</button>
+    <button data-word="mixed">Mixed</button>
+    <button data-word="early">Early changes</button>
+    <button data-word="late">Late changes</button>
+  </div>
+  <div id="timeline" role="group" aria-label="Intervening changes"></div>
+  <p class="small key">Select requests 2–9 to cycle through <strong>N</strong> new entry, <strong>R</strong> repeat, <strong>U</strong> unrelated change and <strong>M</strong> modified entry.</p>
+  <section aria-labelledby="figure-title">
+    <div class="row chart-title">
+      <h2 id="figure-title">Verified edits over time</h2>
+      <button id="finish">Fund every edit</button>
+    </div>
+    <p class="guide">Each step is a published row. The red line marks your call budget. Faded steps show what would finish with more calls.</p>
+    <figure aria-label="Cumulative verified edits by calls spent">
+      <div id="graphs"></div>
+      <div class="axis small"><span>0 calls</span><span id="middle"></span><span id="end"></span></div>
+      <figcaption id="lead" class="small" aria-live="polite"></figcaption>
+    </figure>
+  </section>
+  <div class="insight" id="finding"></div>
+  <section aria-labelledby="replay-title">
+    <div class="row">
+      <h2 id="replay-title">Replay one request</h2>
+      <div class="actions">
+        <button id="stale">First stale proposal</button>
+        <button id="paid">First cache saving</button>
+      </div>
+    </div>
+    <div class="row replay-controls">
+      <label for="replay" id="chosen"></label>
+      <input type="range" id="replay" min="1" max="9" value="3">
+      <span id="value"></span>
+    </div>
+    <p id="event"></p>
+    <div id="ledger"></div>
+    <p class="small" id="observation"></p>
+  </section>
+  <details open>
+    <summary>When does checking a version beat both alternatives?</summary>
+    <p id="threshold"></p>
+    <p id="trade"></p>
+    <p>Try “Early changes” and “Late changes” with the same 40-call budget. Moving the same edits can change who finishes more work before the cutoff.</p>
+  </details>
+  <details>
+    <summary>How does the comparison work?</summary>
+    <p>The source changes between requests only. Each destination row is independent. “Fresh read” always loads the current entry. “Reuse” attempts a cached value without checking it first. “Entry check” polls that entry’s version. “Document check” polls a shared version that also changes when unrelated entries change.</p>
+    <p>A one-slot cache pays one call to store each load. A request for a new entry replaces the old slot. A stale version costs one call to invalidate before refreshing. A rejected proposal costs a full edit before invalidation, refresh and retry. Every edit includes the same final guard. A fresh independent audit of each answer is outside the call budget.</p>
+    <p>All four strategies follow fixed instructions. Only the experimenter can see future requests. The simulator finishes the full sequence to show the remaining costs. Completed steps through the red line count toward your budget.</p>
+  </details>
+</main>
+</body>
+</html>

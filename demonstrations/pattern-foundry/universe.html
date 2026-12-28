@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Universe of Possibilities · The Pattern Foundry · CAPE</title>
+<style>
+:root{--ink:#2c211f;--muted:#70574b;--paper:#fffaf1;--wash:#f6ede1;--rule:#d8c2ad;--red:#a92d19;--green:#006653;--mono:ui-monospace,'SFMono-Regular',Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.38 Georgia,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums}
+.page{max-width:1310px;margin:auto;width:92%}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.06;letter-spacing:-.05em}
+h1{font-size:clamp(55px,6.05vw,86px);margin-top:4px}
+.universe h1{font-size:clamp(48px,5.36vw,76px)}
+h2{font-size:clamp(34px,3.55vw,52px)}
+a,em,.red,summary,.plain,h2 i,.row i{color:var(--red)}
+.green{color:var(--green)}
+button,input{color:inherit;font:inherit;font-variant-numeric:lining-nums tabular-nums;accent-color:var(--red)}
+button,input[type=number]{padding:6px 14px;border:1px solid #b8a080;border-radius:0;background:transparent}
+button,input,summary{cursor:pointer}
+button:disabled{opacity:.43;cursor:default}
+button:hover:not(:disabled){border-color:var(--red);background:var(--wash)}
+a,.plain{text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,.plain:hover{color:var(--ink)}
+button.plain{background:none;border:0;text-decoration:underline;color:var(--red);padding:4px 0}
+button.plain:hover:not(:disabled){background:none;color:var(--ink)}
+input[type=range]{min-width:0;height:24px;margin:0}
+:focus-visible{outline:3px solid #226f8a;outline-offset:3px}
+button:focus-visible{z-index:3}
+nav,footer,.mark,.navlinks,header,.bar,.budget,.switch,.line,.under,.presets,#transport,.key,.row,.insides,.seek,#prices,#recipe,#sets{display:flex;gap:12px;align-items:center;justify-content:space-between}
+nav{border-bottom:1px solid var(--ink);padding:12px 0}
+.mark{letter-spacing:-1.2px;font-size:29px;gap:6px;line-height:1}
+.mark svg{width:32px;height:32px;color:var(--red)}
+.mark span,.label,small,footer,#budgetText,#position,.stroke,.under,.key,#prices,.seek input{font:11px/1.5 var(--mono)}
+.mark span,.label,.cost small{text-transform:uppercase;letter-spacing:1px}
+.mark span{border-left:1px solid var(--rule);margin-left:10px;padding-left:15px}
+.navlinks{font-size:16px;gap:22px}
+.navlinks>*+*{border-left:1px solid var(--rule);padding-left:22px}
+header{gap:3%;padding:24px 0 22px;align-items:flex-end}
+header>p{max-width:36%;padding-bottom:3px;font-size:clamp(17px,1.5vw,22px)}
+section{border-top:3px double var(--ink)}
+.bar{padding:12px 0;border-bottom:1px solid var(--ink)}
+.budget{font-size:16px;gap:10px}
+.budget input{width:clamp(110px,14vw,220px)}
+#budgetText{font-size:13px;width:52px}
+#less,#more,#prev,#next{padding:0;width:32px;height:32px;font-size:21px;line-height:1}
+#reset{border-left:1px solid var(--rule);padding-left:18px;margin-left:5px}
+.switch{gap:0}
+.switch button{margin-right:-1px;position:relative}
+.switch i{margin-right:6px;color:var(--red)}
+.switch button[aria-pressed=true],button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);z-index:1}
+.switch button[aria-pressed=true] i{color:inherit}
+button.primary:hover:not(:disabled){background:var(--red);color:var(--paper)}
+.line{min-height:30px;font-size:16px}
+.workbench{display:grid;grid-template-columns:25% minmax(0,1fr);gap:2.7%;padding:19px 0 24px}
+.draft{border-right:1px solid var(--rule);padding-right:11%}
+#paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
+.workbench h2{font-size:clamp(26px,2.65vw,39px);margin:9px 0}
+.workbench h2 i{margin-right:4px}
+.workbench p{font-size:clamp(15px,1.26vw,18px);color:var(--muted);min-height:2.8em;text-wrap:pretty}
+.mat{position:relative;max-width:204px;width:85%;margin:24px auto 20px}
+.mat:before,.mat:after{content:'';display:block;position:absolute;height:calc(100% + 14px);top:-7px;width:5px;border-block:1px solid #ad8a71;pointer-events:none}
+.mat:before{left:-7px;border-left:1px solid #ad8a71}
+.mat:after{right:-7px;border-right:1px solid #ad8a71}
+.board{aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px}
+.board>*{position:relative;display:block;border:0;padding:0;background:#ede1d1}
+#target button:after{content:'';position:absolute;inset:46%;background:#c4a892;border-radius:50%}
+#target button[aria-pressed=true]{background:repeating-linear-gradient(135deg,#ae351b,#ae351b 2px,#b74022 2px,#b74022 3px)}
+#target button[aria-pressed=true]:after{opacity:0}
+#target button:hover{box-shadow:inset 0 0 0 2px var(--red)}
+.solid{background:var(--green)}
+.changed:after{content:'';position:absolute;inset:10%;border:1px solid #fff8eab3}
+.missing{background:repeating-linear-gradient(135deg,#f9e5d5,#f9e5d5 3px,#c88265 3px,#c88265 4px)}
+.extra{background:var(--red) linear-gradient(45deg,transparent 48%,#ffc9a9 49%,#ffc9a9 51%,transparent 52%)}
+.over{background:#cc8161}
+.stroke{text-align:center;color:var(--muted);font-size:12px;min-height:22px}
+.cost{text-align:center;color:var(--green);font-size:19px}
+.cost.red{color:var(--red)}
+.cost b{font-size:35px;font-weight:400;letter-spacing:-.06em}
+.cost small{vertical-align:middle;margin-left:3px;border-left:1px solid var(--rule);padding-left:8px;white-space:nowrap}
+.presets{justify-content:center;gap:7px}
+.presets button{max-width:40px;padding:5px;width:18%;aspect-ratio:1;color:var(--muted);border-color:transparent}
+.presets svg,.tile svg,#inspect svg{width:100%;display:block}
+.presets button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.under{margin:15px 0 0;flex-wrap:wrap;gap:5px}
+.under label{display:flex;align-items:center;gap:5px}
+.under input{margin:0}
+#fit{color:var(--green)}
+#fit.red{color:var(--red)}
+#transport{border-top:1px solid var(--rule);margin-top:12px;padding-top:15px;font-size:16px;gap:10px}
+#play{width:103px}
+#time{flex:1 1 auto;width:80px}
+#position{text-align:center;min-width:50px;font-size:12px}
+.key{font-size:11px;flex-wrap:wrap;color:var(--muted);justify-content:flex-start;margin-top:15px;gap:6px 18px}
+.key i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.key span:last-child{margin-left:auto}
+.scopeStats,.feature,.overlap,.notes{display:grid;grid-template-columns:1fr 1.12fr;gap:7%;align-items:center;padding:32px 0}
+.scopeStats h2,.feature h2,.overlap h2,.notes h2{margin-top:9px}
+.scopeStats p:not(.label),.feature p,.overlap p,.notes p{margin-top:12px;max-width:60ch}
+.scopeStats a,.feature button,.overlap button{display:inline-block;font-size:17px;margin-top:14px}
+.row{display:grid;grid-template-columns:130px 1fr 68px 56px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row:first-child{border-top:1px solid var(--rule)}
+.row i{margin-right:6px}
+.row small,.row span:nth-last-child(2){text-align:right}
+.row small{color:var(--muted);font-size:12px}
+.rail{height:10px;background:#eae0d3}
+.rail b{display:block;background:var(--green);height:100%}
+.row.active .rail b{background:#004e42}
+.row.active span{color:var(--red)}
+.feature,.overlap{border-top:1px solid var(--ink)}
+#recipe>div{flex:1;text-align:center}
+.tile{position:relative;padding:12%;border:1px solid var(--rule);color:var(--green)}
+#recipe>div:nth-child(3) .tile{color:var(--red);border:1px dashed var(--red)}
+#recipe small{display:block;margin-top:8px}
+figcaption,.aside{color:var(--muted);font-size:16px;margin-top:12px}
+.notes{align-items:start}
+details{border-bottom:1px solid var(--rule);padding:16px 0}
+details:first-child{border-top:1px solid var(--rule)}
+details p{font-size:17px}
+summary{font-size:20px}
+footer{border-top:1px solid var(--ink);padding:17px 0 26px}
+.mapLayout{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:4%;padding:20px 0 26px}
+.plate{border-right:1px solid var(--rule);padding-right:7%}
+#surface{position:relative;margin:8px auto 0;width:100%;max-width:530px;aspect-ratio:1}
+#grid{position:absolute}
+#plot{display:block;width:100%;cursor:crosshair}
+#pointer{position:absolute;width:14px;height:14px;border:2px solid var(--ink);box-shadow:0 0 0 2px var(--paper),inset 0 0 0 1px var(--paper);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#pointer.tileMark{border-radius:0;width:6.25%;height:6.25%;border-color:var(--ink);box-shadow:none}
+.metrics{padding-top:8px;align-self:center}
+#brushBar button{flex:1 1 auto;padding:10px 2px}
+.headline{margin:25px 0 19px}
+.headline h2{font-size:clamp(60px,6.35vw,90px);line-height:1.04;margin:6px 0 10px}
+.headline h2 span{display:inline-block;font-size:clamp(21px,1.98vw,30px);letter-spacing:-.035em}
+#message{min-height:2.8em}
+.inspector{margin-top:24px}
+.insides{justify-content:start;gap:7%;margin-top:10px}
+#inspect{width:25%;max-width:138px;background:var(--wash);padding:2.3%}
+#prices{gap:14px;font-size:12px;flex-wrap:wrap}
+.seek{margin:9px 0;gap:6px;justify-content:flex-start}
+.seek input{width:89px;cursor:text;font-size:14px;height:32px}
+.seek button.plain{margin-left:10px}
+.insides a{font-size:16px}
+#overlapBar{display:flex;height:42px;margin:6px 0 16px}
+#overlapBar i{background:var(--red)}
+#overlapBar i:nth-child(2){background:#c3995e}
+#overlapBar i:last-child{background:var(--green)}
+#sets div{background:none;border-top:2px solid var(--red);flex:1;padding:7px 0}
+#sets div:nth-child(2){border-color:#c3995e}
+#sets div:last-child{border-color:var(--green)}
+#sets b{display:block;font-weight:400;font-size:clamp(30px,3vw,46px);letter-spacing:-.05em}
+@media(min-width:891px) and (max-height:830px){
+ header{padding:14px 0}
+ h1{font-size:clamp(49px,5.7vw,74px)}
+ .workbench{padding:12px 0 15px}
+ .mat{margin:18px auto 15px;max-width:174px}
+ .mapLayout{padding-top:10px}
+ #surface{max-width:480px}
+ .headline{margin:15px 0}
+ .metrics .row{padding:9px 0}
+ .inspector{margin-top:16px}
+}
+@media(max-width:1080px){
+ .page{width:94%}
+ .workbench p{min-height:4.14em}
+ .row{grid-template-columns:115px 1fr 60px 53px;font-size:16px;gap:8px}
+ .under,.key,#prices{font-size:10px}
+ .mapLayout{gap:3%;grid-template-columns:1.07fr 1fr}
+ .plate{padding-right:5%}
+ .metrics{padding-top:0}
+ .headline{margin:17px 0}
+ .inspector{margin-top:18px}
+ .switch button{font-size:16px}
+ .scopeStats,.feature,.overlap,.notes{gap:5%}
+}
+@media(max-width:890px){
+ header{display:block;padding:20px 0}
+ header>p{max-width:60ch;padding:0;margin-top:10px}
+ .budget{gap:6px}
+ #reset{margin:0;padding-left:9px}
+ .switch button{padding:7px 10px}
+ .mat{width:91%}
+ .workbench h2{font-size:24px}
+ .workbench p{font-size:15px}
+ .cost{font-size:16px}
+ .cost b{font-size:29px}
+ .cost small{font-size:10px;margin-left:0}
+ .board{gap:2px}
+ .presets{gap:2px}
+ .presets button{padding:3px}
+ .row{grid-template-columns:105px 1fr 54px 50px;gap:6px}
+ #brushBar button{font-size:15px}
+ .insides{gap:4%}
+ .mapLayout{grid-template-columns:1fr 1fr}
+ .plate{align-self:center}
+ .metrics .row{padding:8px 0}
+ #prices{gap:7px}
+ .headline h2{font-size:51px}
+ #message{font-size:16px}
+ .mark span{font-size:10px}
+ .key{gap:6px 10px}
+ .key span:last-child{margin-left:0}
+ .scopeStats,.feature,.overlap,.notes{font-size:17px}
+}
+@media(max-width:740px){
+ .page{width:90%}
+ .mark span{display:none}
+ .bar{flex-wrap:wrap;gap:13px}
+ .bar>*{width:100%}
+ .switch button{flex:1}
+ .budget input{flex:1;width:50px}
+ .navlinks{font-size:15px;gap:12px}
+ .navlinks>*+*{padding-left:12px}
+ .workbench,.mapLayout,.scopeStats,.feature,.overlap,.notes{grid-template-columns:100%;gap:24px;padding:20px 0}
+ .draft{padding:0 0 20px;display:grid;align-items:center;grid-template-columns:1fr 48%;column-gap:6%;border-right:0;border-bottom:1px solid var(--rule)}
+ .draft .mat{grid-column:2;grid-row:1/6;margin:0 auto;max-width:193px;width:94%}
+ .draft .line,.draft h2,.draft p,.draft .under,.draft .presets{grid-column:1}
+ .workbench h2{font-size:clamp(21px,4.4vw,29px);margin:4px 0}
+ .workbench p{font-size:15px;min-height:0}
+ .presets{margin-top:10px;justify-content:flex-start}
+ .under{margin:8px 0 0}
+ .replays .line{margin-bottom:8px;min-height:0}
+ #paths{gap:3%}
+ #paths p{min-height:4.14em}
+ .replays .mat{max-width:150px}
+ .line{font-size:14px}
+ .plate{border:none;padding:0}
+ .metrics{display:contents}
+ .mapLayout{gap:16px}
+ #brushBar{grid-row:1}
+ .headline{margin:0}
+ #message{min-height:0}
+ .inspector{margin-top:0}
+ .insides{gap:7%}
+ #prices{font-size:12px;gap:12px}
+ #inspect{width:29%}
+ .scopeStats,.feature,.overlap,.notes{padding:26px 0}
+ .row{grid-template-columns:110px 1fr 52px 50px}
+ .navlinks a{white-space:nowrap}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:530px){
+ .mark svg{width:25px;height:25px}
+ .mark{font-size:24px;gap:3px}
+ nav{gap:4px}
+ .navlinks{font-size:14px;gap:7px}
+ .navlinks>*+*{padding-left:7px}
+ h1,.universe h1{font-size:clamp(32px,10.35vw,54px)}
+ .universe h1{font-size:clamp(29px,9.2vw,46px)}
+ .switch button{font-size:15px;padding:7px 4px}
+ .budget{font-size:14px}
+ .label{font-size:10px;letter-spacing:.65px}
+ #budgetText{font-size:11px;width:38px}
+ .workbench{padding-top:13px;gap:16px}
+ .workbench p{font-size:14px}
+ #paths p{min-height:4.2em}
+ .mat{margin:15px auto 13px}
+ .replays .mat{width:calc(100% - 14px)}
+ #paths h2{font-size:clamp(17px,4.5vw,23px);letter-spacing:-.04em}
+ #paths h2 i{margin:0}
+ .stroke{font-size:10px;line-height:1.2;min-height:27px}
+ .cost b{font-size:26px}
+ .cost small{display:block;padding:0;border:0}
+ #transport{flex-wrap:wrap;gap:8px}
+ #time{flex:1}
+ #position{font-size:11px;min-width:34px}
+ #play{font-size:14px;padding:6px;width:78px}
+ #atBudget{font-size:14px;margin-left:auto}
+ #recipe{gap:6px}
+ .key{margin-top:10px}
+ #prices{font-size:10px;gap:8px}
+ .row{font-size:15px;grid-template-columns:95px 1fr 50px 49px}
+ .row small{font-size:11px}
+ .headline h2{font-size:48px}
+ .headline h2 span{font-size:20px}
+ .insides{gap:5%}
+ .insides a,.seek{font-size:15px}
+ .key span:last-child{flex-basis:100%}
+}
+@media(max-width:380px){
+ .page{width:93%}
+ .mark{font-size:21px}
+ .navlinks{font-size:13px}
+ .workbench p{font-size:13px}
+ #paths p{min-height:5.55em}
+ .draft{grid-template-columns:1fr 48%;column-gap:3%}
+ #paths h2{font-size:16px}
+ .label{letter-spacing:0}
+ .budget{gap:5px}
+ .budget .label{font-size:9px}
+ #reset{padding-left:5px}
+ #brushBar button{font-size:14px}
+ .switch i{margin-right:2px}
+ .seek input{width:76px}
+ .insides a{font-size:14px}
+ #prices{gap:4px}
+ .under{font-size:9px}
+ .key{gap:5px}
+ #sets small{font-size:10px}
+}
+
+</style>
+</head>
+<body class="universe">
+<div class="page">
+<nav aria-label="Pattern Foundry views">
+  <div class="mark">
+    <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M19 19C19 11 4 13 8 3C18 1 17 11 19 19M21 19Q22 2 32 3Q36 12 21 19M19 21Q18 36 8 37Q4 28 19 21M21 21Q37 23 32 37Q22 36 21 21M1 20Q9 12 18 20Q9 28 1 20M39 20Q31 12 22 20Q31 28 39 20M20 1Q17 11 20 16Q23 11 20 1M20 39Q17 29 20 24Q23 29 20 39"/></svg>
+    CAPE <span>Creative agency</span>
+  </div>
+  <div class="navlinks"><a href="index.html" class="other">01 &nbsp; Workshop ↗</a><span aria-current="page">02 &nbsp; Universe</span></div>
+</nav>
+<header>
+ <div><p class="label red">Demonstration 02 &nbsp; / &nbsp; The Pattern Foundry</p><h1>Universe of <em>Possibilities</em></h1></div>
+ <p>All three brushes can draw every pattern. How much choice survives when you limit the number of operations?</p>
+</header>
+<noscript>Enable JavaScript for the controls or read the <a href="README.md">mathematical derivation</a>.</noscript>
+<main>
+ <section id="experiment" aria-label="Interactive comparison">
+  <div class="bar">
+   <div class="switch" role="group" aria-label="Creative brief"><button data-brief="all">All patterns</button><button data-brief="emblem">Emblems</button><button data-brief="poster">Posters</button></div>
+   <div class="budget">
+    <label class="label" for="budget">Budget</label>
+    <button id="less" aria-label="Decrease budget">−</button>
+    <input id="budget" type="range" min="0" max="16" value="4">
+    <button id="more" aria-label="Increase budget">+</button>
+    <span id="budgetText">4 ops</span>
+    <button id="reset" class="plain">Reset ↺</button>
+   </div>
+  </div>
+  <div class="mapLayout">
+ <figure class="plate">
+  <div class="line"><span class="label red" id="mapTitle"></span><span class="label" id="mapUnits"></span></div>
+  <div id="surface">
+   <div id="grid">
+    <canvas id="plot" width="1024" height="1024" tabindex="0" role="group" aria-label="Pattern map, use the arrow keys to move between patterns" aria-describedby="mapHelp"></canvas>
+    <div id="pointer"></div>
+   </div>
+  </div>
+  <div class="key"><span><i class="solid"></i>Within budget</span><span><i class="over"></i>Over budget</span><span id="shade"></span></div>
+  <figcaption id="mapHelp"></figcaption>
+ </figure>
+ <div class="metrics">
+  <div class="switch" role="group" aria-label="Brush for the map" id="brushBar">
+    <button data-brush="A"><i>A</i> Individual</button><button data-brush="B"><i>B</i> Symmetry</button><button data-brush="C"><i>C</i> Adaptive</button>
+  </div>
+  <div class="headline" aria-live="polite">
+   <p class="label red" id="available"></p>
+   <h2><em id="count"></em> <span id="outOf"></span></h2>
+   <p id="message"></p>
+  </div>
+  <div id="choices"></div>
+  <div class="inspector">
+   <div class="line"><span class="label">Inspect a pattern</span><span class="label" id="selected"></span></div>
+   <div class="insides">
+    <div id="inspect"></div>
+    <div>
+     <div id="prices"></div>
+     <div class="seek"><button id="prev" aria-label="Previous pattern">‹</button><input type="number" aria-label="Pattern number" min="1" id="ordinal"><button id="next" aria-label="Next pattern">›</button><button class="plain" id="seek">Go</button></div>
+     <a class="other" href="index.html">Replay in the Workshop ↗</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+ </section>
+ 
+<section class="overlap">
+ <div><span class="label red">After the freeze &nbsp; / &nbsp; All canvases</span>
+ <h2>Equal counts,<br><em id="overlapTitle"></em></h2>
+ <p id="compareCopy"></p>
+ <p id="mixCopy"></p>
+ <button class="plain" id="onlyC">Inspect a pattern only C can afford at five ↑</button></div>
+ <div>
+  <div class="line"><span class="label">Within reach of A or B</span><span id="union" class="label"></span></div>
+  <div id="overlapBar"></div>
+  <div id="sets"></div>
+  <p class="aside">The strip shows the union of the two fixed brushes. A pattern in the middle works with either. Adaptive starts with A and can add paired strokes for a switching fee.</p>
+ </div>
+</section>
+
+ <section class="notes">
+  <div>
+   <span class="label red">A measure of opportunity</span>
+   <h2>What can you <em>choose?</em></h2>
+   <p>Each pattern is a separate intention. Start with a blank canvas and count how many different targets have at least one plan within budget. Each target gets the whole allowance.</p>
+   <p>Every result is predictable. The planner sees the target in advance and always finds a shortest route. This isolates the price of expressing an idea. It makes no judgment about artistic merit or a real agent’s skill.</p>
+  </div>
+  <div>
+   <details><summary>The rules of each brush</summary>
+    <p>One operation flips the chosen cells. Filled becomes empty and empty becomes filled. A flips one cell anywhere. B flips two cells opposite each other under a half turn, or one cell in the bottom half. Each has 16 possible strokes.</p>
+    <p>C starts with A. It can spend one operation to switch to B once, keeping the marks already made. There is no return switch. Planning and checking cost zero here.</p>
+   </details>
+   <details><summary>Why the two briefs reverse the result</summary>
+    <p>There are eight opposite pairs and eight positions above the fold. Each brief permits any nonempty subset of its eight choices, giving 2⁸ − 1 = 255 targets.</p>
+    <p>With k chosen positions, an emblem costs 2k, k and k + 1 operations for A, B and C. A poster costs k, 2k and k. Each upper B stroke on a poster needs a lower correction. The lower half must be clear at the end.</p>
+    <p>At four operations, choosing up to two positions gives 8 + 28 = 36 targets. Up to three gives 92. Up to four gives 162. This is the source of the 4.5× reversal.</p>
+   </details>
+   <details><summary>How to price any drawing</summary>
+    <p>Count filled cells n, filled upper cells u, pairs with unequal halves x, and occupied pairs m. A costs n. B costs u + x because the upper marks force the pair strokes and each disagreement costs a correction.</p>
+    <p>C costs min(n, 1 + m). A switch requires at least one stroke per occupied pair. First draw the singletons, then switch and add the double marks. This meets the lower bound.</p>
+   </details>
+   <details><summary>How the counts were checked</summary>
+    <p>We froze the predictions before searching every legal state in breadth-first order. An independent Python program recomputed each minimum from the eight pairs. Both methods agree for 196,608 costs. The overlap analysis came afterward.</p>
+    <p><a href="README.md">Full derivation</a> · <a href="PLAN.md">Frozen plan</a> · <a href="results.json">Recorded counts</a></p>
+   </details>
+  </div>
+ </section>
+</main>
+<footer><span>CAPE &nbsp; / &nbsp; The Pattern Foundry</span><a href="index.html" class="other">Back to the Workshop ↗</a></footer>
+</div>
+<script>
+'use strict'
+// Low 16 bits are the canvas. Bit 16 marks a paid switch in the adaptive graph.
+const size = 1 << 16
+const brushes = ['A','B','C']
+const scopes = ['all','emblem','poster']
+const examples = [
+  '1001/0110/0110/1001', '1010/0101/0000/0000',
+  '1000/0000/0000/0000', '1100/0000/0000/0001',
+  '1110/0000/0000/0011', '1111/0000/0000/0011'
+]
+function parseRows(rows) {
+  if (!/^[01]{4}(\/[01]{4}){3}$/.test(rows)) throw Error('Invalid canvas')
+  return parseInt(rows.replaceAll('/','').split('').reverse().join(''),2)
+}
+function belongs(mask,scope) {
+  if (scope==='all') return true
+  if (scope==='poster') return mask>0 && mask<256
+  if (scope!=='emblem') throw Error('Unknown brief')
+  if (!mask) return false
+  for (let i=0;i<8;i++) if (((mask>>i)^(mask>>(15-i))) & 1) return false
+  return true
+}
+const singles = Array.from({length:16},(_,i)=>1<<i)
+const symmetric = singles.map((cell,i)=>i<8 ? cell | (1<<(15-i)) : cell)
+const options = {A:singles,B:symmetric,C:[...singles,size]}
+function traverse(brush) {
+  if (!brushes.includes(brush)) throw Error('Unknown brush')
+  const states = brush==='C' ? 2*size : size
+  const queue = new Int32Array(states)
+  const parent = new Int32Array(states).fill(-1)
+  const distance = new Uint8Array(states).fill(255)
+  distance[0]=0
+  let tail=1
+  for (let head=0;head<tail;head++) {
+    const state=queue[head]
+    const moves=state>=size ? symmetric : options[brush]
+    for (const action of moves) {
+      const child=state^action
+      if (distance[child]!==255) continue
+      parent[child]=state
+      distance[child]=distance[state]+1
+      queue[tail++]=child
+    }
+  }
+  if (tail!==states) throw Error('Unreachable state')
+  // Keep the original mode for equal-length solutions.
+  const end=m=>brush==='C' && distance[m+size]<distance[m] ? m+size : m
+  const cost=Uint8Array.from({length:size},(_,m)=>distance[end(m)])
+  function path(mask) {
+    if (!Number.isInteger(mask) || mask<0 || mask>=size) throw Error('Invalid target')
+    const steps=[]
+    for (let v=end(mask);v!==0;v=parent[v]) {
+      steps.push({mask:v & (size-1),action:v^parent[v]})
+    }
+    return steps.reverse()
+  }
+  return {cost,path,states:tail}
+}
+function measure(graphs) {
+  const curves={}
+  for (const scope of scopes) {
+    const group=curves[scope]={}
+    for (const key of brushes) group[key]=Array(17).fill(0)
+    for (let m=0;m<size;m++) {
+      if (!belongs(m,scope)) continue
+      for (const key of brushes) {
+        const d=graphs[key].cost[m]
+        if (d>16) throw Error('Budget range too short')
+        group[key][d]++
+      }
+    }
+    for (const row of Object.values(group)) for (let i=1;i<=16;i++) row[i]+=row[i-1]
+  }
+  return curves
+}
+
+const $=id=>document.getElementById(id)
+const each=(sel,fn)=>document.querySelectorAll(sel).forEach(fn)
+const fmt=n=>n.toLocaleString('en-US')
+const ops=n=>n+(n===1?' op':' ops')
+const on=(m,i)=>!!(m&(1<<i))
+const names={A:'Individual',B:'Symmetry',C:'Adaptive'}
+const titles={all:'canvases',emblem:'emblems',poster:'posters'}
+const initial={emblem:parseRows(examples[0]),poster:parseRows(examples[1]),all:parseRows(examples[5])}
+const graphs=Object.fromEntries(brushes.map(k=>[k,traverse(k)]))
+const curves=measure(graphs)
+const params=new URLSearchParams(location.search)
+const isMap=document.body.classList.contains('universe')
+const defaultBrief=isMap?'all':'emblem'
+const defaultBrush=isMap?'B':'A'
+let scope=scopes.includes(params.get('brief'))?params.get('brief'):defaultBrief
+let brush=brushes.includes(params.get('brush'))?params.get('brush'):defaultBrush
+function param(key,max,init) {
+  const n=params.get(key)
+  return n!==null && /^\d+$/.test(n) && +n<=max ? +n : init
+}
+let budget=param('budget',16,4)
+let target=param('target',65535,isMap && scope==='all'?initial.emblem:initial[scope])
+if (isMap && !belongs(target,scope)) scope='all'
+
+function linkViews() {
+  const query=new URLSearchParams({budget,brush,brief:belongs(target,scope)?scope:'all',target})
+  each('a.other',a=>{a.href=(isMap?'index.html':'universe.html')+'?'+query})
+}
+
+function budgetChange(value) {
+  budget=Math.max(0,Math.min(16,value))
+  render()
+}
+function setup() {
+  each('[data-brief]',b=>b.onclick=()=>{
+    if (scope===b.dataset.brief) return
+    scope=b.dataset.brief
+    if (!isMap || !belongs(target,scope)) target=initial[scope]
+    render()
+  })
+  $('less').onclick=()=>budgetChange(budget-1)
+  $('more').onclick=()=>budgetChange(budget+1)
+  $('budget').oninput=e=>budgetChange(+e.target.value)
+  $('reset').onclick=()=>{
+    scope=defaultBrief
+    target=initial.emblem
+    brush=defaultBrush
+    if (!isMap) $('pairEdit').checked=false
+    budgetChange(4)
+  }
+  render()
+}
+function shared() {
+  each('[data-brief]',b=>b.setAttribute('aria-pressed',b.dataset.brief===scope))
+  $('budgetText').textContent=ops(budget)
+  $('budget').value=budget
+  $('less').disabled=budget===0
+  $('more').disabled=budget===16
+  linkViews()
+  const group=curves[scope], total=group.A[16]
+  $('choices').innerHTML=brushes.map(k=>{
+    const n=group[k][budget], share=100*n/total
+    return `<div class="row${isMap&&k===brush?' active':''}" data-count="${n}">
+     <span><i>${k}</i> ${names[k]}</span>
+     <div class="rail"><b style="width:${share}%"></b></div>
+     <span>${fmt(n)}</span><small>${n===total?'100':n===0?'0':share<.05?'&lt;0.1':share>99.95?'&gt;99.9':share.toFixed(1)}%</small>
+    </div>`
+  }).join('')
+}
+function bits(m) {
+  return Array.from({length:16},(_,i)=>+on(m,i)).join('').match(/..../g).join('/')
+}
+function miniature(m) {
+  let s=''
+  for(let i=0;i<16;i++) if(on(m,i)) s+=`<rect x="${(i%4)*10}" y="${Math.floor(i/4)*10}" width="9" height="9"/>`
+  return `<svg viewBox="0 0 39 39" aria-hidden="true" fill="currentColor">${s}</svg>`
+}
+
+const partitions=[[65535,0,0,0,0,0,0,1],[65511,0,8,0,0,8,0,9],[65315,0,84,0,0,84,0,53],[64419,0,392,0,0,420,28,277],[61577,0,1050,0,0,1442,392,1075],[54549,0,1736,0,420,3682,1946,3203],[40913,0,1764,0,2800,6930,5166,7963],[22017,0,1016,0,7280,9906,8890,16427],[6050,0,255,0,9296,10987,10732,28216],[0,0,0,0,5754,9139,9139,41504],[0,0,0,0,1302,5583,5583,53068],[0,0,0,0,70,2447,2447,60572],[0,0,0,0,0,697,697,64142],[0,0,0,0,0,137,137,65262],[0,0,0,0,0,17,17,65502],[0,0,0,0,0,1,1,65534],[0,0,0,0,0,0,0,65536]]
+const flip8=Uint8Array.from({length:256},(_,v)=>parseInt(v.toString(2).padStart(8,'0').split('').reverse().join(''),2))
+function fromIndex(i) {
+  if (scope==='poster') return i
+  if (scope==='emblem') return i | (flip8[i]<<8)
+  return (i&255) | (flip8[i>>8]<<8)
+}
+function indexOf(m) {return scope==='all' ? (m&255) | (flip8[m>>8]<<8) : m&255}
+const side=()=>scope==='all'?256:16
+const labels={all:'The full field',emblem:'Half-turn symmetry',poster:'Above the fold'}
+const captions={
+  all:'Each point is one canvas. Columns encode its upper half, rows its rotated lower half. Emblems run down the diagonal and posters along the top. The first point is blank.',
+  emblem:'Every mark survives a half turn. Each tile shows the entire 4 × 4 design. The blank at the top left is excluded.',
+  poster:'Every design leaves room for type below. Each tile shows the entire 4 × 4 design. The blank at the top left is excluded.'
+}
+const plot=$('plot'), ctx=plot.getContext('2d',{alpha:false})
+const colors={
+  within:['#02372f','#004a3d','#006051','#006f60','#107c6b','#188471','#248a76','#308f7c','#389480'],
+  over:['#af4324','#bb5531','#c56642','#cc7755','#d88b64','#de9c79','#e4ae8c','#eac0a1','#eed0b8','#f0d9c7','#f4e3d2','#f5e6d7','#f7e9db','#f8ecdf','#f9eee3','#faf1e7']
+}
+function tint(d) {
+  if (scope!=='all') return d<=budget?'#006653':'#c37c5b'
+  return d<=budget?colors.within[Math.round(8*d/Math.max(budget,1))]:colors.over[d-budget-1]
+}
+// Align the field to device pixels. The galleries keep their high-resolution
+// artwork, but a single pixel can be a whole pattern on the dense map.
+function draw() {
+  const rect=$('surface').getBoundingClientRect(), scale=window.devicePixelRatio
+  const pixels=Math.round(rect.width*scale)
+  const offset=x=>(Math.round(x*scale)/scale-x)+'px'
+  Object.assign($('grid').style,{left:offset(rect.left),top:offset(rect.top),width:pixels/scale+'px'})
+  const resolution=scope==='all'?pixels:1024
+  if (plot.width!==resolution) plot.width=plot.height=resolution
+  ctx.fillStyle='#fffaf1'
+  ctx.fillRect(0,0,resolution,resolution)
+  const costs=graphs[brush].cost
+  if (scope==='all') {
+    const palette=Array.from({length:17},(_,d)=>tint(d))
+    // A pixel belongs to the cell containing its center. Each edge is the
+    // first integer pixel whose center reaches the next cell.
+    const edge=Array.from({length:257},(_,i)=>Math.ceil(i*pixels/256-.5))
+    for(let i=0;i<size;i++) {
+      const x=i%256, y=i>>8
+      ctx.fillStyle=palette[costs[fromIndex(i)]]
+      ctx.fillRect(edge[x],edge[y],edge[x+1]-edge[x],edge[y+1]-edge[y])
+    }
+  } else {
+    for (let i=0;i<256;i++) {
+      const m=fromIndex(i), x=(i%16)*64, y=(i>>4)*64
+      ctx.fillStyle=i?'#f4ebde':'#e8d9c8'
+      ctx.fillRect(x+2,y+2,60,60)
+      if (!i) {
+        ctx.fillStyle='#957463'
+        for(let j=9;j<55;j++) ctx.fillRect(j,63-j,2,2)
+        continue
+      }
+      ctx.fillStyle=tint(costs[m])
+      for(let j=0;j<16;j++) if (on(m,j)) ctx.fillRect(x+9+(j%4)*12,y+9+(j>>2)*12,11,11)
+    }
+  }
+}
+function select(i) {
+  const n=side()
+  if (i<+(scope!=='all') || i>=n*n || !Number.isInteger(i)) return
+  target=fromIndex(i)
+  $('pointer').style.left=(i%n+.5)*100/n+'%'
+  $('pointer').style.top=(Math.floor(i/n)+.5)*100/n+'%'
+  $('pointer').classList.toggle('tileMark',scope!=='all')
+  $('inspect').innerHTML=miniature(target)
+  $('inspect').setAttribute('role','img')
+  $('inspect').setAttribute('aria-label',bits(target))
+  const id=i+ +(scope==='all')
+  $('ordinal').value=id
+  $('ordinal').max=curves[scope].A[16]
+  $('prev').disabled=id===1
+  $('next').disabled=id===+ $('ordinal').max
+  $('selected').textContent='No. '+fmt(id)
+  $('prices').innerHTML=brushes.map(k=>`<span class="${graphs[k].cost[target]<=budget?'green':'red'}">${k} · ${ops(graphs[k].cost[target])}</span>`).join('')
+  $('inspect').className=graphs[brush].cost[target]<=budget?'green':'red'
+  plot.setAttribute('aria-label','Pattern '+id+', '+bits(target)+'. '+brushes.map(k=>k+' '+ops(graphs[k].cost[target])).join(', ')+'. Use arrow keys to explore.')
+  linkViews()
+}
+// Chromium rounds click coordinates to CSS pixels. Keep the fractional
+// coordinates from the pointer release but let click decide whether to act.
+let release
+plot.onpointerdown=()=>{release=null}
+plot.onpointerup=e=>{if(e.isPrimary && e.button===0) release=e}
+plot.onclick=e=>{
+  const point=release && e.detail ? release : e
+  release=null
+  const rect=plot.getBoundingClientRect(), n=side()
+  function index(coord,len) {
+    const pixel=Math.min(plot.width-1,Math.max(0,Math.floor(coord*plot.width/len)))
+    return Math.floor((pixel+.5)*n/plot.width)
+  }
+  select(index(point.clientX-rect.left,rect.width)+n*index(point.clientY-rect.top,rect.height))
+}
+plot.onkeydown=e=>{
+  const delta={ArrowRight:1,ArrowLeft:-1,ArrowUp:-side(),ArrowDown:side()}[e.key]
+  if (delta) {e.preventDefault();select(indexOf(target)+delta)}
+}
+$('prev').onclick=()=>select(indexOf(target)-1)
+$('next').onclick=()=>select(indexOf(target)+1)
+$('seek').onclick=()=>{
+  const input=$('ordinal')
+  if (input.value!=='' && input.reportValidity()) select(+input.value- +(scope==='all'))
+  else input.value=indexOf(target)+ +(scope==='all')
+}
+$('ordinal').onkeydown=e=>{if(e.key==='Enter') $('seek').click()}
+each('[data-brush]',b=>b.onclick=()=>{brush=b.dataset.brush;render()})
+$('onlyC').onclick=()=>{
+  brush='C'
+  scope='all'
+  target=initial.all
+  budgetChange(5)
+  $('experiment').scrollIntoView()
+}
+function compare() {
+  const row=partitions[budget]
+  const left=row[1]+row[5], middle=row[3]+row[7], right=row[2]+row[6], total=left+middle+right
+  $('overlapTitle').textContent=left||right?'different choices.':'same choices.'
+  $('compareCopy').textContent=`At ${ops(budget)}, A and B each offer ${fmt(left+middle)} ${left+middle===1?'canvas':'canvases'}. They share ${fmt(middle)}. ${left?'Switching from A to B trades '+fmt(left)+' choices for '+fmt(right)+' others.':'Their sets coincide at this budget.'}`
+  $('mixCopy').textContent=row[4]?`C reaches ${fmt(row[4])} patterns neither fixed brush can afford.`:'Every affordable C pattern at this budget also fits at least one fixed brush.'
+  if (row[2]) $('mixCopy').textContent+=' The switch fee also puts '+fmt(row[2])+' of B’s patterns beyond C.'
+  $('union').textContent=fmt(total)+' total'
+  $('overlapBar').innerHTML=[left,middle,right].map(n=>`<i style="width:${100*n/total}%"></i>`).join('')
+  $('sets').innerHTML=[left,middle,right].map((n,i)=>`<div><small>${['A without B','Both','B without A'][i]}</small><b>${fmt(n)}</b></div>`).join('')
+}
+function render() {
+  shared()
+  each('[data-brush]',b=>b.setAttribute('aria-pressed',b.dataset.brush===brush))
+  $('mapTitle').textContent=labels[scope]
+  $('mapUnits').textContent=scope==='all'?'256 × 256 points':'255 designs'
+  $('mapHelp').textContent=captions[scope]+' Select a pattern or use the arrow keys to inspect it.'
+  $('shade').textContent=scope==='all'?'Darker in each color = fewer ops':''
+  const count=curves[scope][brush][budget]
+  const total=curves[scope].A[16]
+  $('available').textContent=names[brush]+'  /  Within '+ops(budget)
+  $('count').textContent=fmt(count)
+  $('outOf').textContent='of '+fmt(total)+' '+titles[scope]
+  const intro={
+    all:{A:'One cell costs one stroke. Sparse patterns cluster near the top left.',B:'One stroke can fill an opposite pair. The diagonal favors symmetry.',C:'One paid switch lets the same drawing combine singles and pairs.'},
+    emblem:{A:'Each opposite pair takes two strokes.',B:'Each opposite pair takes just one stroke.',C:'A switch buys access to pairs. The first pair costs two operations.'},
+    poster:{A:'Each upper mark takes a single stroke.',B:'Each upper mark needs a partner below, then a cleanup stroke.',C:'Individual strokes suffice. There is no benefit to switching.'}
+  }
+  $('message').textContent=intro[scope][brush]+' All fit at '+ops(curves[scope][brush].indexOf(total))+'.'
+  draw()
+  select(indexOf(target))
+  compare()
+}
+setup()
+new ResizeObserver(draw).observe($('surface'))
+window.addEventListener('resize',draw)
+
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Feedback Loop · S10 · CAPE Field Studies</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+  <nav aria-label="Study sections">
+    <a class="brand" href="#top">
+      <svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+        <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+        <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+      </svg>
+      <span>CAPE <i>Field Studies</i></span>
+    </a>
+    <div><a href="#replay">Replay</a><a href="#comparison">Queues</a><a href="#interaction">Interaction</a><a href="#evidence">Evidence</a></div>
+  </nav>
+  <header>
+    <div>
+      <p class="eyebrow">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S10</p>
+      <h1>The <i>Feedback Loop</i></h1>
+    </div>
+    <p>You save a filter once and walk away. The screen refreshes, storage saves again, and a new refresh begins. <i>What makes it stop?</i></p>
+  </header>
+  <noscript>Enable JavaScript to explore the local recordings.</noscript>
+  <section id="replay" aria-label="The feedback loop">
+    <div class="controls">
+      <label>One external input
+        <select id="input"><option value="0">Saved filter · echo</option><option value="1">Same value · new revision</option><option value="2">Changed value · new revision</option></select>
+      </label>
+      <label>Policy
+        <select id="policy"><option value="0">Always notify</option><option value="1">Check value</option><option value="2">Check revision</option><option value="3">Track origin</option><option value="4">Ten-credit fuse</option></select>
+      </label>
+      <label>Listeners
+        <select id="mask"><option value="3">Both enabled</option><option value="1">A · refresh only</option><option value="2">B · save only</option><option value="0">Neither</option></select>
+      </label>
+      <label>Copies emitted
+        <select id="f"><option value="1">One copy</option><option value="2">Two copies</option></select>
+      </label>
+      <label>Service interval
+        <select id="c"><option value="1">Every tick</option><option value="3">Every 3 ticks</option></select>
+      </label>
+    </div>
+    <div class="plate">
+      <div class="machine">
+        <div class="between">
+          <h2 class="eyebrow">I &nbsp; / &nbsp; After the input</h2>
+          <span class="micro" id="line"></span>
+        </div>
+        <div class="loop" id="loop">
+          <svg class="arcs" viewBox="0 0 600 264" preserveAspectRatio="none" aria-hidden="true">
+            <path class="arc a" d="M96 110 C130 -2 470 -2 504 110"/>
+            <path class="tip a" d="M444 46 L455.6 58.3 L439 56"/>
+            <path class="arc b" d="M504 154 C470 266 130 266 96 154"/>
+            <path class="tip b" d="M156 218 L144.4 205.7 L161 208"/>
+          </svg>
+          <button id="refresh" aria-pressed="true">A · Refresh →</button>
+          <button id="save" aria-pressed="true">← B · Save</button>
+          <div class="station storage">
+            <svg viewBox="0 0 64 54" aria-hidden="true"><ellipse cx="32" cy="10" rx="25" ry="8"/><path d="M7 10v33a25 8 0 0 0 50 0V10M7 21a25 8 0 0 0 50 0M7 32a25 8 0 0 0 50 0"/></svg>
+            <h3>Storage</h3><span id="store" class="micro"></span>
+          </div>
+          <div class="station screen">
+            <svg viewBox="0 0 64 54" aria-hidden="true"><rect x="3" y="5" width="58" height="36" rx="3"/><path d="M32 41v9M18 50h28M16 17h32M16 28h32"/><circle cx="25" cy="17" r="3"/><circle cx="40" cy="28" r="3"/></svg>
+            <h3>Screen</h3><span id="screen" class="micro"></span>
+          </div>
+          <div class="counter"><strong id="duplicates"></strong><span>Duplicate saves</span></div>
+        </div>
+        <div class="between queueTitle"><span class="small">Queue · next on left</span><span id="cooldown" class="micro"></span></div>
+        <div id="queue" aria-label="Ordered notifications"></div>
+        <div class="legend"><span><i class="key s"></i> S · storage to screen</span><span><i class="key v"></i> V · screen to storage</span></div>
+      </div>
+      <aside>
+        <span class="eyebrow" id="proofTick"></span>
+        <h3 id="status"></h3>
+        <p id="proof"></p>
+        <dl>
+          <div><dt>Waiting</dt><dd id="pending"></dd></div>
+          <div><dt>Delivered</dt><dd id="deliveries"></dd></div>
+          <div><dt>Screen writes</dt><dd id="screenWrites"></dd></div>
+          <div><dt>Storage saves</dt><dd id="saves"></dd></div>
+          <div><dt>Required saves missing</dt><dd id="missed"></dd></div>
+          <div><dt>Emission credits</dt><dd id="credits"></dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="transport">
+      <button class="filled" id="play">Play</button>
+      <div class="seek">
+        <button id="prev" aria-label="Previous tick">←</button>
+        <input id="time" type="range" min="0" max="64" step="1" value="8" aria-label="Scheduler tick">
+        <button id="next" aria-label="Next tick">→</button>
+      </div>
+      <output id="position" for="time"></output>
+      <button id="first">First duplicate</button>
+      <button id="last">End</button>
+    </div>
+    <div class="between caption"><span id="event"></span><button class="link" id="export">Save this trace ↓</button></div>
+    <div class="sr" role="status" id="announce"></div>
+    <p id="note"></p>
+    <div class="guide">
+      <div><h3>Try a different outcome.</h3>
+        <p>Toggle either listener in the diagram, or load a recorded case. Each starts with a single external input.</p>
+      </div>
+      <div class="buttons">
+        <button id="original">Echo</button><button id="growth">Growing queue</button>
+        <button id="finite">Finite queue</button><button id="resave">Missed save</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison" class="section">
+    <div class="eyebrow">II &nbsp; / &nbsp; A controlled comparison</div>
+    <h2>Same beginning, <i>different futures.</i></h2>
+    <div class="between">
+      <p class="intro">Start with the saved filter and both listeners. Every callback sends two notifications. One rule keeps going. The other spends one of ten credits each time it emits, then processes the remaining queue without emitting.</p>
+      <div class="switch" role="group" aria-label="Compare service intervals"><button data-rate="1">Every tick</button><button data-rate="3">Every 3 ticks</button></div>
+    </div>
+    <div class="between chartHead"><span class="small">Notifications waiting after each tick</span>
+      <div class="legend"><span class="always">━━ Always</span><span class="fused">┄┄ Fuse</span></div>
+    </div>
+    <svg id="plot" role="img" aria-label="Pending notifications over 64 ticks"></svg>
+    <div class="comparisonControls">
+      <span id="compareLabel" class="micro"></span>
+      <input id="compareTime" aria-label="Compare at tick" type="range" min="0" max="64" value="8">
+      <button id="diverge">Queues diverge</button>
+      <button id="empty">Fuse drains</button>
+    </div>
+    <p id="compareText"></p>
+    <div id="paired"></div>
+  </section>
+
+  <section id="interaction" class="section">
+    <div class="eyebrow">III &nbsp; / &nbsp; Interaction</div>
+    <h2>What does the <i>pair</i> cause?</h2>
+    <div class="between">
+      <p class="intro">Keep the same input, rule and clock as the replay. Switch each listener independently. The calculation subtracts the two single-listener counts from the joint count and adds the baseline.</p>
+      <label>Measure
+        <select id="metric"><option value="duplicates">Duplicate saves</option><option value="missed">Missed saves</option><option value="deliveries">Deliveries</option><option value="pending">Waiting</option></select>
+      </label>
+    </div>
+    <div class="between scope"><span id="caseName" class="micro"></span><a href="#replay">Return to replay ↑</a></div>
+    <div class="equation">
+      <div id="terms"></div>
+      <div class="result"><span class="small">Interaction</span><div class="big" id="delta"></div></div>
+    </div>
+    <p id="interpret"></p>
+    <div class="buttons" id="horizons" aria-label="Scored checkpoints"></div>
+    <h3 class="minor">Which rule keeps the promise?</h3>
+    <p class="intro" id="ruleScope"></p>
+    <div class="ruleGrid">
+      <div class="rule labels"><span>Rule</span><span>Saves</span><span>Extra</span><span>Missed</span><span>Waiting</span></div>
+      <div id="rules"></div>
+    </div>
+    <div class="buttons"><button id="fresh">Same value, new revision</button><button id="changed">Changed value</button></div>
+  </section>
+
+  <section id="evidence" class="section">
+    <div class="eyebrow">IV &nbsp; / &nbsp; Independent verification</div>
+    <h2>Where did the work <i>end?</i></h2>
+    <div id="counts"></div>
+    <p class="intro" id="record"></p>
+    <p class="intro">A separate Python verifier rebuilt the notification generations, then derived each tick from their delivery order. It checked the complete queue, revisions, credits and cooldown. The guarantees apply to this fixed scheduler and these rules.</p>
+    <details id="forecast">
+      <summary><span id="tally"></span><span aria-hidden="true">＋</span></summary>
+      <table><thead><tr><th>Prediction</th><th>Expected</th><th>Observed</th></tr></thead><tbody id="forecasts"></tbody></table>
+    </details>
+    <div class="resources"><a href="README.md">Report</a><a href="PROTOCOL.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Verifier</a></div>
+    <p class="micro">Execution manifest · SHA-256 <span id="seal"></span></p>
+  </section>
+  <footer><a href="../README.md">Case Study 2 &nbsp; / &nbsp; The Cost of Side Effects</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

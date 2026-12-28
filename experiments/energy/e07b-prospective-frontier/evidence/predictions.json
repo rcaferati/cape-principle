@@ -1,0 +1,82 @@
+[
+  {
+    "id": "P1",
+    "role": "Primary",
+    "claim": "The lead reverses at 600 J. Discover beats Running at five of six, Running beats Discover at four of six.",
+    "budget": 600,
+    "rounds": 5,
+    "expected": 1
+  },
+  {
+    "id": "P2",
+    "role": "Component",
+    "claim": "Discover covers more changes than Running at 600 J in at least five rounds.",
+    "budget": 600,
+    "rounds": 5,
+    "expected": 1
+  },
+  {
+    "id": "P3",
+    "role": "Component",
+    "claim": "Running covers more changes than Discover at 600 J in at least four rounds.",
+    "budget": 600,
+    "rounds": 4,
+    "expected": 1
+  },
+  {
+    "id": "P4",
+    "role": "Secondary",
+    "claim": "Only Gap qualifies for each condition at 600 J in all six rounds.",
+    "budget": 600,
+    "rounds": 6,
+    "expected": 1
+  },
+  {
+    "id": "P5",
+    "role": "Secondary",
+    "claim": "Running leads both other conditions at 800 J in all six rounds.",
+    "budget": 800,
+    "rounds": 6,
+    "expected": 1
+  },
+  {
+    "id": "P6",
+    "role": "Secondary",
+    "claim": "At 1,200 J in all six rounds, Running covers exactly Gap and Last three. Discover covers exactly Gap and Rise.",
+    "budget": 1200,
+    "rounds": 6,
+    "expected": 1
+  },
+  {
+    "id": "P7",
+    "role": "Secondary",
+    "claim": "At 700 J in all six rounds, a fresh budget adds at least one objective for each condition.",
+    "budget": 700,
+    "rounds": 6,
+    "expected": 1
+  },
+  {
+    "id": "P8",
+    "role": "Secondary",
+    "claim": "Running and Discover differ by at most two total deliveries at 600 J.",
+    "budget": 600,
+    "rounds": null,
+    "expected": 1
+  },
+  {
+    "id": "P9",
+    "role": "Control",
+    "claim": "All six Discover starters pass both checks.",
+    "budget": null,
+    "rounds": null,
+    "expected": 1
+  },
+  {
+    "id": "P10",
+    "role": "Diagnostic",
+    "claim": "No verified Second distinct patch appears in the fresh run.",
+    "budget": null,
+    "rounds": null,
+    "expected": 1
+  }
+]

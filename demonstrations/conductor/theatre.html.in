@@ -1,0 +1,41 @@
+<div class="bar">
+ <div class="switch" role="group" aria-label="Write order">
+  <button data-arm="B"><i>B</i> Arrival order</button>
+  <button data-arm="D"><i>D</i> Submission order</button>
+ </div>
+ <div class="cueStrip"><span class="label">The program</span><span><i>1</i> Ensemble 1</span><span><i>2</i> Bass 0</span><span><i>3</i> Strings 2</span></div>
+</div>
+@@SPLIT@@
+<button data-play="original">▷ Opening</button>
+<button data-play="target" class="primary">▶ Target</button>
+<button data-play="selected">▶ Selected</button>
+@@SPLIT@@
+<div class="duo theatreGrid">
+ <div class="runs">
+  <div class="line"><span class="label accent">All six deliveries</span><span class="label">Example &nbsp; 111012</span></div>
+  <div class="runRow label"><span>Listen</span><span>Arrival</span><span>Next bar</span><span>Outcome</span></div>
+  <div id="performances"></div>
+  <p class="caption">This fixed example uses three commands and no ordering fee. Choose a row to inspect it or press play to hear it. Red digits differ from the target. The numbers identify the submitted cues.</p>
+ </div>
+ <div class="closeup">
+  <div class="line"><span id="system" class="label accent"></span><span class="label" id="distinct"></span></div>
+  <h2 id="exact"></h2>
+  <p id="reason" aria-live="polite"></p>
+  <div class="traceHeader line"><span class="label" id="orderLabel"></span><span class="label">Applied writes</span></div>
+  <div id="trace"></div>
+  <div class="solos">
+   <div class="label">Hear each exception</div>
+   <div class="line">Bass <button data-play="bassGoal">▷ Target</button><button data-play="bassResult">▷ Result</button></div>
+   <div class="line">Strings <button data-play="stringsGoal">▷ Target</button><button data-play="stringsResult">▷ Result</button></div>
+  </div>
+ </div>
+</div>
+@@SPLIT@@
+<section class="story">
+ <div><p class="label accent">A controlled comparison</p><h2>The same cues,<br><em id="endingTitle">four possible endings.</em></h2>
+  <p>Set every instrument to variation 1. Keep the opening bass and choose variation 2 for the strings. If the ensemble command arrives last and writes take effect in arrival order, both exceptions disappear.</p>
+  <a href="agency.html?arm=B">Explore order-dependent scores in B ↗</a>
+ </div>
+ <div><div class="line"><span class="label">Final score</span><span class="label">Orders out of six</span></div><div id="distribution"></div>
+ <p class="caption">These counts describe the six allowed orders. A probability would require a model for how frequently the orders occur.</p></div>
+</section>

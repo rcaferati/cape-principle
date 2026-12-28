@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CAPE Explorations · Ten experiments in creative agency</title>
+  <link rel="stylesheet" href="journal.css"><link rel="stylesheet" href="gallery.css">
+  <script defer src="journal.js"></script><script defer src="../../../experiments/expression/x07-coverage/evidence/model.js"></script><script defer src="gallery.js"></script>
+</head>
+<body><main>
+  <div class="hero">
+    <header>
+      <div class="label">Field notes &nbsp; / &nbsp; Creative Agency, Predictable Execution</div>
+      <h1>How much freedom can an agent <em>use?</em></h1>
+      <p>Give an agent one more command, a better memory or a second chance. When does that help? Ten small experiments let you change the rules and see which choices survive.</p>
+      <div class="row"><a class="begin" href="../../../experiments/future-freedom/x03-commitment/evidence/index.html">Start with the late brief &nbsp; →</a><a href="#studies">Browse all ten ↓</a></div>
+    </header>
+    <figure id="exhibit">
+      <div class="label">Plate 07 &nbsp; / &nbsp; The illusion of equal freedom</div>
+      <div class="instrument">
+        <div class="readout">Catalog I<strong id="score-a"></strong><span>A B C D</span></div>
+        <svg id="dial" viewBox="0 0 300 300" role="img" aria-label="Two catalogs reach disjoint sets of four documents. Petal length tracks demand."></svg>
+        <div class="readout">Catalog II<strong id="score-b"></strong><span>E F G H</span></div>
+      </div>
+      <figcaption>Two reads reach four of eight documents in either catalog. The petals show demand. <span id="verdict" aria-live="polite"></span></figcaption>
+      <div id="workloads" role="group" aria-label="Change request priorities">
+        <button data-weight="80">Favor A–D</button><button data-weight="50">Equal demand</button><button data-weight="20">Favor E–H</button>
+      </div>
+    </figure>
+  </div>
+  <section id="studies" aria-labelledby="studies-title">
+    <div class="row">
+      <h2 id="studies-title">The <em>experiments</em></h2>
+      <div id="filters" role="group" aria-label="Filter by question">
+        <button aria-pressed="true">All ten</button><button>Finding a route</button><button>Keeping options</button><button>Proving success</button>
+      </div>
+    </div>
+    <div id="catalog"></div>
+  </section>
+  <section id="review" aria-labelledby="review-title">
+    <div class="row"><h2 id="review-title">Read the findings <em>in pairs</em></h2><a class="small" href="REVIEW.md">Full comparative analysis ↗</a></div>
+    <p>Each pair exposes a different assumption behind an apparent improvement. Select a pair to compare the evidence and the limits of the claim.</p>
+    <div class="reading">
+      <div id="pairs" role="group" aria-label="Compare studies"></div>
+      <article aria-live="polite" id="comparison"></article>
+    </div>
+    <div class="conclusion">
+      <div class="label">Proposed refinement &nbsp; / &nbsp; For review</div>
+      <h2>Count the choices that survive until <em>the decision.</em></h2>
+      <p>Ask which outcomes a single strategy can still deliver when the request becomes known. Include what it costs to discover a route, recover from failure and prove the result.</p>
+      <p>Every study uses a finite, synthetic world. They expose mechanisms and counterexamples. They leave open how often real agents encounter them and whether the extra choices improve creative quality.</p>
+    </div>
+  </section>
+  <details><summary>Reproduce the evidence offline</summary>
+    <p>Open any study to see its model, evidence and independent checker. The gallery uses local files only. With Node.js 24.2 or later, run <code>node scripts/contribution.mjs test experiments/expression/x01-choice</code> from the repository root to repeat every sweep, compare the saved results and run the tests.</p>
+  </details>
+  <footer class="cape-links"><div><a href="README.md">Research board</a><a href="REVIEW.md">Findings and proposals</a></div><a href="#studies">Back to the experiments ↑</a></footer>
+</main></body>
+</html>

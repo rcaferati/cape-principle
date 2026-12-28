@@ -1,0 +1,117 @@
+[
+  {
+    "id": "original",
+    "claim": "Configurations failing the original rule in at least one gap",
+    "expected": 0
+  },
+  {
+    "id": "missed",
+    "claim": "Missed required updates across all histories of both versions",
+    "expected": 0
+  },
+  {
+    "id": "final",
+    "claim": "Original/proposed history pairs with a different final protected revision",
+    "expected": 0
+  },
+  {
+    "id": "atStart",
+    "claim": "Proposed histories that fail with the owner first",
+    "expected": 0
+  },
+  {
+    "id": "empty",
+    "claim": "Proposed minimum certificate size with zero writers",
+    "expected": 0
+  },
+  {
+    "id": "singlePass",
+    "claim": "Proposed minimum certificate size at n=1, x=3",
+    "expected": 1
+  },
+  {
+    "id": "singleFail",
+    "claim": "Proposed minimum certificate size at n=1, x=1",
+    "expected": 2
+  },
+  {
+    "id": "unrelated",
+    "claim": "U at n=5, x=1023, proposed minimum certificate size",
+    "expected": 1
+  },
+  {
+    "id": "private",
+    "claim": "P at n=5, x=1023, proposed minimum certificate size",
+    "expected": 1
+  },
+  {
+    "id": "coupled",
+    "claim": "C at n=5, x=1023, proposed minimum certificate size",
+    "expected": 5
+  },
+  {
+    "id": "privateWrites",
+    "claim": "P at n=5, total private saves across proposed histories",
+    "expected": 12288
+  },
+  {
+    "id": "privateDelta",
+    "claim": "U and P at matched n and x, unequal proposed verdicts or unequal minimum sizes",
+    "expected": 0
+  },
+  {
+    "id": "passing",
+    "claim": "C at n=5, configurations passing the proposed rule",
+    "expected": 243
+  },
+  {
+    "id": "failures",
+    "claim": "C at n=5, failing proposed configurations with minimum certificate size two",
+    "expected": 781
+  },
+  {
+    "id": "passLaw",
+    "claim": "Passing proposed configurations where minimum certificate size differs from k",
+    "expected": 0
+  },
+  {
+    "id": "failLaw",
+    "claim": "Failing proposed configurations where minimum certificate size differs from two",
+    "expected": 0
+  },
+  {
+    "id": "stale",
+    "claim": "C at n=5, total forbidden saves across all proposed histories",
+    "expected": 3840
+  },
+  {
+    "id": "last",
+    "claim": "C at n=5, x=256, number of gaps failing the proposed rule",
+    "expected": 1
+  },
+  {
+    "id": "proofs",
+    "claim": "C at n=5, x=682, number of distinct proposed minimum masks",
+    "expected": 32
+  },
+  {
+    "id": "badProofs",
+    "claim": "C at n=5, x=341, number of distinct proposed minimum masks",
+    "expected": 5
+  },
+  {
+    "id": "fourPass",
+    "claim": "C at n=5, passing proposed configurations consistent with guards 1–4 on",
+    "expected": 48
+  },
+  {
+    "id": "fourFail",
+    "claim": "C at n=5, failing proposed configurations consistent with guards 1–4 on",
+    "expected": 16
+  },
+  {
+    "id": "agreement",
+    "claim": "Histories with any language disagreement",
+    "expected": 0
+  }
+]

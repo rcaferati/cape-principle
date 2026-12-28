@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Conditions of Optimality · CAPE</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../../experiments/prediction/11e-design/evidence/evidence.js"></script>
+  <script defer src="../../../experiments/prediction/11e-design/evidence/controller.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <a class="mark" href="../README.md"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M1 6 19 14V30L1 22ZM22 14 39 6V22L22 30Z"/><path d="M4 1 20 8 36 1M4 6 20 13 36 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>CAPE</a>
+    <span class="key">11E &nbsp; / &nbsp; Retrospective analysis</span>
+    <a href="../conditions-of-optimality.md">Read the derivation ↗</a>
+  </div>
+  <div class="title">
+    <div>
+      <h1>The Conditions <em>of Optimality</em></h1>
+      <p>How far can the objective, the workload or the cost of information change before another design wins?</p>
+      <details>
+        <summary>How the portrait gallery works</summary>
+        <p>An editor must revise eleven portraits and preserve every customization. The editor commits to one route before learning which of four equally likely presses will run. Delivery requires a verified revision by the deadline.</p>
+        <p>All four interfaces show which portraits each press would reset. Original includes a historical estimate. Default also recommends route A. Preview counts the resets for an editor who cannot count them directly. Recovery offers an archive repair after the press is known.</p>
+        <p>Three deadlines and six route orders for each of 96 reserved albums give 1,728 decisions and 6,912 press outcomes per interface. A single scripted controller made the choices. Each view reuses the same workload unless you change its weights.</p>
+      </details>
+    </div>
+    <img src="../../../experiments/prediction/11e-design/evidence/engraving.svg" alt="">
+  </div>
+</header>
+<div class="record"><strong>Original 11E</strong> <span>Preview won · Guidance passed</span><span>Gain forecast missed · +24.64 predicted, +18.74 observed (points)</span></div>
+<nav aria-label="Views">
+  <a href="#choice"><span>01</span> When the Winner Changes</a>
+  <a href="#price"><span>02</span> The Price of Information</a>
+  <a href="#prediction"><span>03</span> What Prediction Buys</a>
+</nav>
+<main>
+  <noscript>Enable JavaScript to explore the records or read the derivation for the results.</noscript>
+  <section id="choice" aria-labelledby="choiceTitle" hidden>
+    <div class="split">
+      <div class="controls">
+        <h2 id="choiceTitle">What counts as success?</h2>
+        <p>Mean delivery counts individual presses. All-press coverage counts jobs that succeed on all four. Blend the two scores for one fixed design.</p>
+        <div class="sliders">
+          <label for="weight">Weight on all-press coverage <output id="weightValue" for="weight"></output></label>
+          <input type="range" id="weight" min="0" max="300" value="0">
+          <label for="reprints">Reprints in workload <output id="reprintsValue" for="reprints"></output></label>
+          <input type="range" id="reprints" min="0" max="300" value="100">
+          <label for="retouch">Retouch share of remainder <output id="retouchValue" for="retouch"></output></label>
+          <input type="range" id="retouch" min="0" max="100" value="50">
+          <p id="mix" class="small"></p>
+        </div>
+        <div class="actions">
+          <button id="disagree">Try ⅓ weight</button><button id="only">Reprints only</button><button id="reset">Reset</button>
+        </div>
+      </div>
+      <figure>
+        <div class="line">
+          <h3>Preview’s lead in points</h3>
+          <div class="switch" role="group" aria-label="Horizontal axis">
+            <button id="scoreAxis" aria-pressed="true">Score</button><button id="mixAxis" aria-pressed="false">Workload</button>
+          </div>
+        </div>
+        <p class="small">Above zero, Preview leads. Below zero, Recovery leads.</p>
+        <div class="legend"><span>Observed</span><span>Forecast</span><span>Different winners</span></div>
+        <div id="plot"></div>
+        <figcaption id="crossings"></figcaption>
+        <p class="finding" id="result" aria-live="polite"></p>
+      </figure>
+    </div>
+    <div class="line ruled">
+      <h3>Which design leads?</h3>
+      <div class="switch" role="group" aria-label="Choices to rank">
+        <button id="observed" aria-pressed="true">Observed</button><button id="predicted" aria-pressed="false">Forecast</button>
+      </div>
+    </div>
+    <div id="ranks"></div>
+    <p class="note">Read down each column. Underlined values lead, including ties. The delivery gap compares mean delivery to the best route available before the press is known. The last three columns use your blended score. A smaller gap can accompany a lower score.</p>
+  </section>
+
+  <section id="price" aria-labelledby="priceTitle" hidden>
+    <div class="split">
+      <div class="controls">
+        <h2 id="priceTitle">What does a summary cost?</h2>
+        <p>Charge Preview once per job. The editor chooses again with the remaining time. The other three designs keep their original terms.</p>
+        <div class="switch" role="group" aria-label="Compulsory Preview fee">
+          <button data-fee="0">Free</button><button data-fee="1">1 tick</button><button data-fee="2">2 ticks</button>
+        </div>
+        <button id="equal" aria-pressed="false">Give every design free summaries</button>
+        <p class="finding" id="contract" aria-live="polite"></p>
+        <p class="small" id="lost"></p>
+      </div>
+      <figure>
+        <h3>How much opportunity remains?</h3>
+        <div class="legend bars"><span>Delivered</span><span>Unused</span><span>Attainable</span></div>
+        <div id="opportunity"></div>
+        <figcaption>Each bar spans 6,912 possible deliveries. The limit uses the best single route for each job before the press is revealed.</figcaption>
+      </figure>
+    </div>
+    <div class="line ruled"><h3>The cost of a compulsory summary</h3></div>
+    <div id="fees"></div>
+    <p class="note">With two ticks spent on the summary, Preview leaves only 94 attainable deliveries unused. It also delivers 1,532 fewer than free Preview. Both fees remove previously feasible executions and fail the original preservation test.</p>
+  </section>
+
+  <section id="prediction" aria-labelledby="predictionTitle" hidden>
+    <div class="line">
+      <h2 id="predictionTitle">Which forecast comes closest?</h2>
+      <div class="switch" role="group" aria-label="Forecast to inspect">
+        <button data-method="forecast">Fitted</button><button data-method="carry">Carry-forward</button><button data-method="clipped">Constrained</button>
+      </div>
+    </div>
+    <p class="small basis">Preview’s gain and lead, plus each method’s mean absolute error across 36 cells, in percentage points.</p>
+    <div id="estimates"></div>
+    <div class="split forecast">
+      <div class="controls">
+        <h3>Inspect a cell</h3>
+        <p id="method"></p>
+        <p class="key" id="cellTitle"></p>
+        <div id="interval"></div>
+        <div id="detail" aria-live="polite"></div>
+      </div>
+      <figure>
+        <h3>Absolute error by interface</h3>
+        <figcaption>Each row pairs a job family with a deadline in ticks. Select a cell to inspect its feasible interval. Darker shading means more error, in percentage points. A diamond marks each of the seven cells changed by clipping.</figcaption>
+        <div id="matrix"></div>
+      </figure>
+    </div>
+    <p class="note">Only the fitted model forecast route choices before the results were opened. The other estimates use calibration rates and predict delivery alone. All three favor Preview. The constrained estimate came closest to its gain over Original. Fitting came closest to its lead over Recovery.</p>
+  </section>
+</main>
+<footer><span>One design decision · 96 reserved albums</span><a href="../../../experiments/prediction/11e-design/evidence/index.html">Original gallery ↗</a></footer>
+</body>
+</html>

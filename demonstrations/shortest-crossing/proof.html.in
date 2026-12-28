@@ -1,0 +1,35 @@
+<div class="toolbar filters">
+ <label><span class="label">Railway</span><select id="network"></select></label>
+ <div class="seg" id="brief" role="group" aria-label="Objective"></div>
+ <label><span class="label">Stopping rule</span><select id="strategy"></select></label>
+</div>
+<div class="proofgrid">
+ <section class="trace">
+  <div class="row">
+   <div class="label">Search history</div><span class="mono" id="which"></span>
+  </div>
+  <div class="row scrub"><button id="prev" aria-label="Previous expansion">←</button><input type="range" id="scrub" min="1" aria-label="Expansion"><button id="next" aria-label="Next expansion">→</button></div>
+  <div class="milestones" id="milestones"></div>
+  <div class="row explanation"><h2 id="point"></h2><span id="phase" class="label"></span></div>
+  <div id="limitChart"></div>
+  <p class="small" id="testText" aria-live="polite"></p>
+  <div class="frontier">
+   <div class="row label"><span>Open paths</span><span>Elapsed time</span></div>
+   <div id="branches"></div>
+  </div>
+  <p class="small" id="checked"></p>
+ </section>
+ <aside class="mini">
+  <div id="map" class="map"></div>
+  <div class="row below"><span id="pathName"></span><a href="index.html" data-page="index">Open map →</a></div>
+  <div class="row tag"><span class="label" id="priceTitle">Cost per new bound</span><div class="seg" id="price" role="group" aria-labelledby="priceTitle"></div></div>
+  <div class="total" id="costs"></div>
+  <div id="runResult"></div>
+ </aside>
+</div>
+<div class="row below"><span>Travel times are in minutes. Inspecting a leg or validating one costs one work unit.</span><button class="link" id="reset">Start over ↻</button></div>
+<section class="lesson">
+ <div><span class="label red">The price of certainty</span><h2>When should you finish the search?</h2><p class="small">Compare two fastest-route requests at the current price.</p>
+ <div class="row cases"><button id="easy">High ground</button><button id="hard">Outer loop</button></div></div>
+ <div class="compare" id="compare"></div>
+</section>

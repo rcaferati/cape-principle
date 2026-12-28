@@ -1,0 +1,107 @@
+[
+  {
+    "id": "echo",
+    "claim": "Duplicate saves at tick 8, Echo, Always, both, c=1 and f=1",
+    "expected": 4
+  },
+  {
+    "id": "interaction",
+    "claim": "Duplicate-save interaction at tick 8, Echo, Always, c=1 and f=1",
+    "expected": 4
+  },
+  {
+    "id": "isolated",
+    "claim": "Duplicate saves through 64 ticks with at most one listener enabled, entire grid",
+    "expected": 0
+  },
+  {
+    "id": "period",
+    "claim": "First recurrence period, Echo, Always, both, c=3 and f=1",
+    "expected": 6
+  },
+  {
+    "id": "transient",
+    "claim": "First repeated state detected at this tick, Save again, Always, both, c=3 and f=1",
+    "expected": 7
+  },
+  {
+    "id": "double",
+    "claim": "Duplicate saves at tick 8, Echo, Always, both, c=1 and f=2",
+    "expected": 3
+  },
+  {
+    "id": "backlog",
+    "claim": "Pending notifications at tick 8 in the same double-emission case",
+    "expected": 9
+  },
+  {
+    "id": "slow",
+    "claim": "Pending notifications at tick 64, Echo, Always, both, c=3 and f=2",
+    "expected": 23
+  },
+  {
+    "id": "lost",
+    "claim": "Save again histories missing the new revision at tick 64, Value, both listeners",
+    "expected": 4
+  },
+  {
+    "id": "changed",
+    "claim": "Change histories missing the new revision at tick 64, Value, both listeners",
+    "expected": 0
+  },
+  {
+    "id": "revision",
+    "claim": "Total duplicates plus misses at tick 64, Revision with both listeners",
+    "expected": 0
+  },
+  {
+    "id": "origin",
+    "claim": "Total duplicates plus misses at tick 64, Origin with both listeners",
+    "expected": 0
+  },
+  {
+    "id": "quiet",
+    "claim": "Screen writes through tick 64, Save again, Revision, both, c=1 and f=2",
+    "expected": 0
+  },
+  {
+    "id": "refresh",
+    "claim": "Screen writes through tick 64, Save again, Origin, both, c=1 and f=2",
+    "expected": 2
+  },
+  {
+    "id": "fuse",
+    "claim": "Both-listener Fuse histories unresolved at tick 8",
+    "expected": 12
+  },
+  {
+    "id": "drain",
+    "claim": "Latest first empty tick among all Fuse histories",
+    "expected": 61
+  },
+  {
+    "id": "settled",
+    "claim": "Settled histories at tick 64",
+    "expected": 228
+  },
+  {
+    "id": "cycles",
+    "claim": "Proven recurrent histories at tick 64",
+    "expected": 6
+  },
+  {
+    "id": "growth",
+    "claim": "Proven growing histories at tick 64",
+    "expected": 6
+  },
+  {
+    "id": "positive",
+    "claim": "Groups with positive duplicate-save interaction at tick 64",
+    "expected": 24
+  },
+  {
+    "id": "agreement",
+    "claim": "Histories with any cross-language trace disagreement",
+    "expected": 0
+  }
+]

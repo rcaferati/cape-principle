@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What survives the review? · CAPE 10</title>
+  <link rel="stylesheet" href="../../../../docs/series/explorations/journal.css"><link rel="stylesheet" href="style.css">
+  <script defer src="../../../../docs/series/explorations/journal.js"></script><script defer src="model.js"></script><script defer src="display.js"></script>
+</head>
+<body data-study="10"><main>
+  <h1>Which ideas can you <em>still deliver?</em></h1>
+  <p class="intro">A client will pick one cover after the review. You have one budget to make, compare and inspect every alternative, then deliver whichever one they choose.</p>
+  <div class="controls">
+    <label>Canvas edit<select id="edit"><option>1</option><option>2</option><option selected>3</option></select></label>
+    <label>Save a copy<select id="save"><option>1</option><option>2</option><option>3</option></select></label>
+    <label>Build components <span class="range-value" aria-hidden="true" id="price"></span><input type="range" min="0" max="12" value="6" id="setup"></label>
+    <label><input id="accent" type="checkbox" checked> Color counts</label>
+    <button id="opposite">One saved copy ↗</button><button id="reset">Reset</button>
+  </div>
+  <div class="row"><h2>How many can you promise?</h2><span class="small">Choose a workflow to inspect its tour</span></div>
+  <div id="modes">
+    <button data-mode="canvas">Working canvas <b></b><span>Rebuild any cover</span></button>
+    <button data-mode="drafts">Private drafts <b></b><span>Also reopen saved copies</span></button>
+    <button data-mode="parts">Components <b></b><span>Pay once, then 1 per edit</span></button>
+  </div>
+  <div class="row budget">
+    <label>Total calls <span class="range-value" aria-hidden="true" id="total"></span><input type="range" id="budget" min="0" max="50" value="16"></label>
+    <label>Tour size<select id="size" aria-label="Tour size"></select></label>
+    <label>Remaining after tour <span class="range-value" aria-hidden="true" id="left"></span><input type="range" id="reserve" min="0" max="50" value="5"></label>
+  </div>
+  <p id="note" aria-live="polite"></p>
+  <div id="covers"></div>
+  <div class="insight" id="route" aria-live="polite"></div>
+  <section>
+    <h2>Follow the tour</h2>
+    <p class="small" id="order"></p>
+    <p id="ledger"></p>
+    <details>
+      <summary>What counts as a different idea?</summary>
+      <p>There are two reading orders, two title sizes and two inks. Ignore ink to reduce eight possibilities to four. Start with A. Each feature change costs one edit. Inspect each cover for one call, and spend one more to compare it with the previous cover after the first. A draft can be saved at inspection and reopened for one call, then edited again. Delivery always includes one publication and one verification.</p>
+      <p>Each workflow gets its cheapest tour for the chosen number of covers, including the most expensive possible delivery. The headline counts the largest tour for which every choice fits. Try a larger tour to see where a promise breaks. You cannot borrow from another run.</p>
+      <p>These covers measure distinct possibilities. The model has no opinion about which design is best.</p>
+    </details>
+    <details><summary>Minimum budget for every tour size</summary>
+      <table><thead><tr><th>Ideas</th><th>Canvas</th><th>Drafts</th><th>Parts</th></tr></thead><tbody id="prices"></tbody></table>
+    </details>
+  </section>
+</main></body>
+</html>

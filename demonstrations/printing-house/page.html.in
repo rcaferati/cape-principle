@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@ · The Printing House · CAPE</title>
+<style>@@STYLE@@</style>
+</head>
+<body class="@@ID@@">
+<div class="page">
+<nav aria-label="The Printing House">
+  <a class="brand" data-page="index" href="index.html"><svg width="36" height="36" viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">@@ROSE@@</svg>CAPE <small>Demonstration 06</small></a>
+  <div class="links">@@NAV@@</div>
+</nav>
+<header><div><div class="label red">@@KICKER@@</div><h1>@@HEAD@@</h1></div>
+  <p>@@DECK@@</p>
+</header>
+<noscript>Open the <a href="README.md">derivation</a> or enable JavaScript to work at the press.</noscript>
+<main>@@CONTENT@@</main>
+<footer>
+ <div class="footnotes"><a href="README.md">Derivation</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Audit</a></div>
+ <a class="next" data-page="@@NEXT@@" href="@@NEXT@@.html">@@UP@@ <span aria-hidden="true">→</span></a>
+</footer>
+</div>
+<script>
+'use strict'
+@@JS@@
+</script>
+</body>
+</html>

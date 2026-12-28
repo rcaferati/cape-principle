@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CAPE 06 · Improve the agent or the interface?</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main>
+  <header><span>CAPE &nbsp; / &nbsp; Experiment 06</span><span>Creative Agency, Predictable Execution</span></header>
+  <h1>Improve the agent <em>or the interface?</em></h1>
+  <p class="intro">An agent searches for the narrowest width that fits each title. It also has to copy one setting for every ordered pair of titles. Which helps more, a better search strategy or an interface that preserves settings automatically?</p>
+  <noscript>Enable JavaScript to run this offline experiment.</noscript>
+
+  <section class="controls" aria-label="Compare two upgrades, one at a time">
+    <div>
+      <label for="budget">Budget per attempt <output for="budget" id="b">50</output></label>
+      <input type="range" id="budget" min="0" max="120" step="1" value="50">
+      <span class="small" id="inspections"></span>
+    </div>
+    <div class="red">
+      <label for="agent">Improve the agent <output for="agent" id="a">60%</output></label>
+      <input type="range" id="agent" min="0" max="60" step="10" value="60">
+      <span class="small" id="checks"></span>
+    </div>
+    <div class="green">
+      <label for="automatic">Improve the interface <output for="automatic" id="p">60%</output></label>
+      <input type="range" id="automatic" min="0" max="100" step="1" value="60">
+      <span class="small">Share of settings preserved automatically</span>
+    </div>
+  </section>
+  <section class="study" aria-label="Upgrade comparison">
+    <figure>
+      <div class="row">
+        <h2>Where each upgrade wins</h2>
+        <div class="switch" role="group" aria-label="Budget range">
+          <button type="button" data-range="120" aria-pressed="true">0–120</button>
+          <button type="button" data-range="1560" aria-pressed="false">0–1,560</button>
+        </div>
+      </div>
+      <div class="row small axis"><span>Settings preserved automatically</span><span>Drag to compare</span></div>
+      <svg role="img" id="map" aria-labelledby="mapTitle mapDesc"></svg>
+      <figcaption>
+        <span><i class="agent"></i>Agent wins</span>
+        <span><i class="tie"></i>Tie</span>
+        <span><i class="tool"></i>Interface wins</span>
+        <span><i class="beyond"></i>Interface beats even free search</span>
+      </figcaption>
+    </figure>
+    <aside>
+      <h2>Objectives in reach</h2>
+      <p class="explain">One objective per packet size, from 1 to 120 titles. The agent must succeed on every input of that size.</p>
+      <table>
+        <thead><tr><th scope="col">Change</th><th scope="col">Covered</th><th scope="col">Gain</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Original</th><td id="base"></td><td>—</td></tr>
+          <tr class="red"><th scope="row">Agent only</th><td id="better"></td><td id="betterGain"></td></tr>
+          <tr class="green"><th scope="row">Interface only</th><td id="tool"></td><td id="toolGain"></td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Free search</th><td id="ceiling"></td><td id="ceilingGain"></td></tr></tfoot>
+      </table>
+      <p class="explain"><em>Free search</em> gives the agent every correct answer for free. It still has to read every setting on the original interface. This is an upper bound.</p>
+    </aside>
+  </section>
+  <section class="insight" role="status" aria-atomic="true" aria-live="polite">
+    <div><span id="status" class="label"></span><h2 id="lead"></h2></div>
+    <p id="note"></p>
+  </section>
+  <section class="thresholds">
+    <div>
+      <h2>How much must the interface do?</h2>
+      <p class="explain">These are the smallest whole percentages of settings to preserve at this budget. Select a threshold to test it.</p>
+    </div>
+    <div class="targets">
+      <button type="button" id="match">Match agent <strong></strong></button>
+      <button type="button" id="leadAt">Beat agent <strong></strong></button>
+      <button type="button" id="beyond">Beat free search <strong></strong></button>
+    </div>
+  </section>
+  <section class="cost">
+    <div class="row">
+      <div><span class="label">One objective</span><h2>Where does the work go?</h2></div>
+      <div class="target">
+        <label for="demand">Titles in the packet <output id="d" for="demand">25</output></label>
+        <input type="range" id="demand" min="1" max="120" step="1" value="25">
+      </div>
+    </div>
+    <div class="row key">
+      <div><i class="work"></i>Search <i class="extra"></i>Settings</div>
+      <span id="available"></span>
+    </div>
+    <div id="bars"></div>
+    <p id="reason" aria-live="polite"></p>
+  </section>
+  <details>
+    <summary>Try three budgets with equal percentage reductions</summary>
+    <p>Each example cuts the worst-case search work by 60% or automatically preserves 60% of the settings, rounded down to whole settings. The two changes start from the same original system.</p>
+    <div class="examples">
+      <button type="button" data-example="5">5 · Agent wins</button>
+      <button type="button" data-example="14">14 · Tie</button>
+      <button type="button" data-example="50">50 · Interface wins</button>
+    </div>
+    <p>At 10 titles the two changes each remove 60 inspections. For 11 titles the interface saves 72 and the agent saves 66. A cost advantage affects coverage only when it puts a whole objective within reach. At budgets 16, 17 and 18 the interface leads, ties and leads again.</p>
+  </details>
+  <details>
+    <summary>Why can a better interface beat free search?</summary>
+    <p>For a packet of n titles, there is one independent setting per ordered pair of titles, including self-pairs. Preserving every setting requires n² reads on the original interface. Even an agent that knows all the answers about title widths must pay this cost.</p>
+    <p>At 50 units the agent can make 500 inspections. A packet of 23 titles has 529 settings. No search improvement alone can fit that packet. With 60% automatic preservation, the original agent can handle 25 titles using 250 width checks and 250 setting reads.</p>
+    <p>In this task family, binary search can add at most three objectives at any budget. Even free search can add at most five. If a packet of n titles fits with free search, the original system can already handle n − 5 titles for n ≥ 5, since (n − 5)² + 10(n − 5) = n² − 25.</p>
+  </details>
+  <details>
+    <summary>What counts as an improvement?</summary>
+    <p>Each title has ten possible widths. Find the narrowest that fits or report that none fits. Once a title fits, every wider option works. The original agent checks widths in order. Its worst case is ten checks per title. Binary search reduces that to four. Intermediate strategies try some widths in order before switching to binary search.</p>
+    <p id="strategy"></p>
+    <p>All answers and preserved settings must be exact. Each packet size gets a fresh budget. Every width check and setting read costs one inspection. Local arithmetic, submission and automatic preservation are free for the agent. At 100% preservation the interface maintains every setting.</p>
+    <p>The comparison measures additional guaranteed objectives at the same operating budget. It assumes the two upgrades are available alternatives. It makes no estimate of implementation cost, general intelligence or creative quality.</p>
+    <p id="verified"></p>
+  </details>
+  <footer>
+    <a href="../05-crossover/index.html">← CAPE 05 · When the weaker agent wins</a>
+    <div><a href="README.md">Derivation</a> · <a href="model.js">Model</a> · <a href="model.test.mjs">Tests</a></div>
+  </footer>
+</main>
+</body>
+</html>

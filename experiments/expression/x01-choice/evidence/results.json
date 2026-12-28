@@ -1,0 +1,2904 @@
+{
+  "verified": {
+    "menus": 174,
+    "settings": 288,
+    "trials": 87696
+  },
+  "targets": [
+    "A",
+    "B",
+    "C",
+    "AB",
+    "AC",
+    "BC",
+    "ABC"
+  ],
+  "menuCounts": {
+    "base": 6,
+    "alias": 24,
+    "shortcut": 24,
+    "both": 120
+  },
+  "rows": [
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 1,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 1,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 0,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 2,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 2,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 3,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 3,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 0,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 1,
+      "mode": "index",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 42,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 1,
+      "mode": "scan",
+      "successes": [2, 2, 2, 0, 0, 0, 0],
+      "histogram": [0, 6, 0, 0, 0, 0, 0, 0],
+      "reads": 42,
+      "calls": 6
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 42,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 0,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 2,
+      "mode": "index",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 42,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 2,
+      "mode": "scan",
+      "successes": [2, 2, 2, 0, 0, 0, 0],
+      "histogram": [0, 6, 0, 0, 0, 0, 0, 0],
+      "reads": 42,
+      "calls": 6
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 42,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 3,
+      "mode": "index",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 42,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 3,
+      "mode": "scan",
+      "successes": [2, 2, 2, 0, 0, 0, 0],
+      "histogram": [0, 6, 0, 0, 0, 0, 0, 0],
+      "reads": 42,
+      "calls": 6
+    },
+    {
+      "kind": "base",
+      "k": 1,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 42,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 1,
+      "mode": "index",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 66,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 1,
+      "mode": "scan",
+      "successes": [4, 4, 4, 0, 0, 0, 0],
+      "histogram": [0, 0, 6, 0, 0, 0, 0, 0],
+      "reads": 84,
+      "calls": 12
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 84,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 0,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 2,
+      "mode": "index",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 66,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 2,
+      "mode": "scan",
+      "successes": [4, 4, 4, 2, 2, 2, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 84,
+      "calls": 24
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 84,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 3,
+      "mode": "index",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 66,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 3,
+      "mode": "scan",
+      "successes": [4, 4, 4, 2, 2, 2, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 84,
+      "calls": 24
+    },
+    {
+      "kind": "base",
+      "k": 2,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [6, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 84,
+      "calls": 0
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 1,
+      "mode": "index",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 72,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 1,
+      "mode": "scan",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 126,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 126,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 0,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 2,
+      "mode": "index",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 72,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 2,
+      "mode": "scan",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 126,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 126,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 3,
+      "mode": "index",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 72,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 3,
+      "mode": "scan",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 126,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 3,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 126,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 1,
+      "mode": "index",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 72,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 1,
+      "mode": "scan",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 126,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 126,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 0,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 2,
+      "mode": "index",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 72,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 2,
+      "mode": "scan",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 126,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 126,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 3,
+      "mode": "index",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 72,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 3,
+      "mode": "scan",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 126,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 4,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 126,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 1,
+      "mode": "index",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 72,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 1,
+      "mode": "scan",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 126,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [6, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 6, 0, 0, 0, 0],
+      "reads": 126,
+      "calls": 18
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 0,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 2,
+      "mode": "index",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 72,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 2,
+      "mode": "scan",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 126,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [6, 6, 6, 6, 6, 6, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 6, 0],
+      "reads": 126,
+      "calls": 54
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 3,
+      "mode": "index",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 72,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 3,
+      "mode": "scan",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 126,
+      "calls": 72
+    },
+    {
+      "kind": "base",
+      "k": 5,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [6, 6, 6, 6, 6, 6, 6],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 6],
+      "reads": 126,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 1,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 1,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 0,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 2,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 2,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 3,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 3,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 0,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 1,
+      "mode": "scan",
+      "successes": [12, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 24, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 24
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 0,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 2,
+      "mode": "scan",
+      "successes": [12, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 24, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 24
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 3,
+      "mode": "scan",
+      "successes": [12, 6, 6, 0, 0, 0, 0],
+      "histogram": [0, 24, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 24
+    },
+    {
+      "kind": "alias",
+      "k": 1,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 288,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 1,
+      "mode": "scan",
+      "successes": [20, 12, 12, 0, 0, 0, 0],
+      "histogram": [0, 4, 20, 0, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 44
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 0,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 16, 16, 24, 0],
+      "histogram": [0, 0, 0, 0, 4, 8, 12, 0],
+      "reads": 288,
+      "calls": 184
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 2,
+      "mode": "scan",
+      "successes": [20, 12, 12, 8, 8, 4, 0],
+      "histogram": [0, 4, 0, 20, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 84
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 16, 16, 24, 0],
+      "histogram": [0, 0, 0, 0, 4, 8, 12, 0],
+      "reads": 288,
+      "calls": 184
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 3,
+      "mode": "scan",
+      "successes": [20, 12, 12, 8, 8, 4, 0],
+      "histogram": [0, 4, 0, 20, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 84
+    },
+    {
+      "kind": "alias",
+      "k": 2,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 360,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 1,
+      "mode": "scan",
+      "successes": [24, 18, 18, 0, 0, 0, 0],
+      "histogram": [0, 0, 12, 12, 0, 0, 0, 0],
+      "reads": 504,
+      "calls": 60
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 504,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 0,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 360,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 2,
+      "mode": "scan",
+      "successes": [24, 18, 18, 18, 18, 12, 0],
+      "histogram": [0, 0, 0, 12, 0, 0, 12, 0],
+      "reads": 504,
+      "calls": 156
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 504,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 12],
+      "histogram": [0, 0, 0, 0, 0, 0, 12, 12],
+      "reads": 360,
+      "calls": 252
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 3,
+      "mode": "scan",
+      "successes": [24, 18, 18, 18, 18, 12, 12],
+      "histogram": [0, 0, 0, 12, 0, 0, 0, 12],
+      "reads": 504,
+      "calls": 192
+    },
+    {
+      "kind": "alias",
+      "k": 3,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 504,
+      "calls": 0
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 384,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 1,
+      "mode": "scan",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 672,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 672,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 0,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 384,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 2,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 672,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 672,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 384,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 3,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 4,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 384,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 1,
+      "mode": "scan",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 672,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 0, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 672,
+      "calls": 72
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 0,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 384,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 2,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 672,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 24, 24, 0],
+      "histogram": [0, 0, 0, 0, 0, 0, 24, 0],
+      "reads": 672,
+      "calls": 216
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 384,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 3,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 288
+    },
+    {
+      "kind": "alias",
+      "k": 5,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 288
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 0,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 1,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 1,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 2,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 2,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 3,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 3,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 0,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 0,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 168,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 1,
+      "mode": "scan",
+      "successes": [6, 6, 6, 6, 0, 0, 0],
+      "histogram": [0, 24, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 24
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 168,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 2,
+      "mode": "scan",
+      "successes": [6, 6, 6, 6, 0, 0, 0],
+      "histogram": [0, 24, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 24
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 168,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 3,
+      "mode": "scan",
+      "successes": [6, 6, 6, 6, 0, 0, 0],
+      "histogram": [0, 24, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 24
+    },
+    {
+      "kind": "shortcut",
+      "k": 1,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 168,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 0,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 264,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 1,
+      "mode": "scan",
+      "successes": [12, 12, 12, 12, 0, 0, 0],
+      "histogram": [0, 0, 24, 0, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 48
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 8],
+      "histogram": [0, 0, 0, 0, 0, 0, 16, 8],
+      "reads": 264,
+      "calls": 208
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 2,
+      "mode": "scan",
+      "successes": [12, 12, 12, 16, 4, 4, 4],
+      "histogram": [0, 0, 8, 16, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 80
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 8],
+      "histogram": [0, 0, 0, 0, 0, 0, 16, 8],
+      "reads": 264,
+      "calls": 208
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 3,
+      "mode": "scan",
+      "successes": [12, 12, 12, 16, 4, 4, 4],
+      "histogram": [0, 0, 8, 16, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 80
+    },
+    {
+      "kind": "shortcut",
+      "k": 2,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 336,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 0,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 312,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 1,
+      "mode": "scan",
+      "successes": [18, 18, 18, 18, 0, 0, 0],
+      "histogram": [0, 0, 0, 24, 0, 0, 0, 0],
+      "reads": 504,
+      "calls": 72
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 504,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 16],
+      "histogram": [0, 0, 0, 0, 0, 0, 8, 16],
+      "reads": 312,
+      "calls": 224
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 2,
+      "mode": "scan",
+      "successes": [18, 18, 18, 24, 12, 12, 12],
+      "histogram": [0, 0, 0, 6, 0, 12, 6, 0],
+      "reads": 504,
+      "calls": 156
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 504,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 16],
+      "histogram": [0, 0, 0, 0, 0, 0, 8, 16],
+      "reads": 312,
+      "calls": 224
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 3,
+      "mode": "scan",
+      "successes": [18, 18, 18, 24, 12, 12, 18],
+      "histogram": [0, 0, 0, 6, 0, 12, 0, 6],
+      "reads": 504,
+      "calls": 174
+    },
+    {
+      "kind": "shortcut",
+      "k": 3,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [24, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 504,
+      "calls": 0
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 0,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 336,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 1,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 672,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 672,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 336,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 2,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 336,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 3,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 4,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 0,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 1,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 336,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 1,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 672,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 24, 0, 0, 0],
+      "reads": 672,
+      "calls": 96
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 2,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 336,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 2,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 0,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 3,
+      "mode": "index",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 336,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 3,
+      "mode": "scan",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 240
+    },
+    {
+      "kind": "shortcut",
+      "k": 5,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [24, 24, 24, 24, 24, 24, 24],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 24],
+      "reads": 672,
+      "calls": 240
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 0,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 1,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 1,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 2,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 2,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 3,
+      "mode": "index",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 3,
+      "mode": "scan",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 0,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 0,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 0,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 1,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 840,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 1,
+      "mode": "scan",
+      "successes": [48, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 120, 0, 0, 0, 0, 0, 0],
+      "reads": 840,
+      "calls": 120
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 840,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 2,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 840,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 2,
+      "mode": "scan",
+      "successes": [48, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 120, 0, 0, 0, 0, 0, 0],
+      "reads": 840,
+      "calls": 120
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 840,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 3,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 840,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 3,
+      "mode": "scan",
+      "successes": [48, 24, 24, 24, 0, 0, 0],
+      "histogram": [0, 120, 0, 0, 0, 0, 0, 0],
+      "reads": 840,
+      "calls": 120
+    },
+    {
+      "kind": "both",
+      "k": 1,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 840,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 0,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 1,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 1440,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 1,
+      "mode": "scan",
+      "successes": [84, 48, 48, 48, 0, 0, 0],
+      "histogram": [0, 12, 108, 0, 0, 0, 0, 0],
+      "reads": 1680,
+      "calls": 228
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 1680,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 2,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 80, 120, 30],
+      "histogram": [0, 0, 0, 0, 0, 40, 50, 30],
+      "reads": 1440,
+      "calls": 940
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 2,
+      "mode": "scan",
+      "successes": [84, 48, 48, 72, 24, 12, 12],
+      "histogram": [0, 12, 36, 72, 0, 0, 0, 0],
+      "reads": 1680,
+      "calls": 372
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 1680,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 3,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 80, 120, 30],
+      "histogram": [0, 0, 0, 0, 0, 40, 50, 30],
+      "reads": 1440,
+      "calls": 940
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 3,
+      "mode": "scan",
+      "successes": [84, 48, 48, 72, 24, 12, 12],
+      "histogram": [0, 12, 36, 72, 0, 0, 0, 0],
+      "reads": 1680,
+      "calls": 372
+    },
+    {
+      "kind": "both",
+      "k": 2,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 1680,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 0,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 1,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 1800,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 1,
+      "mode": "scan",
+      "successes": [108, 72, 72, 72, 0, 0, 0],
+      "histogram": [0, 0, 36, 84, 0, 0, 0, 0],
+      "reads": 2520,
+      "calls": 324
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 2520,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 2,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 120, 120, 60],
+      "histogram": [0, 0, 0, 0, 0, 0, 60, 60],
+      "reads": 1800,
+      "calls": 1080
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 2,
+      "mode": "scan",
+      "successes": [108, 72, 72, 108, 60, 36, 36],
+      "histogram": [0, 0, 12, 48, 0, 36, 24, 0],
+      "reads": 2520,
+      "calls": 660
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 2520,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 3,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 120, 120, 60],
+      "histogram": [0, 0, 0, 0, 0, 0, 60, 60],
+      "reads": 1800,
+      "calls": 1080
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 3,
+      "mode": "scan",
+      "successes": [108, 72, 72, 108, 60, 36, 60],
+      "histogram": [0, 0, 12, 48, 0, 36, 0, 24],
+      "reads": 2520,
+      "calls": 732
+    },
+    {
+      "kind": "both",
+      "k": 3,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 2520,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 0,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 1,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 2040,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 1,
+      "mode": "scan",
+      "successes": [120, 96, 96, 96, 0, 0, 0],
+      "histogram": [0, 0, 0, 72, 48, 0, 0, 0],
+      "reads": 3360,
+      "calls": 408
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 3360,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 2,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 120, 120, 90],
+      "histogram": [0, 0, 0, 0, 0, 0, 30, 90],
+      "reads": 2040,
+      "calls": 1140
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 2,
+      "mode": "scan",
+      "successes": [120, 96, 96, 120, 96, 72, 72],
+      "histogram": [0, 0, 0, 24, 0, 24, 24, 48],
+      "reads": 3360,
+      "calls": 936
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 3360,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 3,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 120, 120, 90],
+      "histogram": [0, 0, 0, 0, 0, 0, 30, 90],
+      "reads": 2040,
+      "calls": 1140
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 3,
+      "mode": "scan",
+      "successes": [120, 96, 96, 120, 96, 72, 96],
+      "histogram": [0, 0, 0, 24, 0, 24, 0, 72],
+      "reads": 3360,
+      "calls": 1008
+    },
+    {
+      "kind": "both",
+      "k": 4,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [0, 0, 0, 0, 0, 0, 0],
+      "histogram": [120, 0, 0, 0, 0, 0, 0, 0],
+      "reads": 3360,
+      "calls": 0
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 1,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 0,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 1,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 2160,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 1,
+      "mode": "scan",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 4200,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 1,
+      "mode": "mandatory",
+      "successes": [120, 120, 120, 120, 0, 0, 0],
+      "histogram": [0, 0, 0, 0, 120, 0, 0, 0],
+      "reads": 4200,
+      "calls": 480
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 2,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 2,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 2160,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 2,
+      "mode": "scan",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 4200,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 2,
+      "mode": "mandatory",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 4200,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 3,
+      "mode": "lookup",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 0,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 3,
+      "mode": "index",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 2160,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 3,
+      "mode": "scan",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 4200,
+      "calls": 1200
+    },
+    {
+      "kind": "both",
+      "k": 5,
+      "b": 3,
+      "mode": "mandatory",
+      "successes": [120, 120, 120, 120, 120, 120, 120],
+      "histogram": [0, 0, 0, 0, 0, 0, 0, 120],
+      "reads": 4200,
+      "calls": 1200
+    }
+  ]
+}

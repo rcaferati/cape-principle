@@ -1,0 +1,2082 @@
+{
+  "checked": {
+    "settings": 192,
+    "decisions": 3456,
+    "witnesses": 3264
+  },
+  "columns": [
+    "slots",
+    "reveal after",
+    "shared prep",
+    "switch cost (null = locked)",
+    "early",
+    "shared",
+    "hybrid"
+  ],
+  "units": "Distinct briefs retained out of two. Each row is one setting.",
+  "comparisons": {
+    "earlyLeads": 48,
+    "tie": 141,
+    "sharedLeads": 3
+  },
+  "rows": [
+    [1, 0, 1, null, 0, 0, 0],
+    [1, 0, 1, 0, 0, 0, 0],
+    [1, 0, 1, 1, 0, 0, 0],
+    [1, 0, 1, 2, 0, 0, 0],
+    [1, 0, 2, null, 0, 0, 0],
+    [1, 0, 2, 0, 0, 0, 0],
+    [1, 0, 2, 1, 0, 0, 0],
+    [1, 0, 2, 2, 0, 0, 0],
+    [1, 0, 3, null, 0, 0, 0],
+    [1, 0, 3, 0, 0, 0, 0],
+    [1, 0, 3, 1, 0, 0, 0],
+    [1, 0, 3, 2, 0, 0, 0],
+    [1, 0, 4, null, 0, 0, 0],
+    [1, 0, 4, 0, 0, 0, 0],
+    [1, 0, 4, 1, 0, 0, 0],
+    [1, 0, 4, 2, 0, 0, 0],
+    [1, 1, 1, null, 0, 0, 0],
+    [1, 1, 1, 0, 0, 0, 0],
+    [1, 1, 1, 1, 0, 0, 0],
+    [1, 1, 1, 2, 0, 0, 0],
+    [1, 1, 2, null, 0, 0, 0],
+    [1, 1, 2, 0, 0, 0, 0],
+    [1, 1, 2, 1, 0, 0, 0],
+    [1, 1, 2, 2, 0, 0, 0],
+    [1, 1, 3, null, 0, 0, 0],
+    [1, 1, 3, 0, 0, 0, 0],
+    [1, 1, 3, 1, 0, 0, 0],
+    [1, 1, 3, 2, 0, 0, 0],
+    [1, 1, 4, null, 0, 0, 0],
+    [1, 1, 4, 0, 0, 0, 0],
+    [1, 1, 4, 1, 0, 0, 0],
+    [1, 1, 4, 2, 0, 0, 0],
+    [2, 0, 1, null, 2, 2, 2],
+    [2, 0, 1, 0, 2, 2, 2],
+    [2, 0, 1, 1, 2, 2, 2],
+    [2, 0, 1, 2, 2, 2, 2],
+    [2, 0, 2, null, 2, 0, 2],
+    [2, 0, 2, 0, 2, 0, 2],
+    [2, 0, 2, 1, 2, 0, 2],
+    [2, 0, 2, 2, 2, 0, 2],
+    [2, 0, 3, null, 2, 0, 2],
+    [2, 0, 3, 0, 2, 0, 2],
+    [2, 0, 3, 1, 2, 0, 2],
+    [2, 0, 3, 2, 2, 0, 2],
+    [2, 0, 4, null, 2, 0, 2],
+    [2, 0, 4, 0, 2, 0, 2],
+    [2, 0, 4, 1, 2, 0, 2],
+    [2, 0, 4, 2, 2, 0, 2],
+    [2, 1, 1, null, 1, 2, 2],
+    [2, 1, 1, 0, 2, 2, 2],
+    [2, 1, 1, 1, 1, 2, 2],
+    [2, 1, 1, 2, 1, 2, 2],
+    [2, 1, 2, null, 1, 0, 1],
+    [2, 1, 2, 0, 2, 0, 2],
+    [2, 1, 2, 1, 1, 0, 1],
+    [2, 1, 2, 2, 1, 0, 1],
+    [2, 1, 3, null, 1, 0, 1],
+    [2, 1, 3, 0, 2, 0, 2],
+    [2, 1, 3, 1, 1, 0, 1],
+    [2, 1, 3, 2, 1, 0, 1],
+    [2, 1, 4, null, 1, 0, 1],
+    [2, 1, 4, 0, 2, 0, 2],
+    [2, 1, 4, 1, 1, 0, 1],
+    [2, 1, 4, 2, 1, 0, 1],
+    [3, 0, 1, null, 2, 2, 2],
+    [3, 0, 1, 0, 2, 2, 2],
+    [3, 0, 1, 1, 2, 2, 2],
+    [3, 0, 1, 2, 2, 2, 2],
+    [3, 0, 2, null, 2, 2, 2],
+    [3, 0, 2, 0, 2, 2, 2],
+    [3, 0, 2, 1, 2, 2, 2],
+    [3, 0, 2, 2, 2, 2, 2],
+    [3, 0, 3, null, 2, 0, 2],
+    [3, 0, 3, 0, 2, 0, 2],
+    [3, 0, 3, 1, 2, 0, 2],
+    [3, 0, 3, 2, 2, 0, 2],
+    [3, 0, 4, null, 2, 0, 2],
+    [3, 0, 4, 0, 2, 0, 2],
+    [3, 0, 4, 1, 2, 0, 2],
+    [3, 0, 4, 2, 2, 0, 2],
+    [3, 1, 1, null, 2, 2, 2],
+    [3, 1, 1, 0, 2, 2, 2],
+    [3, 1, 1, 1, 2, 2, 2],
+    [3, 1, 1, 2, 2, 2, 2],
+    [3, 1, 2, null, 2, 2, 2],
+    [3, 1, 2, 0, 2, 2, 2],
+    [3, 1, 2, 1, 2, 2, 2],
+    [3, 1, 2, 2, 2, 2, 2],
+    [3, 1, 3, null, 2, 0, 2],
+    [3, 1, 3, 0, 2, 0, 2],
+    [3, 1, 3, 1, 2, 0, 2],
+    [3, 1, 3, 2, 2, 0, 2],
+    [3, 1, 4, null, 2, 0, 2],
+    [3, 1, 4, 0, 2, 0, 2],
+    [3, 1, 4, 1, 2, 0, 2],
+    [3, 1, 4, 2, 2, 0, 2],
+    [4, 0, 1, null, 2, 2, 2],
+    [4, 0, 1, 0, 2, 2, 2],
+    [4, 0, 1, 1, 2, 2, 2],
+    [4, 0, 1, 2, 2, 2, 2],
+    [4, 0, 2, null, 2, 2, 2],
+    [4, 0, 2, 0, 2, 2, 2],
+    [4, 0, 2, 1, 2, 2, 2],
+    [4, 0, 2, 2, 2, 2, 2],
+    [4, 0, 3, null, 2, 2, 2],
+    [4, 0, 3, 0, 2, 2, 2],
+    [4, 0, 3, 1, 2, 2, 2],
+    [4, 0, 3, 2, 2, 2, 2],
+    [4, 0, 4, null, 2, 0, 2],
+    [4, 0, 4, 0, 2, 0, 2],
+    [4, 0, 4, 1, 2, 0, 2],
+    [4, 0, 4, 2, 2, 0, 2],
+    [4, 1, 1, null, 2, 2, 2],
+    [4, 1, 1, 0, 2, 2, 2],
+    [4, 1, 1, 1, 2, 2, 2],
+    [4, 1, 1, 2, 2, 2, 2],
+    [4, 1, 2, null, 2, 2, 2],
+    [4, 1, 2, 0, 2, 2, 2],
+    [4, 1, 2, 1, 2, 2, 2],
+    [4, 1, 2, 2, 2, 2, 2],
+    [4, 1, 3, null, 2, 2, 2],
+    [4, 1, 3, 0, 2, 2, 2],
+    [4, 1, 3, 1, 2, 2, 2],
+    [4, 1, 3, 2, 2, 2, 2],
+    [4, 1, 4, null, 2, 0, 2],
+    [4, 1, 4, 0, 2, 0, 2],
+    [4, 1, 4, 1, 2, 0, 2],
+    [4, 1, 4, 2, 2, 0, 2],
+    [5, 0, 1, null, 2, 2, 2],
+    [5, 0, 1, 0, 2, 2, 2],
+    [5, 0, 1, 1, 2, 2, 2],
+    [5, 0, 1, 2, 2, 2, 2],
+    [5, 0, 2, null, 2, 2, 2],
+    [5, 0, 2, 0, 2, 2, 2],
+    [5, 0, 2, 1, 2, 2, 2],
+    [5, 0, 2, 2, 2, 2, 2],
+    [5, 0, 3, null, 2, 2, 2],
+    [5, 0, 3, 0, 2, 2, 2],
+    [5, 0, 3, 1, 2, 2, 2],
+    [5, 0, 3, 2, 2, 2, 2],
+    [5, 0, 4, null, 2, 2, 2],
+    [5, 0, 4, 0, 2, 2, 2],
+    [5, 0, 4, 1, 2, 2, 2],
+    [5, 0, 4, 2, 2, 2, 2],
+    [5, 1, 1, null, 2, 2, 2],
+    [5, 1, 1, 0, 2, 2, 2],
+    [5, 1, 1, 1, 2, 2, 2],
+    [5, 1, 1, 2, 2, 2, 2],
+    [5, 1, 2, null, 2, 2, 2],
+    [5, 1, 2, 0, 2, 2, 2],
+    [5, 1, 2, 1, 2, 2, 2],
+    [5, 1, 2, 2, 2, 2, 2],
+    [5, 1, 3, null, 2, 2, 2],
+    [5, 1, 3, 0, 2, 2, 2],
+    [5, 1, 3, 1, 2, 2, 2],
+    [5, 1, 3, 2, 2, 2, 2],
+    [5, 1, 4, null, 2, 2, 2],
+    [5, 1, 4, 0, 2, 2, 2],
+    [5, 1, 4, 1, 2, 2, 2],
+    [5, 1, 4, 2, 2, 2, 2],
+    [6, 0, 1, null, 2, 2, 2],
+    [6, 0, 1, 0, 2, 2, 2],
+    [6, 0, 1, 1, 2, 2, 2],
+    [6, 0, 1, 2, 2, 2, 2],
+    [6, 0, 2, null, 2, 2, 2],
+    [6, 0, 2, 0, 2, 2, 2],
+    [6, 0, 2, 1, 2, 2, 2],
+    [6, 0, 2, 2, 2, 2, 2],
+    [6, 0, 3, null, 2, 2, 2],
+    [6, 0, 3, 0, 2, 2, 2],
+    [6, 0, 3, 1, 2, 2, 2],
+    [6, 0, 3, 2, 2, 2, 2],
+    [6, 0, 4, null, 2, 2, 2],
+    [6, 0, 4, 0, 2, 2, 2],
+    [6, 0, 4, 1, 2, 2, 2],
+    [6, 0, 4, 2, 2, 2, 2],
+    [6, 1, 1, null, 2, 2, 2],
+    [6, 1, 1, 0, 2, 2, 2],
+    [6, 1, 1, 1, 2, 2, 2],
+    [6, 1, 1, 2, 2, 2, 2],
+    [6, 1, 2, null, 2, 2, 2],
+    [6, 1, 2, 0, 2, 2, 2],
+    [6, 1, 2, 1, 2, 2, 2],
+    [6, 1, 2, 2, 2, 2, 2],
+    [6, 1, 3, null, 2, 2, 2],
+    [6, 1, 3, 0, 2, 2, 2],
+    [6, 1, 3, 1, 2, 2, 2],
+    [6, 1, 3, 2, 2, 2, 2],
+    [6, 1, 4, null, 2, 2, 2],
+    [6, 1, 4, 0, 2, 2, 2],
+    [6, 1, 4, 1, 2, 2, 2],
+    [6, 1, 4, 2, 2, 2, 2]
+  ],
+  "witnesses": [
+    {
+      "budget": 2,
+      "reveal": 1,
+      "prep": 1,
+      "turn": null,
+      "results": {
+        "early": {
+          "known": [2, 2],
+          "blind": 1,
+          "count": 1,
+          "guarantee": false,
+          "choices": [
+            "A",
+            "B"
+          ],
+          "moves": [
+            {
+              "first": "A",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                null
+              ],
+              "fits": [
+                true,
+                false
+              ],
+              "count": 1
+            },
+            {
+              "first": "B",
+              "paths": [
+                null,
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                true
+              ],
+              "count": 1
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        },
+        "shared": {
+          "known": [2, 2],
+          "blind": 2,
+          "count": 2,
+          "guarantee": true,
+          "choices": [
+            "P1"
+          ],
+          "moves": [
+            {
+              "first": "P1",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        },
+        "hybrid": {
+          "known": [2, 2],
+          "blind": 2,
+          "count": 2,
+          "guarantee": true,
+          "choices": [
+            "P1"
+          ],
+          "moves": [
+            {
+              "first": "A",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                null
+              ],
+              "fits": [
+                true,
+                false
+              ],
+              "count": 1
+            },
+            {
+              "first": "B",
+              "paths": [
+                null,
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                true
+              ],
+              "count": 1
+            },
+            {
+              "first": "P1",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "budget": 2,
+      "reveal": 1,
+      "prep": 2,
+      "turn": null,
+      "results": {
+        "early": {
+          "known": [2, 2],
+          "blind": 1,
+          "count": 1,
+          "guarantee": false,
+          "choices": [
+            "A",
+            "B"
+          ],
+          "moves": [
+            {
+              "first": "A",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                null
+              ],
+              "fits": [
+                true,
+                false
+              ],
+              "count": 1
+            },
+            {
+              "first": "B",
+              "paths": [
+                null,
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                true
+              ],
+              "count": 1
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        },
+        "shared": {
+          "known": [3, 3],
+          "blind": 0,
+          "count": 0,
+          "guarantee": false,
+          "choices": [
+            "P1",
+            "start"
+          ],
+          "moves": [
+            {
+              "first": "P1",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 4,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 4,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        },
+        "hybrid": {
+          "known": [2, 2],
+          "blind": 1,
+          "count": 1,
+          "guarantee": false,
+          "choices": [
+            "A",
+            "B"
+          ],
+          "moves": [
+            {
+              "first": "A",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                null
+              ],
+              "fits": [
+                true,
+                false
+              ],
+              "count": 1
+            },
+            {
+              "first": "B",
+              "paths": [
+                null,
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                true
+              ],
+              "count": 1
+            },
+            {
+              "first": "P1",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "reveal": 1,
+      "prep": 2,
+      "turn": null,
+      "results": {
+        "early": {
+          "known": [2, 2],
+          "blind": 2,
+          "count": 2,
+          "guarantee": true,
+          "choices": [
+            "start"
+          ],
+          "moves": [
+            {
+              "first": "A",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                null
+              ],
+              "fits": [
+                true,
+                false
+              ],
+              "count": 1
+            },
+            {
+              "first": "B",
+              "paths": [
+                null,
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                true
+              ],
+              "count": 1
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            }
+          ]
+        },
+        "shared": {
+          "known": [3, 3],
+          "blind": 2,
+          "count": 2,
+          "guarantee": true,
+          "choices": [
+            "P1"
+          ],
+          "moves": [
+            {
+              "first": "P1",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 4,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 4,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        },
+        "hybrid": {
+          "known": [2, 2],
+          "blind": 2,
+          "count": 2,
+          "guarantee": true,
+          "choices": [
+            "P1",
+            "start"
+          ],
+          "moves": [
+            {
+              "first": "A",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                null
+              ],
+              "fits": [
+                true,
+                false
+              ],
+              "count": 1
+            },
+            {
+              "first": "B",
+              "paths": [
+                null,
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                true
+              ],
+              "count": 1
+            },
+            {
+              "first": "P1",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "P2",
+                      "action": "Shared prep 2",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P2",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "budget": 2,
+      "reveal": 1,
+      "prep": 1,
+      "turn": 0,
+      "results": {
+        "early": {
+          "known": [2, 2],
+          "blind": 2,
+          "count": 2,
+          "guarantee": true,
+          "choices": [
+            "A",
+            "B"
+          ],
+          "moves": [
+            {
+              "first": "A",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "B",
+                      "action": "Switch",
+                      "cost": 0
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "B",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "A",
+                      "action": "Switch",
+                      "cost": 0
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        },
+        "shared": {
+          "known": [2, 2],
+          "blind": 2,
+          "count": 2,
+          "guarantee": true,
+          "choices": [
+            "P1"
+          ],
+          "moves": [
+            {
+              "first": "P1",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        },
+        "hybrid": {
+          "known": [2, 2],
+          "blind": 2,
+          "count": 2,
+          "guarantee": true,
+          "choices": [
+            "A",
+            "B",
+            "P1"
+          ],
+          "moves": [
+            {
+              "first": "A",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "B",
+                      "action": "Switch",
+                      "cost": 0
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "B",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "A",
+                      "action": "Switch",
+                      "cost": 0
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "P1",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 2,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "P1",
+                      "action": "Shared prep 1",
+                      "cost": 1
+                    },
+                    {
+                      "from": "P1",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                true,
+                true
+              ],
+              "count": 2
+            },
+            {
+              "first": "start",
+              "paths": [
+                {
+                  "node": "doneA",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "A",
+                      "action": "Prepare A",
+                      "cost": 1
+                    },
+                    {
+                      "from": "A",
+                      "to": "doneA",
+                      "action": "Finish A",
+                      "cost": 1
+                    }
+                  ]
+                },
+                {
+                  "node": "doneB",
+                  "cost": 3,
+                  "steps": [
+                    {
+                      "from": "start",
+                      "to": "start",
+                      "action": "Wait",
+                      "cost": 1
+                    },
+                    {
+                      "from": "start",
+                      "to": "B",
+                      "action": "Prepare B",
+                      "cost": 1
+                    },
+                    {
+                      "from": "B",
+                      "to": "doneB",
+                      "action": "Finish B",
+                      "cost": 1
+                    }
+                  ]
+                }
+              ],
+              "fits": [
+                false,
+                false
+              ],
+              "count": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

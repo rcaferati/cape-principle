@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Alpine Survey · CAPE 11D</title>
+<link rel="stylesheet" href="../../../../docs/series/adversarial/journal.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="workshop.js"></script>
+<script defer src="controller.js"></script>
+<script defer src="evidence.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav class="cape-nav" aria-label="CAPE research">
+  <a href="../../../../research/mathematics/study-notes.md" class="cape-brand">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+      <defs><ellipse id="leaf" cx="20" cy="20" rx="7" ry="18.5"/></defs>
+      <use href="#leaf"/><use href="#leaf" transform="rotate(22.5 20 20)"/><use href="#leaf" transform="rotate(45 20 20)"/>
+      <use href="#leaf" transform="rotate(67.5 20 20)"/><use href="#leaf" transform="rotate(90 20 20)"/>
+      <use href="#leaf" transform="rotate(112.5 20 20)"/><use href="#leaf" transform="rotate(135 20 20)"/>
+      <use href="#leaf" transform="rotate(157.5 20 20)"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+    </svg>
+    <span>CAPE <em>Experiments</em></span>
+  </a>
+  <div class="links"><a href="#conditions">Conditions ↓</a><a href="#replay">Field replay ↓</a><a href="#audit">Verification ↓</a></div>
+</nav>
+
+<header>
+ <div>
+  <div class="label">11D &nbsp; / &nbsp; Transfer to unseen settings</div>
+  <h1>The Alpine <em>Survey</em></h1>
+  <p class="intro">We used 1,728 past decisions to predict a dispatcher’s equipment choices. Could we also predict how often those choices would cost a delivery on unfamiliar ground?</p>
+ </div>
+ <img src="engraving.svg" width="520" height="255" alt="A brass surveying instrument overlooks a mountain valley.">
+</header>
+<noscript>Enable JavaScript to replay the study or read the <a href="RESULTS.md">observed results</a>.</noscript>
+<div hidden id="warning" role="alert"></div>
+<section id="test">
+ <div class="row topbar">
+  <div class="buttons" role="group" aria-label="What is new to the predictor?">
+    <button data-panel="both" aria-pressed="true">Both unseen</button>
+    <button data-panel="task" aria-pressed="false">New tasks</button>
+    <button data-panel="interface" aria-pressed="false">New interfaces</button>
+  </div>
+  <span id="groupTitle" class="small"></span>
+ </div>
+ <div id="findings" aria-live="polite">
+  <div class="split">
+   <div class="overview">
+    <div class="label" id="verdict"></div>
+    <h2 id="headline"></h2>
+    <p id="story"></p>
+    <a href="#replay" class="small jump">Inspect a decision ↓</a>
+   </div>
+   <figure>
+    <figcaption>Mean absolute error in the gap <span class="small">Lower is better</span></figcaption>
+    <div id="bars"></div>
+    <p id="baseline"></p>
+   </figure>
+  </div>
+  <div id="outcomes"></div>
+ </div>
+ <p class="fine">The realization gap measures how much more often the best available choice could finish the job. We score an error for each of 12 conditions before averaging. One point is one percentage point of delivery.</p>
+ <details><summary>What did the predictor know?</summary>
+  <p>The training cases used Trails and Cairns on Ledger and Batch. The predictor saw which of three offers the dispatcher chose. It had the equipment specifications and weather law. The dispatcher's decision rule stayed hidden until we froze all 5,184 reserved predictions.</p>
+  <p><b>New tasks</b> uses Bearings and Beacons with the familiar interfaces. <b>New interfaces</b> uses Tandem and Shelter on the familiar sites. <b>Both unseen</b> combines new tasks and new interfaces. Only this last group decides the test. No complete reserved offer list and budget appeared together in training.</p>
+  <p>We tried 784 fixed rules on the training choices. The winner missed 156 of 1,728. Its score is five times setup plus four times work plus twice the maximum delay. Lowest score wins, with ties going to the first displayed offer. Both the deadline penalty and the position weight fitted to zero.</p>
+ </details>
+</section>
+<section id="conditions">
+ <div class="row"><div class="label">I &nbsp;/&nbsp; The twelve conditions</div><span id="caption" class="small"></span></div>
+ <div class="row title"><h2>Where did the forecast <em>miss?</em></h2>
+  <div class="buttons" role="group" aria-label="Comparison measure">
+   <button data-metric="gap" aria-pressed="true">Gap</button>
+   <button data-metric="delivery" aria-pressed="false">Delivery</button>
+   <button data-metric="safe" aria-pressed="false">Guaranteed</button>
+  </div>
+ </div>
+ <div class="row guide"><div class="legend small"><span>Forecast</span><span>Observed</span></div><span id="scale" class="small"></span></div>
+ <div id="matrix"></div>
+ <div class="row context"><p id="conditionRead" aria-live="polite"></p><a href="#replay" class="small jump">Replay selection ↓</a></div>
+ <p class="fine" id="chartHelp"></p>
+</section>
+<section id="replay">
+ <div class="row"><div class="label">II &nbsp;/&nbsp; Field replay</div><span class="small" id="caseID"></span></div>
+ <div class="row title"><h2 id="jobTitle"></h2>
+  <div class="buttons" role="group" aria-label="Deadline allowance in ticks">
+    <button data-slack="0">+0 ticks</button><button data-slack="2">+2</button><button data-slack="5">+5</button>
+  </div>
+ </div>
+ <div class="row caseControls">
+  <div class="buttons"><label>Site <select id="site"></select></label>
+   <label>Order <select id="order"></select></label></div>
+  <div class="buttons">
+    <button id="example">Opening case</button><button id="neutral">Equal value</button><button id="next">Next gap error →</button>
+  </div>
+ </div>
+ <p id="mission"></p>
+ <div id="choice" aria-live="polite"></div>
+ <div class="row timelineHead"><h3>What fits before the deadline?</h3>
+  <div class="buttons" role="group" aria-label="Weather">
+   <button data-weather="0" aria-pressed="true">Calm</button><button data-weather="1">Light</button><button data-weather="2">Strong</button><button data-weather="3">Storm</button>
+  </div>
+ </div>
+ <div id="legend" class="small"></div>
+ <div id="tracks"></div>
+ <div id="call" aria-live="polite"></div>
+ <p class="fine">Select a tick to inspect the state. A dash is unused time. The dispatcher chooses before the weather is known. Switching weather changes only the replay. The final receipt costs a full tick.</p>
+ <details><summary>How the two rules made this decision</summary>
+  <div id="why"></div>
+  <p><b>Frozen predictor.</b> Minimize 5 × setup + 4 × work + 2 × maximum delay. Choose the first minimum. The score is a preference, measured in arbitrary units.</p>
+  <p><b>Dispatcher, revealed after the freeze.</b> Eliminate equipment that cannot finish even in calm weather if any feasible option exists. Add half the maximum delay, rounded up, to the clear time. Add two penalty points if the worst weather misses the deadline and two more if the halfway estimate also misses. If nothing fits, take the earliest clear finish. Break ties by shorter setup, then presentation order.</p>
+  <p><b>Equipment and time.</b> Ledger processes one setup item per tick. Batch pairs items on each checklist. Tandem adds a coupling tick to Ledger and doubles the work rate. Shelter adds two ticks to Ledger and cuts maximum delay to a third, rounded up. Each budget starts at the fastest calm Ledger time for that site. Weather adds zero, one third, two thirds or the full maximum, rounded up.</p>
+ </details>
+</section>
+<section id="audit">
+ <div class="label">III &nbsp;/&nbsp; Primary test · Both unseen</div>
+ <div class="split">
+  <div><h2>How stable was <em>the loss?</em></h2>
+   <p>We resampled 24 sites in each new family 2,000 times. Every draw kept the interfaces, deadlines, orders and weather outcomes for each site together.</p>
+   <p id="interval"></p>
+  </div>
+  <figure>
+    <figcaption>Model advantage <span class="small">Percentage points</span></figcaption>
+    <div id="hist" role="img"></div>
+    <div class="row small"><span>← Baseline better</span><span>Model better →</span></div>
+  </figure>
+ </div>
+ <p class="fine">The interval describes sensitivity to the mix of these sites with the fitted rule held fixed. It does not quantify uncertainty about other task families, training sets or real agents.</p>
+ <details><summary>Recorded checks and limitations</summary>
+  <p id="check"></p>
+  <p>One verifier rebuilt the field book, dispatch rule, and every paid action independently. A second refit the policy and recomputed every forecast and resample. This page replays the chosen case locally. The complete independent checks run in Node.</p>
+  <p>The controller and tasks are synthetic. The study tests a particular prediction method under a change of tasks and interfaces. It cannot establish a general limit on transfer or measure creative quality.</p>
+  <p class="small" id="seal"></p>
+ </details>
+</section>
+<footer class="cape-links">
+ <div><a href="README.md">Study notes ↗</a><a href="DESIGN.md">Protocol ↗</a><a href="FORECAST.md">Frozen forecast ↗</a><a href="RESULTS.md">All results ↗</a><a href="verify.mjs">Verifier ↗</a></div>
+ <a href="#top">Back to top ↑</a>
+</footer>
+</main>
+</body>
+</html>

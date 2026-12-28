@@ -1,0 +1,42 @@
+.controls label,.budget label{font:13px var(--mono);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls input[type=range]{max-width:110px}
+.range-value{color:var(--red);font-weight:bold}
+#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 19px}
+#modes button{font:22px/1.12 var(--serif);text-align:left;letter-spacing:-.025em;padding:13px}
+#modes span{display:block;font:12px/1.35 var(--mono);margin-top:6px;letter-spacing:0}
+#modes b{float:right;font:23px var(--serif);margin-left:8px}
+.budget{border-bottom:1px solid var(--line);padding-bottom:15px}
+.budget input{flex:1;min-width:85px}
+.budget label:not(:nth-child(2)){flex:1 1 240px}
+#note{margin:14px 0}
+#covers{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+#covers button{color:var(--ink);background:transparent;padding:9px 7px;--color:var(--red)}
+#covers button.violet{--color:var(--purple)}
+#covers button[aria-pressed=true]{box-shadow:0 0 0 1px var(--ink);background:var(--wash)}
+.mini{display:flex;align-items:center;flex-direction:column;justify-content:center;height:136px;gap:8px;color:var(--color);border-block:1px solid var(--line);margin:7px 0}
+.mini svg{width:75px;height:75px}
+.title{font:16px/1 var(--serif);letter-spacing:-.055em;color:var(--ink)}
+.title i{color:var(--color)}
+.large{font-size:clamp(20px,2.15vw,26px)}
+.folio{display:flex;justify-content:space-between;align-items:center;height:21px;font-size:11px}
+.folio b{font:18px var(--serif)}
+[data-status=new] .mini{opacity:.36}
+.state{color:var(--muted)}
+[data-status=lost] .state,#route em{color:var(--red)}
+[data-status=ready] .state,.fits{color:var(--green);font-weight:600}
+#order{margin:13px 0}
+#ledger{margin:12px 0 23px}
+@media(max-width:1040px){
+  #covers{grid-template-columns:repeat(4,1fr)}
+  .large{font-size:27px}
+  #modes b{display:block;float:none;margin:4px 0 0}
+}
+@media(max-width:640px){
+  #covers{grid-template-columns:repeat(2,1fr)}
+  #modes{gap:5px}
+  #modes button{font-size:16px;padding:7px 4px;display:flex;flex-direction:column;justify-content:flex-start;overflow-wrap:anywhere}
+  #modes b{font-size:19px}
+  #modes span{font-size:10px}
+  .mini{height:119px}
+  .mini svg{height:66px}
+}

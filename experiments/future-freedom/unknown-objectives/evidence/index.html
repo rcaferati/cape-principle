@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unknown Objectives · The price of future freedom · CAPE 03</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="evidence.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<header class="mast wrap">
+  <a class="brand" href="#top"><svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="14.5" stroke="currentColor" fill="none"/><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-dasharray="1 2.34" fill="none"/>
+    <path fill="currentColor" d="M20 0l3 17 17 3-17 3-3 17-3-17L0 20l17-3zM8 8l12 10 12-10-10 12 10 12-12-10L8 32l10-12z"/>
+    <circle cx="20" cy="20" r="2.4" fill="var(--paper)"/></svg>CAPE</a>
+  <span class="series mono">The price of future freedom</span>
+  <nav aria-label="Study"><a href="#survey">Survey</a><a href="#prices">Pricing</a><a href="#record">Predictions</a></nav>
+</header>
+<main id="top" class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <div class="mono accent">Experiment 03 &nbsp;/&nbsp; Future freedom</div>
+      <h1 id="title">Unknown <em>Objectives</em></h1>
+      <p>How much should you pay to keep a shortcut before you know where you’ll need to go?</p>
+    </div>
+    <label class="examples"><span class="mono">Try a case</span>
+      <select id="example">
+        <option value="primary">01 &nbsp; The eight-call shortcut</option>
+        <option value="later">02 &nbsp; A second chance</option>
+        <option value="loose">03 &nbsp; An overpriced option</option>
+        <option value="unused">04 &nbsp; A shortcut left unused</option>
+        <option value="split">05 &nbsp; Two families disagree</option>
+        <option value="" disabled>Custom scenario</option>
+      </select>
+    </label>
+  </section>
+  <noscript>This interactive study requires JavaScript. <a href="RESULTS.md">Read the findings.</a></noscript>
+  <section class="bench" id="survey" aria-label="Buy before reveal, then replay a brief">
+    <div class="purchase">
+      <div class="rulehead"><span class="mono accent">01 &nbsp; Before the reveal</span><button id="reset">Reset ↺</button></div>
+      <h2>Keep the checkpoint?</h2>
+      <p class="hint">You start at A. Pay once to keep a shortcut, then pay for each jump. You can always take the roads.</p>
+      <fieldset><legend>Checkpoint <span class="muted">/ cost per jump</span></legend>
+        <div id="sites" class="segments"></div>
+      </fieldset>
+      <fieldset><legend>When can you use it?</legend>
+        <div id="modes" class="segments"></div>
+        <p id="permission" class="hint"></p>
+      </fieldset>
+      <div class="slider">
+        <label for="fee">Upfront price</label><output id="quote" for="fee"></output>
+        <input id="fee" type="range" min="0" max="12" step="1" value="3">
+        <div class="ends"><span>0</span><span>6</span><span>12</span></div>
+      </div>
+      <div class="decision" aria-live="polite" aria-atomic="true">
+        <div class="mono">Minimax decision</div>
+        <div class="decisionline"><strong id="call"></strong><span id="cap"></span></div>
+        <p id="reason"></p>
+      </div>
+    </div>
+    <div class="survey">
+      <div class="rulehead"><span class="mono accent">02 &nbsp; After the reveal</span>
+        <select id="brief" aria-label="Survey brief"></select>
+      </div>
+      <h2 id="task"></h2>
+      <figure>
+        <div class="map"><img src="terrain.svg" alt="" width="760" height="410">
+          <svg id="roads" viewBox="0 0 760 410" role="img" aria-label="Survey route"></svg>
+          <div class="plate mono" id="plate"></div>
+        </div>
+        <figcaption>
+          <span><b class="mark move"></b>Road</span><span><b class="mark jump"></b>Jump</span>
+          <span><b class="mark scan"></b>Scan</span><span><b class="mark finish"></b>File</span>
+          <span class="mapnote">Road labels count calls</span>
+        </figcaption>
+      </figure>
+      <div class="playback">
+        <div class="segments" id="route" role="group" aria-label="Compare routes">
+          <button data-v="0">Skip</button><button data-v="1">Keep</button>
+        </div>
+        <div id="steptext" aria-live="polite"></div>
+        <div class="steps">
+          <button id="first" aria-label="Start of route" title="Start">↤</button>
+          <button id="back" aria-label="Previous action" title="Previous action">‹</button>
+          <button id="next" aria-label="Next action" title="Next action">›</button>
+          <button id="last" aria-label="Complete route" title="Complete route">↦</button>
+        </div>
+      </div>
+      <div class="costs" aria-live="polite">
+        <div><span class="mono">Skip</span><strong id="base"></strong></div>
+        <div><span class="mono">Keep + price</span><strong id="paid"></strong></div>
+        <div><span class="mono">Net saving</span><strong id="net"></strong></div>
+      </div>
+      <details id="ledger"><summary>Inspect the route, action by action</summary><div id="actions"></div></details>
+    </div>
+  </section>
+  <section id="prices" class="section">
+    <div class="rulehead"><span class="mono accent">03 &nbsp; Price under uncertainty</span><span class="mono" id="scope"></span></div>
+    <div class="headline">
+      <h2>Is the price <em>right?</em></h2>
+      <p>Regret counts the extra calls spent versus choosing after seeing the brief. Minimax chooses the smaller worst regret. No probabilities are assumed.</p>
+    </div>
+    <div class="comparison">
+      <div class="plot">
+        <div class="rulehead">
+          <label for="family">Revealed objectives</label><select id="family"></select>
+        </div>
+        <div class="legend"><span><b class="mark move"></b>Keep</span><span><b class="mark jump"></b>Skip</span><span class="muted">Worst regret in calls</span></div>
+        <svg id="chart" viewBox="0 0 560 241" role="img" aria-label="Worst regret after revealing the family"></svg>
+        <div class="axis">Upfront price in calls &nbsp;·&nbsp; choose a price on the chart</div>
+      </div>
+      <div class="compare">
+        <table>
+          <thead><tr><th>At <span id="at"></span></th><th>Before</th><th>Revealed</th></tr></thead>
+          <tbody id="regrets"></tbody>
+        </table>
+        <div id="extra" aria-live="polite"></div>
+        <p id="why"></p>
+      </div>
+    </div>
+    <details class="proof"><summary>Why does the midpoint matter?</summary>
+      <p>With departure access to L, a walk from A costs 11 and a jump costs 3. Replacing that jump with the walk recreates the same state. The jump can therefore save at most 8 calls. It might save zero.</p>
+      <p>At price <i>s</i>, keeping a useless shortcut wastes <i>s</i> calls. Skipping the best shortcut loses at most 8 − <i>s</i>, floored at zero. The two risks balance at 4. The frozen rule skips ties. This price balances two extremes, regardless of how often either occurs.</p>
+      <p>For one later jump, use the longest road distance back to the checkpoint. For repeated jumps, sum potential savings over sequences of up to ten legs. Each required scan and final delivery ends a leg. A long sequence may be permitted by the model and absent from every revealed brief. <a href="DESIGN.md">Read the derivation</a>.</p>
+    </details>
+    <div class="matrixintro"><h3>Where the rule breaks down</h3><p>Select a setting to see its errors across four families and 13 prices. The map and chart follow your selection. Each family contains 36 briefs.</p></div>
+    <div id="settings" role="group" aria-label="Errors out of 52 decisions by site and access"></div>
+    <p class="readmatrix">Choose a price in any family. Numbers show <b>excess worst regret</b> in calls. A dot means the original choice was optimal or tied.</p>
+    <div id="matrix"></div>
+    <div class="matrixfoot">
+      <span id="errors"></span>
+      <span class="legend"><span>Excess calls</span><b class="e1">1</b><b class="e2">4</b><b class="e3">8</b><b class="e4">12</b></span>
+    </div>
+    <div class="finding"><b class="mono">Across all three sites</b><p id="comparison"></p></div>
+    <div class="post">
+      <div><div class="mono accent">After the reveal · retrospective</div><h3>Could one rule please everyone?</h3>
+        <p>Even a buyer who has seen all the results makes at least <b>six errors in 156 decisions</b> with repeated access if the buyer must give every family the same answer at each site and price.</p>
+        <p>At G for four calls, two families prefer buying and two prefer skipping. <button id="conflict">Inspect the split ↑</button></p>
+        <p><a href="DIAGNOSTIC.md">How the six-error minimum was derived</a></p>
+      </div>
+      <div><div class="mono">Repeated access · errors out of 156</div><div id="caps"></div>
+        <p class="hint">Changing only the maximum length improves the original rule. The family-specific cap also requires knowing which family will be requested.</p>
+      </div>
+    </div>
+  </section>
+  <section id="record" class="section">
+    <div class="rulehead"><span class="mono accent">04 &nbsp; Frozen predictions</span><span class="mono">144 briefs &nbsp;·&nbsp; 4 controls</span></div>
+    <div class="headline">
+      <h2>What held <em>up?</em></h2>
+      <p>All three mathematical and control checks passed. Five of seven estimates landed in range. Both misses arose because every family reached zero and eight at L on departure.</p>
+    </div>
+    <table class="verdicts">
+      <thead><tr><th>Test</th><th>Frozen</th><th>Actual</th><th>Verdict</th></tr></thead>
+      <tbody id="verdicts"></tbody>
+    </table>
+    <div class="notes">
+      <div><h3>What was hidden?</h3>
+        <p>The predictor knew the roads, prices and task grammar. A separate author supplied a sealed generator for four families. The forecasts were frozen before the 144 briefs were opened. Four known controls were scored separately.</p>
+      </div>
+      <div><h3>What was verified?</h3>
+        <p>One solver searched individual actions. Another minimized over scan orders and checked the recorded routes. The study models an optimal planner with finite recovery costs. These are simulated calls, with no deadline or model requests.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span class="mono">CAPE &nbsp; / &nbsp; 03</span><a href="README.md">Reproduce</a><a href="RESULTS.md">Findings</a><a href="FORECAST.md">Forecast</a><a href="freeze.sha256">Seal</a><a href="results.json" download>Data ↓</a><a href="#top">Top ↑</a></footer>
+</body>
+</html>

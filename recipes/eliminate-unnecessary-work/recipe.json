@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "slug": "eliminate-unnecessary-work",
+  "objective": "Remove repeated work from an API workflow while preserving unrelated settings and deliberate exceptions.",
+  "searchTerms": [
+    "improve a workflow",
+    "repeated work",
+    "unnecessary API calls",
+    "resubmit settings",
+    "partial update",
+    "preserve defaults",
+    "ignored override",
+    "shared rule",
+    "verification budget",
+    "repeated API calls",
+    "repeated settings",
+    "partial updates",
+    "redundant work",
+    "repeating the same work",
+    "ignored overrides"
+  ],
+  "conclusions": [
+    "14",
+    "11",
+    "08"
+  ],
+  "incompatibleWith": [],
+  "examples": []
+}

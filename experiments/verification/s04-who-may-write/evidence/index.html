@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who May Write? · CAPE Field Studies</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="sources.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav aria-label="Sections">
+  <a class="brand" href="#top"><svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+  <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+  <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+  </svg><span>CAPE <i>Field Studies</i></span></a>
+  <div><a href="#authority">Authority</a><a href="#replay">Replay</a><a href="#faults">Failures</a><a href="#method">Method</a></div>
+</nav>
+<noscript>Enable JavaScript to explore the recorded deliveries.</noscript>
+<header>
+  <div>
+    <p class="kicker">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S04</p>
+    <h1>Who <i>May Write?</i></h1>
+    <p class="lede">You switch accounts. A reply from the previous account arrives with a newer revision. Who stops it from replacing your current result?</p>
+  </div>
+  <figure id="sealArt" aria-hidden="true"></figure>
+</header>
+<section id="authority" aria-label="Compare three ways to enforce a write rule">
+  <div class="controls">
+    <div><span class="micro">Writers</span><div id="sizes" class="pair" role="group" aria-label="Writers"></div></div>
+    <div><span class="micro">Change the rule</span>
+      <div class="pair modes" role="group" aria-label="Rule change">
+        <button data-mode="fixed">All updated</button><button data-mode="miss">Miss one check</button><button data-mode="deny">Block one site</button>
+      </div>
+    </div>
+    <div><span class="micro">Recording</span><div class="pair languages" role="group" aria-label="Recording language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div></div>
+  </div>
+  <div class="context"><span id="scope"></span><label id="siteLabel">Local site <select id="site" aria-label="Local check to change"></select></label><button id="reset">Reset ↺</button></div>
+  <div id="architectures"></div>
+  <p class="finding" id="lesson" aria-live="polite"></p>
+  <div class="guided"><span class="kicker">Try a case</span>
+    <button data-case="hidden">A hidden write</button><button data-case="leak">One check left behind</button>
+    <button data-case="deny">A valid reply blocked</button><a href="#replay">Inspect this order ↓</a>
+  </div>
+</section>
+<section id="replay" class="chapter">
+  <p class="kicker">Plate I &nbsp; / &nbsp; Recorded deliveries</p>
+  <h2>What reached <i>the display?</i></h2>
+  <p class="lede">The old rule accepts a higher revision from either account. The new rule must show the highest active revision received so far. Every column records the display after one reply.</p>
+  <div class="context">
+    <span class="micro" id="status"></span>
+    <label>Previous account <select id="foreign"></select></label>
+    <div class="pair languages" role="group" aria-label="Replay language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div>
+    <a href="#authority">Change rule ↑</a>
+  </div>
+  <div class="transport">
+    <div class="pair"><button id="previous" aria-label="Previous order">←</button><button id="next" aria-label="Next order">→</button></div>
+    <label>Order <input type="number" id="rank" min="1" step="1" aria-label="Order number"> <span id="of"></span></label>
+    <input id="scrub" type="range" min="1" aria-label="Browse arrival orders">
+    <button id="play" class="primary">Replay</button>
+  </div>
+  <div id="board"></div>
+  <div class="legend"><span><b class="bad">○</b> Previous account</span><span><b class="ok">✓</b> Correct write</span><span><b class="bad">×</b> Incorrect outcome</span><span><b>·</b> No write</span><span>0 means empty</span></div>
+  <p id="explain" aria-live="polite"></p>
+  <p class="fine">Choose two revisions in the arrival row to swap them, or select a displayed value to inspect that step. “Block one site” uses active replies only.</p>
+  <div class="guided"><span class="kicker">Replay</span><button data-case="hidden">Five lost updates</button><button data-case="leak">Shared rule missed</button><button data-case="last">Wrong ending</button><button data-case="deny">All writes blocked</button></div>
+  <details id="code"><summary>Read the exact implementation for this case</summary>
+    <div class="context">
+      <select id="file" aria-label="Source file"><option value="local">Local checks</option><option value="guard">Guarded commit</option><option value="pure">Pure transition</option><option value="fixture">Recording harness</option></select>
+      <span id="filename" class="micro"></span>
+      <div class="pair languages" role="group" aria-label="Source language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div>
+    </div>
+    <pre id="source" tabindex="0"></pre>
+    <p>All variants have separate source bodies. In the design with one check, leaving it unchanged selects the prior implementation. The pure transition returns a proposed effect to a separate executor.</p>
+  </details>
+</section>
+<section id="faults" class="chapter">
+  <p class="kicker">Plate II &nbsp; / &nbsp; A single omission</p>
+  <h2>How far can <i>one mistake</i> travel?</h2>
+  <p class="lede">Each row leaves one account check out. We tried every arrival order with each writer in turn sending the previous account’s reply. Select a row to replay a failure.</p>
+  <div class="context"><div><span class="micro">Writers</span><div class="pair" id="faultSizes" role="group" aria-label="Writers in failure chart"></div></div>
+    <span class="micro" id="denominator"></span>
+  </div>
+  <div id="bars"></div>
+  <div class="legend"><span class="swatch">Correct ending after an invalid write</span><span class="swatch end">Incorrect ending</span><span class="swatch rest">Correct throughout</span></div>
+  <p class="finding" id="union"></p>
+  <p class="fine">One case combines an arrival order with the identity of the previous-account writer. These counts describe consequences under a specified fault. They do not estimate how likely a developer is to make that mistake.</p>
+</section>
+<section id="cost" class="chapter">
+  <p class="kicker">Plate III &nbsp; / &nbsp; Complete implementations</p>
+  <h2>One decision point, <i>how much work?</i></h2>
+  <p class="lede">Moving a rule changes how many places need to enforce it. Each reply still needs a decision.</p>
+  <div class="context"><div><span class="micro">Writers</span><div class="pair" id="costSizes" role="group" aria-label="Writers in cost table"></div></div><span class="micro" id="costTotal"></span></div>
+  <table>
+    <thead><tr><th>Measure</th><th>Local checks</th><th>Guarded commit</th><th>Pure transition</th></tr></thead>
+    <tbody id="costTable"></tbody>
+  </table>
+  <p class="finding" id="tradeoff"></p>
+  <p class="fine">The table includes all-active orders and each possible previous-account rank. Counts are per language. A transition returns a plan, and an executor applies each proposed effect synchronously. The study counts operations without assigning a time or memory cost.</p>
+</section>
+<section id="method" class="chapter">
+  <p class="kicker">Notebook &nbsp; / &nbsp; Independent verification</p>
+  <h2>Before the <i>first run</i></h2>
+  <p class="lede">We froze ten forecasts, all generated programs and a separate Python verifier. The verifier reconstructed each display from the eligible revisions in each input prefix.</p>
+  <div id="audit"></div>
+  <details><summary>Compare the forecasts and observations</summary>
+    <p>Each record requires exact agreement. Arrays follow increasing writer count, revision or site. Architecture vectors follow local checks, guarded commit and pure transition.</p>
+    <div id="predictions"></div>
+  </details>
+  <details><summary>Check the commitment and export the evidence</summary>
+    <p>The SHA-256 digest commits to 13 frozen files. JavaScript and compiled TypeScript ran separately. Both passed the same behavior checks. Strict TypeScript rejected a deliberately malformed reply with TS2322.</p>
+    <code id="digest"></code>
+    <button class="primary" id="download">Save recorded evidence ↓</button>
+  </details>
+  <p class="fine">This study covers synthetic replies delivered once, in every order, with at most one previous-account reply. It measures program behavior and code locations. Developer effort, agent performance and delayed effect execution remain open questions.</p>
+</section>
+<footer><span>CAPE &nbsp; / &nbsp; Field Studies &nbsp; · &nbsp; S04</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

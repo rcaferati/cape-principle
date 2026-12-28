@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>When the brief arrives late · CAPE 03</title>
+  <link rel="stylesheet" href="../../../../docs/series/explorations/journal.css"><link rel="stylesheet" href="style.css">
+  <script defer src="../../../../docs/series/explorations/journal.js"></script><script defer src="model.js"></script><script defer src="display.js"></script>
+</head>
+<body data-study="03">
+<main>
+  <h1>How late can you <em>decide?</em></h1>
+  <p class="intro">Two designs are due at the same deadline. Only one will be requested. Choose your first move before the brief arrives, then see which designs are still possible.</p>
+  <section class="controls" aria-label="Decision problem">
+    <label>Deadline <span class="range-value" aria-hidden="true" id="slotsLabel">2 slots</span><input id="slots" type="range" min="1" max="6" value="2"></label>
+    <label>Brief arrives<select id="when"><option value="1">After slot 1</option><option value="0">Before work</option></select></label>
+    <label>Shared preparation<select id="prep"><option value="1">1 slot</option><option value="2">2 slots</option><option value="3">3 slots</option><option value="4">4 slots</option></select></label>
+    <label>Change branch<select id="turn"><option value="-1">Locked</option><option value="0">Free</option><option value="1">1 slot</option><option value="2">2 slots</option></select></label>
+  </section>
+  <div class="row" id="briefbox">
+    <div><div class="label">The commission</div><h2 id="brief" aria-live="polite"></h2></div>
+    <div class="row"><button id="reveal"></button><button id="reset">Reset</button></div>
+  </div>
+  <div id="diagram"></div>
+  <p class="small">Solid paths still fit. Dotted paths are unavailable under the selected opening or deadline. Each design needs one final slot after preparation.</p>
+  <p id="message" class="insight" aria-live="polite"></p>
+  <section>
+    <h2>What the best first move preserves</h2>
+    <p class="explain">Each cell counts briefs still possible out of two. Choose a deadline to compare the best strategies. Hybrid keeps both preparation methods available.</p>
+    <div id="sweep"></div>
+    <p id="caption" class="small"></p>
+  </section>
+  <details>
+    <summary>Why a tie can hide a difference</summary>
+    <p>With the brief in hand you may tailor preparation to each request. When the brief arrives late, use the same first action for both requests. The controller can then finish along a different route for each one.</p>
+    <p>Starting A or B takes one slot. Switching replaces that preparation at the selected price. Shared preparation supports both outcomes, but may take several slots. Waiting consumes a slot. The controller may stop as soon as it finishes.</p>
+    <p>If the deadline is two slots, set the shared price to two and keep branches locked. Early preparation still preserves one option while the shared route misses both. At three slots, try waiting.</p>
+  </details>
+</main>
+</body>
+</html>

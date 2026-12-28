@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>From knowing to doing · CAPE 10E</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="model.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body id="top">
+<main>
+<nav class="line" aria-label="Experiment sections">
+  <a class="brand" href="#top">
+    <svg viewBox="-21 -21 42 42" id="seal" aria-hidden="true"></svg>
+    <span>CAPE <em>Experiments</em></span>
+  </a>
+  <div class="links">
+    <a href="#recognition">Recognition</a>
+    <a href="#planning">Planning</a>
+    <a href="#replay">Replay</a>
+    <a href="#audit">Evidence</a>
+  </div>
+</nav>
+<header>
+  <div>
+    <div class="kicker">CAPE 10E <span>/</span> GPT-6 Luna <span>/</span> Portable replay</div>
+    <h1>From knowing <em>to doing</em></h1>
+    <p>Can Luna tell when a puzzle is solvable? If we tell it a solution exists, does it find one more often?</p>
+  </div>
+  <a id="plate" href="#replay" aria-label="Inspect the selected order">
+    <svg id="weave" viewBox="0 0 352 155" aria-hidden="true"></svg>
+  </a>
+</header>
+<noscript>Enable JavaScript to explore the recorded outcomes.</noscript>
+<div id="warning" role="status" hidden></div>
+<div id="study" hidden>
+<div class="strip line micro"><span>Eight cards　 /　 Swap or move　 /　 Four actions</span><span id="status"></span></div>
+<section id="recognition">
+  <div class="kicker">10E.1 <span>/</span> Recognition</div>
+  <h2>Is it <em>possible?</em></h2>
+  <div class="duet">
+    <div>
+      <p>We asked Luna whether it could rearrange eight cards into each of 400 target orders. Half require exactly four actions. The others need a fifth.</p>
+      <div class="stat" id="accuracy"></div>
+      <p class="micro" id="accuracy-interval"></p>
+      <p class="note" id="benchmark"></p>
+    </div>
+    <figure>
+      <figcaption>How often did Luna say yes?</figcaption>
+      <div id="recognition-chart"></div>
+      <p class="note" id="recognition-note"></p>
+    </figure>
+  </div>
+  <details>
+    <summary>Scoring the verdicts</summary>
+    <p>Each puzzle starts at ABCDEFGH. A swap exchanges two cards. A move picks up one card and inserts it at a new position. A shortest plan establishes which orders fit within the four-action limit.</p>
+    <p>Balanced accuracy averages the share of feasible orders answered YES and the share of five-action orders answered NO. Incomplete or unusable answers count as incorrect. The equal group sizes make this score equal to the fraction of all 400 answers that were correct.</p>
+    <div id="recognition-table"></div>
+  </details>
+</section>
+<section id="planning">
+  <div class="kicker">10E.2 <span>/</span> Planning · Primary comparison</div>
+  <h2>Does confirmation <em>help?</em></h2>
+  <p class="intro">For all 200 feasible orders we asked for a plan twice, each time in a fresh conversation. Only one line changed, from “Feasibility unknown” to “Verified feasible within four actions.”</p>
+  <div class="duet paired">
+    <div>
+      <div class="micro">Change in successful plans</div>
+      <div class="stat" id="gain"></div>
+      <div id="threshold"></div>
+      <p class="micro" id="gain-interval"></p>
+      <p id="decision"></p>
+      <p class="note">The rule for pursuing the cue required a gain of at least 10 percentage points and a 95% interval entirely above zero.</p>
+    </div>
+    <figure>
+      <figcaption>The same 200 orders, paired</figcaption>
+      <div id="flow"></div>
+      <div class="micro" id="flow-hint">Select a group to inspect its answers ↓</div>
+      <div id="pairs"></div>
+    </figure>
+  </div>
+  <p class="note" id="shift"></p>
+  <div id="limits" hidden>
+    <div class="kicker">Observed failure patterns <span>/</span> Descriptive</div>
+    <h3>How often did Luna run out of tokens?</h3>
+    <div id="limit-rows"></div>
+    <p id="limit-note" class="note"></p>
+    <p id="empty-note" class="note"></p>
+  </div>
+  <details>
+    <summary>What happened to the failures?</summary>
+    <p>Both prompts allowed IMPOSSIBLE. Each correct delivery had to reach the target in at most four legal actions.</p>
+    <div id="breakdown"></div>
+  </details>
+  <details>
+    <summary>How recognition and delivery overlap</summary>
+    <p>Each row groups the feasible targets by Luna’s separate recognition answer. All 200 entered the planning test. The agent saw no earlier answers. Differences across rows can reflect the difficulty of the orders.</p>
+    <div id="overlap"></div>
+  </details>
+</section>
+<section id="replay">
+  <div class="kicker">Replay <span>/</span> The recorded evidence</div>
+  <h2>Follow <em>one order</em></h2>
+  <p class="intro">Inspect Luna’s verdict, then step through its plans beside a shortest solution. A swap exchanges two cards. A move inserts one card at a new position. Count positions from the left after each action.</p>
+  <div class="line choose">
+    <label class="picker">Show<select id="filter"></select></label>
+    <div class="chooser">
+      <button id="prev" aria-label="Previous target">←</button>
+      <label class="sr" for="target">Choose a target order</label><select id="target"></select>
+      <button id="next" aria-label="Next target">→</button>
+    </div>
+  </div>
+  <div class="line objective">
+    <div><div class="micro">Start</div>ABCDEFGH</div><span aria-hidden="true">→</span>
+    <div><div class="micro">Target</div><span id="goal"></span></div>
+    <div><div class="micro">Luna’s verdict</div><span id="verdict"></span></div>
+    <div><div class="micro">Minimum</div><span id="length"></span></div>
+  </div>
+  <div class="line step">
+    <span class="micro" id="position"></span>
+    <div class="choice" role="group" aria-label="Inspect one step" id="controls"></div>
+  </div>
+  <div id="plans" aria-live="polite"></div>
+  <p id="diagnosis"></p>
+  <p class="note">A filled card was just moved or swapped. A pale green card is in its target position. Any fifth action goes beyond the limit. A single pair can differ by chance.</p>
+  <details>
+    <summary>Inspect the verdict and action lists</summary>
+    <p>Reconstructed from scored actions. The portable edition omits raw replies and individual usage records.</p>
+    <div id="answers"></div>
+  </details>
+</section>
+<section id="audit">
+  <div class="kicker">Audit <span>/</span> Forecasts &amp; usage</div>
+  <h2>What we <em>predicted</em></h2>
+  <div id="predictions"></div>
+  <p class="note">P1 is the primary forecast. The two other checks share targets with it. The 95% intervals use 10,000 bootstrap samples, keeping each planning pair together. These tests measure decisions and submitted plans. Confirming feasibility could change effort as well as confidence.</p>
+  <div class="line resources">
+    <h3>Computational resources</h3>
+    <span class="micro" id="request-count"></span>
+  </div>
+  <div id="usage"></div>
+  <p class="note">Each request allowed up to 2,048 output tokens, including reasoning. The original audit supplied the input and output totals.</p>
+  <p class="note">This replay recomputes both intervals and scores the three frozen predictions from the recorded outcomes.</p>
+  <details>
+    <summary>What would count as enough reasoning?</summary>
+    <p><strong>Minimize unnecessary reasoning. Preserve the capacity for necessary reasoning.</strong></p>
+    <p>On <a href="index.html?target=FADHGCBE#replay">FADHGCBE</a>, the confirmed attempt ran out of tokens. On <a href="index.html?target=GDEHCABF#replay">GDEHCABF</a>, the cue accompanied a valid solution. This study tested one output limit. The <a href="../../10f-replication/README.md">10F replication</a> compared four limits in fresh attempts on 178 of the 200 feasible orders. It cannot tell us how either of these attempts would have ended with more tokens.</p>
+  </details>
+</section>
+</div>
+<footer class="line">
+  <a href="#top">↑ Return to the top</a>
+  <div class="links" id="links">
+    <a href="README.md">Method &amp; verification</a>
+    <a href="../../../../research/field-notes/studies.md#cape-10e">Field notes</a>
+    <a href="../../../../research/conclusions/evidence.md#what-10d-and-10e-changed">Evidence review</a>
+    <a href="../../../../AGENTS.md#reasoning-sufficiency">Reasoning sufficiency</a>
+  </div>
+</footer>
+</main>
+</body>
+</html>

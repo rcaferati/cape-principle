@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Proof of Arrival · The Shortest Crossing · CAPE</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f9f6ea;--ink:#183644;--muted:#53615d;--blue:#173644;--teal:#066560;--gold:#f6c676;--red:#ab4021;--line:#bdbfb0;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.page{width:min(1232px,92%);margin:auto}
+nav,header,footer,.row,.brand,.links,.seg,.refs,.filters,.toolbar label,.legend,.milestones,.key,#legend,#legend span,#curveKey{display:flex;align-items:center;gap:12px}
+nav,header,footer,.row,.filters{justify-content:space-between}
+nav{min-height:72px;border-bottom:1px solid var(--ink)}
+a{color:inherit;text-underline-offset:4px}
+a:hover,.links a:hover,.next:hover,.link:hover:not(:disabled){color:var(--red);text-decoration:underline}
+.brand,.links a,.next{text-decoration:none}
+.brand{font:25px var(--serif);gap:9px;letter-spacing:.075em}
+.brand svg,.red,.links a[aria-current],.next,.link,.textlink{color:var(--red)}
+.teal,h1 em{color:var(--teal)}
+.brand:hover{text-decoration:none}
+.brand small,.label,.links span,.mono{font:11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.105em}
+.brand small{border-left:1px solid var(--line);padding-left:17px;margin-left:9px;color:var(--muted)}
+.links{gap:31px;font-size:14px}
+.links a{padding:24px 0 22px;border-bottom:2px solid transparent}
+.links a[aria-current]{border-color:var(--red)}
+.links span{margin-right:8px;font-size:10px}
+header{gap:4%;align-items:flex-end;padding:31px 0 26px}
+header p{max-width:385px;margin:0 0 2px;color:var(--muted);font:19px/1.4 var(--serif)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 32px/1.1 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(47px,5.7vw,82px);letter-spacing:-.056em;margin-top:7px;line-height:1.04}
+body:not(.index) h1{font-size:clamp(43px,5.1vw,71px)}
+h2{font-size:clamp(27px,2.6vw,38px);text-wrap:balance}
+h3{font-size:25px}
+p,.small{color:var(--muted);line-height:1.5}
+p+p{margin-top:11px}
+.small,.below,details,.ticket .link{font-size:13px}
+button,select,input{font:inherit;accent-color:var(--teal);min-width:0;color:inherit;cursor:pointer}
+button,select{background:transparent;border:1px solid var(--line);border-radius:3px;line-height:1.3;font-size:14px;padding:9px 12px}
+select{background-color:var(--bg);padding-right:7px;max-width:100%}
+button:hover:not(:disabled),select:hover{border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid #bf5823;outline-offset:3px;z-index:2}
+button:disabled{opacity:.45;cursor:default}
+.seg{gap:0}
+.seg button{border-radius:0;padding:9px 14px}
+.seg button+button{margin-left:-1px}
+.seg button:first-child{border-radius:3px 0 0 3px}
+.seg button:last-child{border-radius:0 3px 3px 0}
+.seg button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button.link{border:0;padding:4px 0;border-radius:0}
+input[type=range]{width:100%;min-height:25px;margin:0;display:block}
+.boardgrid,.proofgrid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(323px,1fr);border-block:1px solid var(--ink);gap:26px;padding-bottom:20px}
+.mapArea,.mini,.trace,.shiftControls>*,.lesson>*,.ticketdetail>*{min-width:0}
+.toolbar{padding:16px 0;min-height:68px}
+.map{border:1px solid #b2b9a6;overflow:hidden;position:relative}
+.map svg{display:block;width:100%}
+.map .routes{text-anchor:middle;font:600 18px system-ui,sans-serif}
+.line path{stroke:var(--tone);fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.hot{--tone:#006560}.open{--tone:#b44b23}.cold{--tone:#686e6c}.done{--tone:#334962}
+.line.hot path{stroke-width:8}
+.line.open path{stroke-dasharray:13 6}
+.line.cold path{stroke-dasharray:3 7;stroke-width:4}
+.line.done path{stroke-dasharray:13 4 2 4;stroke-width:4}
+.line .underlay path{stroke:#fffdf1;stroke-width:11;stroke-dasharray:none}
+.time rect{stroke:var(--tone);fill:var(--tone);stroke-width:1.5}
+.time.cold rect,.time.done rect{fill:#fffdf1}
+.time text{fill:#fffef3;font:600 19px var(--mono)}
+.time.cold text,.time.done text,.station text{fill:var(--ink)}
+.time path{fill:var(--tone);stroke:var(--tone)}
+.station circle{fill:#fffdf0;stroke:var(--ink);stroke-width:4}
+.station .core{fill:var(--ink);stroke:none}
+.station text{font:650 21px system-ui;paint-order:stroke;stroke:#fcf8e9;stroke-width:6px;stroke-linejoin:round}
+.legend{gap:8px 22px;flex-wrap:wrap;font-size:13px;padding:14px 0;color:var(--muted)}
+.legend span:before{display:inline-block;vertical-align:middle;content:'';width:20px;border-top:3px solid var(--tone);margin-right:8px}
+.legend .open:before{border-top-style:dashed}
+.legend .cold:before{border-top-style:dotted}
+.legend .done:before{border-top-style:double}
+.legend small{margin-left:auto;font:11px var(--mono);text-transform:uppercase}
+.journey{padding:13px 0 9px;border-top:1px solid var(--line)}
+.journey h3{margin-top:4px}
+#journeyTime{font:34px var(--serif);white-space:nowrap;color:var(--teal)}
+#journeyTime i{font-size:20px}
+summary{width:fit-content;cursor:pointer;color:var(--teal)}
+.edges{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;margin-top:10px}
+.edges span{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:5px}
+.ticket{background:var(--blue);color:var(--bg);align-self:start;margin-top:18px;padding:24px;position:relative;border-radius:5px;min-width:0}
+.ticket .label{color:#d7e2dc}
+.ticket #case,.ticket .link:hover:not(:disabled),.ticket #clockLabel{color:var(--gold)}
+.ticket .link{color:var(--bg)}
+.ticket .seg{margin:14px 0 18px}
+.ticket .seg button{flex:1;padding:9px 3px;color:var(--bg);border-color:#88a1a5;font-size:13px}
+.ticket .seg button[aria-pressed=true]{background:#f9f6ea;color:var(--ink)}
+.ticket .seg button:hover{border-color:white}
+.ticket h2{font-size:clamp(27px,2.25vw,32px);line-height:1.16}
+.fliprow{justify-content:flex-start;margin:18px 0}
+#flip{display:flex;gap:4px}
+#flip span{position:relative;font:42px/1.26 var(--mono);background:#102731;border:1px solid #41606a;color:var(--gold);padding:0 7px;border-radius:4px}
+#flip span:after{position:absolute;height:1px;background:#233a41;content:"";left:0;right:0;top:50%}
+#clockNote{margin-top:3px;font-size:14px}
+.sub{border-top:1px dashed #90a5a5;padding-top:18px;font-size:10px;letter-spacing:.06em}
+#pending{padding:9px 0 12px;font-size:14px}
+#pending .row{margin:4px 0}
+#pending b{font:12px var(--mono);color:#b8d9d2;white-space:nowrap}
+.ticket .fee{border-top:1px dashed #90a5a5;padding:12px 0}
+.ticket #price{margin:0;flex:none}
+.ticket #price button{width:34px;padding:7px 0}
+#quote{font-size:14px;line-height:1.5}
+#quote strong{color:var(--gold);white-space:nowrap}
+#quote .parts{font:12px/1.5 var(--mono);color:#c2ddd7;margin-top:3px}
+.ticket button.primary,.ticket button.secondary{display:block;width:100%;min-height:44px;margin-top:9px;background:var(--gold);border:1px solid transparent;color:#102d37;font-weight:600}
+.ticket button.secondary{background:transparent;border-color:#74949b;color:var(--bg)}
+.ticket button.primary:hover:not(:disabled){background:#ffdba1}
+.ticket button.secondary:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.end{margin-top:13px}
+#verdict{border-top:1px solid #74949b;padding-top:12px}
+#verdict h3{color:var(--gold)}
+#verdict p{font-size:14px;color:var(--bg);margin:6px 0}
+#verdict .bill,#verdict .truth{font:12px/1.5 var(--mono);color:#c2ddd7}
+.lesson,.ticketdetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6%;padding:30px 0 40px}
+.lesson h2,.ticketdetail h2{margin:9px 0 14px}
+.lesson p{font-size:16px}
+.lesson .small{font-size:14px}
+footer{border-top:1px solid var(--ink);padding:22px 0 35px;gap:15px}
+.refs{gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.next{font:italic 20px var(--serif);white-space:nowrap}
+.filters,.shiftControls{border-top:1px solid var(--ink)}
+.filters{flex-wrap:wrap}
+.proofgrid{grid-template-columns:1.23fr 1fr;padding:23px 0;gap:0}
+.trace{padding-right:29px}
+.mini{border-left:1px solid var(--line);padding-left:29px}
+.scrub{margin:12px 0}
+.scrub button{min-width:40px}
+.milestones{gap:0}
+.milestones button{flex:1;line-height:1.3;padding:10px 5px;border-radius:0;text-align:center}
+.milestones button+button{margin-left:-1px}
+.milestones button strong{display:block;font:21px var(--serif);margin-top:4px}
+.milestones button span{font-size:13px}
+.milestones button[aria-pressed=true]{background:#dfeae0;color:var(--teal)}
+.explanation{margin:22px 0 15px}
+.explanation h2{font-size:29px}
+.explanation .label{text-align:right}
+.bar{margin-bottom:10px;font-size:14px}
+.bar b{font:18px var(--serif)}
+.track{display:block;height:9px;background:#e1e1d5;margin-top:4px}
+.track div,.track i{height:100%;background:var(--teal);display:block}
+.bound .track div{background:repeating-linear-gradient(110deg,#b14b28 0 4px,#e49770 4px 6px)}
+.deadline .track div{background:var(--ink)}
+#testText{font-size:15px;color:var(--ink);margin:15px 0 18px}
+.frontier{border-block:1px solid var(--line);padding:9px 0;margin-bottom:11px}
+.branch{margin-top:8px;font-size:14px}
+.branch span:first-child{flex:1}
+.branch b{font:13px var(--mono);min-width:52px;text-align:right}
+.below{padding:12px 0;color:var(--muted)}
+.below a,.below button{white-space:nowrap;flex-shrink:0}
+.tag{border-top:1px solid var(--line);padding:16px 0}
+.total{background:var(--ink);color:var(--bg);padding:17px 21px;border-radius:4px}
+.total h2{color:var(--gold);margin:4px 0}
+.total p{color:#fff7e8;font-size:14px}
+#runResult{margin-top:15px;font-size:15px}
+.proof .lesson{border-top:1px solid var(--line)}
+.cases{justify-content:flex-start;flex-wrap:wrap;gap:7px}
+.lesson .cases{margin-top:14px}
+.compare button,.jobrow{display:grid;align-items:center;width:100%;text-align:left;gap:14px;padding:13px 7px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.compare button{grid-template-columns:145px 1fr 23px 85px}
+.compare button .track{margin:0}
+.compare small,.compare strong{text-align:right}
+.compare button[aria-pressed=true],.jobrow[aria-pressed=true]{background:#e3eadf;color:var(--teal)}
+.shiftControls{display:grid;grid-template-columns:1.6fr 1fr auto auto;align-items:end;gap:3%;border-bottom:1px solid var(--line);padding:18px 0}
+.shiftControls .label{display:block;margin-bottom:6px}
+.shiftControls .row{align-items:baseline}
+.shiftControls select{width:100%;min-height:38px}
+.shiftControls output{font:23px var(--serif)}
+.shiftControls #reset{margin-bottom:6px}
+.outcome{margin:26px 0 17px;align-items:flex-end;flex-wrap:wrap}
+.outcome h2{margin-top:6px;font-size:clamp(29px,2.5vw,38px)}
+#grid{border-block:1px solid var(--ink)}
+.strip{display:grid;grid-template-columns:175px minmax(0,1fr) 158px;gap:16px;align-items:center;padding:14px 0}
+.strip+.strip{border-top:1px solid var(--line)}
+.strip h3{font-size:21px}
+.strip p,.summary span{font-size:12px;color:var(--muted);margin-top:4px}
+.summary{text-align:right}
+.summary span{display:block}
+.summary strong{font:30px/.95 var(--serif)}
+.summary small{font-size:16px}
+.cells{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.cell{padding:8px 0 6px;display:grid;gap:5px;place-items:center;border:1px solid transparent;position:relative;line-height:1;border-radius:3px}
+.cell[aria-pressed=true],.cell:hover:not(:disabled){outline:2px solid var(--ink);outline-offset:1px}
+.cell:hover:not(:disabled){color:var(--tone)}
+.cell small{font:11px var(--mono)}
+.cell b{font:600 19px system-ui}
+.verified{--tone:#fffaf0;color:var(--tone);background:#136a62}
+.unproved{--tone:#543808;color:var(--tone);background:#f8d899}
+.wrong{--tone:white;color:var(--tone);background:#af4625}
+.unfinished{--tone:#565c57;color:var(--tone);background:#e9e6d9}
+.cell.partial{background:repeating-linear-gradient(-45deg,#e9e6d9 0 4px,#dbd8c9 4px 7px)}
+.key{padding:12px 0 17px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#legend,#curveKey{flex-wrap:wrap;font-size:13px;gap:10px 18px}
+#legend span{gap:6px}
+#legend i{font:600 13px system-ui;width:22px;height:22px;display:grid;place-items:center;border-radius:3px}
+.ticketdetail{padding:23px 0 30px;gap:5%}
+.ticketdetail h2{font-size:30px}
+#inspect{display:inline-block;margin-top:13px}
+.jobrow{grid-template-columns:1.2fr 60px 1fr}
+.jobrow span:last-child{text-align:right}
+.overview{border-top:1px solid var(--ink);padding:25px 0 30px}
+.overview>p{margin:7px 0}
+#curve{text-align:center;margin:10px 0}
+#curve svg{width:100%;display:block;cursor:crosshair}
+#curve line{stroke:var(--line)}
+#curve text{fill:var(--muted);font:11px var(--mono);text-anchor:middle}
+#curveKey{margin:12px 0 20px}
+#curveKey span:before{content:"";display:inline-block;width:19px;border-top:3px solid var(--tone);vertical-align:middle;margin-right:8px}
+#curveKey span:nth-child(1):before,#curveKey span:nth-child(3):before{border-top-style:dashed}
+#curveKey span:nth-child(2):before{border-top-style:dotted}
+.tableWrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+td,th{padding:9px 7px;border-bottom:1px solid var(--line)}
+th:first-child,caption{text-align:left}
+caption{padding:12px 0}
+@media(max-width:1090px){
+ .brand small{display:none}
+ .links{gap:19px}
+ .boardgrid{gap:18px}
+ .ticket{padding:19px}
+ .strip{grid-template-columns:147px minmax(0,1fr) 123px;gap:10px}
+ .strip h3{font-size:19px}
+ .cell small{font-size:10px}
+ .summary span{font-size:11px}
+ .legend{gap:7px 12px}
+ .filters{gap:10px}
+ .filters label{gap:7px}
+ .filters .seg button{padding:9px}
+ .trace{padding-right:19px}.mini{padding-left:19px}
+ .compare button{grid-template-columns:135px 1fr 20px 72px;gap:9px}
+}
+@media(max-width:940px){
+ .strip{grid-template-columns:145px minmax(0,1fr) 135px}
+ .cells{grid-template-columns:repeat(8,1fr);gap:5px}
+ .cell{padding:5px 0;gap:1px}
+ .cell b{font-size:15px}
+ .shiftControls{grid-template-columns:1.4fr 1fr 170px}
+ .shiftControls #reset{grid-column:3;text-align:right;font-size:13px}
+ .mini .tag{flex-wrap:wrap}
+ header p{max-width:310px;font-size:17px}
+}
+@media(max-width:820px){
+ .links a{font-size:13px}
+ .links span{margin-right:4px}
+ header{display:block;padding:21px 0}
+ header p{margin-top:11px;max-width:600px}
+ .boardgrid,.proofgrid,.lesson,.ticketdetail{grid-template-columns:100%;gap:19px}
+ .ticket{margin:0}
+ .proofgrid{grid-template-columns:minmax(0,1fr)}
+ .trace,.mini{padding:0;border:0}
+ .mini{border-top:1px solid var(--line);padding-top:20px}
+ .ticket h2{font-size:27px}
+ .fliprow{margin:12px 0}
+ .lesson,.ticketdetail{padding:24px 0}
+ .outcome{gap:17px}
+ .outcome h2{font-size:30px}
+ footer{flex-wrap:wrap}
+ .strip{grid-template-columns:132px minmax(0,1fr) 118px}
+ .strip p,.summary span{font-size:11px}
+ .filters label{flex-direction:column;align-items:start}
+ .filters{align-items:end}
+}
+@media(max-width:700px){
+ nav,footer{flex-direction:column;align-items:stretch}
+ .brand small{display:block;font-size:10px}
+ .brand{font-size:22px;padding:12px 0 6px}
+ .brand svg{width:28px;height:28px}
+ .links{gap:10px;justify-content:space-between}
+ .links a{padding:6px 0 10px;font-size:12px;line-height:1.2;min-width:0}
+ .links span{display:block;font-size:10px}
+ .shiftControls{grid-template-columns:1fr auto;gap:13px}
+ .shiftControls>div:first-child{grid-column:1/-1}
+ .shiftControls #reset{grid-column:auto;text-align:left;width:fit-content;margin:0}
+ .shiftControls .seg button{padding:9px 12px}
+ .strip{grid-template-columns:1fr auto;gap:9px;align-items:center}
+ .cells{grid-column:1/-1;grid-row:2}
+ .strip h3{font-size:22px}
+ .summary{display:flex;gap:12px;align-items:center}
+ .summary strong{font-size:24px}
+ .row.toolbar{align-items:end}
+ .toolbar label{align-items:flex-start;flex-direction:column;gap:6px}
+ .toolbar .link{font-size:13px}
+ .toolbar label,.row>*{min-width:0}
+ .toolbar select{width:100%}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters .seg{grid-row:2;grid-column:1/-1}
+ .filters .seg button{flex:1}
+ .overview .row{flex-wrap:wrap}
+ .refs{gap:10px;font-size:12px}
+ .milestones button span,.branch{font-size:12px}
+ .milestones button strong{font-size:17px}
+ .compare button{font-size:13px;grid-template-columns:123px 1fr 18px 66px;gap:5px}
+ .jobrow{gap:6px;font-size:13px}
+ .row.below{flex-wrap:wrap}
+ .journey h3{font-size:21px}
+ .legend{font-size:12px;gap:6px 9px}
+ .legend span:before{width:16px;margin-right:4px}
+ .legend small{margin:0}
+ .map .station text{font-size:24px}
+ .map .time text{font-size:21px}
+ .edges{grid-template-columns:1fr}
+ .cases button{font-size:13px;padding:8px}
+ .seg button{padding:9px 12px}
+ .below{gap:9px}
+}
+@media(max-width:465px){
+ h1,body:not(.index) h1{font-size:clamp(36px,9.7vw,46px)}
+ .brand small{margin-left:0;padding-left:10px}
+ .links a{font-size:11px}
+ .toolbar .link{max-width:113px;text-align:right}
+ .toolbar select{font-size:13px}
+ .legend{justify-content:flex-start}
+ .legend small{width:100%}
+ .fliprow{gap:12px}
+ .ticket{padding:17px}
+ .ticket h2{font-size:25px}
+ .label,.mono{font-size:10px}
+ .shiftControls .seg button{padding:9px}
+ .summary span{font-size:10px}
+ .summary{gap:6px}
+ .strip h3{font-size:18px}
+ .cases{gap:5px}
+ .cases button{padding:8px 6px;font-size:12px}
+ .refs{font-size:11px}
+ #curve text{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.milestones{align-items:stretch}
+.milestones button{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.milestones button span{margin-block:auto}
+#runResult p{margin-top:5px}
+</style>
+</head>
+<body class="proof">
+<div class="page">
+<nav aria-label="The Shortest Crossing">
+ <a class="brand" data-page="index" href="index.html"><svg viewBox="-24 -24 48 48" width="37" height="37" aria-hidden="true" fill="none" stroke="currentColor"><circle r="19"/><circle r="16.5" stroke-dasharray="1.5 3.68" stroke-width="3"/><path d="M0-23L4-4L23 0L4 4L0 23L-4 4L-23 0L-4-4Z" fill="#f8f5e9"/><path fill="currentColor" d="M0-23V0L4-4M23 0H0L4 4M0 23V0L-4 4M-23 0H0L-4-4"/><circle r="2.5" fill="currentColor"/></svg>CAPE <small>Demonstration 07</small></a>
+ <div class="links"><a data-page="index" href="index.html"><span>01</span>Departure board</a><a aria-current="page" data-page="proof" href="proof.html"><span>02</span>Proof of arrival</a><a data-page="timetable" href="timetable.html"><span>03</span>Evening timetable</a></div>
+</nav>
+<header><div><div class="label red">02 &nbsp; / &nbsp; The Shortest Crossing</div><h1>The Proof <em>of Arrival</em></h1></div><p>A route can be right before the planner has proved it. Follow the evidence one step at a time.</p></header>
+<noscript>Enable JavaScript or read the <a href="README.md">mathematical derivation</a>.</noscript>
+<main><div class="toolbar filters">
+ <label><span class="label">Railway</span><select id="network"></select></label>
+ <div class="seg" id="brief" role="group" aria-label="Objective"></div>
+ <label><span class="label">Stopping rule</span><select id="strategy"></select></label>
+</div>
+<div class="proofgrid">
+ <section class="trace">
+  <div class="row">
+   <div class="label">Search history</div><span class="mono" id="which"></span>
+  </div>
+  <div class="row scrub"><button id="prev" aria-label="Previous expansion">←</button><input type="range" id="scrub" min="1" aria-label="Expansion"><button id="next" aria-label="Next expansion">→</button></div>
+  <div class="milestones" id="milestones"></div>
+  <div class="row explanation"><h2 id="point"></h2><span id="phase" class="label"></span></div>
+  <div id="limitChart"></div>
+  <p class="small" id="testText" aria-live="polite"></p>
+  <div class="frontier">
+   <div class="row label"><span>Open paths</span><span>Elapsed time</span></div>
+   <div id="branches"></div>
+  </div>
+  <p class="small" id="checked"></p>
+ </section>
+ <aside class="mini">
+  <div id="map" class="map"></div>
+  <div class="row below"><span id="pathName"></span><a href="index.html" data-page="index">Open map →</a></div>
+  <div class="row tag"><span class="label" id="priceTitle">Cost per new bound</span><div class="seg" id="price" role="group" aria-labelledby="priceTitle"></div></div>
+  <div class="total" id="costs"></div>
+  <div id="runResult"></div>
+ </aside>
+</div>
+<div class="row below"><span>Travel times are in minutes. Inspecting a leg or validating one costs one work unit.</span><button class="link" id="reset">Start over ↻</button></div>
+<section class="lesson">
+ <div><span class="label red">The price of certainty</span><h2>When should you finish the search?</h2><p class="small">Compare two fastest-route requests at the current price.</p>
+ <div class="row cases"><button id="easy">High ground</button><button id="hard">Outer loop</button></div></div>
+ <div class="compare" id="compare"></div>
+</section>
+</main>
+<footer>
+ <div class="refs"><a href="README.md">Derivation</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Audit</a></div>
+ <a class="next" data-page="timetable" href="timetable.html">The Evening Timetable →</a>
+</footer>
+</div>
+<script>
+'use strict'
+// Directed timetables. The search state contains only work already inspected.
+const networks = {
+ detour:'SP14 SA6 SB15 AP5 BP1',
+ twin:'SP14 SA6 SB15 AP10 BP1',
+ clear:'SP14 SA14 SB16 AP2 AC1 BP1 BD2 CP1 DP1',
+ tie:'SP14 SA6 SB15 AP8 BP1',
+ late:'SP18 SA9 SB16 AP9 BP1',
+ weak:'SP14 SA4 SB3 AP12 AC1 BP9 BD2 CP12 DP8',
+ rescue:'SP19 SA8 SB4 AP10 BP8',
+ link:'SA4 SB6 AP12 AC3 BP12 BD3 CP5 DP2'
+}
+const rules=['first','fixed','all','enough']
+const orders=['forward','reverse','ferry']
+const prices=[0,1,2,3]
+const deadline=15
+function parseEdge(s){
+ if(!/^[A-Z]{2}[1-9]\d*$/.test(s))throw Error('Bad leg')
+ return [s[0],s[1],Number(s.slice(2))]
+}
+function search(edges){
+ const graph=edges.map(parseEdge)
+ const pending=[['S',0]],steps=[]
+ let route=null,time=null,work=0
+ while(pending.length){
+   const [path,elapsed]=pending.shift()
+   for(const [u,v,length] of graph){
+     if(u!==path.at(-1))continue
+     work++
+     if(path.includes(v))continue
+     const next=path+v,minutes=elapsed+length
+     if(v!=='P')pending.push([next,minutes])
+     else if(time===null||minutes<time){route=next;time=minutes}
+   }
+   steps.push({expanded:path,work,open:pending.slice(),route,time})
+ }
+ return steps
+}
+// Evidence available at a boundary. The worker consumes this test only at
+// its selected checkpoints. All other uses are retrospective annotations.
+function evidence(step,brief){
+ const candidate=step.time!==null
+ const direct=brief==='F'&&candidate&&step.time<=deadline
+ const needed=!candidate||direct?[]:step.open
+ const blocks=needed.filter(([,t])=>brief==='F'?t<=deadline:t<step.time)
+ const sufficient=candidate?blocks.length===0:step.open.length===0
+ return {needed,blocks,sufficient,answer:!candidate||(brief==='F'&&!direct)?'NONE':step.route}
+}
+function inspect(steps,brief,rule,manual=0){
+ const checked=new Set(),tests=[]
+ for(const [i,s] of steps.entries()){
+   const end=!s.open.length
+   if(!end&&(s.time===null||(manual?i+1<manual:rule==='all'||(rule==='fixed'&&i<1))))continue
+   const e=evidence(s,brief)
+   const fresh=e.needed.map(pair=>pair[0]).filter(path=>!checked.has(path))
+   for(const path of fresh)checked.add(path)
+   tests.push([i+1,fresh])
+   if(!manual&&rule==='enough'&&!e.sufficient)continue
+   const legs=e.answer==='NONE'?0:e.answer.length-1
+   return {rule,stop:i+1,answer:e.answer,certified:e.sufficient,tests,
+     costs:[s.work,checked.size,legs,prices.map(b=>s.work+b*checked.size+legs)]}
+ }
+ throw Error('Exhaustion must permit stopping')
+}
+// Offline adjudication can see the optimum. No policy can consult it.
+function assess(map,brief,attempt){
+ const {rule,stop,answer,certified,tests,costs}=attempt
+ const duration=map.steps[stop-1].time
+ const possible=map.best!==null&&(brief==='T'||map.best<=deadline)
+ let correct=!possible
+ if(answer!=='NONE'){
+   const legs=map.edges.map(parseEdge)
+   if(!/^S[A-Z]*P$/.test(answer)||new Set(answer).size!==answer.length)throw Error('Invalid journey')
+   let minutes=0
+   for(let i=1;i<answer.length;i++){
+     const leg=legs.find(([u,v])=>u===answer[i-1]&&v===answer[i])
+     if(!leg)throw Error('Missing leg')
+     minutes+=leg[2]
+   }
+   if(minutes!==duration||costs[2]!==answer.length-1)throw Error('Validation error')
+   correct=possible&&(brief==='F'?minutes<=deadline:minutes===map.best)
+ }
+ return {rule,stop,answer,verdict:!correct?'wrong':certified?'verified':'unproved',tests,costs}
+}
+function jobFor(map,brief){
+ const first=map.steps.findIndex(s=>s.route!==null)+1
+ const sufficient=map.steps.findIndex(s=>evidence(s,brief).sufficient)+1
+ const runs=rules.map(rule=>assess(map,brief,inspect(map.steps,brief,rule)))
+ return {id:map.id+'-'+brief,first,sufficient,runs}
+}
+function arranged(jobs,order){
+ if(order==='reverse')return jobs.slice().reverse()
+ if(order==='ferry')return ['F','T'].flatMap(t=>jobs.filter(j=>j.id.endsWith(t)))
+ return jobs.slice()
+}
+function schedule(jobs,order,b,rule){
+ let elapsed=0
+ const finish=arranged(jobs,order).map(j=>elapsed+=j.runs[rules.indexOf(rule)].costs[3][b])
+ return {order,b,rule,finish}
+}
+function ledger(jobs,queue,budget){
+ const {order,b,rule,finish}=queue
+ const count={verified:0,unproved:0,wrong:0,unfinished:0}
+ const rows=arranged(jobs,order).map((job,i)=>{
+   const run=job.runs[rules.indexOf(rule)],start=finish[i]-run.costs[3][b]
+   const verdict=finish[i]<=budget?run.verdict:'unfinished'
+   const spent=Math.max(0,Math.min(finish[i],budget)-start)
+   count[verdict]++
+   return {id:job.id,run,start,finish:finish[i],spent,verdict}
+ })
+ const spent=rows.reduce((v,x)=>v+x.spent,0)
+ return {rows,count,spent,left:budget-spent}
+}
+
+;
+const record={"seal":"c799a24ad9f03aa41ebd03d31cbca20cc39dce8167824462e0b273c1a16c0aad","maps":[{"id":"detour","edges":["SP14","SA6","SB15","AP5","BP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",6],["SB",15]],"route":"SP","time":14},{"expanded":"SA","work":4,"open":[["SB",15]],"route":"SAP","time":11},{"expanded":"SB","work":5,"open":[],"route":"SAP","time":11}],"best":11},{"id":"twin","edges":["SP14","SA6","SB15","AP10","BP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",6],["SB",15]],"route":"SP","time":14},{"expanded":"SA","work":4,"open":[["SB",15]],"route":"SP","time":14},{"expanded":"SB","work":5,"open":[],"route":"SP","time":14}],"best":14},{"id":"clear","edges":["SP14","SA14","SB16","AP2","AC1","BP1","BD2","CP1","DP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",14],["SB",16]],"route":"SP","time":14},{"expanded":"SA","work":5,"open":[["SB",16],["SAC",15]],"route":"SP","time":14},{"expanded":"SB","work":7,"open":[["SAC",15],["SBD",18]],"route":"SP","time":14},{"expanded":"SAC","work":8,"open":[["SBD",18]],"route":"SP","time":14},{"expanded":"SBD","work":9,"open":[],"route":"SP","time":14}],"best":14},{"id":"tie","edges":["SP14","SA6","SB15","AP8","BP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",6],["SB",15]],"route":"SP","time":14},{"expanded":"SA","work":4,"open":[["SB",15]],"route":"SP","time":14},{"expanded":"SB","work":5,"open":[],"route":"SP","time":14}],"best":14},{"id":"late","edges":["SP18","SA9","SB16","AP9","BP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",9],["SB",16]],"route":"SP","time":18},{"expanded":"SA","work":4,"open":[["SB",16]],"route":"SP","time":18},{"expanded":"SB","work":5,"open":[],"route":"SBP","time":17}],"best":17},{"id":"weak","edges":["SP14","SA4","SB3","AP12","AC1","BP9","BD2","CP12","DP8"],"steps":[{"expanded":"S","work":3,"open":[["SA",4],["SB",3]],"route":"SP","time":14},{"expanded":"SA","work":5,"open":[["SB",3],["SAC",5]],"route":"SP","time":14},{"expanded":"SB","work":7,"open":[["SAC",5],["SBD",5]],"route":"SBP","time":12},{"expanded":"SAC","work":8,"open":[["SBD",5]],"route":"SBP","time":12},{"expanded":"SBD","work":9,"open":[],"route":"SBP","time":12}],"best":12},{"id":"rescue","edges":["SP19","SA8","SB4","AP10","BP8"],"steps":[{"expanded":"S","work":3,"open":[["SA",8],["SB",4]],"route":"SP","time":19},{"expanded":"SA","work":4,"open":[["SB",4]],"route":"SAP","time":18},{"expanded":"SB","work":5,"open":[],"route":"SBP","time":12}],"best":12},{"id":"link","edges":["SA4","SB6","AP12","AC3","BP12","BD3","CP5","DP2"],"steps":[{"expanded":"S","work":2,"open":[["SA",4],["SB",6]],"route":null,"time":null},{"expanded":"SA","work":4,"open":[["SB",6],["SAC",7]],"route":"SAP","time":16},{"expanded":"SB","work":6,"open":[["SAC",7],["SBD",9]],"route":"SAP","time":16},{"expanded":"SAC","work":7,"open":[["SBD",9]],"route":"SACP","time":12},{"expanded":"SBD","work":8,"open":[],"route":"SBDP","time":11}],"best":11}],"jobs":[{"id":"detour-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SAP","verdict":"verified","tests":[[2,[]]],"costs":[4,0,2,[6,6,6,6]]},{"rule":"all","stop":3,"answer":"SAP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"detour-T","first":1,"sufficient":2,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SAP","verdict":"verified","tests":[[2,["SB"]]],"costs":[4,1,2,[6,7,8,9]]},{"rule":"all","stop":3,"answer":"SAP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":2,"answer":"SAP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]]],"costs":[4,2,2,[6,8,10,12]]}]},{"id":"twin-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,[]]],"costs":[4,0,1,[5,5,5,5]]},{"rule":"all","stop":3,"answer":"SP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"twin-T","first":1,"sufficient":2,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"unproved","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,["SB"]]],"costs":[4,1,1,[5,6,7,8]]},{"rule":"all","stop":3,"answer":"SP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"enough","stop":2,"answer":"SP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]]],"costs":[4,2,1,[5,7,9,11]]}]},{"id":"clear-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"all","stop":5,"answer":"SP","verdict":"verified","tests":[[5,[]]],"costs":[9,0,1,[10,10,10,10]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"clear-T","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,["SB","SAC"]]],"costs":[5,2,1,[6,8,10,12]]},{"rule":"all","stop":5,"answer":"SP","verdict":"verified","tests":[[5,[]]],"costs":[9,0,1,[10,10,10,10]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]}]},{"id":"tie-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,[]]],"costs":[4,0,1,[5,5,5,5]]},{"rule":"all","stop":3,"answer":"SP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"tie-T","first":1,"sufficient":2,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"unproved","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,["SB"]]],"costs":[4,1,1,[5,6,7,8]]},{"rule":"all","stop":3,"answer":"SP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"enough","stop":2,"answer":"SP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]]],"costs":[4,2,1,[5,7,9,11]]}]},{"id":"late-F","first":1,"sufficient":2,"runs":[{"rule":"first","stop":1,"answer":"NONE","verdict":"unproved","tests":[[1,["SA","SB"]]],"costs":[3,2,0,[3,5,7,9]]},{"rule":"fixed","stop":2,"answer":"NONE","verdict":"verified","tests":[[2,["SB"]]],"costs":[4,1,0,[4,5,6,7]]},{"rule":"all","stop":3,"answer":"NONE","verdict":"verified","tests":[[3,[]]],"costs":[5,0,0,[5,5,5,5]]},{"rule":"enough","stop":2,"answer":"NONE","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]]],"costs":[4,2,0,[4,6,8,10]]}]},{"id":"late-T","first":1,"sufficient":3,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"wrong","tests":[[2,["SB"]]],"costs":[4,1,1,[5,6,7,8]]},{"rule":"all","stop":3,"answer":"SBP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":3,"answer":"SBP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]],[3,[]]],"costs":[5,2,2,[7,9,11,13]]}]},{"id":"weak-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"all","stop":5,"answer":"SBP","verdict":"verified","tests":[[5,[]]],"costs":[9,0,2,[11,11,11,11]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"weak-T","first":1,"sufficient":5,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[5,2,1,[6,8,10,12]]},{"rule":"all","stop":5,"answer":"SBP","verdict":"verified","tests":[[5,[]]],"costs":[9,0,2,[11,11,11,11]]},{"rule":"enough","stop":5,"answer":"SBP","verdict":"verified","tests":[[1,["SA","SB"]],[2,["SAC"]],[3,["SBD"]],[4,[]],[5,[]]],"costs":[9,4,2,[11,15,19,23]]}]},{"id":"rescue-F","first":1,"sufficient":3,"runs":[{"rule":"first","stop":1,"answer":"NONE","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,0,[3,5,7,9]]},{"rule":"fixed","stop":2,"answer":"NONE","verdict":"wrong","tests":[[2,["SB"]]],"costs":[4,1,0,[4,5,6,7]]},{"rule":"all","stop":3,"answer":"SBP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":3,"answer":"SBP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]],[3,[]]],"costs":[5,2,2,[7,9,11,13]]}]},{"id":"rescue-T","first":1,"sufficient":3,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SAP","verdict":"wrong","tests":[[2,["SB"]]],"costs":[4,1,2,[6,7,8,9]]},{"rule":"all","stop":3,"answer":"SBP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":3,"answer":"SBP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]],[3,[]]],"costs":[5,2,2,[7,9,11,13]]}]},{"id":"link-F","first":2,"sufficient":4,"runs":[{"rule":"first","stop":2,"answer":"NONE","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[4,2,0,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"NONE","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[4,2,0,[4,6,8,10]]},{"rule":"all","stop":5,"answer":"SBDP","verdict":"verified","tests":[[5,[]]],"costs":[8,0,3,[11,11,11,11]]},{"rule":"enough","stop":4,"answer":"SACP","verdict":"verified","tests":[[2,["SB","SAC"]],[3,["SBD"]],[4,[]]],"costs":[7,3,3,[10,13,16,19]]}]},{"id":"link-T","first":2,"sufficient":5,"runs":[{"rule":"first","stop":2,"answer":"SAP","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[4,2,2,[6,8,10,12]]},{"rule":"fixed","stop":2,"answer":"SAP","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[4,2,2,[6,8,10,12]]},{"rule":"all","stop":5,"answer":"SBDP","verdict":"verified","tests":[[5,[]]],"costs":[8,0,3,[11,11,11,11]]},{"rule":"enough","stop":5,"answer":"SBDP","verdict":"verified","tests":[[2,["SB","SAC"]],[3,["SBD"]],[4,[]],[5,[]]],"costs":[8,3,3,[11,14,17,20]]}]}],"queues":[{"order":"forward","b":0,"rule":"first","finish":[4,8,12,16,20,24,28,32,35,39,43,47,50,54,58,64]},{"order":"forward","b":0,"rule":"fixed","finish":[6,12,17,22,28,34,39,44,48,53,59,65,69,75,79,85]},{"order":"forward","b":0,"rule":"all","finish":[7,14,20,26,36,46,52,58,63,70,81,92,99,106,117,128]},{"order":"forward","b":0,"rule":"enough","finish":[4,10,14,19,23,27,31,36,40,47,51,62,69,76,86,97]},{"order":"forward","b":1,"rule":"first","finish":[4,10,14,20,24,30,34,40,45,51,55,61,66,72,78,86]},{"order":"forward","b":1,"rule":"fixed","finish":[6,13,18,24,30,38,43,49,54,60,66,74,79,86,92,100]},{"order":"forward","b":1,"rule":"all","finish":[7,14,20,26,36,46,52,58,63,70,81,92,99,106,117,128]},{"order":"forward","b":1,"rule":"enough","finish":[4,12,16,23,27,33,37,44,50,59,63,78,87,96,109,123]},{"order":"forward","b":2,"rule":"first","finish":[4,12,16,24,28,36,40,48,55,63,67,75,82,90,98,108]},{"order":"forward","b":2,"rule":"fixed","finish":[6,14,19,26,32,42,47,54,60,67,73,83,89,97,105,115]},{"order":"forward","b":2,"rule":"all","finish":[7,14,20,26,36,46,52,58,63,70,81,92,99,106,117,128]},{"order":"forward","b":2,"rule":"enough","finish":[4,14,18,27,31,39,43,52,60,71,75,94,105,116,132,149]},{"order":"forward","b":3,"rule":"first","finish":[4,14,18,28,32,42,46,56,65,75,79,89,98,108,118,130]},{"order":"forward","b":3,"rule":"fixed","finish":[6,15,20,28,34,46,51,59,66,74,80,92,99,108,118,130]},{"order":"forward","b":3,"rule":"all","finish":[7,14,20,26,36,46,52,58,63,70,81,92,99,106,117,128]},{"order":"forward","b":3,"rule":"enough","finish":[4,16,20,31,35,45,49,60,70,83,87,110,123,136,155,175]},{"order":"reverse","b":0,"rule":"first","finish":[6,10,14,17,21,25,29,32,36,40,44,48,52,56,60,64]},{"order":"reverse","b":0,"rule":"fixed","finish":[6,10,16,20,26,32,37,41,46,51,57,63,68,73,79,85]},{"order":"reverse","b":0,"rule":"all","finish":[11,22,29,36,47,58,65,70,76,82,92,102,108,114,121,128]},{"order":"reverse","b":0,"rule":"enough","finish":[11,21,28,35,46,50,57,61,66,70,74,78,83,87,93,97]},{"order":"reverse","b":1,"rule":"first","finish":[8,14,20,25,31,35,41,46,52,56,62,66,72,76,82,86]},{"order":"reverse","b":1,"rule":"fixed","finish":[8,14,21,26,34,40,46,51,57,62,70,76,82,87,94,100]},{"order":"reverse","b":1,"rule":"all","finish":[11,22,29,36,47,58,65,70,76,82,92,102,108,114,121,128]},{"order":"reverse","b":1,"rule":"enough","finish":[14,27,36,45,60,64,73,79,86,90,96,100,107,111,119,123]},{"order":"reverse","b":2,"rule":"first","finish":[10,18,26,33,41,45,53,60,68,72,80,84,92,96,104,108]},{"order":"reverse","b":2,"rule":"fixed","finish":[10,18,26,32,42,48,55,61,68,73,83,89,96,101,109,115]},{"order":"reverse","b":2,"rule":"all","finish":[11,22,29,36,47,58,65,70,76,82,92,102,108,114,121,128]},{"order":"reverse","b":2,"rule":"enough","finish":[17,33,44,55,74,78,89,97,106,110,118,122,131,135,145,149]},{"order":"reverse","b":3,"rule":"first","finish":[12,22,32,41,51,55,65,74,84,88,98,102,112,116,126,130]},{"order":"reverse","b":3,"rule":"fixed","finish":[12,22,31,38,50,56,64,71,79,84,96,102,110,115,124,130]},{"order":"reverse","b":3,"rule":"all","finish":[11,22,29,36,47,58,65,70,76,82,92,102,108,114,121,128]},{"order":"reverse","b":3,"rule":"enough","finish":[20,39,52,65,88,92,105,115,126,130,140,144,155,159,171,175]},{"order":"ferry","b":0,"rule":"first","finish":[4,8,12,16,19,23,26,30,34,38,42,46,50,54,58,64]},{"order":"ferry","b":0,"rule":"fixed","finish":[6,11,17,22,26,32,36,40,46,51,57,62,67,73,79,85]},{"order":"ferry","b":0,"rule":"all","finish":[7,13,23,29,34,45,52,63,70,76,86,92,99,110,117,128]},{"order":"ferry","b":0,"rule":"enough","finish":[4,8,12,16,20,24,31,41,47,52,56,61,68,79,86,97]},{"order":"ferry","b":1,"rule":"first","finish":[4,8,12,16,21,25,30,36,42,48,54,60,66,72,78,86]},{"order":"ferry","b":1,"rule":"fixed","finish":[6,11,17,22,27,33,38,44,51,57,65,71,77,85,92,100]},{"order":"ferry","b":1,"rule":"all","finish":[7,13,23,29,34,45,52,63,70,76,86,92,99,110,117,128]},{"order":"ferry","b":1,"rule":"enough","finish":[4,8,12,16,22,26,35,48,56,63,69,76,85,100,109,123]},{"order":"ferry","b":2,"rule":"first","finish":[4,8,12,16,23,27,34,42,50,58,66,74,82,90,98,108]},{"order":"ferry","b":2,"rule":"fixed","finish":[6,11,17,22,28,34,40,48,56,63,73,80,87,97,105,115]},{"order":"ferry","b":2,"rule":"all","finish":[7,13,23,29,34,45,52,63,70,76,86,92,99,110,117,128]},{"order":"ferry","b":2,"rule":"enough","finish":[4,8,12,16,24,28,39,55,65,74,82,91,102,121,132,149]},{"order":"ferry","b":3,"rule":"first","finish":[4,8,12,16,25,29,38,48,58,68,78,88,98,108,118,130]},{"order":"ferry","b":3,"rule":"fixed","finish":[6,11,17,22,29,35,42,52,61,69,81,89,97,109,118,130]},{"order":"ferry","b":3,"rule":"all","finish":[7,13,23,29,34,45,52,63,70,76,86,92,99,110,117,128]},{"order":"ferry","b":3,"rule":"enough","finish":[4,8,12,16,26,30,43,62,74,85,95,106,119,142,155,175]}],"observed":{"P1":[[14,1,2,11],[14,1,2,14]],"P2":[[6,3,2,5],[9,0,1,6],[8,0,0,8],[10,0,0,6]],"P3":[86,100,128,123],"P4":[97,123,149,175],"P5":[[11,15],[10,6]],"P6":[0,4]}}
+const pageId="proof"
+;
+const $=id=>document.getElementById(id)
+const all=sel=>Array.from(document.querySelectorAll(sel))
+const params=new URLSearchParams(location.hash.slice(1))
+const choose=(key,list,def)=>list.includes(params.get(key))?params.get(key):def
+function number(key,lo,hi,def){
+ const val=params.get(key)
+ return val&&/^\d{1,3}$/.test(val)&&+val>=lo&&+val<=hi?+val:def
+}
+const pad=v=>String(v).padStart(2,'0')
+const units=n=>n+' unit'+(n===1?'':'s')
+const maps=record.maps
+const mapIds=maps.map(m=>m.id)
+const names=['Alder line','Alder line · Twin','High ground','East junction','Night express','Outer loop','South connection','Two transfers']
+const titleOf=id=>names[mapIds.indexOf(id)]
+const stations={S:'Central',P:'Pier',A:'Alder',B:'Birch',C:'Cedar',D:'Dock'}
+const ruleNames={first:'First candidate',fixed:'Two expansions',all:'Exhaustive',enough:'Sufficient evidence'}
+const briefs={F:'Catch the ferry',T:'Fastest journey'}
+const statusNames={verified:'Verified',unproved:'Correct, unproved',wrong:'Wrong',unfinished:'Unfinished'}
+const routeName=path=>path==='NONE'?'No qualifying trip':path?Array.from(path,v=>stations[v]).join(' → '):'No route found yet'
+const lower=s=>s.open.length?Math.min(...s.open.map(x=>x[1])):Infinity
+const fmt=x=>x===Infinity?'∞':x===null?'—':String(x)
+const currentMap=()=>maps.find(m=>m.id===id)
+const currentJob=()=>record.jobs.find(j=>j.id===id+'-'+brief)
+const currentStep=()=>currentMap().steps[step-1]
+const selectedRun=()=>currentJob().runs[rules.indexOf(rule)]
+const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on))
+let id=choose('map',mapIds,'detour'),brief=choose('brief',['F','T'],pageId==='proof'?'T':'F')
+let b=number('b',0,3,1),rule=choose('rule',rules,'enough')
+let step=number('step',1,currentMap().steps.length,currentJob().first)
+let budget=number('budget',0,192,60),order=choose('order',orders,'forward')
+// A manual decision belongs to one passenger at one search boundary.
+// A change in the price can reprice the same evidence.
+const manualStop=number('commit',0,1,0)&&currentStep().route?{id,brief,step}:null
+function sync(extra={}){
+ const sameStop=manualStop?.id===id&&manualStop.brief===brief&&manualStop.step===step
+ const state={map:id,brief,step,b,rule,budget,order,commit:+sameStop,...extra}
+ const hash='#'+new URLSearchParams(state)
+ if(location.hash!==hash)history.replaceState(null,'',hash)
+ all('[data-page]').forEach(a=>{
+   // Only an explicit request for the full job jumps to the rule's stopping point.
+   const target=a.hasAttribute('data-full-job')?selectedRun().stop:step
+   const suffix=target===step?hash:'#'+new URLSearchParams({...state,step:target,commit:0})
+   a.setAttribute('href',a.dataset.page+'.html'+suffix)
+ })
+}
+function reset(){history.replaceState(null,'',location.pathname);location.reload()}
+function initControls(change){
+ if($('network')){
+   $('network').innerHTML=mapIds.map((key,i)=>'<option value="'+key+'">'+pad(i+1)+' · '+names[i]+'</option>').join('')
+   $('network').onchange=e=>{id=e.target.value;step=currentJob().first;change('network')}
+ }
+ if($('brief')){
+   $('brief').innerHTML=Object.entries(briefs).map(([v,name])=>'<button data-brief="'+v+'">'+name+'</button>').join('')
+   all('[data-brief]').forEach(t=>t.onclick=()=>{brief=t.dataset.brief;change('brief')})
+ }
+ if($('price')){
+   $('price').innerHTML=prices.map(v=>'<button data-price="'+v+'">'+v+'</button>').join('')
+   all('[data-price]').forEach(t=>t.onclick=()=>{b=+t.dataset.price;change('price')})
+ }
+ $('reset').onclick=reset
+}
+function showControls(){
+ if($('network'))$('network').value=id
+ all('[data-brief]').forEach(t=>pressed(t,t.dataset.brief===brief))
+ all('[data-price]').forEach(t=>pressed(t,+t.dataset.price===b))
+}
+function diagnosis(m,s,run){
+ if(run.verdict==='wrong')return run.answer==='NONE'?'A timely train was still possible.':'A faster train was still possible.'
+ if(run.verdict==='unproved')return 'The answer happens to be correct. The open paths still left room for a different answer.'
+ if(brief==='F'&&s.time!==null&&s.time<=deadline)return 'The checked route arrives within 15 minutes. Finding a shorter one is optional.'
+ if(!s.open.length)return 'Every possible journey has been examined.'
+ if(brief==='F')return 'Every complete route is late, and all open paths already exceed 15 minutes.'
+ return 'No open path can beat the best journey. A tie would also satisfy the request.'
+}
+
+;
+// A drawn harbour chart. Distances, stations and the search live in the overlay.
+// This function emits only decorative geometry and uses no shared SVG identifiers.
+function harborScene() {
+  const paper='#fbf6e6', sea='#b8d7d5', waterInk='#548b94', naval='#203d4a'
+  const cream='#fff7df', red='#bd482d'
+  const line=(d,stroke,w=.7,fill='none',opacity=1)=>
+    '<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+w+'" fill="'+fill+'" opacity="'+opacity+'"/>'
+  const dots=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+  const dot=(x,y,r,fill,edge='none',w=.55)=>
+    '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+w+'"/>'
+  const group=(pos,art)=>'<g transform="'+pos+'">'+art+'</g>'
+  const fixed=n=>Math.round(n*10)/10
+  const place=(x,y,art)=>group('translate('+fixed(x)+' '+fixed(y)+')',art)
+  const marks=(points,fn)=>points.map(pt=>fn(...pt)).join('')
+  const tree=(x,y,k=1)=>group('translate('+fixed(x)+' '+fixed(y)+') scale('+k+')',
+    line('M0 1v3.4m-1.4-2.9h2.8','#8e9267',.64)+dot(0,-1,2.2,'#b1b683','#898d65')+
+    line('M-1.4-.6q0-1.4 1.5-1.8',paper,.7))
+  const street=(d,size=7)=>line(d,'#b5a585',size+1.35)+line(d,paper,size)
+  // Adjacent districts share corner junctions. Interpolate along their
+  // boundaries so the side streets follow the contours of the neighbourhood.
+  const junctions=[
+    [[-38,-23],[118,-24],[292,-28],[494,-23],[684,-46]],
+    [[-35,144],[145,108],[326,143],[491,104],[687,133]],
+    [[-38,254],[161,263],[303,245],[518,273],[686,238]],
+    [[-26,412],[104,431],[334,418],[500,426],[688,415]]
+  ]
+  const sizes=[[5,5,6,7],[5,5,5,6],[5,6,6,6]]
+  const fills=['#ede2c6','#e7d6b5','#efdfc5','#e3d1ae','#f3e5cb']
+  let town=''
+  for(let row=0;row<3;row++)for(let col=0;col<4;col++){
+    const nx=sizes[row][col],ny=row===1?4:5
+    const [a,b]=junctions[row].slice(col,col+2)
+    const [c,d]=junctions[row+1].slice(col,col+2)
+    const pt=(x,y)=>[0,1].map(i=>fixed((1-y)*((1-x)*a[i]+x*b[i])+y*((1-x)*c[i]+x*d[i]))).join(' ')
+    const lot=(x,y,w,h)=>'M'+pt(x,y)+'L'+pt(x+w,y)+' '+pt(x+w,y+h)+' '+pt(x,y+h)+'Z'
+    const paths=fills.map(()=>[])
+    let courtyards='',seams=''
+    for(let v=0;v<ny;v++)for(let u=0;u<nx;u++){
+      const code=u*41+v*27+col*23+row*17+u*v*7
+      const x=(u+.06)/nx,y=(v+.06)/ny,w=.88/nx,h=.88/ny
+      paths[code%fills.length].push(lot(x,y,w,h))
+      if(code%5===2){
+        courtyards+=lot(x+w*.23,y+h*.21,w*.54,h*.58)
+      }else if(code%3===0){
+        seams+='M'+pt(x+w*.55,y)+'L'+pt(x+w*.55,y+h)
+      }else if(code%4===1){
+        seams+='M'+pt(x,y+h*.4)+'L'+pt(x+w,y+h*.4)
+      }
+    }
+    town+=paths.map((p,i)=>line(p.join(''),'#c1af8c',.54,fills[i])).join('')+
+      line(courtyards,'#c6b99f',.5,paper)+line(seams,paper,1.3)
+  }
+  town+=street('M-25 142L145 108L326 143L491 104L695 134M-20 255L161 263L303 245L518 273L686 238M115 -35L145 108L161 263L104 431M288 -49L326 143L303 245L334 418M498 -48L491 104L518 273L500 426')
+  town+=street('M-24 32L145 108L303 245L470 410M210 -18L326 143L518 273L660 387M-24 353L161 263L326 143Q394 81 423 -10M158 419L303 245L491 104L594 -16',8.7)
+  town+=street('M-16 212Q17 199 56 207T145 213Q243 175 326 181T526 182Q604 149 663 168',5)
+  // Gardens and walks.
+  town+=line('M-12 45L47 70L32 103L-12 113ZM179 19L222 12L270 79L204 93L176 67ZM-5 255L72 259L76 298L-5 335ZM395 278L479 290L483 370L418 366L397 343ZM531 43L576 16L612 34L601 109L528 94ZM224 366L282 303L296 398L228 398Z','#9b9d70',1,'#cbd0a0')
+  town+=line('M184 36L258 63M202 91L222 13M-3 309L72 260M-2 273L74 293M397 289L482 361M416 365L468 289M527 94L610 33M537 41Q593 50 579 106M240 371L293 381',paper,2.7)
+  town+=marks([[12,78],[28,86],[180,51],[191,54],[241,67],[237,75],[197,80],[59,296],[51,298],[48,274],[406,322],[415,340],[457,309],[464,322],[460,350],[543,81],[559,87],[588,55],[585,66],[556,41],[245,356],[264,345],[271,365]],(x,y)=>tree(x,y,1.5))
+  town+=dots(14,i=>tree(356+i*8,131-i*1.9))+dots(13,i=>tree(324+i*10,241+i*1.3))
+  town+=marks(junctions.slice(1,3).flatMap(r=>r.slice(1,4)),(x,y)=>
+    dot(x,y,11,paper,'#b1a17d',.94)+dot(x,y,5,'#c4c599','#a69f7d')+dot(x,y,1.6,'#a89b75'))
+  const coast='M643 -8L638 29Q637 43 649 61L667 87L666 106L654 113L655 136L646 145L647 168L655 180L655 210L645 221L649 259L664 278L662 308L651 320L652 352L643 367L642 400'
+  const promenade='M621 -8L618 36Q616 52 628 70L640 89L638 110L625 138L629 191L622 220L628 265L640 280L637 307L629 320L627 356L620 371L619 405'
+  town+=street(promenade,12)+line(promenade,'#d0c19e',.85)
+  town+=dots(10,i=>tree(615,135+i*13,1.22))+dots(7,i=>tree(610,6+i*10,1.13))
+  const shore=coast+'L818 405V-8Z'
+  let ocean=line(coast,paper,12)+line(coast,'#ae9977',8)+line(coast,'#ece2c6',6)+line(shore,'#517c7c',1.25,sea)
+  // Soundings and engraved wavelets, in several repeating shoals.
+  for(const dx of [4,8,13,19,26,34]){
+    ocean+=place(dx,0,line(coast,'#599799',.68,'none',.6-dx/88))
+  }
+  let ripples='',lights=''
+  for(let h=0;h<47;h++)for(let i=0;i<3;i++){
+    const x=677+45*i+(h*29+i*17)%26,y=h*8.5+((h*i)%6)
+    const len=(i*11+h*3)%15+5
+    ripples+='M'+x+' '+y+'q3 -1.8 6 0t6 0h'+len
+    lights+='M'+(x+5)+' '+(y+2)+'h'+len
+  }
+  ocean+=line(ripples,waterInk,.57,'none',.41)+line(lights,'#fffae8',.92,'none',.73)
+  function jetty(x,y,w){
+    return place(x,y,line('M0 3h'+w,'#7ba39c',7)+line('M0 0h'+w,'#685e47',6)+line('M0 0h'+w,'#e5c28e',4.6)+
+      dots(Math.floor(w/6),i=>line('M'+(i*6+3)+' -2v4','#9f8258',.6))+
+      dot(w-2,-2.5,1.15,naval)+dot(w-2,2.5,1.15,naval))
+  }
+  ocean+=jetty(651,73,37)+jetty(659,139,21)+jetty(646,195,28)+jetty(650,246,35)+jetty(654,263,31)
+  // A breakwater and small harbour light.
+  ocean+=line('M644 357l45 -9 31 -23','#659294',12)+line('M644 354l45 -9 31 -23','#314c50',10)+line('M644 354l45 -9 31 -23','#d3bc91',8)+line('M644 352l44 -9 31 -23',cream,2)
+  ocean+=place(718,319,line('M-10 5L-8 1L-5 -1L-3 -24H3L5 -1L9 1L11 5Z',naval,.9,cream)+
+    line('M-4 -9H4L3 -15H-3Z',red,.8,red)+line('M-5 -23V-25H5V-23ZM-3 -25V-30H3V-25Z',naval,.8,'#efba5c')+
+    line('M-5 -30L0 -35L5 -30ZM-2 0V-5H1V0ZM-9 3H9V5H-9Z',naval,.8,naval)+line('M0 -34v-5M-5 -23v-5h10v5',naval,.75))
+  function sail(x,y,s) {
+    return group('translate('+x+' '+y+') scale('+s+')',
+      line('M-13 3h28M-6 6h14M-2 8h4',waterInk,.9)+
+      line('M-12 -1H13L8 3H-9Z',naval,.7,'#c07346')+line('M0 -1V-26',naval,1)+
+      line('M-2 -22Q-4 -12 -11 -4H-2ZM2 -18L11 -4H2Z','#779291',.6,cream)+line('M0 -25l-6 1 6 2Z',red,.5,red))
+  }
+  ocean+=sail(749,67,.88)+sail(727,83,.58)+sail(771,359,.8)
+  // A coastal packet steamer, starboard view. Use a dark hull and scarlet funnel
+  // to distinguish the destination from the cartographic marks behind it.
+  const ferry=place(730,198,
+    line('M-65 16H57M-46 20H36M-17 24H24M-51 23H-36M20 27h8M44 19h13M-19 27h14',waterInk,1.2)+
+    line('M-88 12q15 0 20 -2t21 1l16 2h60l13 -2q10 -1 17 -4l-4 4 9 1q-5 2 -23 4h-87Z',cream,1,cream)+
+    line('M-55 18h23m5 0h42m8 0h27m-66 4h17m9 0h12m-97 -7h15',cream,1.5)+
+    line('M-15 -32C-28 -29 -32 -40 -46 -37S-60 -44 -68 -44Q-60 -50 -51 -45C-40 -54 -29 -40 -22 -42Q-11 -44 -6 -36Z','#87aaaa',.55,'#8daca7',.8)+
+    line('M-10 -34Q-19 -42 -26 -39T-44 -41Q-50 -42 -56 -41',cream,.8,'none',.8)+
+    line('M-52 -3L-37 -29L-10 -8M-37 -28L26 -40L49 -8M26 -40L-6 -9',naval,.55)+
+    line('M-37 -3V-32M26 -5V-44M-41 -24h8M21 -34h10',naval,1.1)+
+    line('M26 -44L15 -42L26 -39Z',red,.7,red)+
+    line('M-14 -15l-3 -20h11l3 20Z',naval,1,red)+line('M-17 -35h11l.6 4h-11Z',naval,.8,naval)+
+    line('M-15 -29l1 9','#f9a875',1.2)+line('M-4 -19v-10h2v10',naval,.8,naval)+
+    line('M-49 0v-6h14v-7h8v-6h32v-5h13v11h15v7h15v6Z',naval,.86,cream)+
+    line('M-50 -6h99M-36 -13h70M-29 -19h51M3 -24h17M-47 -2h91',naval,.94)+
+    dots(12,i=>line('M'+(i*5-28)+' -11h2v2h-2Z',naval,.5,naval))+
+    dots(6,i=>line('M'+(i*5-18)+' -17h2v2h-2Z',naval,.5,naval))+
+    dots(3,i=>line('M'+(i*4+7)+' -22h2v2h-2Z',naval,.5,naval))+
+    dots(17,i=>line('M'+(i*5-40)+' -5v5',naval,.55))+
+    dots(2,i=>place(-31+i*15,-11,line('M-3 -2h12l-2 4h-8Z','#78503f',.8,'#e5ae65')))+
+    line('M-57 -2Q5 1 57 -5L48 7Q44 14 35 14H-40L-51 9Z',naval,1,naval)+
+    line('M-48 10H45L40 14H-40Z',red,.68,red)+
+    line('M-54 0Q3 3 55 -3','#eac07e',1.15)+
+    dots(16,i=>dot(-43+i*5.5,5.2-i*.09,.98,cream))+
+    dot(49,1,1.24,cream)+line('M-54 -2v-10l-7 1h7',naval,.7))
+  const birds=marks([[696,118,1],[708,108,.85],[726,116,.62],[770,265,.84],[754,273,.6],[763,252,.6]],(x,y,s)=>
+    group('translate('+x+' '+y+') scale('+s+')',line('M-7 -3Q-3 -4 0 0Q3 -5 7 -4Q2 -3 0 1Q-3 -2 -7 -3',naval,.6,naval)))
+  return '<g aria-hidden="true" pointer-events="none" stroke-linejoin="round" stroke-linecap="round"><rect width="800" height="390" fill="'+paper+'"/><g opacity=".54">'+town+'</g>'+ocean+birds+ferry+'</g>'
+}
+
+// The city is decorative. Every track, time label and station is generated
+// from the same recorded network used by the planner.
+function renderMap(target,m,s,winning=''){
+ const extra=m.edges.some(e=>e[1]==='C')
+ const pts={S:[85,195],P:[625,195],A:[extra?260:355,extra?86:82],B:[extra?260:355,extra?304:308],C:[483,58],D:[483,332]}
+ const lines={
+   SP:['M85 195H625',356,195,0],
+   SA:['M85 195L184 96Q'+(extra?'194 86 212 86H260':'198 82 219 82H355'),151,129,-45],
+   SB:['M85 195L184 294Q'+(extra?'194 304 212 304H260':'198 308 219 308H355'),151,261,45],
+   AP:extra?['M260 86L304 130Q313 139 327 139H554Q569 139 579 149L625 195',430,139,0]:
+    ['M355 82H490Q512 82 526 96L625 195',556,126,45],
+   BP:extra?['M260 304L304 260Q313 251 327 251H554Q569 251 579 241L625 195',430,251,0]:
+    ['M355 308H490Q512 308 526 294L625 195',556,264,-45],
+   AC:['M260 86L280 66Q288 58 303 58H483',364,58,0],
+   BD:['M260 304L280 324Q288 332 303 332H483',364,332,0],
+   CP:['M483 58L531 58Q545 58 555 68L615 128Q625 138 625 152V195',590,103,45],
+   DP:['M483 332H531Q545 332 555 322L615 262Q625 252 625 238V195',590,287,-45]
+ }
+ const open=s.open.map(t=>t[0]),nodes=new Set(),labels=[],tracks=[]
+ const seen=m.steps.slice(0,m.steps.indexOf(s)+1).map(t=>t.expanded.at(-1))
+ const hot=winning||s.route||''
+ for(const token of m.edges){
+  const [u,v,length]=parseEdge(token),leg=u+v
+  nodes.add(u);nodes.add(v)
+  const [d,x,y,a]=lines[leg]
+  const type=hot.includes(leg)?'hot':open.some(path=>path.includes(leg))?'open':seen.includes(u)?'done':'cold'
+  const path='<path d="'+d+'"/>'
+  tracks.push('<g class="line '+type+'"><g class="underlay">'+path+'</g>'+path+'</g>')
+  labels.push('<g class="time '+type+'" transform="translate('+x+' '+y+')"><rect x="-19" y="-15" width="38" height="30" rx="6"/><text y="7">'+length+'</text><path transform="rotate('+a+')" d="M27 -6L36 0L27 6Z"/></g>')
+ }
+ const stops=[...nodes].map(v=>{
+   const [x,y]=pts[v],major=v==='P'||v==='S'
+   const dy=major?42:y<195?-22:35
+   return '<g class="station" transform="translate('+x+' '+y+')"><circle r="'+(major?14:10)+'"/>'+(major?'<circle r="6" class="core"/>':'')+'<text y="'+dy+'">'+stations[v]+'</text></g>'
+ }).join('')
+ const label=m.edges.map(e=>{const [u,v,len]=parseEdge(e);return stations[u]+' to '+stations[v]+', '+len+' min'}).join('. ')
+ if(!target.firstElementChild)target.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 800 390"><g aria-hidden="true">'+harborScene()+'</g><g class="routes"></g></svg>'
+ target.firstElementChild.setAttribute('aria-label',label)
+ target.querySelector('.routes').innerHTML=tracks.join('')+labels.join('')+stops
+}
+function edgeList(m){
+ return m.edges.map(e=>{const [u,v,len]=parseEdge(e);return '<span>'+stations[u]+' → '+stations[v]+' <b>'+len+' min</b></span>'}).join('')
+}
+
+;
+
+;
+$('strategy').innerHTML=rules.map(r=>'<option value="'+r+'">'+ruleNames[r]+'</option>').join('')
+function bar(name,t,style,max){
+ const width=t===null||!Number.isFinite(t)?0:100*t/max
+ return '<div class="bar '+style+'"><div class="row"><span>'+name+'</span><b>'+fmt(t)+(Number.isFinite(t)?' min':'')+'</b></div><div class="track"><div style="width:'+width+'%"></div></div></div>'
+}
+function draw(){
+ showControls()
+ const m=currentMap(),s=currentStep(),job=currentJob(),run=selectedRun()
+ const check=evidence(s,brief),l=lower(s),ferry=brief==='F'
+ const [edges,bounds,legs,cost]=run.costs
+ $('strategy').value=rule
+ $('which').textContent='Step '+step+' of '+m.steps.length
+ $('scrub').max=m.steps.length;$('scrub').value=step
+ $('prev').disabled=step===1;$('next').disabled=step===m.steps.length
+ const points=[['First route',job.first],['Sufficient evidence',job.sufficient],['Actual stop',run.stop]]
+ $('milestones').innerHTML=points.map(([name,i],z)=>'<button id="milestone'+z+'" data-go="'+i+'" aria-pressed="'+(step===i)+'"><span>'+name+'</span><strong>Step '+i+'</strong></button>').join('')
+ all('[data-go]').forEach(t=>t.onclick=()=>{const focus=t.id;step=+t.dataset.go;draw();$(focus).focus({preventScroll:true})})
+ $('point').textContent=s.route===null?'No route yet':check.sufficient?'Enough evidence':'Still unresolved'
+ $('phase').textContent=step>run.stop?'After stop · replay':step===run.stop?'Planner stops here':'Before stop'
+ const bars=[['Best complete route · U',s.time,'candidate'],['Lowest open bound · L',l,'bound']]
+ if(ferry)bars.push(['Ferry deadline',15,'deadline'])
+ $('limitChart').innerHTML=bars.map(v=>bar(...v,20)).join('')
+ $('testText').textContent=!s.route?'The planner needs a complete journey to make a claim.':ferry&&s.time<=15?
+   s.time+' ≤ 15. Validating this journey is enough. Unfinished paths cannot make this train arrive late.':
+   (!s.open.length?'No open paths remain. ':ferry?'The best train is late. Ruling out the ferry requires L > 15. ':'A fastest journey requires U ≤ L. Here '+s.time+(check.sufficient?' ≤ ':' > ')+fmt(l)+'. ')+
+   (check.sufficient?(ferry?'The ferry cannot be reached on time.':'No remaining route can beat the candidate.'):'At least one path still needs attention.')
+ $('branches').innerHTML=s.open.map(([path,t])=>{
+   const blocking=check.blocks.some(([candidate])=>candidate===path)
+   const reason=!s.route?'Await a route':ferry&&s.time<=15?'No check needed':blocking?(ferry?'Could qualify':'Could be faster'):(ferry?'Too late':'Cannot improve')
+   return '<div class="branch row"><span>'+routeName(path)+'</span><span class="'+(blocking?'red':'teal')+'">'+reason+'</span><b>'+t+' min</b></div>'
+ }).join('')||'<div class="branch">All paths explored. The remaining bound is infinite.</div>'
+ const test=run.tests.find(([i])=>i===step)
+ const reused=check.needed.length-(test?.[1].length||0)
+ $('checked').textContent='Search so far · '+s.work+' legs inspected. '+(step>run.stop?'This step is outside the selected run.':!test?'The selected planner does not test here.':!check.needed.length?'No bounds to check.':test[1].length+' new bound checks, '+reused+' reused at this step.')
+ renderMap($('map'),m,s)
+ $('pathName').textContent=routeName(s.route)
+ $('costs').innerHTML='<span class="label">Whole job · '+ruleNames[rule]+'</span><h2>'+units(cost[b])+'</h2><p>'+edges+' search + '+bounds+' × '+b+' checks + '+legs+' validation</p>'
+ const answer=run.answer==='NONE'?'No timely journey':routeName(run.answer)+' · '+m.steps[run.stop-1].time+' min'
+ $('runResult').innerHTML='<strong>'+statusNames[run.verdict]+' at step '+run.stop+'.</strong> '+diagnosis(m,m.steps[run.stop-1],run)+'<p class="small">Submitted · '+answer+'</p>'
+ $('compare').innerHTML='<span class="label">Total work per rule</span>'+job.runs.map(r=>'<button data-rule="'+r.rule+'" aria-pressed="'+(r.rule===rule)+'"><span>'+ruleNames[r.rule]+'</span><span class="track"><i style="width:'+100*r.costs[3][b]/Math.max(...job.runs.map(v=>v.costs[3][b]))+'%"></i></span><strong>'+r.costs[3][b]+'</strong><small>'+statusNames[r.verdict]+'</small></button>').join('')
+ all('[data-rule]').forEach(t=>t.onclick=()=>{rule=t.dataset.rule;step=selectedRun().stop;draw();document.querySelector('[data-rule="'+rule+'"]').focus({preventScroll:true})})
+ sync()
+}
+initControls(draw)
+$('strategy').onchange=e=>{rule=e.target.value;draw()}
+$('prev').onclick=()=>{step--;draw()}
+$('next').onclick=()=>{step++;draw()}
+$('scrub').oninput=e=>{step=+e.target.value;draw()}
+function example(key){id=key;brief='T';rule='enough';step=selectedRun().stop;draw()}
+$('easy').onclick=()=>example('clear')
+$('hard').onclick=()=>example('weak')
+draw()
+
+</script>
+</body>
+</html>

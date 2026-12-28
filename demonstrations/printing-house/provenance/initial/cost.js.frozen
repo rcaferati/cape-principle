@@ -1,0 +1,96 @@
+let metric=['bytes','price'].includes(param.get('metric'))?param.get('metric'):'values'
+let whole=int('all',0,1,0)===1
+const custom=!target.every((x,i)=>x===correction(base,k)[i])
+if(custom){k=Math.max(1,difference(target,base.fields));whole=false}
+let preserve=custom
+const fitted=i=>whole?i+1:Math.min(k,i+1)
+const family=['#9f3d23','#14615a','#65547b']
+function atN(i){
+ const j=fitted(i)
+ const [, ,R,P,X]=record.sweep.find(r=>r[0]===i&&r[1]===j)
+ const bill=compare(i+1,j,fee,full,ext,unit)
+ const prices=[bill.r,bill.p,bill.x]
+ const rows=[R,P,X].slice(0,ext?3:2)
+ return {rows,prices,bill,j,work:rows.map((r,h)=>metric==='price'?prices[h].total:r[metric])}
+}
+function legend(el,labels,nums){
+ $(el).innerHTML=labels.map((name,i)=>'<span style="--tone:'+family[i]+'">'+name+' <strong>'+count(nums[i])+'</strong></span>').join('')
+}
+function chart(id,series,cap,levels,fmt,alt){
+ const node=$(id),w=Math.max(260,Math.round(node.clientWidth)),h=154,x0=46,x1=w-14
+ const x=i=>x0+(x1-x0)*(i-1)/11,y=v=>h-10-v*(h-22)/cap
+ const row=i=>'<line x1="'+x0+'" x2="'+x1+'" y1="'+y(i)+'" y2="'+y(i)+'" stroke="#cec7b5"/><text x="'+(x0-9)+'" y="'+(y(i)+4)+'" text-anchor="end">'+fmt(i)+'</text>'
+ const plot=series.map((values,j)=>{
+   const path=values.map((v,i)=>x(i+1)+','+y(v)).join(' ')
+   return '<g stroke="'+family[j]+'"><polyline points="'+path+'" fill="none" stroke-width="2.2" stroke-dasharray="'+['none','8 4','2 3'][j]+'"/>'+
+     values.map((v,i)=>'<circle cx="'+x(i+1)+'" cy="'+y(v)+'" r="'+(i+1===n?6-j:2.5)+'" stroke-width="1.7" fill="'+(i+1===n?family[j]:'#faf7ed')+'"/>').join('')+'</g>'
+ }).join('')
+ node.innerHTML='<svg role="img" aria-label="'+alt+'" viewBox="0 0 '+w+' '+h+'">'+levels.map(row).join('')+'<rect x="'+(x(n)-9)+'" y="2" width="18" height="'+(h-4)+'" fill="#ac8b4b" opacity=".16"/>'+plot+'</svg><div class="axis">'+seq(12,1).map(i=>'<button aria-label="'+i+' plates" data-num="'+i+'" style="left:'+x(i)+'px" aria-pressed="'+(n===i)+'">'+i+'</button>').join('')+'</div><div class="label">Plates</div>'
+ node.onclick=e=>{
+   const pt=e.target.closest('[data-num]'),graph=e.target.closest('svg')
+   if(!pt&&!graph)return
+   const t=pt?+pt.dataset.num:Math.min(12,Math.max(1,Math.round((e.clientX-node.getBoundingClientRect().left-x0)*11/(x1-x0))+1))
+   resizeToN(t)
+   if(pt)node.querySelector('[data-num="'+t+'"]').focus({preventScroll:true})
+ }
+}
+function graphs(){
+ const scope=seq(12,1).map(i=>record.scope.filter(r=>r[0]===i&&'AC'.includes(r[1])).map(r=>r[2]))
+ const work=seq(12,1).map(i=>atN(i).work)
+ const max=Math.max(...work.flat())
+ const step=Math.ceil(max/4)
+ const labels=['Replace','Patch','Copy'].slice(0,ext?3:2)
+ legend('paletteLegend',['2 borders','8 borders'],scope[n-1])
+ legend('priceLegend',labels,work[n-1])
+ chart('rangeGraph',[0,1].map(h=>scope.map(row=>Math.log2(row[h]))),36,[0,9,18,27,36],v=>v===0?'1':['','512','262k','134M','68.7B'][v/9],'Number of editions, logarithmic scale. Use table below for exact counts.')
+ chart('costGraph',labels.map((_,h)=>work.map(row=>row[h])),4*step,seq(5).map(i=>i*step),String,'Comparison in '+metric+'. Exact values follow the price description.')
+ $('accessible').innerHTML='<caption>Edits by plate count · '+metric+'</caption><thead><tr><th>Plates</th><th>2 borders</th><th>8 borders</th>'+labels.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+scope.map((a,i)=>'<tr><th>'+(i+1)+'</th>'+a.concat(work[i]).map(v=>'<td>'+count(v)+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+function draw(){
+ if(whole)k=n+1
+ const m=n+1,{rows,prices,bill}=atN(n)
+ const {r,p:patch,best}=bill
+ $('size').value=n;$('sizeOut').textContent=n
+ $('fields').max=m;$('fields').value=k;$('fieldsOut').textContent=k+' / '+m
+ $('fee').value=fee;$('feeOut').textContent=fee
+ $('full').checked=!!full;$('ext').checked=!!ext;$('unit').checked=!!unit;$('unit').disabled=!ext
+ $('brief').textContent=(preserve?'Reference edit for this size. ':'')+(k===1?'Change 1896 to 1897.':'Change the year and flip '+(k===2?'the first border.':'the first '+(k-1)+' borders.'))+(whole?' Change every field at each size.':k>1?' Smaller atlases stop at a full redesign.':'')
+ all('[data-metric]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.metric===metric))
+ const delta=best.total-patch.total
+ const route=best.route==='R'?'Replacement':'Copy'
+ const title=delta===0?'A tie at '+best.total+' units':(delta>0?'Patch':route)+' saves '+plural(Math.abs(delta),'unit')
+ const eq=best.total-(patch.total-fee)
+ $('result').innerHTML='<h3>'+title+'</h3><p>'+route+' costs '+best.total+' units and patch costs '+patch.total+'. They tie at a setup fee of '+eq+'.</p>'
+ $('provenance').textContent=n===6?'Recorded · Six-plate price study':'Exploration · Same price rules, new size'
+ const row=record.price.find(([a,b,c,d,e])=>n===6&&a===k&&b===fee&&c===full&&d===ext&&e===unit)
+ if(n===6&&(!row||best.route!==row[5]||best.total!==row[6]||patch.total!==row[7]))throw Error('Price record mismatch')
+ $('costHeading').textContent=plural(m,'field')+' in the atlas, '+k+' changed'
+ $('ledger').innerHTML=rows.map((d,i)=>{
+   const c=prices[i]
+   return '<section><h3>'+['Replacement','Patch','Copy and override'][i]+'</h3><dl>'+
+    lineItem('Supplied values',d.values)+lineItem('Source references',c.reference)+lineItem('Encoded bytes',d.bytes)+
+    lineItem('Checks',c.checks)+lineItem('Reads / writes',c.reads+' / '+c.writes)+lineItem('Fields copied',c.copied)+
+    lineItem('Setup fee',c.setup)+lineItem('Price',plural(c.total,'unit'))+'</dl><code>'+JSON.stringify(d.wire)+'</code></section>'
+ }).join('')
+ graphs()
+ writeState({metric,all:+whole})
+ const editLink=document.querySelector('.under [data-page]')
+ const url=new URL(editLink.href)
+ const state=new URLSearchParams(url.hash.slice(1))
+ state.set('art',correction(base,k).slice(1).join(''));state.set('y','1897')
+ editLink.hash=String(state);editLink.href=url.href
+}
+function applyEdit(){preserve=false;target=correction(base,k);draw()}
+function resizeToN(i){n=i;sel=Math.min(sel,n);base=approved(n);k=fitted(n);applyEdit()}
+$('size').oninput=e=>resizeToN(+e.target.value)
+$('fields').oninput=e=>{whole=false;k=+e.target.value;applyEdit()}
+$('one').onclick=()=>{whole=false;k=1;applyEdit()}
+$('allFields').onclick=()=>{whole=true;k=n+1;applyEdit()}
+$('fee').oninput=e=>{fee=+e.target.value;metric='price';draw()}
+$('full').onchange=e=>{full=+e.target.checked;metric='price';draw()}
+$('ext').onchange=e=>{ext=+e.target.checked;metric='price';draw()}
+$('unit').onchange=e=>{unit=+e.target.checked;metric='price';draw()}
+all('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;draw()})
+$('reset').onclick=reset
+window.addEventListener('resize',graphs)
+draw()

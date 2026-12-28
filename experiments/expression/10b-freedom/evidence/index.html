@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CAPE 10B · Effective expressive freedom</title>
+  <link rel="stylesheet" href="../../../budgets/06-upgrades/evidence/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../10a-interfaces/evidence/model.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main>
+  <header><span>CAPE &nbsp; / &nbsp; Experiment 10B</span><span>Creative Agency, Predictable Execution</span></header>
+  <h1>What can you do with <em>one more action?</em></h1>
+  <p class="intro">Start in alphabetical order. A swap exchanges two cards. A move lifts one card and inserts it anywhere. With both tools you can choose at each step. Each action costs one, and you can stop early.</p>
+  <noscript>Enable JavaScript to calculate the reachable orders on this device.</noscript>
+  <section class="controls" aria-label="Experiment settings">
+    <div>
+      <label for="size">Cards
+        <select id="size">
+          <option>2</option><option>3</option><option>4</option><option>5</option>
+          <option>6</option><option>7</option><option selected>8</option>
+        </select>
+      </label>
+      <span class="small" id="universe"></span>
+    </div>
+    <div class="red">
+      <label for="budget">Action budget <output for="budget" id="amount"></output></label>
+      <input id="budget" type="range" min="0" max="7" step="1" value="4">
+    </div>
+    <div>
+      <span class="label">Examples</span>
+      <div class="examples" role="group" aria-label="Examples">
+        <button data-size="4" data-budget="1">Choice alone</button>
+        <button data-size="5" data-budget="2">First mix</button>
+        <button data-size="8" data-budget="4">Peak mix</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="study" aria-label="Effective expressive freedom">
+    <figure>
+      <h2>Share of orders within reach</h2>
+      <figcaption><span><i class="swap"></i>Swap only</span><span><i class="move"></i>Move only</span><span><i class="both"></i>Both tools</span></figcaption>
+      <div class="plot">
+        <div class="ticks small" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+        <div id="columns" role="group" aria-label="Select a budget to inspect coverage"></div>
+      </div>
+      <div class="axis-label small">Actions available per target</div>
+    </figure>
+    <aside aria-live="polite" aria-atomic="true">
+      <h2 id="readout"></h2>
+      <table aria-labelledby="readout">
+        <thead><tr><th>Interface</th><th>Orders</th><th>Share</th><th id="change">New</th></tr></thead>
+        <tbody id="counts"></tbody>
+      </table>
+      <p class="explain" id="increment"></p>
+      <p class="small" id="saturation"></p>
+    </aside>
+  </section>
+  <section class="insight">
+    <div>
+      <div class="label">The value of mixing</div>
+      <h2 id="mix-title"></h2>
+      <div id="mix-bars" role="img"></div>
+      <div class="small" id="mix-caption"></div>
+    </div>
+    <p id="note"></p>
+  </section>
+
+  <section class="inspect" aria-labelledby="inspect-label">
+    <div class="row"><h2 id="inspect-label">Follow one order across budgets</h2><span id="sample-count" class="small"></span></div>
+    <p class="explain">Pick a group to inspect a target. Change the action budget above to see when that same order becomes possible with each interface.</p>
+    <div class="groups" role="group" aria-label="Target groups">
+      <button data-group="either">Either tool alone<strong></strong></button>
+      <button data-group="swapOnly">Swap, no move plan<strong></strong></button>
+      <button data-group="moveOnly">Move, no swap plan<strong></strong></button>
+      <button data-group="mixed">Must mix<strong></strong></button>
+      <button data-group="out">Out of reach<strong></strong></button>
+    </div>
+    <div class="order-nav">
+      <button id="prev" aria-label="Previous order in this group">←</button>
+      <div><div class="label">Start</div><span id="start"></span></div>
+      <span aria-hidden="true">→</span>
+      <div><div class="label">Target</div><span id="target"></span></div>
+      <button id="next" aria-label="Next order in this group">→</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true" class="small" id="status"></div>
+    <div id="paths"></div>
+    <p class="small">One shortest plan per interface. Positions count from 1. A dashed line marks the budget limit before any extra steps.</p>
+  </section>
+
+  <details>
+    <summary>All budgets for these cards</summary>
+    <p>Counts include the starting order. “Choose once” lets you pick the better single tool for each target. “Must mix” counts the additional orders that require both tools within the budget.</p>
+    <table class="exact"><thead><tr><th>Actions</th><th>Swap</th><th>Move</th><th>Choose once</th><th>Must mix</th><th>Both tools</th></tr></thead><tbody id="all"></tbody></table>
+  </details>
+  <details>
+    <summary>What does effective expressive freedom measure?</summary>
+    <p>For each interface, divide the number of distinct orders reachable within the budget by the number of possible orders. Every order has equal weight, however many plans reach it. Zero actions suffice for the starting order.</p>
+    <p>All three interfaces can eventually express every order. Each extra action can only expand or preserve the reachable set. As the budget grows, single tools can catch up on orders that previously required mixing.</p>
+    <p id="savings"></p>
+    <p>The calculation assumes an optimal plan, with no cost for finding it or switching tools. It measures the opportunities the interface affords. Actual agent performance would also depend on discovery, reasoning and execution.</p>
+  </details>
+  <footer>
+    <a href="../../10a-interfaces/evidence/index.html">← 10A · The cost of a rearrangement</a>
+    <a href="README.md">Method &amp; verification</a>
+    <a href="results.json">Verified counts</a>
+  </footer>
+</main>
+</body>
+</html>

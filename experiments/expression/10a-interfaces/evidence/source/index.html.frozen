@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CAPE 10A · The cost of a rearrangement</title>
+  <link rel="stylesheet" href="../06-upgrades/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="results.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main>
+  <header><span>CAPE &nbsp; / &nbsp; Experiment 10A</span><span>Creative Agency, Predictable Execution</span></header>
+  <h1>Same goal, <em>different tools.</em></h1>
+  <p class="intro">How many actions does it take to rearrange the same cards? A swap exchanges two cards. A move lifts one card and inserts it anywhere. The third interface lets you combine them.</p>
+  <noscript>Enable JavaScript to compute the paths locally.</noscript>
+  <section class="bench" aria-label="Choose a target arrangement">
+    <div class="setup">
+      <div class="row">
+        <label for="size">Cards
+          <select id="size">
+            <option>2</option><option>3</option><option>4</option><option selected>5</option>
+            <option>6</option><option>7</option><option>8</option>
+          </select>
+        </label>
+        <div class="row small"><span>Start</span><span id="start"></span></div>
+      </div>
+      <div class="presets" role="group" aria-label="Target examples">
+        <button type="button" id="rotate">Rotate left</button>
+        <button type="button" id="ends">Swap ends</button>
+        <button type="button" id="reverse">Reverse</button>
+        <button type="button" id="mixed">Mixed win</button>
+        <button type="button" id="original">Start order</button>
+      </div>
+    </div>
+    <div class="goal">
+      <div class="row">
+        <span class="label">Target order</span>
+        <span class="small" id="guide" role="status">Choose two cards to exchange them.</span>
+      </div>
+      <div class="picker">
+        <button type="button" id="prev" aria-label="Previous target">←</button>
+        <div id="cards" role="group" aria-label="Target cards" aria-describedby="guide"></div>
+        <button type="button" id="next" aria-label="Next target">→</button>
+      </div>
+      <div class="small" id="ordinal"></div>
+    </div>
+  </section>
+
+  <section aria-label="Shortest paths">
+    <div id="routes"></div>
+    <div class="insight" role="status" aria-live="polite" aria-atomic="true">
+      <div><span class="label" id="case"></span><h2 id="takeaway"></h2></div>
+      <p id="note"></p>
+    </div>
+  </section>
+
+  <section class="population" aria-labelledby="population">
+    <div class="row">
+      <h2 id="population">Every target order</h2>
+      <span class="small" id="base"></span>
+    </div>
+    <div class="summary">
+      <div>
+        <table>
+          <caption class="small">Minimum actions across all targets</caption>
+          <thead><tr><th scope="col">Interface</th><th scope="col">Mean</th><th scope="col">Worst</th></tr></thead>
+          <tbody id="costs"></tbody>
+        </table>
+        <p class="explain" id="singles"></p>
+      </div>
+      <div>
+        <div class="small">Targets at each exact cost</div>
+        <div id="histogram"></div>
+        <p class="small">Each bar uses the same scale, from zero to all targets. Choose a count to inspect an example.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mix" aria-labelledby="mixTitle">
+    <div>
+      <span class="label green">The value of combining tools</span>
+      <h2 id="mixTitle">When is a mixed path strictly shorter?</h2>
+      <p>Compare the combined interface with someone who can choose the better single tool for each target, but must stick with that tool.</p>
+      <p id="difference"></p>
+      <button type="button" id="another">Inspect another mixed win ↑</button>
+    </div>
+    <div>
+      <div class="axisRow small"><span>Cards</span><span>Share of targets</span><span>Count</span><span>Share</span></div>
+      <div id="sizes" role="group" aria-label="Strict mixed wins by number of cards"></div>
+    </div>
+  </section>
+
+  <details>
+    <summary>How the comparison works</summary>
+    <p>All three interfaces start in alphabetical order. Every legal call costs one action. A move preserves the relative order of the other cards. Each interface can reach every permutation. The starting order is a valid target with zero cost.</p>
+    <p>Breadth-first search explores arrangements one action at a time. The first visit gives a shortest path. Each column shows one such path, with colored lines tracking the cards explicitly picked up. A different optimal path can have the same length.</p>
+    <p>The mean weights every target equally. We count actions in the resulting plan. Discovering a plan, choosing a tool, computing the update and recovering from failures are outside this cost model.</p>
+  </details>
+  <details>
+    <summary>How we checked the shortest paths</summary>
+    <p id="proof"></p>
+    <p>For swaps, an independent calculation counts cycles. For moves, it finds the longest sequence of cards that can stay in their original relative order. For the combined interface, every neighboring arrangement must have a reported distance within one action. Starting at zero, that rule gives a lower bound on every path. Replaying a path of the reported length gives a matching upper bound.</p>
+    <p>Run <code>node experiment.mjs --check</code> in this directory to independently verify all paths and compare the saved measurements. Run <code>node --test model.test.mjs</code> for the regression tests.</p>
+  </details>
+  <footer>
+    <a href="../../field-notes.md#cape-09b">← CAPE 09B.1</a>
+    <a href="README.md">Methods &amp; findings</a><a href="model.js">Model</a>
+    <a href="verify.mjs">Independent verifier</a><a href="results.js">Measurements</a>
+  </footer>
+</main>
+</body>
+</html>

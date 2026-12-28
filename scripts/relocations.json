@@ -1,0 +1,220 @@
+{
+  "demonstrations/conductor/evidence.sha256": {
+    "README.md": "demonstrations/conductor/provenance/README.md.frozen"
+  },
+  "demonstrations/conductor/original.sha256": {
+    "../../archives/conductor/README.md": "demonstrations/conductor/provenance/initial/README.md.frozen",
+    "../../archives/conductor/evidence.sha256": "demonstrations/conductor/provenance/initial/evidence.sha256.frozen"
+  },
+  "demonstrations/last-cut/evidence.sha256": {
+    "README.md": "demonstrations/last-cut/provenance/README.md.frozen"
+  },
+  "demonstrations/last-cut/original.sha256": {
+    "../../archives/last-cut/README.md": "demonstrations/last-cut/provenance/initial/README.md.frozen",
+    "../../archives/last-cut/evidence.sha256": "demonstrations/last-cut/provenance/initial/evidence.sha256.frozen"
+  },
+  "demonstrations/observatory/evidence.sha256": {
+    "README.md": "demonstrations/observatory/provenance/README.md.frozen"
+  },
+  "demonstrations/observatory/original.sha256": {
+    "../../archives/observatory/README.md": "demonstrations/observatory/provenance/initial/README.md.frozen",
+    "../../archives/observatory/evidence.sha256": "demonstrations/observatory/provenance/initial/evidence.sha256.frozen"
+  },
+  "demonstrations/pattern-foundry/evidence.sha256": {
+    "README.md": "demonstrations/pattern-foundry/provenance/README.md.frozen"
+  },
+  "demonstrations/pattern-foundry/original.sha256": {
+    "../../archives/pattern-foundry/README.md": "demonstrations/pattern-foundry/provenance/initial/README.md.frozen",
+    "../../archives/pattern-foundry/evidence.sha256": "demonstrations/pattern-foundry/provenance/initial/evidence.sha256.frozen"
+  },
+  "demonstrations/printing-house/evidence.sha256": {
+    "README.md": "demonstrations/printing-house/provenance/README.md.frozen"
+  },
+  "demonstrations/printing-house/original.sha256": {
+    "../../archives/printing-house/README.md": "demonstrations/printing-house/provenance/initial/README.md.frozen",
+    "../../archives/printing-house/evidence.sha256": "demonstrations/printing-house/provenance/initial/evidence.sha256.frozen"
+  },
+  "demonstrations/same-agent/evidence.sha256": {
+    "README.md": "demonstrations/same-agent/provenance/README.md.frozen"
+  },
+  "demonstrations/same-agent/original.sha256": {
+    "../../archives/same-agent/evidence.sha256": "demonstrations/same-agent/provenance/initial/evidence.sha256.frozen"
+  },
+  "demonstrations/search-desk/evidence.sha256": {
+    "README.md": "demonstrations/search-desk/provenance/README.md.frozen"
+  },
+  "demonstrations/search-desk/original.sha256": {
+    "../../archives/search-desk/README.md": "demonstrations/search-desk/provenance/initial/README.md.frozen",
+    "../../archives/search-desk/evidence.sha256": "demonstrations/search-desk/provenance/initial/evidence.sha256.frozen",
+    "../../archives/search-desk/atlas.sha256": "demonstrations/search-desk/provenance/initial/atlas.sha256.frozen"
+  },
+  "demonstrations/shortest-crossing/evidence.sha256": {
+    "README.md": "demonstrations/shortest-crossing/provenance/README.md.frozen"
+  },
+  "demonstrations/shortest-crossing/original.sha256": {
+    "../../archives/shortest-crossing/evidence.sha256": "demonstrations/shortest-crossing/provenance/initial/evidence.sha256.frozen"
+  },
+  "docs/series/adversarial/freeze.sha256": {
+    "README.md": "docs/series/adversarial/source/README.md.frozen",
+    "a2-forecast/FREEZE.md": "experiments/counterexamples/a2-forecast/evidence/source/FREEZE.md.frozen",
+    "a1-constraint/FREEZE.md": "experiments/counterexamples/a1-constraint/evidence/source/FREEZE.md.frozen",
+    "a2b-exploration/FREEZE.md": "experiments/counterexamples/a2b-exploration/evidence/source/FREEZE.md.frozen",
+    "a3-work/FREEZE.md": "experiments/counterexamples/a3-work/evidence/source/FREEZE.md.frozen",
+    "a4-combined/CALIBRATION.md": "experiments/counterexamples/a4-combined/evidence/CALIBRATION.md",
+    "a4-combined/calibrate.mjs": "experiments/counterexamples/a4-combined/evidence/calibrate.mjs",
+    "a4-combined/FREEZE.md": "experiments/counterexamples/a4-combined/evidence/source/FREEZE.md.frozen"
+  },
+  "experiments/coordination/e04-cost-of-coordination/evidence/freeze.sha256": {
+    "FORECAST.md": "experiments/coordination/e04-cost-of-coordination/evidence/source/FORECAST.md.frozen"
+  },
+  "experiments/coordination/s08-cascade/evidence/freeze.sha256": {
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/coordination/s03-growing-repository/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S07-the-cost-of-operational-guarantees/compiler.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/compiler.json"
+  },
+  "experiments/coordination/s09-collision/evidence/forecast.sha256": {
+    "PROTOCOL.md": "experiments/coordination/s09-collision/evidence/source/PROTOCOL.md.frozen"
+  },
+  "experiments/coordination/s09-collision/evidence/freeze.sha256": {
+    "PROTOCOL.md": "experiments/coordination/s09-collision/evidence/source/PROTOCOL.md.frozen",
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/coordination/s03-growing-repository/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S07-the-cost-of-operational-guarantees/compiler.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/compiler.json"
+  },
+  "experiments/coordination/s10-feedback-loop/evidence/forecast.sha256": {
+    "PROTOCOL.md": "experiments/coordination/s10-feedback-loop/evidence/source/PROTOCOL.md.frozen"
+  },
+  "experiments/coordination/s10-feedback-loop/evidence/freeze.sha256": {
+    "PROTOCOL.md": "experiments/coordination/s10-feedback-loop/evidence/source/PROTOCOL.md.frozen",
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/coordination/s03-growing-repository/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S07-the-cost-of-operational-guarantees/compiler.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/compiler.json"
+  },
+  "experiments/coordination/s11-amplification/evidence/freeze.sha256": {
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/coordination/s03-growing-repository/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S07-the-cost-of-operational-guarantees/compiler.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/compiler.json"
+  },
+  "experiments/future-freedom/e03-cost-of-forgetting/evidence/freeze.sha256": {
+    "FORECAST.md": "experiments/future-freedom/e03-cost-of-forgetting/evidence/source/FORECAST.md.frozen"
+  },
+  "experiments/future-freedom/two-bits-at-handoff/evidence/freeze.sha256": {
+    "DERIVATION.md": "experiments/future-freedom/two-bits-at-handoff/evidence/source/DERIVATION.md.frozen"
+  },
+  "experiments/information/e01-entropy-of-consequences/evidence/freeze.sha256": {
+    "FORECAST.md": "experiments/information/e01-entropy-of-consequences/evidence/source/FORECAST.md.frozen"
+  },
+  "experiments/information/e02-cost-of-remembering/evidence/freeze.sha256": {
+    "FORECAST.md": "experiments/information/e02-cost-of-remembering/evidence/source/FORECAST.md.frozen"
+  },
+  "experiments/prediction/11a-prediction/evidence/freeze.sha256": {
+    "FREEZE.md": "experiments/prediction/11a-prediction/evidence/source/FREEZE.md.frozen"
+  },
+  "experiments/prediction/11b-value/evidence/freeze.sha256": {
+    "FREEZE.md": "experiments/prediction/11b-value/evidence/source/FREEZE.md.frozen"
+  },
+  "experiments/prediction/11c-interface/evidence/freeze.sha256": {
+    "FREEZE.md": "experiments/prediction/11c-interface/evidence/source/FREEZE.md.frozen"
+  },
+  "experiments/prediction/11d-transfer/evidence/design.sha256": {
+    "DESIGN.md": "experiments/prediction/11d-transfer/evidence/source/DESIGN.md.frozen"
+  },
+  "experiments/reliability/s01-late-reply/evidence/freeze.sha256": {
+    "FORECAST.md": "experiments/reliability/s01-late-reply/evidence/source/FORECAST.md.frozen",
+    "AMENDMENT.md": "experiments/reliability/s01-late-reply/evidence/source/AMENDMENT.md.frozen"
+  },
+  "experiments/reliability/s01-late-reply/evidence/preflight/freeze.sha256": {
+    "FORECAST.md": "experiments/reliability/s01-late-reply/evidence/source/FORECAST.md.frozen"
+  },
+  "experiments/verification/s06-3-distinct-decisions/evidence/forecast.sha256": {
+    "FORECAST.md": "experiments/verification/s06-3-distinct-decisions/evidence/source/FORECAST.md.frozen"
+  },
+  "experiments/verification/s06-3-distinct-decisions/evidence/freeze.sha256": {
+    "FORECAST.md": "experiments/verification/s06-3-distinct-decisions/evidence/source/FORECAST.md.frozen"
+  },
+  "experiments/verification/s07-cost-of-operational-guarantees/evidence/freeze.sha256": {
+    "../S01-the-late-reply/protocol.mjs": "experiments/reliability/s01-late-reply/evidence/preflight/protocol.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/design.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/design.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/verification/s04-who-may-write/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.4-the-cost-of-finding-the-right-evidence/verify.py": "experiments/verification/s06-4-finding-evidence/evidence/verify.py",
+    "../S06.4-the-cost-of-finding-the-right-evidence/calibration/offline.json": "experiments/verification/s06-4-finding-evidence/evidence/calibration/offline.json"
+  },
+  "experiments/verification/s07-cost-of-operational-guarantees/evidence/preflight/1/freeze.sha256": {
+    "PROTOCOL.md": "experiments/verification/s07-cost-of-operational-guarantees/evidence/PROTOCOL.md",
+    "predictions.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/predictions.json",
+    "forecast.sha256": "experiments/verification/s07-cost-of-operational-guarantees/evidence/forecast.sha256",
+    "compiler.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/compiler.json",
+    "grid.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/grid.mjs",
+    "probes.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/probes.mjs",
+    "replay.kk": "experiments/verification/s07-cost-of-operational-guarantees/evidence/replay.kk",
+    "runtime.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/runtime.mjs",
+    "score.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/score.mjs",
+    "run.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/run.mjs",
+    "verify.py": "experiments/verification/s07-cost-of-operational-guarantees/evidence/preflight/2/verify.py",
+    "test_verify.py": "experiments/verification/s07-cost-of-operational-guarantees/evidence/test_verify.py",
+    "../S01-the-late-reply/protocol.mjs": "experiments/reliability/s01-late-reply/evidence/preflight/protocol.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/design.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/design.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/verification/s04-who-may-write/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.4-the-cost-of-finding-the-right-evidence/verify.py": "experiments/verification/s06-4-finding-evidence/evidence/verify.py",
+    "../S06.4-the-cost-of-finding-the-right-evidence/calibration/offline.json": "experiments/verification/s06-4-finding-evidence/evidence/calibration/offline.json"
+  },
+  "experiments/verification/s07-cost-of-operational-guarantees/evidence/preflight/2/freeze.sha256": {
+    "PROTOCOL.md": "experiments/verification/s07-cost-of-operational-guarantees/evidence/PROTOCOL.md",
+    "predictions.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/predictions.json",
+    "forecast.sha256": "experiments/verification/s07-cost-of-operational-guarantees/evidence/forecast.sha256",
+    "compiler.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/compiler.json",
+    "grid.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/grid.mjs",
+    "probes.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/probes.mjs",
+    "replay.ts": "experiments/verification/s07-cost-of-operational-guarantees/evidence/replay.ts",
+    "replay.kk": "experiments/verification/s07-cost-of-operational-guarantees/evidence/replay.kk",
+    "runtime.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/runtime.mjs",
+    "score.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/score.mjs",
+    "run.mjs": "experiments/verification/s07-cost-of-operational-guarantees/evidence/run.mjs",
+    "test_verify.py": "experiments/verification/s07-cost-of-operational-guarantees/evidence/test_verify.py",
+    "../S01-the-late-reply/protocol.mjs": "experiments/reliability/s01-late-reply/evidence/preflight/protocol.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/design.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/design.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/verification/s04-who-may-write/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.4-the-cost-of-finding-the-right-evidence/verify.py": "experiments/verification/s06-4-finding-evidence/evidence/verify.py",
+    "../S06.4-the-cost-of-finding-the-right-evidence/calibration/offline.json": "experiments/verification/s06-4-finding-evidence/evidence/calibration/offline.json"
+  },
+  "experiments/verification/s12-local-change/evidence/freeze.sha256": {
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/verification/s04-who-may-write/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S07-the-cost-of-operational-guarantees/compiler.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/compiler.json"
+  },
+  "experiments/verification/s13-breaking-point/evidence/forecast.sha256": {
+    "PROTOCOL.md": "experiments/verification/s13-breaking-point/evidence/source/PROTOCOL.md.frozen"
+  },
+  "experiments/verification/s13-breaking-point/evidence/freeze.sha256": {
+    "PROTOCOL.md": "experiments/verification/s13-breaking-point/evidence/source/PROTOCOL.md.frozen",
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/verification/s04-who-may-write/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S07-the-cost-of-operational-guarantees/compiler.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/compiler.json",
+    "../S12-the-local-change/results.json": "experiments/verification/s12-local-change/evidence/results.json",
+    "../S12-the-local-change/freeze.sha256": "experiments/verification/s12-local-change/evidence/freeze.sha256",
+    "../S12-the-local-change/freeze.lock": "experiments/verification/s12-local-change/evidence/freeze.lock",
+    "../S12-the-local-change/verify.py": "experiments/verification/s12-local-change/evidence/verify.py"
+  },
+  "experiments/verification/s14-containment/evidence/forecast.sha256": {
+    "PROTOCOL.md": "experiments/verification/s14-containment/evidence/source/PROTOCOL.md.frozen"
+  },
+  "experiments/verification/s14-containment/evidence/freeze.sha256": {
+    "PROTOCOL.md": "experiments/verification/s14-containment/evidence/source/PROTOCOL.md.frozen",
+    "../S06.3-the-cost-of-distinct-decisions/compiler.json": "experiments/verification/s04-who-may-write/evidence/compiler.json",
+    "../S06.3-the-cost-of-distinct-decisions/erase.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/erase.mjs",
+    "../S06.3-the-cost-of-distinct-decisions/toolchain.mjs": "experiments/verification/s06-3-distinct-decisions/evidence/toolchain.mjs",
+    "../S07-the-cost-of-operational-guarantees/compiler.json": "experiments/verification/s07-cost-of-operational-guarantees/evidence/compiler.json"
+  }
+}

@@ -1,0 +1,19 @@
+<section class="controls settings" aria-label="Night settings">
+ <label>Report timing<select id="timing"><option value="early">After survey</option><option value="late">At dawn</option></select></label>
+ <label>Schedule<select id="binding"><option value="open">Open</option><option value="lock">Locked</option></select></label>
+ <label>Sky<select id="family"><option value="paired">Paired</option><option value="mixed">Mixed</option></select></label>
+ <label>Evidence<select id="level"></select></label>
+ <label>Night length<select id="length"></select></label>
+ <label>Report fee<select id="fee"></select></label>
+</section>
+<div class="between legend"><span id="which"></span><span id="prior"></span></div>
+<section class="game box">
+ <div class="gamehead"><div><div id="phase" class="kicker"></div><h2 id="remaining"></h2></div><div id="chips" aria-label="Time budget"></div></div>
+ <div id="tiles" class="plates"></div>
+ <div class="message" id="notice" role="status"></div>
+ <div class="between actions">
+  <div id="summary"></div><div><button id="back">Clear</button> <button class="primary" id="commit">Run survey</button></div>
+ </div>
+</section>
+<div id="review" hidden></div>
+<aside class="statement" id="tip"></aside>

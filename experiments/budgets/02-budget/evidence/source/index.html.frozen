@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAPE 02 · The cost of managing the interface</title>
+<style>
+  :root{--paper:#fffaf2;--red:#b8391d;--ink:#312420;--sub:#6c5c52;--line:#d8c7b9;--green:#185749}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.48 Georgia,serif}
+  main{max-width:970px;margin:auto;padding:32px 30px}
+  header,footer,.pair,.key{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  header,footer,.key,small,.overline,.scale{font:12px/1.45 ui-monospace,monospace}
+  header,.overline{color:var(--red);text-transform:uppercase;letter-spacing:.09em}
+  header{border-bottom:3px double;padding-bottom:11px}
+  h1,h2,p{margin:0}
+  h1{font-size:clamp(37px,5.6vw,59px);line-height:1.07;letter-spacing:-.048em;font-weight:400;margin:25px 0 12px}
+  em,a{color:var(--red)}
+  h2{font-size:25px;line-height:1.2;font-weight:400;letter-spacing:-.02em;margin:26px 0 14px}
+  .controls,.result{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .controls{padding:16px 0 20px;border-block:1px solid var(--line);margin:20px 0}
+  .pair{font-size:18px;align-items:center}
+  output{color:var(--red);font-size:27px;font-variant-numeric:tabular-nums}
+  input{margin:6px 0 0;width:100%;accent-color:var(--red);cursor:pointer}
+  input:focus-visible{outline-offset:3px;outline:1px solid}
+  small,footer,.key,.scale{color:var(--sub)}
+  small{display:block;margin-top:4px}
+  strong{font-weight:400;font-size:45px;line-height:1.25;letter-spacing:-.04em;color:var(--green)}
+  #predicted{color:var(--ink)}
+  #insight{border-left:2px solid var(--red);margin:19px 0;padding-left:13px}
+  .matrix{display:grid;grid-template-columns:84px repeat(13,1fr);gap:3px;text-align:center;align-items:center}
+  .cell{font:13px/33px ui-monospace,monospace;background:#efe5d9}
+  .cell.full{background:var(--green);color:var(--paper)}
+  .cell.zero{color:#827263;background:#f7efe5}
+  .cell.chosen{background:var(--red);color:white;font-weight:bold}
+  .row,.col{font:13px/1.6 ui-monospace,monospace;color:var(--sub)}
+  .row{text-align:left}
+  .selected{font-weight:bold;color:var(--red)}
+  .key{margin-top:10px}
+  details{margin:23px 0 28px;padding:13px 0;border-block:1px solid var(--line)}
+  summary{cursor:pointer}
+  details p{margin:12px 0}
+  footer{border-top:3px double var(--ink);padding-top:12px}
+  @media(max-width:650px){
+    main{padding:18px 14px}
+    .controls{grid-template-columns:1fr;gap:14px}
+    .result{gap:12px}
+    .matrix{grid-template-columns:45px repeat(13,1fr);gap:2px}
+    .cell{font-size:11px;line-height:29px}
+    .row,.col{font-size:10px}
+    strong{font-size:37px}
+    .overline{font-size:10px;letter-spacing:.04em}
+  }
+</style>
+<main>
+  <header><span>CAPE &nbsp; / &nbsp; Experiment 02</span><span>Creative Agency, Predictable Execution</span></header>
+  <h1>The cost of <em>managing the interface</em></h1>
+  <p>One agent reviews a document. It must mark it ready exactly when all checks pass and preserve four unrelated settings. Each inspection reveals one yes-or-no value.</p>
+  <div class="controls">
+    <label for="budget">
+      <span class="pair">Inspection budget (B)<output id="b">8</output></span>
+      <input type="range" id="budget" min="0" max="12" value="8">
+      <div class="pair scale"><span>0 inspections</span><span>12 inspections</span></div>
+      <small>One shared budget per document.</small>
+    </label>
+    <label for="overhead">
+      <span class="pair">Manual settings (h)<output id="h">4</output></span>
+      <input type="range" id="overhead" min="0" max="4" value="4">
+      <div class="pair scale"><span>Patch only</span><span>Full replacement</span></div>
+      <small id="delegated"></small>
+    </label>
+  </div>
+  <p>There are eight task sizes, from one to eight checks. A size counts only if the agent can finish correctly for <em>every</em> combination of checks and settings.</p>
+  <section aria-live="polite">
+    <h2>How many task sizes are guaranteed?</h2>
+    <div class="result">
+      <div><div class="overline">01 &nbsp; Prediction</div><strong id="predicted"></strong>
+        <small>η = min(8, max(0, B − h)) / 8</small>
+      </div>
+      <div><div class="overline">02 &nbsp; Exhaustive check</div><strong id="actual"></strong>
+        <small id="count"></small>
+      </div>
+    </div>
+    <p id="insight"></p>
+  </section>
+  <h2>Same agent, different budgets</h2>
+  <p style="margin-bottom:12px">Columns show the inspection budget. Rows show settings the agent must preserve manually. Each cell counts guaranteed task sizes out of eight.</p>
+  <div class="matrix" id="grid" role="img"></div>
+  <div class="key"><span style="color:var(--red)">■ Current choice</span><span style="color:var(--green)">■ All eight guaranteed</span><span id="total"></span></div>
+  <details>
+    <summary>Why the prediction works</summary>
+    <p>Consider a document where all checks pass. If the agent skips a check, a failure there could change the answer. If it skips a manual setting, it cannot guarantee that value survives the write. Those two sets of facts are independent.</p>
+    <p>For a task with k checks, k + h inspections are necessary in the worst case. Reading each required fact once is sufficient. The interface can preserve the remaining settings without using the agent’s budget.</p>
+    <p>This is a deterministic model of bounded inspection. Real agents can share work, learn, make mistakes or spend resources on other forms of reasoning.</p>
+  </details>
+  <footer><span>Local simulation · no document access</span><span><a href="README.md">Derivation</a> · <a href="demo.js">Source</a> · <a href="../01-order/index.html">Experiment 01</a></span></footer>
+  <noscript>Enable JavaScript to run the local simulation.</noscript>
+</main>
+<script src="demo.js"></script>
+<script>
+  const el = id => document.getElementById(id)
+  const {rows, cases} = BudgetDemo.verify()
+  const result = (budget, manual) => rows.find(r => r.budget === budget && r.manual === manual)
+  function draw(){
+    const B = Number(el('budget').value), h = Number(el('overhead').value)
+    el('b').textContent = B
+    el('h').textContent = h
+    el('delegated').textContent = 'The interface preserves ' + (4-h) + ' of 4 settings automatically.'
+    const {actual,predicted,outcomes} = result(B,h)
+    el('predicted').textContent = predicted + ' / 8'
+    el('actual').textContent = (100*actual/8) + '%'
+    el('count').textContent = actual+' of 8 sizes · '+outcomes.reduce((a,o)=>a+o.total,0).toLocaleString('en-US')+' cases'
+    const gain = result(B,0).actual - actual
+    el('insight').textContent = gain
+      ? 'At this budget, automatic preservation raises guaranteed coverage from '+actual+' to '+(actual+gain)+' of 8. Adding '+h+' inspections to the current procedure would give the same coverage.'
+      : h === 0 ? 'All available inspections can go to the review. Increase the number of manual settings to see the cost of preserving them.'
+      : actual === 8 ? 'The agent already handles every task size. Reducing the overhead saves work without increasing coverage.'
+      : 'Even the smallest task requires one inspection. Freeing the agent from preservation alone cannot solve it at this budget.'
+    let cells = '<span class="row">h / B</span>'
+    for(const b of BudgetDemo.budgets) cells += '<span class="col '+(b===B?'selected':'')+'">'+b+'</span>'
+    for(let a=4; a>=0; a--){
+      cells += '<span class="row '+(a===h?'selected':'')+'">h = '+a+'</span>'
+      for(const b of BudgetDemo.budgets){
+        const score=result(b,a).actual
+        const style = b===B && a===h ? 'chosen' : score===8 ? 'full' : score===0 ? 'zero' : ''
+        cells += '<span class="cell '+style+'">'+score+'</span>'
+      }
+    }
+    el('grid').innerHTML=cells
+    el('grid').setAttribute('aria-label','At budget '+B+' and overhead '+h+', '+actual+' task sizes are guaranteed.')
+    el('total').textContent=cases.toLocaleString('en-US')+' executions · 65 predictions matched'
+  }
+  for(const id of ['budget','overhead']) el(id).addEventListener('input',draw)
+  draw()
+</script>
+</html>

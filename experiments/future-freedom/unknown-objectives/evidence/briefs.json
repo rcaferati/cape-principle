@@ -1,0 +1,2018 @@
+[
+  {
+    "family": "Column pickup",
+    "finish": "L",
+    "id": 1,
+    "stages": [
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "L",
+    "id": 2,
+    "stages": [
+      [
+        1,
+        "AEI"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "L",
+    "id": 3,
+    "stages": [
+      [
+        1,
+        "ABCEI"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "K",
+    "id": 4,
+    "stages": [
+      [
+        1,
+        "B"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "K",
+    "id": 5,
+    "stages": [
+      [
+        1,
+        "BFJ"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "K",
+    "id": 6,
+    "stages": [
+      [
+        1,
+        "ABDFJ"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "J",
+    "id": 7,
+    "stages": [
+      [
+        1,
+        "C"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "J",
+    "id": 8,
+    "stages": [
+      [
+        1,
+        "CGK"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "J",
+    "id": 9,
+    "stages": [
+      [
+        1,
+        "ACDGK"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "I",
+    "id": 10,
+    "stages": [
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "I",
+    "id": 11,
+    "stages": [
+      [
+        1,
+        "DHL"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "I",
+    "id": 12,
+    "stages": [
+      [
+        1,
+        "BCDHL"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "H",
+    "id": 13,
+    "stages": [
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "H",
+    "id": 14,
+    "stages": [
+      [
+        1,
+        "AEI"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "H",
+    "id": 15,
+    "stages": [
+      [
+        1,
+        "AEFGI"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "G",
+    "id": 16,
+    "stages": [
+      [
+        1,
+        "F"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "G",
+    "id": 17,
+    "stages": [
+      [
+        1,
+        "BFJ"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "G",
+    "id": 18,
+    "stages": [
+      [
+        1,
+        "BEFHJ"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "F",
+    "id": 19,
+    "stages": [
+      [
+        1,
+        "G"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "F",
+    "id": 20,
+    "stages": [
+      [
+        1,
+        "CGK"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "F",
+    "id": 21,
+    "stages": [
+      [
+        1,
+        "CEGHK"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "E",
+    "id": 22,
+    "stages": [
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "E",
+    "id": 23,
+    "stages": [
+      [
+        1,
+        "DHL"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "E",
+    "id": 24,
+    "stages": [
+      [
+        1,
+        "DFGHL"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "D",
+    "id": 25,
+    "stages": [
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "D",
+    "id": 26,
+    "stages": [
+      [
+        1,
+        "AEI"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "D",
+    "id": 27,
+    "stages": [
+      [
+        1,
+        "AEIJK"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "C",
+    "id": 28,
+    "stages": [
+      [
+        1,
+        "J"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "C",
+    "id": 29,
+    "stages": [
+      [
+        1,
+        "BFJ"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "C",
+    "id": 30,
+    "stages": [
+      [
+        1,
+        "BFIJL"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "B",
+    "id": 31,
+    "stages": [
+      [
+        1,
+        "K"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "B",
+    "id": 32,
+    "stages": [
+      [
+        1,
+        "CGK"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "B",
+    "id": 33,
+    "stages": [
+      [
+        1,
+        "CGIKL"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "A",
+    "id": 34,
+    "stages": [
+      [
+        1,
+        "L"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "A",
+    "id": 35,
+    "stages": [
+      [
+        1,
+        "DHL"
+      ]
+    ]
+  },
+  {
+    "family": "Column pickup",
+    "finish": "A",
+    "id": 36,
+    "stages": [
+      [
+        1,
+        "DHJKL"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 37,
+    "stages": [
+      [
+        2,
+        "ABEF"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 38,
+    "stages": [
+      [
+        2,
+        "ABEF"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 39,
+    "stages": [
+      [
+        2,
+        "ABEF"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 40,
+    "stages": [
+      [
+        3,
+        "ABEF"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 41,
+    "stages": [
+      [
+        3,
+        "ABEF"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 42,
+    "stages": [
+      [
+        3,
+        "ABEF"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 43,
+    "stages": [
+      [
+        2,
+        "BCFG"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 44,
+    "stages": [
+      [
+        2,
+        "BCFG"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 45,
+    "stages": [
+      [
+        2,
+        "BCFG"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 46,
+    "stages": [
+      [
+        3,
+        "BCFG"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 47,
+    "stages": [
+      [
+        3,
+        "BCFG"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 48,
+    "stages": [
+      [
+        3,
+        "BCFG"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 49,
+    "stages": [
+      [
+        2,
+        "CDGH"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 50,
+    "stages": [
+      [
+        2,
+        "CDGH"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 51,
+    "stages": [
+      [
+        2,
+        "CDGH"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 52,
+    "stages": [
+      [
+        3,
+        "CDGH"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 53,
+    "stages": [
+      [
+        3,
+        "CDGH"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 54,
+    "stages": [
+      [
+        3,
+        "CDGH"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 55,
+    "stages": [
+      [
+        2,
+        "EFIJ"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 56,
+    "stages": [
+      [
+        2,
+        "EFIJ"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 57,
+    "stages": [
+      [
+        2,
+        "EFIJ"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 58,
+    "stages": [
+      [
+        3,
+        "EFIJ"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 59,
+    "stages": [
+      [
+        3,
+        "EFIJ"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 60,
+    "stages": [
+      [
+        3,
+        "EFIJ"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 61,
+    "stages": [
+      [
+        2,
+        "FGJK"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 62,
+    "stages": [
+      [
+        2,
+        "FGJK"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 63,
+    "stages": [
+      [
+        2,
+        "FGJK"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 64,
+    "stages": [
+      [
+        3,
+        "FGJK"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 65,
+    "stages": [
+      [
+        3,
+        "FGJK"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 66,
+    "stages": [
+      [
+        3,
+        "FGJK"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 67,
+    "stages": [
+      [
+        2,
+        "GHKL"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 68,
+    "stages": [
+      [
+        2,
+        "GHKL"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 69,
+    "stages": [
+      [
+        2,
+        "GHKL"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "ABCD",
+    "id": 70,
+    "stages": [
+      [
+        3,
+        "GHKL"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "EFGH",
+    "id": 71,
+    "stages": [
+      [
+        3,
+        "GHKL"
+      ]
+    ]
+  },
+  {
+    "family": "Block quota",
+    "finish": "IJKL",
+    "id": 72,
+    "stages": [
+      [
+        3,
+        "GHKL"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "CD",
+    "id": 73,
+    "stages": [
+      [
+        1,
+        "A"
+      ],
+      [
+        1,
+        "J"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "BD",
+    "id": 74,
+    "stages": [
+      [
+        1,
+        "A"
+      ],
+      [
+        1,
+        "K"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "BC",
+    "id": 75,
+    "stages": [
+      [
+        1,
+        "A"
+      ],
+      [
+        1,
+        "L"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "CD",
+    "id": 76,
+    "stages": [
+      [
+        1,
+        "B"
+      ],
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "AD",
+    "id": 77,
+    "stages": [
+      [
+        1,
+        "B"
+      ],
+      [
+        1,
+        "K"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "AC",
+    "id": 78,
+    "stages": [
+      [
+        1,
+        "B"
+      ],
+      [
+        1,
+        "L"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "BD",
+    "id": 79,
+    "stages": [
+      [
+        1,
+        "C"
+      ],
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "AD",
+    "id": 80,
+    "stages": [
+      [
+        1,
+        "C"
+      ],
+      [
+        1,
+        "J"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "AB",
+    "id": 81,
+    "stages": [
+      [
+        1,
+        "C"
+      ],
+      [
+        1,
+        "L"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "BC",
+    "id": 82,
+    "stages": [
+      [
+        1,
+        "D"
+      ],
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "AC",
+    "id": 83,
+    "stages": [
+      [
+        1,
+        "D"
+      ],
+      [
+        1,
+        "J"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "AB",
+    "id": 84,
+    "stages": [
+      [
+        1,
+        "D"
+      ],
+      [
+        1,
+        "K"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "GH",
+    "id": 85,
+    "stages": [
+      [
+        1,
+        "E"
+      ],
+      [
+        1,
+        "F"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "FH",
+    "id": 86,
+    "stages": [
+      [
+        1,
+        "E"
+      ],
+      [
+        1,
+        "G"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "FG",
+    "id": 87,
+    "stages": [
+      [
+        1,
+        "E"
+      ],
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "GH",
+    "id": 88,
+    "stages": [
+      [
+        1,
+        "F"
+      ],
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "EH",
+    "id": 89,
+    "stages": [
+      [
+        1,
+        "F"
+      ],
+      [
+        1,
+        "G"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "EG",
+    "id": 90,
+    "stages": [
+      [
+        1,
+        "F"
+      ],
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "FH",
+    "id": 91,
+    "stages": [
+      [
+        1,
+        "G"
+      ],
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "EH",
+    "id": 92,
+    "stages": [
+      [
+        1,
+        "G"
+      ],
+      [
+        1,
+        "F"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "EF",
+    "id": 93,
+    "stages": [
+      [
+        1,
+        "G"
+      ],
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "FG",
+    "id": 94,
+    "stages": [
+      [
+        1,
+        "H"
+      ],
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "EG",
+    "id": 95,
+    "stages": [
+      [
+        1,
+        "H"
+      ],
+      [
+        1,
+        "F"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "EF",
+    "id": 96,
+    "stages": [
+      [
+        1,
+        "H"
+      ],
+      [
+        1,
+        "G"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "KL",
+    "id": 97,
+    "stages": [
+      [
+        1,
+        "I"
+      ],
+      [
+        1,
+        "B"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "JL",
+    "id": 98,
+    "stages": [
+      [
+        1,
+        "I"
+      ],
+      [
+        1,
+        "C"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "JK",
+    "id": 99,
+    "stages": [
+      [
+        1,
+        "I"
+      ],
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "KL",
+    "id": 100,
+    "stages": [
+      [
+        1,
+        "J"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "IL",
+    "id": 101,
+    "stages": [
+      [
+        1,
+        "J"
+      ],
+      [
+        1,
+        "C"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "IK",
+    "id": 102,
+    "stages": [
+      [
+        1,
+        "J"
+      ],
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "JL",
+    "id": 103,
+    "stages": [
+      [
+        1,
+        "K"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "IL",
+    "id": 104,
+    "stages": [
+      [
+        1,
+        "K"
+      ],
+      [
+        1,
+        "B"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "IJ",
+    "id": 105,
+    "stages": [
+      [
+        1,
+        "K"
+      ],
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "JK",
+    "id": 106,
+    "stages": [
+      [
+        1,
+        "L"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "IK",
+    "id": 107,
+    "stages": [
+      [
+        1,
+        "L"
+      ],
+      [
+        1,
+        "B"
+      ]
+    ]
+  },
+  {
+    "family": "Paired transect",
+    "finish": "IJ",
+    "id": 108,
+    "stages": [
+      [
+        1,
+        "L"
+      ],
+      [
+        1,
+        "C"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "CD",
+    "id": 109,
+    "stages": [
+      [
+        1,
+        "A"
+      ],
+      [
+        2,
+        "EFIJ"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "GH",
+    "id": 110,
+    "stages": [
+      [
+        1,
+        "A"
+      ],
+      [
+        2,
+        "EFIJ"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "KL",
+    "id": 111,
+    "stages": [
+      [
+        1,
+        "A"
+      ],
+      [
+        2,
+        "EFIJ"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "CD",
+    "id": 112,
+    "stages": [
+      [
+        1,
+        "A"
+      ],
+      [
+        3,
+        "EFIJ"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "GH",
+    "id": 113,
+    "stages": [
+      [
+        1,
+        "A"
+      ],
+      [
+        3,
+        "EFIJ"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "KL",
+    "id": 114,
+    "stages": [
+      [
+        1,
+        "A"
+      ],
+      [
+        3,
+        "EFIJ"
+      ],
+      [
+        1,
+        "A"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "CD",
+    "id": 115,
+    "stages": [
+      [
+        1,
+        "E"
+      ],
+      [
+        2,
+        "ABIJ"
+      ],
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "GH",
+    "id": 116,
+    "stages": [
+      [
+        1,
+        "E"
+      ],
+      [
+        2,
+        "ABIJ"
+      ],
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "KL",
+    "id": 117,
+    "stages": [
+      [
+        1,
+        "E"
+      ],
+      [
+        2,
+        "ABIJ"
+      ],
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "CD",
+    "id": 118,
+    "stages": [
+      [
+        1,
+        "E"
+      ],
+      [
+        3,
+        "ABIJ"
+      ],
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "GH",
+    "id": 119,
+    "stages": [
+      [
+        1,
+        "E"
+      ],
+      [
+        3,
+        "ABIJ"
+      ],
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "KL",
+    "id": 120,
+    "stages": [
+      [
+        1,
+        "E"
+      ],
+      [
+        3,
+        "ABIJ"
+      ],
+      [
+        1,
+        "E"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "CD",
+    "id": 121,
+    "stages": [
+      [
+        1,
+        "I"
+      ],
+      [
+        2,
+        "ABEF"
+      ],
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "GH",
+    "id": 122,
+    "stages": [
+      [
+        1,
+        "I"
+      ],
+      [
+        2,
+        "ABEF"
+      ],
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "KL",
+    "id": 123,
+    "stages": [
+      [
+        1,
+        "I"
+      ],
+      [
+        2,
+        "ABEF"
+      ],
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "CD",
+    "id": 124,
+    "stages": [
+      [
+        1,
+        "I"
+      ],
+      [
+        3,
+        "ABEF"
+      ],
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "GH",
+    "id": 125,
+    "stages": [
+      [
+        1,
+        "I"
+      ],
+      [
+        3,
+        "ABEF"
+      ],
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "KL",
+    "id": 126,
+    "stages": [
+      [
+        1,
+        "I"
+      ],
+      [
+        3,
+        "ABEF"
+      ],
+      [
+        1,
+        "I"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "AB",
+    "id": 127,
+    "stages": [
+      [
+        1,
+        "D"
+      ],
+      [
+        2,
+        "GHKL"
+      ],
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "EF",
+    "id": 128,
+    "stages": [
+      [
+        1,
+        "D"
+      ],
+      [
+        2,
+        "GHKL"
+      ],
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "IJ",
+    "id": 129,
+    "stages": [
+      [
+        1,
+        "D"
+      ],
+      [
+        2,
+        "GHKL"
+      ],
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "AB",
+    "id": 130,
+    "stages": [
+      [
+        1,
+        "D"
+      ],
+      [
+        3,
+        "GHKL"
+      ],
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "EF",
+    "id": 131,
+    "stages": [
+      [
+        1,
+        "D"
+      ],
+      [
+        3,
+        "GHKL"
+      ],
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "IJ",
+    "id": 132,
+    "stages": [
+      [
+        1,
+        "D"
+      ],
+      [
+        3,
+        "GHKL"
+      ],
+      [
+        1,
+        "D"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "AB",
+    "id": 133,
+    "stages": [
+      [
+        1,
+        "H"
+      ],
+      [
+        2,
+        "CDKL"
+      ],
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "EF",
+    "id": 134,
+    "stages": [
+      [
+        1,
+        "H"
+      ],
+      [
+        2,
+        "CDKL"
+      ],
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "IJ",
+    "id": 135,
+    "stages": [
+      [
+        1,
+        "H"
+      ],
+      [
+        2,
+        "CDKL"
+      ],
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "AB",
+    "id": 136,
+    "stages": [
+      [
+        1,
+        "H"
+      ],
+      [
+        3,
+        "CDKL"
+      ],
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "EF",
+    "id": 137,
+    "stages": [
+      [
+        1,
+        "H"
+      ],
+      [
+        3,
+        "CDKL"
+      ],
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "IJ",
+    "id": 138,
+    "stages": [
+      [
+        1,
+        "H"
+      ],
+      [
+        3,
+        "CDKL"
+      ],
+      [
+        1,
+        "H"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "AB",
+    "id": 139,
+    "stages": [
+      [
+        1,
+        "L"
+      ],
+      [
+        2,
+        "CDGH"
+      ],
+      [
+        1,
+        "L"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "EF",
+    "id": 140,
+    "stages": [
+      [
+        1,
+        "L"
+      ],
+      [
+        2,
+        "CDGH"
+      ],
+      [
+        1,
+        "L"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "IJ",
+    "id": 141,
+    "stages": [
+      [
+        1,
+        "L"
+      ],
+      [
+        2,
+        "CDGH"
+      ],
+      [
+        1,
+        "L"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "AB",
+    "id": 142,
+    "stages": [
+      [
+        1,
+        "L"
+      ],
+      [
+        3,
+        "CDGH"
+      ],
+      [
+        1,
+        "L"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "EF",
+    "id": 143,
+    "stages": [
+      [
+        1,
+        "L"
+      ],
+      [
+        3,
+        "CDGH"
+      ],
+      [
+        1,
+        "L"
+      ]
+    ]
+  },
+  {
+    "family": "Edge return",
+    "finish": "IJ",
+    "id": 144,
+    "stages": [
+      [
+        1,
+        "L"
+      ],
+      [
+        3,
+        "CDGH"
+      ],
+      [
+        1,
+        "L"
+      ]
+    ]
+  }
+]

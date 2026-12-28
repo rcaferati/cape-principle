@@ -1,0 +1,865 @@
+[
+  {
+    "id": "01",
+    "path": "experiments/reliability/01-order",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "01",
+      "13"
+    ],
+    "source": "01-order"
+  },
+  {
+    "id": "02",
+    "path": "experiments/budgets/02-budget",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "14"
+    ],
+    "source": "02-budget"
+  },
+  {
+    "id": "03",
+    "path": "experiments/budgets/03-overhead",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": []
+  },
+  {
+    "id": "04",
+    "path": "experiments/budgets/04-scaling",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "14"
+    ],
+    "source": "04-scaling"
+  },
+  {
+    "id": "05",
+    "path": "experiments/budgets/05-crossover",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [],
+    "source": "05-crossover"
+  },
+  {
+    "id": "06",
+    "path": "experiments/budgets/06-upgrades",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [],
+    "source": "06-upgrades"
+  },
+  {
+    "id": "07",
+    "path": "experiments/budgets/07-interaction",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [],
+    "source": "07-interaction"
+  },
+  {
+    "id": "08",
+    "path": "experiments/budgets/08-allocation",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [],
+    "source": "08-allocation"
+  },
+  {
+    "id": "10A",
+    "path": "experiments/expression/10a-interfaces",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "09",
+      "10"
+    ],
+    "source": "10a-interfaces"
+  },
+  {
+    "id": "10B",
+    "path": "experiments/expression/10b-freedom",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [],
+    "source": "10b-freedom"
+  },
+  {
+    "id": "10C",
+    "path": "experiments/reliability/10c-reliability",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [],
+    "source": "10c-reliability"
+  },
+  {
+    "id": "11A",
+    "path": "experiments/prediction/11a-prediction",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "07"
+    ],
+    "source": "11a-prediction"
+  },
+  {
+    "id": "11B",
+    "path": "experiments/prediction/11b-value",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [],
+    "source": "11b-value"
+  },
+  {
+    "id": "11C",
+    "path": "experiments/prediction/11c-interface",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "11",
+      "14"
+    ],
+    "source": "11c-interface"
+  },
+  {
+    "id": "11D",
+    "path": "experiments/prediction/11d-transfer",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [],
+    "source": "11d-transfer"
+  },
+  {
+    "id": "11E",
+    "path": "experiments/prediction/11e-design",
+    "scope": "Full",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "01",
+      "11"
+    ],
+    "source": "11e-design"
+  },
+  {
+    "id": "09A",
+    "path": "experiments/information/09a-tokens",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": []
+  },
+  {
+    "id": "09B.1",
+    "path": "experiments/information/09b-1-copy-ranking",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": []
+  },
+  {
+    "id": "10D",
+    "path": "experiments/agents/10d-realization-gap",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": []
+  },
+  {
+    "id": "10E.1",
+    "path": "experiments/agents/10e-1-recognition",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "05"
+    ]
+  },
+  {
+    "id": "10E.2",
+    "path": "experiments/agents/10e-2-planning",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "05",
+      "10",
+      "11",
+      "15"
+    ]
+  },
+  {
+    "id": "10F · Original",
+    "path": "experiments/agents/10f-original",
+    "scope": "Report",
+    "series": "Numbered through 12D",
+    "citedBy": []
+  },
+  {
+    "id": "10F · Replication",
+    "path": "experiments/agents/10f-replication",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": [
+      "10",
+      "15"
+    ]
+  },
+  {
+    "id": "12A",
+    "path": "experiments/agents/12a-equal-opportunity",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": []
+  },
+  {
+    "id": "12B",
+    "path": "experiments/agents/12b-reasoning-window",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": []
+  },
+  {
+    "id": "12C",
+    "path": "experiments/agents/12c-replication",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": []
+  },
+  {
+    "id": "12D",
+    "path": "experiments/agents/12d-competence-window",
+    "scope": "Subset",
+    "series": "Numbered through 12D",
+    "citedBy": []
+  },
+  {
+    "id": "13A",
+    "path": "experiments/agents/13a-direct",
+    "scope": "Subset",
+    "series": "CAPE 13",
+    "citedBy": []
+  },
+  {
+    "id": "13A.2",
+    "path": "experiments/agents/13a-2-audit",
+    "scope": "Subset",
+    "series": "CAPE 13",
+    "citedBy": []
+  },
+  {
+    "id": "13E",
+    "path": "experiments/agents/13e-builders",
+    "scope": "Subset",
+    "series": "CAPE 13",
+    "citedBy": []
+  },
+  {
+    "id": "13E.2",
+    "path": "experiments/agents/13e-2-direct-worker",
+    "scope": "Subset",
+    "series": "CAPE 13",
+    "citedBy": []
+  },
+  {
+    "id": "13E.3",
+    "path": "experiments/agents/13e-3-worker-audit",
+    "scope": "Subset",
+    "series": "CAPE 13",
+    "citedBy": []
+  },
+  {
+    "id": "X01",
+    "path": "experiments/expression/x01-choice",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/01-choice"
+  },
+  {
+    "id": "X02",
+    "path": "experiments/future-freedom/x02-reversibility",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/02-reversibility"
+  },
+  {
+    "id": "X03",
+    "path": "experiments/future-freedom/x03-commitment",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/03-commitment"
+  },
+  {
+    "id": "X04",
+    "path": "experiments/reliability/x04-predictability",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/04-predictability"
+  },
+  {
+    "id": "X05",
+    "path": "experiments/information/x05-observation",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/05-observation"
+  },
+  {
+    "id": "X06",
+    "path": "experiments/expression/x06-composition",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/06-composition"
+  },
+  {
+    "id": "X07",
+    "path": "experiments/expression/x07-coverage",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/07-coverage"
+  },
+  {
+    "id": "X08",
+    "path": "experiments/coordination/x08-interference",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/08-interference"
+  },
+  {
+    "id": "X09",
+    "path": "experiments/information/x09-memory",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/09-memory"
+  },
+  {
+    "id": "X10",
+    "path": "experiments/future-freedom/x10-exploration",
+    "scope": "Full",
+    "series": "Exploratory",
+    "citedBy": [],
+    "source": "explorations/10-exploration"
+  },
+  {
+    "id": "A1",
+    "path": "experiments/counterexamples/a1-constraint",
+    "scope": "Full",
+    "series": "Adversarial",
+    "citedBy": [],
+    "source": "adversarial/a1-constraint"
+  },
+  {
+    "id": "A2",
+    "path": "experiments/counterexamples/a2-forecast",
+    "scope": "Full",
+    "series": "Adversarial",
+    "citedBy": [
+      "07"
+    ],
+    "source": "adversarial/a2-forecast"
+  },
+  {
+    "id": "A2b",
+    "path": "experiments/counterexamples/a2b-exploration",
+    "scope": "Full",
+    "series": "Adversarial",
+    "citedBy": [],
+    "source": "adversarial/a2b-exploration"
+  },
+  {
+    "id": "A3",
+    "path": "experiments/counterexamples/a3-work",
+    "scope": "Full",
+    "series": "Adversarial",
+    "citedBy": [
+      "15"
+    ],
+    "source": "adversarial/a3-work"
+  },
+  {
+    "id": "A4",
+    "path": "experiments/counterexamples/a4-combined",
+    "scope": "Full",
+    "series": "Adversarial",
+    "citedBy": [
+      "14"
+    ],
+    "source": "adversarial/a4-combined"
+  },
+  {
+    "id": "Two bits at handoff",
+    "path": "experiments/future-freedom/two-bits-at-handoff",
+    "scope": "Subset",
+    "series": "Future Freedom",
+    "citedBy": [
+      "02",
+      "05",
+      "12"
+    ]
+  },
+  {
+    "id": "Unknown Objectives",
+    "path": "experiments/future-freedom/unknown-objectives",
+    "scope": "Full",
+    "series": "Future Freedom",
+    "citedBy": []
+  },
+  {
+    "id": "F01",
+    "path": "experiments/information/f01-needle",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": []
+  },
+  {
+    "id": "F02",
+    "path": "experiments/reliability/f02-single-edit",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": []
+  },
+  {
+    "id": "F02B",
+    "path": "experiments/verification/f02b-cost-of-assurance",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": []
+  },
+  {
+    "id": "F03",
+    "path": "experiments/expression/f03-composition",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": [
+      "04",
+      "10"
+    ]
+  },
+  {
+    "id": "F04",
+    "path": "experiments/future-freedom/f04-second-idea",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": []
+  },
+  {
+    "id": "F05",
+    "path": "experiments/future-freedom/f05-revision",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": [
+      "06",
+      "10"
+    ]
+  },
+  {
+    "id": "F06",
+    "path": "experiments/reliability/f06-invisible-change",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": []
+  },
+  {
+    "id": "F07",
+    "path": "experiments/reliability/f07-lost-confirmation",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": [
+      "05",
+      "12"
+    ]
+  },
+  {
+    "id": "F08",
+    "path": "experiments/reliability/f08-collaborator",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": []
+  },
+  {
+    "id": "F09",
+    "path": "experiments/future-freedom/f09-canon",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": [
+      "01",
+      "02",
+      "10",
+      "12"
+    ]
+  },
+  {
+    "id": "F10",
+    "path": "experiments/budgets/f10-design-session",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": [
+      "09"
+    ]
+  },
+  {
+    "id": "F11",
+    "path": "experiments/information/f11-live-needle",
+    "scope": "Report",
+    "series": "Figma",
+    "citedBy": []
+  },
+  {
+    "id": "F12",
+    "path": "experiments/reliability/f12-architectural-simulator",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": []
+  },
+  {
+    "id": "F12B",
+    "path": "experiments/reliability/f12b-contained-creation",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": []
+  },
+  {
+    "id": "F13",
+    "path": "experiments/expression/f13-creative-session",
+    "scope": "Subset",
+    "series": "Figma",
+    "citedBy": [
+      "01",
+      "09"
+    ]
+  },
+  {
+    "id": "S01",
+    "path": "experiments/reliability/s01-late-reply",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": [
+      "06"
+    ]
+  },
+  {
+    "id": "S02",
+    "path": "experiments/reliability/s02-cleanup-order",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": [
+      "06"
+    ]
+  },
+  {
+    "id": "S03",
+    "path": "experiments/coordination/s03-growing-repository",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": [
+      "03",
+      "04"
+    ]
+  },
+  {
+    "id": "S04",
+    "path": "experiments/verification/s04-who-may-write",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": [
+      "08",
+      "15"
+    ]
+  },
+  {
+    "id": "S05",
+    "path": "experiments/information/s05-next-decision",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": [
+      "07"
+    ]
+  },
+  {
+    "id": "S06.1",
+    "path": "experiments/verification/s06-1-maintenance",
+    "scope": "Subset",
+    "series": "Side effects",
+    "citedBy": [
+      "01",
+      "09"
+    ]
+  },
+  {
+    "id": "S06.2",
+    "path": "experiments/verification/s06-2-interacting-effects",
+    "scope": "Subset",
+    "series": "Side effects",
+    "citedBy": [
+      "01",
+      "09",
+      "11"
+    ]
+  },
+  {
+    "id": "S06.3",
+    "path": "experiments/verification/s06-3-distinct-decisions",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": [
+      "09"
+    ]
+  },
+  {
+    "id": "S06.4",
+    "path": "experiments/verification/s06-4-finding-evidence",
+    "scope": "Subset",
+    "series": "Side effects",
+    "citedBy": []
+  },
+  {
+    "id": "S07",
+    "path": "experiments/verification/s07-cost-of-operational-guarantees",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": []
+  },
+  {
+    "id": "S08",
+    "path": "experiments/coordination/s08-cascade",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": []
+  },
+  {
+    "id": "S09",
+    "path": "experiments/coordination/s09-collision",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": [
+      "06"
+    ]
+  },
+  {
+    "id": "S10",
+    "path": "experiments/coordination/s10-feedback-loop",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": []
+  },
+  {
+    "id": "S11",
+    "path": "experiments/coordination/s11-amplification",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": []
+  },
+  {
+    "id": "S12",
+    "path": "experiments/verification/s12-local-change",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": []
+  },
+  {
+    "id": "S13",
+    "path": "experiments/verification/s13-breaking-point",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": []
+  },
+  {
+    "id": "S14",
+    "path": "experiments/verification/s14-containment",
+    "scope": "Full",
+    "series": "Side effects",
+    "citedBy": [
+      "08"
+    ]
+  },
+  {
+    "id": "E01",
+    "path": "experiments/information/e01-entropy-of-consequences",
+    "scope": "Full",
+    "series": "Energy",
+    "citedBy": [
+      "03"
+    ]
+  },
+  {
+    "id": "E02",
+    "path": "experiments/information/e02-cost-of-remembering",
+    "scope": "Full",
+    "series": "Energy",
+    "citedBy": [
+      "01",
+      "03"
+    ]
+  },
+  {
+    "id": "E03",
+    "path": "experiments/future-freedom/e03-cost-of-forgetting",
+    "scope": "Full",
+    "series": "Energy",
+    "citedBy": [
+      "02",
+      "03",
+      "05",
+      "12"
+    ]
+  },
+  {
+    "id": "E04",
+    "path": "experiments/coordination/e04-cost-of-coordination",
+    "scope": "Full",
+    "series": "Energy",
+    "citedBy": [
+      "05",
+      "06",
+      "08"
+    ]
+  },
+  {
+    "id": "E05",
+    "path": "experiments/energy/e05-physical-machine",
+    "scope": "Subset",
+    "series": "Energy",
+    "citedBy": [
+      "03"
+    ]
+  },
+  {
+    "id": "E06",
+    "path": "experiments/energy/e06-intelligent-machine",
+    "scope": "Subset",
+    "series": "Energy",
+    "citedBy": [
+      "03"
+    ]
+  },
+  {
+    "id": "E07A",
+    "path": "experiments/energy/e07a-retrospective-frontier",
+    "scope": "Subset",
+    "series": "Energy",
+    "citedBy": [
+      "03"
+    ]
+  },
+  {
+    "id": "E07B",
+    "path": "experiments/energy/e07b-prospective-frontier",
+    "scope": "Subset",
+    "series": "Energy",
+    "citedBy": [
+      "03"
+    ]
+  },
+  {
+    "id": "D01",
+    "path": "demonstrations/search-desk",
+    "scope": "Demonstration",
+    "views": [
+      "index.html",
+      "atlas.html"
+    ],
+    "citedBy": [
+      "06",
+      "13"
+    ]
+  },
+  {
+    "id": "D02",
+    "path": "demonstrations/pattern-foundry",
+    "scope": "Demonstration",
+    "views": [
+      "index.html",
+      "universe.html"
+    ],
+    "citedBy": [
+      "01",
+      "09"
+    ]
+  },
+  {
+    "id": "D03",
+    "path": "demonstrations/conductor",
+    "scope": "Demonstration",
+    "views": [
+      "index.html",
+      "theatre.html",
+      "agency.html"
+    ],
+    "citedBy": [
+      "13"
+    ]
+  },
+  {
+    "id": "D04",
+    "path": "demonstrations/observatory",
+    "scope": "Demonstration",
+    "views": [
+      "index.html",
+      "allocation.html",
+      "intelligence.html"
+    ],
+    "citedBy": [
+      "15"
+    ]
+  },
+  {
+    "id": "D05",
+    "path": "demonstrations/last-cut",
+    "scope": "Demonstration",
+    "views": [
+      "index.html",
+      "tree.html",
+      "price.html"
+    ],
+    "citedBy": [
+      "02",
+      "10"
+    ]
+  },
+  {
+    "id": "D06",
+    "path": "demonstrations/printing-house",
+    "scope": "Demonstration",
+    "views": [
+      "index.html",
+      "cabinet.html",
+      "cost.html"
+    ],
+    "citedBy": [
+      "04"
+    ]
+  },
+  {
+    "id": "D07",
+    "path": "demonstrations/shortest-crossing",
+    "scope": "Demonstration",
+    "views": [
+      "index.html",
+      "proof.html",
+      "timetable.html"
+    ],
+    "citedBy": [
+      "15"
+    ]
+  },
+  {
+    "id": "D08",
+    "path": "demonstrations/same-agent",
+    "scope": "Demonstration",
+    "views": [
+      "index.html",
+      "ledger.html",
+      "curves.html",
+      "evidence.html"
+    ],
+    "citedBy": [
+      "11"
+    ]
+  }
+]

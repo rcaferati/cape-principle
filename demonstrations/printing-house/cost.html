@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cost of a Correction · The Printing House · CAPE</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#faf7ed;--ink:#2a2922;--soft:#625e51;--hair:#c9c2ac;--red:#a43b23;--dark:#233e37;--green:#166452;--tan:#e7dfc9;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.page{width:min(1220px,92%);margin:auto}
+nav,.brand,.links,.row,header,footer,.seg,.pressbar,.primary,.footnotes,.below,.test,.ranges,.control,.legend{display:flex;align-items:center}
+nav,header,footer,.row,.primary,.below{justify-content:space-between}
+nav{min-height:72px;border-bottom:1px solid var(--ink)}
+a{color:inherit;text-underline-offset:4px}
+a:hover,.link:hover,.links a:hover,.next:hover{color:var(--red);text-decoration:underline}
+.brand,.links a,.primary,.next{text-decoration:none}
+.brand{font:25px var(--serif);gap:9px;letter-spacing:.075em}
+.brand svg,.red,h1 em,h2 em,button.link,.links a[aria-current],.next,.link{color:var(--red)}
+.brand:hover{text-decoration:none}
+.brand small,.label,.links span,.smallcap,caption,.fieldnote,.tick,.mono{font:11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.105em}
+.brand small{border-left:1px solid var(--hair);padding-left:17px;margin-left:9px;color:var(--soft)}
+.links{gap:32px;font-size:14px}
+.links a{padding:24px 0 22px;border-bottom:2px solid transparent}
+.links a[aria-current]{border-color:var(--red)}
+.links span{margin-right:9px;font-size:10px}
+header{gap:4%;align-items:flex-end;padding:31px 0 28px}
+header p{max-width:400px;margin:0 0 2px;color:var(--soft);font:19px/1.42 var(--serif)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 32px/1.12 var(--serif);letter-spacing:-.034em}
+h1{font-size:clamp(49px,5.7vw,81px);letter-spacing:-.055em;margin-top:7px;line-height:1.04}
+body:not(.index) h1{font-size:clamp(43px,5vw,70px)}
+h2{font-size:clamp(25px,2.25vw,33px);text-wrap:balance}
+h3{font-size:25px}
+p{color:var(--soft);line-height:1.55}
+button,select,input{font:inherit;accent-color:var(--red);min-width:0;color:inherit;cursor:pointer}
+button,select{background:transparent;border:1px solid var(--hair);border-radius:3px;line-height:1.25;font-size:14px;padding:9px 12px}
+select{padding-right:6px;max-width:100%;background-color:var(--paper)}
+button:hover:not(:disabled),select:hover{border-color:var(--red);color:var(--red)}
+:focus-visible{outline:3px solid #236999;outline-offset:3px;z-index:2}
+button:disabled{cursor:default;opacity:.48}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){background:var(--dark);color:white;border-color:var(--dark)}
+button.link{border:none;padding:5px 0;background:transparent;border-radius:0}
+button.link[aria-pressed=true],button.link[aria-pressed=true]:hover:not(:disabled){background:none;color:var(--ink)}
+.row{gap:12px}
+button.primary,a.primary{width:100%;background:var(--red);color:#fff9ea!important;border:none;border-radius:3px;min-height:48px;padding:10px 18px;font:17px/1.25 var(--serif)}
+.primary span:last-child{font-size:22px}
+.primary:hover{background:#852b15;text-decoration:none}
+.primary:active{transform:translateY(1px)}
+.workspace,.cab,.charts{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(335px,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);align-items:start}
+.bench,.portfolio,.plots{min-width:0;padding:0 28px 0 0}
+.headrow{min-height:65px}
+.seg,.pressbar{gap:0}
+.seg button,.pressbar button{border-radius:0;line-height:1.2}
+.seg button+button,.pressbar button+button{margin-left:-1px}
+.seg button:first-child,.pressbar button:first-child{border-radius:3px 0 0 3px}
+.seg button:last-child,.pressbar button:last-child{border-radius:0 3px 3px 0}
+.seg button{font-size:12px;padding:9px 12px}
+.pressbar button{min-width:39px;font:17px/1 var(--serif)}
+.mat{position:relative;background:radial-gradient(ellipse at 50% 35%,#ede7d7,#ded5bc),var(--tan);padding:clamp(18px,2vw,32px);border:1px solid #ccc2aa;box-shadow:inset 0 0 20px #6752280b}
+.mat:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(112deg,#b5a58218 0 1px,transparent 1px 3px),repeating-linear-gradient(28deg,#9886610f 0 1px,transparent 1px 4px);pointer-events:none}
+#mat{display:grid;grid-template-columns:32% 1fr;gap:4%;min-height:390px;align-items:center}
+.volume,.sheet{position:relative;min-width:0;text-align:center}
+.volume{container-type:inline-size}
+.book,.engraving{position:relative;isolation:isolate;background:linear-gradient(122deg,#fffdf4,#f8f0d9);color:var(--ink);box-shadow:0 2px 2px #5f513327,0 6px 12px #6253321e}
+.book{height:150cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:13% 9%;border:1px solid #bdae8f;box-shadow:0 1px 0 #eee4cd,0 2px 0 #a69676,0 3px 0 #eee4cd,0 4px 0 #a69676,0 5px 0 #eee4cd,0 7px 0 #634130,2px 11px 21px #44271842;background:linear-gradient(90deg,#d1be95,#fff7dc 3%,#ecdfbf 5%,#f8eed1 8%,#f9f1da 60%,#f3e4c2)}
+.corners,.corners:before,.corners:after{position:absolute;inset:5.4% 7%;border:1px solid #856d48;pointer-events:none}
+.corners:before,.corners:after{content:"";inset:2px}
+.corners:after{inset:5px;border:.5px solid #856d48aa;border-radius:10% 10% 10% 10%/7% 7% 7% 7%}
+.bookname{font:10.4cqw/.97 var(--serif);letter-spacing:-.05em}
+.bookname i{font-size:7cqw;display:block;margin:3.4cqw auto}
+.bookname span{display:block;font-style:italic;color:#883b23;font-size:14cqw}
+.book .smallcap,.imprint{font:4.1cqw/1.4 var(--serif);text-transform:uppercase;letter-spacing:.15em}
+.book .seal{line-height:1;color:#755426}
+.seal svg{width:23cqw;height:23cqw}
+.date{font-size:12cqw;line-height:1.04;margin-top:3cqw;color:var(--ink);letter-spacing:.04em}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-items:center}
+.sheets.many{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sheets.few{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheet{border:0;padding:0;display:block;cursor:zoom-in;width:100%;background:transparent}
+.engraving{width:100%;aspect-ratio:.839;container-type:inline-size;display:grid;place-items:center}
+.spec{width:77%;aspect-ratio:1;margin-top:-9%;display:grid;place-items:center}
+.spec svg,.thumb svg{display:block;max-height:100%;max-width:100%}
+.caption{font:italic 8.4cqw/1 var(--serif);position:absolute;bottom:12%;letter-spacing:.005em}
+.frame{position:absolute;inset:5% 6%;border:1px solid #a89a79;pointer-events:none}
+.frame i{position:absolute;display:grid;place-items:center;font:normal clamp(7px,7cqw,30px)/1 var(--serif);color:inherit}
+.frame i:nth-child(1){left:0;top:0;transform:translate(-50%,-50%)}
+.frame i:nth-child(2){right:0;top:0;transform:translate(50%,-50%)}
+.frame i:nth-child(3){left:0;bottom:0;transform:translate(-50%,50%)}
+.frame i:nth-child(4){right:0;bottom:0;transform:translate(50%,50%)}
+.f1{border:3px double;color:#a06623;outline:1px solid #af7a30;outline-offset:2px}
+.f2{border:4px double;color:var(--dark)}
+.f3{border:1px solid;color:#6c5673;border-radius:18%;outline:dotted 2px;outline-offset:2px}
+.f4{border:2px dotted;color:#a83c2a}
+.f5{border:2px solid;color:#353858;box-shadow:inset 0 0 0 2px #f8efd6,inset 0 0 0 3px}
+.f6{border:2px solid;color:#49602e;border-radius:23% 0}
+.f6 i,.f7 i{font-size:clamp(10px,10cqw,37px)}
+.f7{border:4px double;color:#96351e;border-radius:8%;outline:1px dashed;outline-offset:2px}
+.f7 i{background:#fdf5df;border-radius:50%}
+.sheet:hover .engraving{box-shadow:0 0 0 2px var(--red),0 9px 15px #624b3833}
+.fieldnote:empty{display:none}
+.fieldnote{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font-size:10px;background:var(--tag);color:white;padding:3px 6px;white-space:nowrap;z-index:1}
+.kept{--tag:#42665c}.repeat{--tag:#625845}.error{--tag:#a52913}.edit{--tag:#205a75}
+.error .engraving,.edit .engraving,.error .book,.edit .book{outline:2px solid var(--tag);outline-offset:1px}
+.error .date,.edit .date{color:var(--tag);text-decoration:underline;text-decoration-thickness:1px}
+.below{padding:11px 0;font-size:13px;color:var(--soft)}
+.order{border-left:1px solid var(--hair);padding:25px 0 23px 27px;align-self:stretch;min-width:0}
+.order h2{margin:14px 0 20px}
+.presspick{padding:17px 0;margin:19px 0 15px;border-block:1px solid var(--hair)}
+.presspick h3{margin:12px 0 3px}
+.presspick p,.small,.test,.below button{font-size:13px}
+.test{margin:0 0 16px}
+.test select{font-size:13px}
+#verdict:empty{display:none}
+#verdict{margin-top:13px}
+.success,.warning{font-size:14px;line-height:1.5;padding:3px 0 3px 12px;border-left:2px solid;color:var(--green)}
+.warning{color:#9c341b}
+.under{margin:29px 0 37px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+.two>div{min-width:0}
+.under h2{margin:10px 0}
+details{margin-top:14px;color:var(--soft);font-size:14px}
+summary{cursor:pointer;color:var(--red)}
+code{font:13px/1.5 var(--mono);overflow-wrap:anywhere;display:block;padding:10px 0;color:var(--ink)}
+table{width:100%;border-collapse:collapse;line-height:1.3;font-size:14px;text-align:right}
+th,td{border-bottom:1px solid var(--hair);padding:6px 8px}
+thead th{color:var(--soft);border-top:1px solid var(--ink);font-size:13px;font-weight:500}
+th:first-child,caption{text-align:left}
+th{font-weight:400}
+caption{padding-bottom:11px}
+tr.current{background:#eee8d6}
+table+.small{margin-top:9px}
+footer{border-top:1px solid var(--ink);padding:22px 0 35px;gap:15px}
+.footnotes{gap:15px;flex-wrap:wrap;color:var(--soft);font-size:13px}
+.next{font:italic 20px var(--serif);white-space:nowrap}
+.next span{margin-left:8px}
+dialog{background:var(--paper);border:1px solid var(--ink);padding:21px;color:var(--ink);width:min(94vw,550px)}
+dialog::backdrop{background:#201c14a3}
+#enlarged{max-width:min(100%,51vh);margin:20px auto}
+#loupe p{text-align:center}
+#exhibit{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:12px}
+#display{width:min(100%,315px);margin:auto;position:relative}
+#exhibit button{font:21px var(--serif);padding:8px;background:var(--paper);position:relative}
+#strip{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+#strip button{font:12px var(--serif);padding:5px 4px;flex:1 0 46px;max-width:84px;position:relative}
+#strip .thumb{display:block;margin:auto auto 3px;width:min(100%,40px);aspect-ratio:1}
+#strip .altered:before,#strip .unavailable:before{content:"✓";position:absolute;right:2px;top:1px;background:var(--dark);color:white;font:bold 12px system-ui;width:16px;height:16px;border-radius:50%}
+#strip .unavailable:before{content:"!";background:var(--red)}
+#strip button[aria-pressed=true]{background:#efe9d5;color:var(--ink);outline:1px solid var(--dark)}
+#swatch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#swatch button{font-size:11px;line-height:1.2;display:grid;gap:7px;justify-items:center;padding:9px 1px;align-items:start;border:1px solid var(--hair)}
+#swatch button[aria-pressed=true]{color:var(--ink);background:#efe9d5;outline:2px solid var(--dark)}
+#swatch button:hover{border-color:var(--red)}
+.sample{position:relative;display:block;background:#fff9e6;width:80%;height:45px;container-type:inline-size}
+.sample .frame{inset:12% 14%}
+#swatch .outside{border-style:dashed}
+#swatch button:disabled{opacity:.75;cursor:default}
+#swatch button:disabled[aria-pressed=true]{opacity:1}
+.design .row:first-child,.source{margin-bottom:12px}
+#modeNote{margin-top:5px}
+.design .link{font-size:13px}
+#swatch .outside .sample:before{content:"×";position:absolute;inset:0;display:grid;place-items:center;color:var(--red);font-size:21px}
+input[type=range]{width:100%;margin:9px 0 16px;min-height:24px}
+output{font:24px var(--serif)}
+.cab .primary{margin-top:14px}
+.ranges{gap:5%;margin:14px 0}
+.ranges>div{flex:1;min-width:0;border-block:1px solid var(--hair);padding:14px 0 20px}
+.ranges strong{display:block;font:clamp(33px,5vw,64px)/1.3 var(--serif);letter-spacing:-.045em}
+.ranges .chosen,.ranges .chosen strong{color:var(--red);border-color:var(--red)}
+#ratio{font:italic 20px var(--serif)}
+.legend{gap:12px 27px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:13px}
+.legend span:before{content:"";width:20px;border-top:2px solid var(--tone)}
+.legend span:nth-child(2):before{border-top-style:dashed}
+.legend span:nth-child(3):before{border-top-style:dotted}
+.legend strong{font:22px var(--serif);color:var(--tone)}
+.plot{position:relative;text-align:center;margin:4px 0 3px}
+.plot svg{display:block;width:100%;cursor:crosshair}
+.plot text{font:11px var(--mono);fill:var(--soft)}
+.plot>.label{margin:3px 0 9px;color:var(--soft);font-size:10px}
+.axis{height:25px;position:relative}
+.axis button{transform:translateX(-50%);position:absolute;padding:3px 0;font:12px var(--mono);width:clamp(16px,4%,27px);border:0}
+.headrow.secondary{border-top:1px solid var(--hair);min-height:57px}
+#metrics button{min-width:65px}
+.charts .order .control{gap:9px;font-size:14px;cursor:pointer;margin:10px 0}
+.control input{margin:0;width:17px;height:17px}
+.control:has(:disabled){color:var(--soft)}
+#brief.small{margin-top:9px}
+.shortcuts{margin-top:-15px}
+#result h3{color:var(--red);margin-top:6px}
+#metricNote{margin:8px 0 2px}
+#result p{font-size:14px;margin:9px 0}
+.costRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:22px;margin:23px 0}
+.costRows section{min-width:0;border-top:1px solid var(--ink);padding-top:12px}
+dl{font-size:14px;margin:10px 0}
+dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--hair);padding:4px 0}
+dl div:last-child{font-weight:600}
+dd{margin:0}
+.charts+.under details{overflow:auto}
+details p,details table{margin:12px 0}
+@media(max-width:1050px){
+ .links{gap:18px}.brand small{display:none}
+ .bench,.portfolio,.plots{padding-right:17px}
+ .workspace,.cab,.charts{grid-template-columns:minmax(0,1.8fr) minmax(311px,1fr)}
+ .order{padding-left:17px}.sheets{gap:18px 9px}
+ #mat{min-height:355px;padding:19px 14px}
+ .pressbar button{min-width:34px;padding:9px 8px}
+ header p{max-width:310px;font-size:17px}
+ .legend{gap:9px}.legend strong{font-size:19px}
+ .headrow{gap:6px}.headrow .label{font-size:10px}
+ .seg button{padding:8px}
+}
+@media(max-width:840px){
+ .workspace,.cab,.charts{grid-template-columns:100%}
+ .bench,.portfolio,.plots{padding-right:0}
+ .order{padding:18px 0 23px;border-left:none;border-top:1px solid var(--hair)}
+ .pressbar button{min-width:48px}
+ .order h2{margin:10px 0 13px}
+ .presspick{padding:12px 0;margin:13px 0}
+ .cab .order{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr;gap:8px 25px}
+ .cab .order>*{grid-column:1}
+ .cab .presspick,.cab #canPrint,.cab .primary{grid-column:2}
+ .cab .presspick{grid-row:1/3;margin:0;border-top:none;align-self:start}
+ .cab #canPrint{grid-row:3;align-self:start}
+ .cab .primary{grid-row:4;align-self:start}
+ .cab .design{grid-row:3/5}
+ .cab #swatch{margin:0}
+ #display{width:min(100%,255px)}
+ .links{gap:14px;font-size:13px}
+ header{display:block;padding:22px 0}
+ header p{margin-top:13px;max-width:610px}
+ .two{grid-template-columns:1fr;gap:25px}
+ .links span{margin-right:4px}
+ .charts .order{display:block}
+ .next{white-space:normal}
+ .footnotes{gap:11px}
+ .headrow{min-height:55px}
+}
+@media(max-width:650px){
+ .page{width:92%}
+ nav,footer{flex-direction:column;align-items:stretch}
+ .brand small{display:block;font-size:10px}
+ .brand{font-size:22px;padding:12px 0 6px}
+ .brand svg{width:28px;height:28px}
+ .links{gap:12px;justify-content:space-between}
+ .links a{padding:6px 0 11px;font-size:12px;line-height:1.2;min-width:0}
+ .links span{display:block;font-size:10px}
+ .headrow{min-height:0;margin:12px 0;flex-wrap:wrap}
+ .headrow.secondary{padding-top:12px}
+ .cab .order{display:block}
+ .cab .presspick{margin:12px 0;border-top:1px solid var(--hair)}
+ #swatch{padding:8px 0}.sample{width:47px}
+ .ranges strong{font-size:clamp(28px,7vw,44px)}
+ .ranges .label{display:block}
+ .ranges{display:block}.ranges>div{padding:10px 0}.ranges>div+div{border-top:0}
+ #ratio{font-size:18px}
+ .under .row{flex-wrap:wrap}
+ footer{gap:20px}.next{font-size:22px}
+ .footnotes{gap:9px;font-size:12px}
+ .bench .below{font-size:12px;gap:9px}.below .link{flex:none}
+ #mat{grid-template-columns:32% 1fr;gap:5%;padding:17px 12px;min-height:0}
+ .sheets{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 9px}
+ .sheets.many{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fieldnote{font-size:8px;letter-spacing:0;padding:2px 3px;bottom:-5px}
+ .f1{outline-offset:0}.caption{bottom:12%;font-size:9cqw}
+ .corners:after{display:none}
+ #exhibit{grid-template-columns:33px 1fr 33px;padding:14px 11px;gap:9px}
+ #exhibit button{font-size:18px;padding:6px 0}
+ #strip button{max-width:65px;flex-basis:36px}
+ .under{margin:21px 0 27px}
+ .two table th,.two table td{padding:5px 2px;font-size:12px}
+ .two table button{font-size:13px}
+ .plot text{font-size:10px}.axis button{font-size:11px}
+ .legend span{gap:4px;font-size:12px}
+ .legend span:before{width:13px}.legend strong{font-size:17px}
+ .pressbar button{min-width:38px}
+ .costRows{display:block}.costRows section+section{margin-top:15px}
+ header p{font-size:16px;margin-top:9px}
+ h1,body:not(.index) h1{font-size:clamp(37px,9vw,52px)}
+}
+@media(max-width:385px){
+ .brand small{margin-left:3px;padding-left:10px}
+ .label{font-size:10px}.pressbar button{min-width:34px}
+ .links{gap:6px}.links a{font-size:11px}
+ .test{flex-wrap:wrap;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.sheets.many .fieldnote{font-size:8px;letter-spacing:0;padding:2px 3px;bottom:-7px}
+.sheets.many .caption{font-size:7.8cqw}
+@media(max-width:385px){
+ .sheets.many .fieldnote{font-size:7px;padding:2px}
+}
+</style>
+</head>
+<body class="cost">
+<div class="page">
+<nav aria-label="The Printing House">
+  <a class="brand" data-page="index" href="index.html"><svg width="36" height="36" viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path transform="rotate(0)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(30)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(60)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(90)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(120)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(150)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(180)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(210)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(240)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(270)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(300)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><path transform="rotate(330)" d="M0 0Q-20 -25 0 -46Q20 -25 0 0L0 -42M-9 -24L0 -9L9 -24"/><circle r="8" fill="currentColor"/></svg>CAPE <small>Demonstration 06</small></a>
+  <div class="links"><a data-page="index" href="index.html"><span>01</span>Proof table</a><a data-page="cabinet" href="cabinet.html"><span>02</span>Cabinet of plates</a><a aria-current="page" data-page="cost" href="cost.html"><span>03</span>Cost of a correction</a></div>
+</nav>
+<header><div><div class="label red">03 &nbsp; / &nbsp; The Printing House</div><h1>The Cost of a <em>Correction</em></h1></div>
+  <p>Which work falls to the editor, and which work moves into the press? Change the terms and compare.</p>
+</header>
+<noscript>Open the <a href="README.md">derivation</a> or enable JavaScript to work at the press.</noscript>
+<main><div class="charts">
+ <div class="plots">
+  <div class="headrow row"><span class="label">01 · Possible editions</span><span class="small">Fixed year · log₂ scale</span></div>
+  <div class="legend" id="paletteLegend"></div>
+  <div id="rangeGraph" class="plot"></div>
+  <div class="headrow row secondary"><span class="label" id="curveTitle">02 · Work per edit</span>
+   <div class="seg" id="metrics"><button data-metric="values">Values</button><button data-metric="bytes">Bytes</button><button data-metric="price">Price</button></div>
+  </div>
+  <div class="legend" id="priceLegend"></div>
+  <div id="costGraph" class="plot"></div>
+  <p class="small" id="metricNote" aria-live="polite"></p>
+  <div class="row below"><span>Choose a plate count on either plot to inspect its submission.</span><button class="link" id="reset">↺ Start over</button></div>
+ </div>
+ <aside class="order">
+  <div class="row source"><label class="label" for="basis">Compare</label>
+   <select id="basis"><option value="reference">Reference edits</option><option value="draft">Cabinet draft</option><option value="study">1896 rosette study</option></select>
+  </div>
+  <div class="row"><label class="label" for="size">Plate count</label><output for="size" id="sizeOut"></output></div>
+  <input type="range" min="1" max="12" id="size">
+  <div class="row"><label class="label" for="fields">Fields changed</label><output id="fieldsOut" for="fields"></output></div>
+  <input type="range" min="1" max="7" id="fields">
+  <div class="row shortcuts"><button class="link" id="one">Date only</button><button class="link" id="allFields">Full redesign</button></div>
+  <p id="brief" class="small"></p>
+  <div class="presspick">
+   <div class="row"><label class="label" for="fee">Patch setup fee</label><output for="fee" id="feeOut"></output></div>
+   <input type="range" min="0" max="8" id="fee">
+   <label class="control"><input type="checkbox" id="full">Validate every field</label>
+   <label class="control"><input type="checkbox" id="ext">Offer copy and override</label>
+   <label class="control"><input type="checkbox" id="unit">Charge one unit per copied field</label>
+  </div>
+  <div class="label">Price comparison</div>
+  <div id="result" aria-live="polite"></div>
+  <p id="provenance" class="small"></p>
+ </aside>
+</div>
+<section class="under">
+ <div class="row"><span class="label red">Inside the press</span><a class="link" id="printEdit" data-page="index" href="index.html">Print this edit →</a></div>
+ <h2 id="costHeading"></h2>
+ <p id="routeNote" class="small"></p>
+ <div class="costRows" id="ledger"></div>
+ <details open><summary>How the price is calculated</summary>
+  <p>Each supplied value, source reference and validation costs one unit. Full validation reads every resulting field. Otherwise the press checks only supplied values, assuming the approved remainder is still valid. A copy reads and writes the whole source before it applies overrides. The revision guard appears in every request. We measure writes separately.</p>
+ </details>
+ <details><summary>Inspect the values behind both plots</summary><table id="accessible"></table></details>
+</section>
+</main>
+<footer>
+ <div class="footnotes"><a href="README.md">Derivation</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Audit</a></div>
+ <a class="next" data-page="index" href="index.html">The Proof Table <span aria-hidden="true">→</span></a>
+</footer>
+</div>
+<script>
+'use strict'
+// Pure simulation. A submission can pass the press and fail the editor's brief.
+const presses = Object.freeze({
+  A:{q:2,route:'R',name:'Restricted replacement'},
+  B:{q:2,route:'P',name:'Restricted editing'},
+  C:{q:8,route:'R',name:'Complete replacement'},
+  D:{q:8,route:'P',name:'Selective editing'}
+})
+const seq=(n,start=0)=>Array.from({length:n},(_,i)=>i+start)
+function approved(n){
+  if (!Number.isInteger(n)||n<1||n>12) throw RangeError('Plate count')
+  return Object.freeze({
+    revision:1,
+    plates:Object.freeze(seq(n,1).map(i=>Object.freeze({number:i,art:'drawing-'+i,caption:'caption-'+i}))),
+    fields:Object.freeze([1896,...seq(n,1).map(i=>Number(i===4))])
+  })
+}
+function correction(base,k=1){
+  if(!Number.isInteger(k)||k<1||k>base.fields.length)throw RangeError('Edit size')
+  return base.fields.map((v,i)=>!i?1897:i<k?1-v:v)
+}
+function submit(base,target,route){
+  if(target.length!==base.fields.length)throw RangeError('Field count')
+  if(route==='R')return ['R',base.revision,...target]
+  const edits=target.flatMap((v,i)=>v===base.fields[i]?[]:[[i,v]])
+  return route==='P'?['P',base.revision,...edits]:['X',base.revision,base.revision,...edits]
+}
+function execute(base,press,wire,extension=false){
+  const {q,route}=presses[press]
+  const reject=code=>({code,book:base})
+  if(!Array.isArray(wire))return reject('format')
+  const [method,guard,...body]=wire
+  if(guard!==base.revision)return reject('stale')
+  if(method!==route&&!(method==='X'&&route==='R'&&extension))return reject('method')
+  const m=base.fields.length
+  if(method==='R'&&body.length!==m)return reject('incomplete')
+  if(method==='X'&&body.shift()!==base.revision)return reject('source')
+  const entries=method==='R'?body.map((v,i)=>[i,v]):body
+  let previous=-1
+  for(const pair of entries){
+    if(!Array.isArray(pair)||pair.length!==2)return reject('format')
+    const [i,v]=pair
+    if(!Number.isInteger(i)||i<0||i>=m)return reject('field')
+    if(i<=previous)return reject('order')
+    if(!Number.isInteger(v)||(i===0 ? v!==1896&&v!==1897 : v<0||v>=q))return reject('range')
+    previous=i
+  }
+  // Immutable JS snapshots represent a logical in-place patch, a fresh replacement
+  // or a paid copy. Allocation by the simulator is outside the logical cost model.
+  const next=method==='R'?body.slice():base.fields.slice()
+  if(method!=='R')for(const [i,v] of entries)next[i]=v
+  const values=entries.length,copied=method==='X'?m:0
+  const fields=Object.freeze(next)
+  return {
+    code:'accepted',book:Object.freeze({revision:guard+1,plates:base.plates,fields}),
+    detail:{wire,values,bytes:new TextEncoder().encode(JSON.stringify(wire)).length,copied,
+      writes:values+copied,retained:m-values,restated:entries.filter(([i,v])=>base.fields[i]===v).length,final:fields}
+  }
+}
+function judge(base,target,result){
+  if(result.code!=='accepted')return result.code
+  const {book}=result
+  const intact=book.revision===base.revision+1&&book.plates.length===base.plates.length&&
+    base.plates.every(({art,number,caption},i)=>art===book.plates[i].art&&number===book.plates[i].number&&caption===book.plates[i].caption)
+  return intact&&book.fields.length===target.length&&target.every((v,i)=>book.fields[i]===v)?'pass':'wrong'
+}
+function charge(m,k,route,fee=0,full=false,copyPrice=0){
+  const values=route==='R'?m:k,reference=Number(route==='X'),copied=m*reference
+  const checks=full?m:values,reads=checks+copied,setup=route==='P'?fee:0
+  const total=values+reference+checks+setup+copyPrice*copied
+  return {route,values,reference,copied,checks,reads,writes:values+copied,setup,total}
+}
+function compare(m,k,fee,full,extension,copyPrice){
+  const [r,p,x]=['R','P','X'].map(t=>charge(m,k,t,fee,full,copyPrice))
+  return {r,p,x,best:extension&&x.total<r.total?x:r}
+}
+
+;
+
+;
+const record={"seal":"e6761c01ec60c094d1e0b9605c7ed6c978688ae45755f2a9ddf3431d546d4438","scope":[[1,"A",2,false],[1,"B",2,false],[1,"C",8,true],[1,"D",8,true],[2,"A",4,false],[2,"B",4,false],[2,"C",64,true],[2,"D",64,true],[3,"A",8,false],[3,"B",8,false],[3,"C",512,true],[3,"D",512,true],[4,"A",16,false],[4,"B",16,false],[4,"C",4096,true],[4,"D",4096,true],[5,"A",32,false],[5,"B",32,false],[5,"C",32768,true],[5,"D",32768,true],[6,"A",64,false],[6,"B",64,false],[6,"C",262144,true],[6,"D",262144,true],[7,"A",128,false],[7,"B",128,false],[7,"C",2097152,true],[7,"D",2097152,true],[8,"A",256,false],[8,"B",256,false],[8,"C",16777216,true],[8,"D",16777216,true],[9,"A",512,false],[9,"B",512,false],[9,"C",134217728,true],[9,"D",134217728,true],[10,"A",1024,false],[10,"B",1024,false],[10,"C",1073741824,true],[10,"D",1073741824,true],[11,"A",2048,false],[11,"B",2048,false],[11,"C",8589934592,true],[11,"D",8589934592,true],[12,"A",4096,false],[12,"B",4096,false],[12,"C",68719476736,true],[12,"D",68719476736,true]],"sweep":[[1,1,{"wire":["R",1,1897,0],"values":2,"bytes":14,"copied":0,"writes":2,"retained":0,"restated":1,"final":[1897,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":1,"restated":0,"final":[1897,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":2,"writes":3,"retained":1,"restated":0,"final":[1897,0]}],[1,2,{"wire":["R",1,1897,1],"values":2,"bytes":14,"copied":0,"writes":2,"retained":0,"restated":0,"final":[1897,1]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":0,"restated":0,"final":[1897,1]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":2,"writes":4,"retained":0,"restated":0,"final":[1897,1]}],[2,1,{"wire":["R",1,1897,0,0],"values":3,"bytes":16,"copied":0,"writes":3,"retained":0,"restated":2,"final":[1897,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":2,"restated":0,"final":[1897,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":3,"writes":4,"retained":2,"restated":0,"final":[1897,0,0]}],[2,2,{"wire":["R",1,1897,1,0],"values":3,"bytes":16,"copied":0,"writes":3,"retained":0,"restated":1,"final":[1897,1,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":1,"restated":0,"final":[1897,1,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":3,"writes":5,"retained":1,"restated":0,"final":[1897,1,0]}],[2,3,{"wire":["R",1,1897,1,1],"values":3,"bytes":16,"copied":0,"writes":3,"retained":0,"restated":0,"final":[1897,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":0,"restated":0,"final":[1897,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":3,"writes":6,"retained":0,"restated":0,"final":[1897,1,1]}],[3,1,{"wire":["R",1,1897,0,0,0],"values":4,"bytes":18,"copied":0,"writes":4,"retained":0,"restated":3,"final":[1897,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":3,"restated":0,"final":[1897,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":4,"writes":5,"retained":3,"restated":0,"final":[1897,0,0,0]}],[3,2,{"wire":["R",1,1897,1,0,0],"values":4,"bytes":18,"copied":0,"writes":4,"retained":0,"restated":2,"final":[1897,1,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":2,"restated":0,"final":[1897,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":4,"writes":6,"retained":2,"restated":0,"final":[1897,1,0,0]}],[3,3,{"wire":["R",1,1897,1,1,0],"values":4,"bytes":18,"copied":0,"writes":4,"retained":0,"restated":1,"final":[1897,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":1,"restated":0,"final":[1897,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":4,"writes":7,"retained":1,"restated":0,"final":[1897,1,1,0]}],[3,4,{"wire":["R",1,1897,1,1,1],"values":4,"bytes":18,"copied":0,"writes":4,"retained":0,"restated":0,"final":[1897,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":0,"restated":0,"final":[1897,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":4,"writes":8,"retained":0,"restated":0,"final":[1897,1,1,1]}],[4,1,{"wire":["R",1,1897,0,0,0,1],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":4,"final":[1897,0,0,0,1]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":4,"restated":0,"final":[1897,0,0,0,1]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":5,"writes":6,"retained":4,"restated":0,"final":[1897,0,0,0,1]}],[4,2,{"wire":["R",1,1897,1,0,0,1],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":3,"final":[1897,1,0,0,1]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":3,"restated":0,"final":[1897,1,0,0,1]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":5,"writes":7,"retained":3,"restated":0,"final":[1897,1,0,0,1]}],[4,3,{"wire":["R",1,1897,1,1,0,1],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":2,"final":[1897,1,1,0,1]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":2,"restated":0,"final":[1897,1,1,0,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":5,"writes":8,"retained":2,"restated":0,"final":[1897,1,1,0,1]}],[4,4,{"wire":["R",1,1897,1,1,1,1],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":1,"final":[1897,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":1,"restated":0,"final":[1897,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":5,"writes":9,"retained":1,"restated":0,"final":[1897,1,1,1,1]}],[4,5,{"wire":["R",1,1897,1,1,1,0],"values":5,"bytes":20,"copied":0,"writes":5,"retained":0,"restated":0,"final":[1897,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":0,"restated":0,"final":[1897,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":5,"writes":10,"retained":0,"restated":0,"final":[1897,1,1,1,0]}],[5,1,{"wire":["R",1,1897,0,0,0,1,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":5,"final":[1897,0,0,0,1,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":5,"restated":0,"final":[1897,0,0,0,1,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":6,"writes":7,"retained":5,"restated":0,"final":[1897,0,0,0,1,0]}],[5,2,{"wire":["R",1,1897,1,0,0,1,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":4,"final":[1897,1,0,0,1,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":4,"restated":0,"final":[1897,1,0,0,1,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":6,"writes":8,"retained":4,"restated":0,"final":[1897,1,0,0,1,0]}],[5,3,{"wire":["R",1,1897,1,1,0,1,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":3,"final":[1897,1,1,0,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":3,"restated":0,"final":[1897,1,1,0,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":6,"writes":9,"retained":3,"restated":0,"final":[1897,1,1,0,1,0]}],[5,4,{"wire":["R",1,1897,1,1,1,1,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":2,"final":[1897,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":2,"restated":0,"final":[1897,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":6,"writes":10,"retained":2,"restated":0,"final":[1897,1,1,1,1,0]}],[5,5,{"wire":["R",1,1897,1,1,1,0,0],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":1,"final":[1897,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":1,"restated":0,"final":[1897,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":6,"writes":11,"retained":1,"restated":0,"final":[1897,1,1,1,0,0]}],[5,6,{"wire":["R",1,1897,1,1,1,0,1],"values":6,"bytes":22,"copied":0,"writes":6,"retained":0,"restated":0,"final":[1897,1,1,1,0,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":0,"restated":0,"final":[1897,1,1,1,0,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":6,"writes":12,"retained":0,"restated":0,"final":[1897,1,1,1,0,1]}],[6,1,{"wire":["R",1,1897,0,0,0,1,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":6,"final":[1897,0,0,0,1,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":6,"restated":0,"final":[1897,0,0,0,1,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":7,"writes":8,"retained":6,"restated":0,"final":[1897,0,0,0,1,0,0]}],[6,2,{"wire":["R",1,1897,1,0,0,1,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":5,"final":[1897,1,0,0,1,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":5,"restated":0,"final":[1897,1,0,0,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":7,"writes":9,"retained":5,"restated":0,"final":[1897,1,0,0,1,0,0]}],[6,3,{"wire":["R",1,1897,1,1,0,1,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":4,"final":[1897,1,1,0,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":4,"restated":0,"final":[1897,1,1,0,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":7,"writes":10,"retained":4,"restated":0,"final":[1897,1,1,0,1,0,0]}],[6,4,{"wire":["R",1,1897,1,1,1,1,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":3,"final":[1897,1,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":3,"restated":0,"final":[1897,1,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":7,"writes":11,"retained":3,"restated":0,"final":[1897,1,1,1,1,0,0]}],[6,5,{"wire":["R",1,1897,1,1,1,0,0,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":2,"final":[1897,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":2,"restated":0,"final":[1897,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":7,"writes":12,"retained":2,"restated":0,"final":[1897,1,1,1,0,0,0]}],[6,6,{"wire":["R",1,1897,1,1,1,0,1,0],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":7,"writes":13,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,0]}],[6,7,{"wire":["R",1,1897,1,1,1,0,1,1],"values":7,"bytes":24,"copied":0,"writes":7,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":7,"writes":14,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1]}],[7,1,{"wire":["R",1,1897,0,0,0,1,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":7,"final":[1897,0,0,0,1,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":7,"restated":0,"final":[1897,0,0,0,1,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":8,"writes":9,"retained":7,"restated":0,"final":[1897,0,0,0,1,0,0,0]}],[7,2,{"wire":["R",1,1897,1,0,0,1,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":6,"final":[1897,1,0,0,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":6,"restated":0,"final":[1897,1,0,0,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":8,"writes":10,"retained":6,"restated":0,"final":[1897,1,0,0,1,0,0,0]}],[7,3,{"wire":["R",1,1897,1,1,0,1,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":5,"final":[1897,1,1,0,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":5,"restated":0,"final":[1897,1,1,0,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":8,"writes":11,"retained":5,"restated":0,"final":[1897,1,1,0,1,0,0,0]}],[7,4,{"wire":["R",1,1897,1,1,1,1,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":4,"final":[1897,1,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":4,"restated":0,"final":[1897,1,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":8,"writes":12,"retained":4,"restated":0,"final":[1897,1,1,1,1,0,0,0]}],[7,5,{"wire":["R",1,1897,1,1,1,0,0,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":3,"final":[1897,1,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":3,"restated":0,"final":[1897,1,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":8,"writes":13,"retained":3,"restated":0,"final":[1897,1,1,1,0,0,0,0]}],[7,6,{"wire":["R",1,1897,1,1,1,0,1,0,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":8,"writes":14,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,0,0]}],[7,7,{"wire":["R",1,1897,1,1,1,0,1,1,0],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":8,"writes":15,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,0]}],[7,8,{"wire":["R",1,1897,1,1,1,0,1,1,1],"values":8,"bytes":26,"copied":0,"writes":8,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":8,"writes":16,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1]}],[8,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":8,"final":[1897,0,0,0,1,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":8,"restated":0,"final":[1897,0,0,0,1,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":9,"writes":10,"retained":8,"restated":0,"final":[1897,0,0,0,1,0,0,0,0]}],[8,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":7,"final":[1897,1,0,0,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":7,"restated":0,"final":[1897,1,0,0,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":9,"writes":11,"retained":7,"restated":0,"final":[1897,1,0,0,1,0,0,0,0]}],[8,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":6,"final":[1897,1,1,0,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":6,"restated":0,"final":[1897,1,1,0,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":9,"writes":12,"retained":6,"restated":0,"final":[1897,1,1,0,1,0,0,0,0]}],[8,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":5,"final":[1897,1,1,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":5,"restated":0,"final":[1897,1,1,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":9,"writes":13,"retained":5,"restated":0,"final":[1897,1,1,1,1,0,0,0,0]}],[8,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":4,"final":[1897,1,1,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":4,"restated":0,"final":[1897,1,1,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":9,"writes":14,"retained":4,"restated":0,"final":[1897,1,1,1,0,0,0,0,0]}],[8,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":9,"writes":15,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,0,0,0]}],[8,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":9,"writes":16,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,0,0]}],[8,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":9,"writes":17,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,0]}],[8,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1],"values":9,"bytes":28,"copied":0,"writes":9,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":9,"writes":18,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1]}],[9,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":9,"final":[1897,0,0,0,1,0,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":9,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":10,"writes":11,"retained":9,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0]}],[9,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":8,"final":[1897,1,0,0,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":8,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":10,"writes":12,"retained":8,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0]}],[9,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":7,"final":[1897,1,1,0,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":7,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":10,"writes":13,"retained":7,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0]}],[9,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":6,"final":[1897,1,1,1,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":6,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":10,"writes":14,"retained":6,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0]}],[9,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":5,"final":[1897,1,1,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":5,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":10,"writes":15,"retained":5,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0]}],[9,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":4,"final":[1897,1,1,1,0,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":10,"writes":16,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0]}],[9,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":10,"writes":17,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0]}],[9,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":10,"writes":18,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0]}],[9,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,0],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":10,"writes":19,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0]}],[9,10,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1],"values":10,"bytes":30,"copied":0,"writes":10,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":70,"copied":0,"writes":10,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":72,"copied":10,"writes":20,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1]}],[10,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":10,"final":[1897,0,0,0,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":10,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":11,"writes":12,"retained":10,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0]}],[10,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":9,"final":[1897,1,0,0,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":9,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":11,"writes":13,"retained":9,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0]}],[10,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":8,"final":[1897,1,1,0,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":8,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":11,"writes":14,"retained":8,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0]}],[10,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":7,"final":[1897,1,1,1,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":7,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":11,"writes":15,"retained":7,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0]}],[10,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":6,"final":[1897,1,1,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":6,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":11,"writes":16,"retained":6,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0]}],[10,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":5,"final":[1897,1,1,1,0,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":11,"writes":17,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0]}],[10,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":4,"final":[1897,1,1,1,0,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":11,"writes":18,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0]}],[10,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":11,"writes":19,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0]}],[10,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,0,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":11,"writes":20,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0]}],[10,10,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,0],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":70,"copied":0,"writes":10,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":72,"copied":11,"writes":21,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0]}],[10,11,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1],"values":11,"bytes":32,"copied":0,"writes":11,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":77,"copied":0,"writes":11,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":79,"copied":11,"writes":22,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1]}],[11,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":11,"final":[1897,0,0,0,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":11,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":12,"writes":13,"retained":11,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0,0]}],[11,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":10,"final":[1897,1,0,0,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":10,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":12,"writes":14,"retained":10,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0,0]}],[11,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":9,"final":[1897,1,1,0,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":9,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":12,"writes":15,"retained":9,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0,0]}],[11,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":8,"final":[1897,1,1,1,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":8,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":12,"writes":16,"retained":8,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0,0]}],[11,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":7,"final":[1897,1,1,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":7,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":12,"writes":17,"retained":7,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0,0]}],[11,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":6,"final":[1897,1,1,1,0,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":6,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":12,"writes":18,"retained":6,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0,0]}],[11,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":5,"final":[1897,1,1,1,0,1,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":12,"writes":19,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0,0]}],[11,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":4,"final":[1897,1,1,1,0,1,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":12,"writes":20,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0,0]}],[11,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,0,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":12,"writes":21,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0,0]}],[11,10,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,0,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":70,"copied":0,"writes":10,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":72,"copied":12,"writes":22,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0,0]}],[11,11,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,0],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":77,"copied":0,"writes":11,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":79,"copied":12,"writes":23,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,0]}],[11,12,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,1],"values":12,"bytes":34,"copied":0,"writes":12,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1]],"values":12,"bytes":84,"copied":0,"writes":12,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1]],"values":12,"bytes":86,"copied":12,"writes":24,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1]}],[12,1,{"wire":["R",1,1897,0,0,0,1,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":12,"final":[1897,0,0,0,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897]],"values":1,"bytes":16,"copied":0,"writes":1,"retained":12,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897]],"values":1,"bytes":18,"copied":13,"writes":14,"retained":12,"restated":0,"final":[1897,0,0,0,1,0,0,0,0,0,0,0,0]}],[12,2,{"wire":["R",1,1897,1,0,0,1,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":11,"final":[1897,1,0,0,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1]],"values":2,"bytes":22,"copied":0,"writes":2,"retained":11,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1]],"values":2,"bytes":24,"copied":13,"writes":15,"retained":11,"restated":0,"final":[1897,1,0,0,1,0,0,0,0,0,0,0,0]}],[12,3,{"wire":["R",1,1897,1,1,0,1,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":10,"final":[1897,1,1,0,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1]],"values":3,"bytes":28,"copied":0,"writes":3,"retained":10,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1]],"values":3,"bytes":30,"copied":13,"writes":16,"retained":10,"restated":0,"final":[1897,1,1,0,1,0,0,0,0,0,0,0,0]}],[12,4,{"wire":["R",1,1897,1,1,1,1,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":9,"final":[1897,1,1,1,1,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":34,"copied":0,"writes":4,"retained":9,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1]],"values":4,"bytes":36,"copied":13,"writes":17,"retained":9,"restated":0,"final":[1897,1,1,1,1,0,0,0,0,0,0,0,0]}],[12,5,{"wire":["R",1,1897,1,1,1,0,0,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":8,"final":[1897,1,1,1,0,0,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":40,"copied":0,"writes":5,"retained":8,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0]],"values":5,"bytes":42,"copied":13,"writes":18,"retained":8,"restated":0,"final":[1897,1,1,1,0,0,0,0,0,0,0,0,0]}],[12,6,{"wire":["R",1,1897,1,1,1,0,1,0,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":7,"final":[1897,1,1,1,0,1,0,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":46,"copied":0,"writes":6,"retained":7,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1]],"values":6,"bytes":48,"copied":13,"writes":19,"retained":7,"restated":0,"final":[1897,1,1,1,0,1,0,0,0,0,0,0,0]}],[12,7,{"wire":["R",1,1897,1,1,1,0,1,1,0,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":6,"final":[1897,1,1,1,0,1,1,0,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":52,"copied":0,"writes":7,"retained":6,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"values":7,"bytes":54,"copied":13,"writes":20,"retained":6,"restated":0,"final":[1897,1,1,1,0,1,1,0,0,0,0,0,0]}],[12,8,{"wire":["R",1,1897,1,1,1,0,1,1,1,0,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":5,"final":[1897,1,1,1,0,1,1,1,0,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":58,"copied":0,"writes":8,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1]],"values":8,"bytes":60,"copied":13,"writes":21,"retained":5,"restated":0,"final":[1897,1,1,1,0,1,1,1,0,0,0,0,0]}],[12,9,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,0,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":4,"final":[1897,1,1,1,0,1,1,1,1,0,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":64,"copied":0,"writes":9,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1]],"values":9,"bytes":66,"copied":13,"writes":22,"retained":4,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,0,0,0,0]}],[12,10,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,0,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":3,"final":[1897,1,1,1,0,1,1,1,1,1,0,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":70,"copied":0,"writes":10,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1]],"values":10,"bytes":72,"copied":13,"writes":23,"retained":3,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,0,0,0]}],[12,11,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,0,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":2,"final":[1897,1,1,1,0,1,1,1,1,1,1,0,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":77,"copied":0,"writes":11,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,0,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1]],"values":11,"bytes":79,"copied":13,"writes":24,"retained":2,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,0,0]}],[12,12,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,1,0],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":1,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,0]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1]],"values":12,"bytes":84,"copied":0,"writes":12,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,0]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1]],"values":12,"bytes":86,"copied":13,"writes":25,"retained":1,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,0]}],[12,13,{"wire":["R",1,1897,1,1,1,0,1,1,1,1,1,1,1,1],"values":13,"bytes":36,"copied":0,"writes":13,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,1]},{"wire":["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1],[12,1]],"values":13,"bytes":91,"copied":0,"writes":13,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,1]},{"wire":["X",1,1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1],[7,1],[8,1],[9,1],[10,1],[11,1],[12,1]],"values":13,"bytes":93,"copied":13,"writes":26,"retained":0,"restated":0,"final":[1897,1,1,1,0,1,1,1,1,1,1,1,1]}]],"exhaustive":[[2,1,"R",9,4,4,[0,0,4]],[2,1,"P",9,9,4,[1,2,1]],[2,1,"X",9,9,4,[1,2,1]],[2,2,"R",27,8,8,[0,0,0,8]],[2,2,"P",27,27,8,[1,3,3,1]],[2,2,"X",27,27,8,[1,3,3,1]],[2,3,"R",81,16,16,[0,0,0,0,16]],[2,3,"P",81,81,16,[1,4,6,4,1]],[2,3,"X",81,81,16,[1,4,6,4,1]],[8,1,"R",27,16,16,[0,0,16]],[8,1,"P",27,27,16,[1,8,7]],[8,1,"X",27,27,16,[1,8,7]],[8,2,"R",243,128,128,[0,0,0,128]],[8,2,"P",243,243,128,[1,15,63,49]],[8,2,"X",243,243,128,[1,15,63,49]],[8,3,"R",2187,1024,1024,[0,0,0,0,1024]],[8,3,"P",2187,2187,1024,[1,22,168,490,343]],[8,3,"X",2187,2187,1024,[1,22,168,490,343]]],"price":[[1,0,0,0,0,"R",14,2],[1,0,0,0,1,"R",14,2],[1,0,0,1,0,"X",3,2],[1,0,0,1,1,"X",10,2],[1,0,1,0,0,"R",14,8],[1,0,1,0,1,"R",14,8],[1,0,1,1,0,"X",9,8],[1,0,1,1,1,"R",14,8],[1,1,0,0,0,"R",14,3],[1,1,0,0,1,"R",14,3],[1,1,0,1,0,"X",3,3],[1,1,0,1,1,"X",10,3],[1,1,1,0,0,"R",14,9],[1,1,1,0,1,"R",14,9],[1,1,1,1,0,"X",9,9],[1,1,1,1,1,"R",14,9],[1,2,0,0,0,"R",14,4],[1,2,0,0,1,"R",14,4],[1,2,0,1,0,"X",3,4],[1,2,0,1,1,"X",10,4],[1,2,1,0,0,"R",14,10],[1,2,1,0,1,"R",14,10],[1,2,1,1,0,"X",9,10],[1,2,1,1,1,"R",14,10],[1,3,0,0,0,"R",14,5],[1,3,0,0,1,"R",14,5],[1,3,0,1,0,"X",3,5],[1,3,0,1,1,"X",10,5],[1,3,1,0,0,"R",14,11],[1,3,1,0,1,"R",14,11],[1,3,1,1,0,"X",9,11],[1,3,1,1,1,"R",14,11],[1,4,0,0,0,"R",14,6],[1,4,0,0,1,"R",14,6],[1,4,0,1,0,"X",3,6],[1,4,0,1,1,"X",10,6],[1,4,1,0,0,"R",14,12],[1,4,1,0,1,"R",14,12],[1,4,1,1,0,"X",9,12],[1,4,1,1,1,"R",14,12],[1,5,0,0,0,"R",14,7],[1,5,0,0,1,"R",14,7],[1,5,0,1,0,"X",3,7],[1,5,0,1,1,"X",10,7],[1,5,1,0,0,"R",14,13],[1,5,1,0,1,"R",14,13],[1,5,1,1,0,"X",9,13],[1,5,1,1,1,"R",14,13],[1,6,0,0,0,"R",14,8],[1,6,0,0,1,"R",14,8],[1,6,0,1,0,"X",3,8],[1,6,0,1,1,"X",10,8],[1,6,1,0,0,"R",14,14],[1,6,1,0,1,"R",14,14],[1,6,1,1,0,"X",9,14],[1,6,1,1,1,"R",14,14],[1,7,0,0,0,"R",14,9],[1,7,0,0,1,"R",14,9],[1,7,0,1,0,"X",3,9],[1,7,0,1,1,"X",10,9],[1,7,1,0,0,"R",14,15],[1,7,1,0,1,"R",14,15],[1,7,1,1,0,"X",9,15],[1,7,1,1,1,"R",14,15],[1,8,0,0,0,"R",14,10],[1,8,0,0,1,"R",14,10],[1,8,0,1,0,"X",3,10],[1,8,0,1,1,"X",10,10],[1,8,1,0,0,"R",14,16],[1,8,1,0,1,"R",14,16],[1,8,1,1,0,"X",9,16],[1,8,1,1,1,"R",14,16],[2,0,0,0,0,"R",14,4],[2,0,0,0,1,"R",14,4],[2,0,0,1,0,"X",5,4],[2,0,0,1,1,"X",12,4],[2,0,1,0,0,"R",14,9],[2,0,1,0,1,"R",14,9],[2,0,1,1,0,"X",10,9],[2,0,1,1,1,"R",14,9],[2,1,0,0,0,"R",14,5],[2,1,0,0,1,"R",14,5],[2,1,0,1,0,"X",5,5],[2,1,0,1,1,"X",12,5],[2,1,1,0,0,"R",14,10],[2,1,1,0,1,"R",14,10],[2,1,1,1,0,"X",10,10],[2,1,1,1,1,"R",14,10],[2,2,0,0,0,"R",14,6],[2,2,0,0,1,"R",14,6],[2,2,0,1,0,"X",5,6],[2,2,0,1,1,"X",12,6],[2,2,1,0,0,"R",14,11],[2,2,1,0,1,"R",14,11],[2,2,1,1,0,"X",10,11],[2,2,1,1,1,"R",14,11],[2,3,0,0,0,"R",14,7],[2,3,0,0,1,"R",14,7],[2,3,0,1,0,"X",5,7],[2,3,0,1,1,"X",12,7],[2,3,1,0,0,"R",14,12],[2,3,1,0,1,"R",14,12],[2,3,1,1,0,"X",10,12],[2,3,1,1,1,"R",14,12],[2,4,0,0,0,"R",14,8],[2,4,0,0,1,"R",14,8],[2,4,0,1,0,"X",5,8],[2,4,0,1,1,"X",12,8],[2,4,1,0,0,"R",14,13],[2,4,1,0,1,"R",14,13],[2,4,1,1,0,"X",10,13],[2,4,1,1,1,"R",14,13],[2,5,0,0,0,"R",14,9],[2,5,0,0,1,"R",14,9],[2,5,0,1,0,"X",5,9],[2,5,0,1,1,"X",12,9],[2,5,1,0,0,"R",14,14],[2,5,1,0,1,"R",14,14],[2,5,1,1,0,"X",10,14],[2,5,1,1,1,"R",14,14],[2,6,0,0,0,"R",14,10],[2,6,0,0,1,"R",14,10],[2,6,0,1,0,"X",5,10],[2,6,0,1,1,"X",12,10],[2,6,1,0,0,"R",14,15],[2,6,1,0,1,"R",14,15],[2,6,1,1,0,"X",10,15],[2,6,1,1,1,"R",14,15],[2,7,0,0,0,"R",14,11],[2,7,0,0,1,"R",14,11],[2,7,0,1,0,"X",5,11],[2,7,0,1,1,"X",12,11],[2,7,1,0,0,"R",14,16],[2,7,1,0,1,"R",14,16],[2,7,1,1,0,"X",10,16],[2,7,1,1,1,"R",14,16],[2,8,0,0,0,"R",14,12],[2,8,0,0,1,"R",14,12],[2,8,0,1,0,"X",5,12],[2,8,0,1,1,"X",12,12],[2,8,1,0,0,"R",14,17],[2,8,1,0,1,"R",14,17],[2,8,1,1,0,"X",10,17],[2,8,1,1,1,"R",14,17],[3,0,0,0,0,"R",14,6],[3,0,0,0,1,"R",14,6],[3,0,0,1,0,"X",7,6],[3,0,0,1,1,"R",14,6],[3,0,1,0,0,"R",14,10],[3,0,1,0,1,"R",14,10],[3,0,1,1,0,"X",11,10],[3,0,1,1,1,"R",14,10],[3,1,0,0,0,"R",14,7],[3,1,0,0,1,"R",14,7],[3,1,0,1,0,"X",7,7],[3,1,0,1,1,"R",14,7],[3,1,1,0,0,"R",14,11],[3,1,1,0,1,"R",14,11],[3,1,1,1,0,"X",11,11],[3,1,1,1,1,"R",14,11],[3,2,0,0,0,"R",14,8],[3,2,0,0,1,"R",14,8],[3,2,0,1,0,"X",7,8],[3,2,0,1,1,"R",14,8],[3,2,1,0,0,"R",14,12],[3,2,1,0,1,"R",14,12],[3,2,1,1,0,"X",11,12],[3,2,1,1,1,"R",14,12],[3,3,0,0,0,"R",14,9],[3,3,0,0,1,"R",14,9],[3,3,0,1,0,"X",7,9],[3,3,0,1,1,"R",14,9],[3,3,1,0,0,"R",14,13],[3,3,1,0,1,"R",14,13],[3,3,1,1,0,"X",11,13],[3,3,1,1,1,"R",14,13],[3,4,0,0,0,"R",14,10],[3,4,0,0,1,"R",14,10],[3,4,0,1,0,"X",7,10],[3,4,0,1,1,"R",14,10],[3,4,1,0,0,"R",14,14],[3,4,1,0,1,"R",14,14],[3,4,1,1,0,"X",11,14],[3,4,1,1,1,"R",14,14],[3,5,0,0,0,"R",14,11],[3,5,0,0,1,"R",14,11],[3,5,0,1,0,"X",7,11],[3,5,0,1,1,"R",14,11],[3,5,1,0,0,"R",14,15],[3,5,1,0,1,"R",14,15],[3,5,1,1,0,"X",11,15],[3,5,1,1,1,"R",14,15],[3,6,0,0,0,"R",14,12],[3,6,0,0,1,"R",14,12],[3,6,0,1,0,"X",7,12],[3,6,0,1,1,"R",14,12],[3,6,1,0,0,"R",14,16],[3,6,1,0,1,"R",14,16],[3,6,1,1,0,"X",11,16],[3,6,1,1,1,"R",14,16],[3,7,0,0,0,"R",14,13],[3,7,0,0,1,"R",14,13],[3,7,0,1,0,"X",7,13],[3,7,0,1,1,"R",14,13],[3,7,1,0,0,"R",14,17],[3,7,1,0,1,"R",14,17],[3,7,1,1,0,"X",11,17],[3,7,1,1,1,"R",14,17],[3,8,0,0,0,"R",14,14],[3,8,0,0,1,"R",14,14],[3,8,0,1,0,"X",7,14],[3,8,0,1,1,"R",14,14],[3,8,1,0,0,"R",14,18],[3,8,1,0,1,"R",14,18],[3,8,1,1,0,"X",11,18],[3,8,1,1,1,"R",14,18],[4,0,0,0,0,"R",14,8],[4,0,0,0,1,"R",14,8],[4,0,0,1,0,"X",9,8],[4,0,0,1,1,"R",14,8],[4,0,1,0,0,"R",14,11],[4,0,1,0,1,"R",14,11],[4,0,1,1,0,"X",12,11],[4,0,1,1,1,"R",14,11],[4,1,0,0,0,"R",14,9],[4,1,0,0,1,"R",14,9],[4,1,0,1,0,"X",9,9],[4,1,0,1,1,"R",14,9],[4,1,1,0,0,"R",14,12],[4,1,1,0,1,"R",14,12],[4,1,1,1,0,"X",12,12],[4,1,1,1,1,"R",14,12],[4,2,0,0,0,"R",14,10],[4,2,0,0,1,"R",14,10],[4,2,0,1,0,"X",9,10],[4,2,0,1,1,"R",14,10],[4,2,1,0,0,"R",14,13],[4,2,1,0,1,"R",14,13],[4,2,1,1,0,"X",12,13],[4,2,1,1,1,"R",14,13],[4,3,0,0,0,"R",14,11],[4,3,0,0,1,"R",14,11],[4,3,0,1,0,"X",9,11],[4,3,0,1,1,"R",14,11],[4,3,1,0,0,"R",14,14],[4,3,1,0,1,"R",14,14],[4,3,1,1,0,"X",12,14],[4,3,1,1,1,"R",14,14],[4,4,0,0,0,"R",14,12],[4,4,0,0,1,"R",14,12],[4,4,0,1,0,"X",9,12],[4,4,0,1,1,"R",14,12],[4,4,1,0,0,"R",14,15],[4,4,1,0,1,"R",14,15],[4,4,1,1,0,"X",12,15],[4,4,1,1,1,"R",14,15],[4,5,0,0,0,"R",14,13],[4,5,0,0,1,"R",14,13],[4,5,0,1,0,"X",9,13],[4,5,0,1,1,"R",14,13],[4,5,1,0,0,"R",14,16],[4,5,1,0,1,"R",14,16],[4,5,1,1,0,"X",12,16],[4,5,1,1,1,"R",14,16],[4,6,0,0,0,"R",14,14],[4,6,0,0,1,"R",14,14],[4,6,0,1,0,"X",9,14],[4,6,0,1,1,"R",14,14],[4,6,1,0,0,"R",14,17],[4,6,1,0,1,"R",14,17],[4,6,1,1,0,"X",12,17],[4,6,1,1,1,"R",14,17],[4,7,0,0,0,"R",14,15],[4,7,0,0,1,"R",14,15],[4,7,0,1,0,"X",9,15],[4,7,0,1,1,"R",14,15],[4,7,1,0,0,"R",14,18],[4,7,1,0,1,"R",14,18],[4,7,1,1,0,"X",12,18],[4,7,1,1,1,"R",14,18],[4,8,0,0,0,"R",14,16],[4,8,0,0,1,"R",14,16],[4,8,0,1,0,"X",9,16],[4,8,0,1,1,"R",14,16],[4,8,1,0,0,"R",14,19],[4,8,1,0,1,"R",14,19],[4,8,1,1,0,"X",12,19],[4,8,1,1,1,"R",14,19],[5,0,0,0,0,"R",14,10],[5,0,0,0,1,"R",14,10],[5,0,0,1,0,"X",11,10],[5,0,0,1,1,"R",14,10],[5,0,1,0,0,"R",14,12],[5,0,1,0,1,"R",14,12],[5,0,1,1,0,"X",13,12],[5,0,1,1,1,"R",14,12],[5,1,0,0,0,"R",14,11],[5,1,0,0,1,"R",14,11],[5,1,0,1,0,"X",11,11],[5,1,0,1,1,"R",14,11],[5,1,1,0,0,"R",14,13],[5,1,1,0,1,"R",14,13],[5,1,1,1,0,"X",13,13],[5,1,1,1,1,"R",14,13],[5,2,0,0,0,"R",14,12],[5,2,0,0,1,"R",14,12],[5,2,0,1,0,"X",11,12],[5,2,0,1,1,"R",14,12],[5,2,1,0,0,"R",14,14],[5,2,1,0,1,"R",14,14],[5,2,1,1,0,"X",13,14],[5,2,1,1,1,"R",14,14],[5,3,0,0,0,"R",14,13],[5,3,0,0,1,"R",14,13],[5,3,0,1,0,"X",11,13],[5,3,0,1,1,"R",14,13],[5,3,1,0,0,"R",14,15],[5,3,1,0,1,"R",14,15],[5,3,1,1,0,"X",13,15],[5,3,1,1,1,"R",14,15],[5,4,0,0,0,"R",14,14],[5,4,0,0,1,"R",14,14],[5,4,0,1,0,"X",11,14],[5,4,0,1,1,"R",14,14],[5,4,1,0,0,"R",14,16],[5,4,1,0,1,"R",14,16],[5,4,1,1,0,"X",13,16],[5,4,1,1,1,"R",14,16],[5,5,0,0,0,"R",14,15],[5,5,0,0,1,"R",14,15],[5,5,0,1,0,"X",11,15],[5,5,0,1,1,"R",14,15],[5,5,1,0,0,"R",14,17],[5,5,1,0,1,"R",14,17],[5,5,1,1,0,"X",13,17],[5,5,1,1,1,"R",14,17],[5,6,0,0,0,"R",14,16],[5,6,0,0,1,"R",14,16],[5,6,0,1,0,"X",11,16],[5,6,0,1,1,"R",14,16],[5,6,1,0,0,"R",14,18],[5,6,1,0,1,"R",14,18],[5,6,1,1,0,"X",13,18],[5,6,1,1,1,"R",14,18],[5,7,0,0,0,"R",14,17],[5,7,0,0,1,"R",14,17],[5,7,0,1,0,"X",11,17],[5,7,0,1,1,"R",14,17],[5,7,1,0,0,"R",14,19],[5,7,1,0,1,"R",14,19],[5,7,1,1,0,"X",13,19],[5,7,1,1,1,"R",14,19],[5,8,0,0,0,"R",14,18],[5,8,0,0,1,"R",14,18],[5,8,0,1,0,"X",11,18],[5,8,0,1,1,"R",14,18],[5,8,1,0,0,"R",14,20],[5,8,1,0,1,"R",14,20],[5,8,1,1,0,"X",13,20],[5,8,1,1,1,"R",14,20],[6,0,0,0,0,"R",14,12],[6,0,0,0,1,"R",14,12],[6,0,0,1,0,"X",13,12],[6,0,0,1,1,"R",14,12],[6,0,1,0,0,"R",14,13],[6,0,1,0,1,"R",14,13],[6,0,1,1,0,"R",14,13],[6,0,1,1,1,"R",14,13],[6,1,0,0,0,"R",14,13],[6,1,0,0,1,"R",14,13],[6,1,0,1,0,"X",13,13],[6,1,0,1,1,"R",14,13],[6,1,1,0,0,"R",14,14],[6,1,1,0,1,"R",14,14],[6,1,1,1,0,"R",14,14],[6,1,1,1,1,"R",14,14],[6,2,0,0,0,"R",14,14],[6,2,0,0,1,"R",14,14],[6,2,0,1,0,"X",13,14],[6,2,0,1,1,"R",14,14],[6,2,1,0,0,"R",14,15],[6,2,1,0,1,"R",14,15],[6,2,1,1,0,"R",14,15],[6,2,1,1,1,"R",14,15],[6,3,0,0,0,"R",14,15],[6,3,0,0,1,"R",14,15],[6,3,0,1,0,"X",13,15],[6,3,0,1,1,"R",14,15],[6,3,1,0,0,"R",14,16],[6,3,1,0,1,"R",14,16],[6,3,1,1,0,"R",14,16],[6,3,1,1,1,"R",14,16],[6,4,0,0,0,"R",14,16],[6,4,0,0,1,"R",14,16],[6,4,0,1,0,"X",13,16],[6,4,0,1,1,"R",14,16],[6,4,1,0,0,"R",14,17],[6,4,1,0,1,"R",14,17],[6,4,1,1,0,"R",14,17],[6,4,1,1,1,"R",14,17],[6,5,0,0,0,"R",14,17],[6,5,0,0,1,"R",14,17],[6,5,0,1,0,"X",13,17],[6,5,0,1,1,"R",14,17],[6,5,1,0,0,"R",14,18],[6,5,1,0,1,"R",14,18],[6,5,1,1,0,"R",14,18],[6,5,1,1,1,"R",14,18],[6,6,0,0,0,"R",14,18],[6,6,0,0,1,"R",14,18],[6,6,0,1,0,"X",13,18],[6,6,0,1,1,"R",14,18],[6,6,1,0,0,"R",14,19],[6,6,1,0,1,"R",14,19],[6,6,1,1,0,"R",14,19],[6,6,1,1,1,"R",14,19],[6,7,0,0,0,"R",14,19],[6,7,0,0,1,"R",14,19],[6,7,0,1,0,"X",13,19],[6,7,0,1,1,"R",14,19],[6,7,1,0,0,"R",14,20],[6,7,1,0,1,"R",14,20],[6,7,1,1,0,"R",14,20],[6,7,1,1,1,"R",14,20],[6,8,0,0,0,"R",14,20],[6,8,0,0,1,"R",14,20],[6,8,0,1,0,"X",13,20],[6,8,0,1,1,"R",14,20],[6,8,1,0,0,"R",14,21],[6,8,1,0,1,"R",14,21],[6,8,1,1,0,"R",14,21],[6,8,1,1,1,"R",14,21],[7,0,0,0,0,"R",14,14],[7,0,0,0,1,"R",14,14],[7,0,0,1,0,"R",14,14],[7,0,0,1,1,"R",14,14],[7,0,1,0,0,"R",14,14],[7,0,1,0,1,"R",14,14],[7,0,1,1,0,"R",14,14],[7,0,1,1,1,"R",14,14],[7,1,0,0,0,"R",14,15],[7,1,0,0,1,"R",14,15],[7,1,0,1,0,"R",14,15],[7,1,0,1,1,"R",14,15],[7,1,1,0,0,"R",14,15],[7,1,1,0,1,"R",14,15],[7,1,1,1,0,"R",14,15],[7,1,1,1,1,"R",14,15],[7,2,0,0,0,"R",14,16],[7,2,0,0,1,"R",14,16],[7,2,0,1,0,"R",14,16],[7,2,0,1,1,"R",14,16],[7,2,1,0,0,"R",14,16],[7,2,1,0,1,"R",14,16],[7,2,1,1,0,"R",14,16],[7,2,1,1,1,"R",14,16],[7,3,0,0,0,"R",14,17],[7,3,0,0,1,"R",14,17],[7,3,0,1,0,"R",14,17],[7,3,0,1,1,"R",14,17],[7,3,1,0,0,"R",14,17],[7,3,1,0,1,"R",14,17],[7,3,1,1,0,"R",14,17],[7,3,1,1,1,"R",14,17],[7,4,0,0,0,"R",14,18],[7,4,0,0,1,"R",14,18],[7,4,0,1,0,"R",14,18],[7,4,0,1,1,"R",14,18],[7,4,1,0,0,"R",14,18],[7,4,1,0,1,"R",14,18],[7,4,1,1,0,"R",14,18],[7,4,1,1,1,"R",14,18],[7,5,0,0,0,"R",14,19],[7,5,0,0,1,"R",14,19],[7,5,0,1,0,"R",14,19],[7,5,0,1,1,"R",14,19],[7,5,1,0,0,"R",14,19],[7,5,1,0,1,"R",14,19],[7,5,1,1,0,"R",14,19],[7,5,1,1,1,"R",14,19],[7,6,0,0,0,"R",14,20],[7,6,0,0,1,"R",14,20],[7,6,0,1,0,"R",14,20],[7,6,0,1,1,"R",14,20],[7,6,1,0,0,"R",14,20],[7,6,1,0,1,"R",14,20],[7,6,1,1,0,"R",14,20],[7,6,1,1,1,"R",14,20],[7,7,0,0,0,"R",14,21],[7,7,0,0,1,"R",14,21],[7,7,0,1,0,"R",14,21],[7,7,0,1,1,"R",14,21],[7,7,1,0,0,"R",14,21],[7,7,1,0,1,"R",14,21],[7,7,1,1,0,"R",14,21],[7,7,1,1,1,"R",14,21],[7,8,0,0,0,"R",14,22],[7,8,0,0,1,"R",14,22],[7,8,0,1,0,"R",14,22],[7,8,0,1,1,"R",14,22],[7,8,1,0,0,"R",14,22],[7,8,1,0,1,"R",14,22],[7,8,1,1,0,"R",14,22],[7,8,1,1,1,"R",14,22]],"controls":[[["R",1,1897,0,0,0,0,0,0],"wrong",[1897,0,0,0,0,0,0]],[["P",1,[0,1897],[4,0]],"wrong",[1897,0,0,0,0,0,0]],[["R",1,1897],"incomplete",[1896,0,0,0,1,0,0]],[["P",0,[0,1897]],"stale",[1896,0,0,0,1,0,0]],[["P",1,[4,7]],"range",[1896,0,0,0,1,0,0]],[["P",1,[0,1897],[0,1897]],"order",[1896,0,0,0,1,0,0]],[["P",1,[7,1]],"field",[1896,0,0,0,1,0,0]],[["X",1,0,[0,1897]],"source",[1896,0,0,0,1,0,0]],[["X",1,1],"pass",[1896,0,0,0,1,0,0]],[["P",1,[0,1897],[1,1],[2,1],[3,1],[4,0],[5,1],[6,1]],"pass",[1897,1,1,1,0,1,1]]],"observed":{"editions":[64,64,262144,262144],"exception":[false,false,true,true],"correction":{"supplied":[7,1,1],"bytes":[24,16,18],"copied":[0,0,7]},"sweep":{"targets":90,"bothPalettesPass":true,"fullTies":12,"plate12":[4096,68719476736]},"exhaustive":{"forms":7722,"distinctSum":3588,"rejected":1378,"allMinima":true},"price":{"rows":504,"fullBreakEven":6,"fullWithFreeCopy":1,"atEight":[14,16]},"controls":["wrong","wrong","incomplete","stale","range","order","field","source","pass","pass"]}}
+const pageId="cost"
+;
+const $=id=>document.getElementById(id)
+const all=s=>Array.from(document.querySelectorAll(s))
+const roman=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII']
+const names=['Hairline','Gilt diamond','Double rule','Scallop','Dotted','Keyline','Laurel','Rosette']
+const count=v=>Number(v).toLocaleString('en-US')
+const plural=(n,word)=>count(n)+' '+word+(n===1?'':'s')
+const param=new URLSearchParams(location.hash.slice(1))
+function int(key,lo,hi,def){
+ const raw=param.get(key)
+ return raw && /^\d{1,4}$/.test(raw)&&+raw>=lo&&+raw<=hi?+raw:def
+}
+let n=int('n',1,12,6),k=int('k',1,13,1),p=Object.hasOwn(presses,param.get('p'))?param.get('p'):'C'
+let base=approved(n),target=correction(base,Math.min(k,n+1)),sel=int('i',1,n,Math.min(n,4))
+let fee=int('fee',0,8,0),full=int('full',0,1,1),ext=int('ext',0,1,0),unit=int('unit',0,1,0)
+const artParam=param.get('art')||''
+if(artParam.length===n&&/^[0-7]+$/.test(artParam))target=[int('y',1896,1897,1897),...Array.from(artParam,Number)]
+// The current proof, all twelve draft borders and the requested experiment are
+// separate. A smaller proof can travel between pages without truncating either.
+const saved=param.get('draft')||''
+const draft={size:n,plate:sel,fields:approved(12).fields.slice()}
+if(/^[0-7]{12}$/.test(saved)){
+ draft.size=int('dn',1,12,n)
+ draft.plate=int('di',1,draft.size,Math.min(draft.size,4))
+ draft.fields=[int('dy',1896,1897,1897),...Array.from(saved,Number)]
+}else draft.fields.splice(0,target.length,...target)
+let studySize=int('study',0,12,0),plotSize=int('at',1,12,n)
+let metric=['bytes','price'].includes(param.get('metric'))?param.get('metric'):'values'
+let whole=!!int('all',0,1,0)
+let basis=['reference','draft','study'].includes(param.get('basis'))?param.get('basis'):
+ (difference(target,correction(base,Math.min(k,n+1)))?'draft':'reference')
+function rosette(size){
+ const fields=approved(size).fields.slice()
+ fields[Math.min(4,size)]=7
+ return fields
+}
+function writeState(extra={}){
+ const common={n,k,p,i:sel,fee,full,ext,unit,art:target.slice(1).join(''),y:target[0],
+   dn:draft.size,di:draft.plate,dy:draft.fields[0],draft:draft.fields.slice(1).join(''),
+   at:plotSize,metric,all:+whole,basis,study:studySize}
+ const q=new URLSearchParams({...common,...extra})
+ const hash='#'+q
+ if(location.hash!==hash)history.replaceState(null,'',hash)
+ all('[data-page]').forEach(a=>a.setAttribute('href',a.dataset.page+'.html#'+(a.dataset.page===pageId?q:new URLSearchParams(common))))
+ return common
+}
+function reset(){history.replaceState(null,"",location.pathname);location.reload()}
+function difference(a,b){return a.reduce((v,x,i)=>v+Number(x!==b[i]),0)}
+function selected(id,yes){$(id).setAttribute('aria-pressed',yes?'true':'false')}
+function showPress(){
+ all('[data-press]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.press===p))
+ const obj=presses[p]
+ $('pressName').textContent=obj.name
+ $('pressRule').textContent=obj.q+' borders per plate · '+(obj.route==='R'?'Submit all fields':'Name only your edits')
+}
+function initPress(onSelect){
+ $('pressBar').innerHTML=Object.entries(presses).map(([id,x])=>'<button data-press="'+id+'" title="'+x.name+'" aria-label="Press '+id+' · '+x.name+'">'+id+'</button>').join('')
+ all('[data-press]').forEach(b=>b.onclick=()=>{p=b.dataset.press;onSelect()})
+}
+const frameMark=['','◆','','✣','','◇','❧','✥']
+function frame(id){
+ return '<div aria-hidden="true" class="frame f'+id+'">'+(frameMark[id]?('<i>'+frameMark[id]+'</i>').repeat(4):'')+'</div>'
+}
+function plate(i,border){
+ return '<div class="engraving">'+frame(border)+'<div class="spec">'+specimen(i)+'</div><span class="caption">'+roman[i]+' &nbsp;·&nbsp; '+species(i)+'</span></div>'
+}
+function lineItem(label,value){return '<div><dt>'+label+'</dt><dd>'+value+'</dd></div>'}
+function guardText(status){
+ return ({stale:'The approved revision has changed.',incomplete:'Replacement requires every field.',range:'This press cannot print the requested border.',source:'The copy refers to an older revision.',order:'A field was submitted twice.',field:'The submission names a protected or unknown field.'})[status]||'The submission was invalid.'
+}
+
+;
+// The chart has its own inspection cursor. A point never writes to the draft
+// or changes the requested number of fields in the reference experiment.
+n=plotSize
+const family=['#9f3d23','#14615a','#65547b']
+function atN(size){
+ const source=approved(size)
+ let goal,rows
+ if(basis==='reference'){
+   const fields=whole?size+1:Math.min(k,size+1)
+   const recorded=record.sweep.find(r=>r[0]===size&&r[1]===fields)
+   rows=recorded.slice(2,ext?5:4)
+   goal=rows[0].final
+ }else{
+   goal=basis==='study'?rosette(size):draft.fields.slice(0,size+1)
+   // Two-digit addresses change the byte count even at the same edit distance.
+   rows=['R','P','X'].slice(0,ext?3:2).map(route=>{
+     const packet=submit(source,goal,route)
+     const outcome=execute(source,route==='P'?'D':'C',packet,route==='X')
+     if(judge(source,goal,outcome)!=='pass')throw Error('Invalid edition')
+     return outcome.detail
+   })
+ }
+ const j=difference(goal,source.fields)
+ const bill=compare(size+1,j,fee,full,ext,unit)
+ const prices=[bill.r,bill.p,bill.x]
+ return {goal,rows,prices,bill,j,work:rows.map((r,h)=>metric==='price'?prices[h].total:r[metric])}
+}
+function legend(el,labels,nums){
+ $(el).innerHTML=labels.map((name,i)=>'<span style="--tone:'+family[i]+'">'+name+' <strong>'+count(nums[i])+'</strong></span>').join('')
+}
+function chart(id,series,cap,levels,fmt,alt){
+ const node=$(id),w=Math.max(260,Math.round(node.clientWidth)),h=154,x0=46,x1=w-14
+ const x=i=>x0+(x1-x0)*(i-1)/11,y=v=>h-10-v*(h-22)/cap
+ const row=i=>'<line x1="'+x0+'" x2="'+x1+'" y1="'+y(i)+'" y2="'+y(i)+'" stroke="#cec7b5"/><text x="'+(x0-9)+'" y="'+(y(i)+4)+'" text-anchor="end">'+fmt(i)+'</text>'
+ const plot=series.map((values,j)=>{
+   const path=values.map((v,i)=>x(i+1)+','+y(v)).join(' ')
+   return '<g stroke="'+family[j]+'"><polyline points="'+path+'" fill="none" stroke-width="2.2" stroke-dasharray="'+['none','8 4','2 3'][j]+'"/>'+
+     values.map((v,i)=>'<circle cx="'+x(i+1)+'" cy="'+y(v)+'" r="'+(i+1===n?6-j:2.5)+'" stroke-width="1.7" fill="'+(i+1===n?family[j]:'#faf7ed')+'"/>').join('')+'</g>'
+ }).join('')
+ node.innerHTML='<svg role="img" aria-label="'+alt+'" viewBox="0 0 '+w+' '+h+'">'+levels.map(row).join('')+'<rect x="'+(x(n)-9)+'" y="2" width="18" height="'+(h-4)+'" fill="#ac8b4b" opacity=".16"/>'+plot+'</svg><div class="axis">'+seq(12,1).map(i=>'<button aria-label="'+i+' plates" data-num="'+i+'" style="left:'+x(i)+'px" aria-pressed="'+(n===i)+'">'+i+'</button>').join('')+'</div><div class="label">Plates</div>'
+ node.onclick=e=>{
+   const pt=e.target.closest('[data-num]'),graph=e.target.closest('svg')
+   if(!pt&&!graph)return
+   const t=pt?+pt.dataset.num:Math.min(12,Math.max(1,Math.round((e.clientX-node.getBoundingClientRect().left-x0)*11/(x1-x0))+1))
+   resizeToN(t)
+   if(pt)node.querySelector('[data-num="'+t+'"]').focus({preventScroll:true})
+ }
+}
+function graphs(){
+ const scope=seq(12,1).map(i=>record.scope.filter(r=>r[0]===i&&'AC'.includes(r[1])).map(r=>r[2]))
+ const work=seq(12,1).map(i=>atN(i).work)
+ const max=Math.max(...work.flat())
+ const step=Math.ceil(max/4)
+ const labels=['Replace','Patch','Copy'].slice(0,ext?3:2)
+ legend('paletteLegend',['2 borders','8 borders'],scope[n-1])
+ legend('priceLegend',labels,work[n-1])
+ chart('rangeGraph',[0,1].map(h=>scope.map(row=>Math.log2(row[h]))),36,[0,9,18,27,36],v=>v===0?'1':['','512','262k','134M','68.7B'][v/9],'Number of editions, logarithmic scale. Use table below for exact counts.')
+ chart('costGraph',labels.map((_,h)=>work.map(row=>row[h])),4*step,seq(5).map(i=>i*step),String,'Comparison in '+metric+'. Exact values follow the price description.')
+ $('accessible').innerHTML='<caption>Edits by plate count · '+metric+'</caption><thead><tr><th>Plates</th><th>2 borders</th><th>8 borders</th>'+labels.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+scope.map((a,i)=>'<tr><th>'+(i+1)+'</th>'+a.concat(work[i]).map(v=>'<td>'+count(v)+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+function draw(){
+ const m=n+1,{rows,prices,bill,j,goal}=atN(n)
+ const {p:patch,best}=bill
+ target=goal
+ plotSize=n
+ sel=basis==='draft'?Math.min(draft.plate,n):Math.min(n,4)
+ $('basis').value=basis
+ $('curveTitle').textContent='02 · '+$('basis').selectedOptions[0].textContent
+ $('size').value=n;$('sizeOut').textContent=n
+ $('fields').disabled=basis!=='reference'
+ $('fields').min=basis==='reference'?1:0
+ $('fields').max=m;$('fields').value=j;$('fieldsOut').textContent=j+' / '+m
+ $('fee').value=fee;$('feeOut').textContent=fee
+ $('full').checked=!!full;$('ext').checked=!!ext;$('unit').checked=!!unit;$('unit').disabled=!ext
+ if(basis==='draft'){
+   $('brief').textContent='Draft · '+goal[0]+'. Each point uses the draft borders up to that plate count. Inspecting a point keeps your draft intact.'
+ }else if(basis==='study'){
+   $('brief').textContent='Keep 1896. Give Plate '+roman[Math.min(n,4)]+' a rosette and preserve every other border.'
+ }else{
+   $('brief').textContent=(j===1?'Change 1896 to 1897.':'Change the year and flip '+(j===2?'the first border.':'the first '+(j-1)+' borders.'))+
+     (whole?' Change every field at each size.':k>m?' The plot still requests '+k+' changes at larger sizes.':k>1?' Smaller atlases stop at a full redesign.':'')
+ }
+ all('[data-metric]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.metric===metric))
+ const gap=metric==='price'?0:rows[1][metric]-rows[0][metric]
+ $('metricNote').hidden=metric==='price'
+ $('metricNote').textContent=metric==='price'?'':gap===0?'Replacement and patch tie on '+metric+'.':
+   (gap>0?'Replacement':'Patch')+' uses '+Math.abs(gap)+' fewer '+(Math.abs(gap)===1?metric.slice(0,-1):metric)+' than '+(gap>0?'patch':'replacement')+'.'
+ const delta=best.total-patch.total
+ const route=best.route==='R'?'Replacement':'Copy'
+ const title=delta===0?'A tie at '+best.total+' units':(delta>0?'Patch':route)+' saves '+plural(Math.abs(delta),'unit')
+ const eq=best.total-(patch.total-fee)
+ $('result').innerHTML='<h3>'+title+'</h3><p>'+route+' costs '+best.total+' units and patch costs '+patch.total+'. They tie at a setup fee of '+eq+'.</p>'
+ $('provenance').textContent=basis==='draft'?'Exploration · Exact draft submissions':basis==='study'?'Recorded border test · Prices calculated here':n===6?'Recorded · Six-plate price study':'Exploration · Same price rules, new size'
+ const row=record.price.find(([a,b,c,d,e])=>n===6&&a===j&&b===fee&&c===full&&d===ext&&e===unit)
+ if(n===6&&j>0&&(!row||best.route!==row[5]||best.total!==row[6]||patch.total!==row[7]))throw Error('Price record mismatch')
+ $('costHeading').textContent=plural(m,'field')+' in the atlas, '+j+' changed'
+ $('ledger').innerHTML=rows.map((d,i)=>{
+   const c=prices[i]
+   return '<section><h3>'+['Replacement','Patch','Copy and override'][i]+'</h3><dl>'+
+    lineItem('Supplied values',d.values)+lineItem('Source references',c.reference)+lineItem('Encoded bytes',d.bytes)+
+    lineItem('Checks',c.checks)+lineItem('Reads / writes',c.reads+' / '+c.writes)+lineItem('Fields copied',c.copied)+
+    lineItem('Setup fee',c.setup)+lineItem('Price',plural(c.total,'unit'))+'</dl><code>'+JSON.stringify(d.wire)+'</code></section>'
+ }).join('')
+ graphs()
+ const common=writeState()
+ const wide=target.slice(1).some(v=>v>=2)
+ const proofPress=wide&&presses[p].q===2?(p==='A'?'C':'D'):p
+ const editLink=$('printEdit')
+ editLink.textContent='Print this edit on '+proofPress+' →'
+ editLink.href='index.html#'+new URLSearchParams({...common,p:proofPress})
+ $('routeNote').textContent=(wide?'This edition needs the wider palette. Only C and D can print it. ':'All four presses can print this edition. ')+
+   (ext?'Copy and override is an optional route on A and C. ':'')+
+   'The proof uses '+(presses[proofPress].route==='P'?'patch':'replacement')+'.'
+}
+function resizeToN(i){n=i;draw()}
+$('basis').onchange=e=>{basis=e.target.value;if(basis==='draft')n=draft.size;draw()}
+$('size').oninput=e=>resizeToN(+e.target.value)
+$('fields').oninput=e=>{whole=false;k=+e.target.value;draw()}
+$('one').onclick=()=>{basis='reference';whole=false;k=1;draw()}
+$('allFields').onclick=()=>{basis='reference';whole=true;draw()}
+$('fee').oninput=e=>{fee=+e.target.value;metric='price';draw()}
+$('full').onchange=e=>{full=+e.target.checked;metric='price';draw()}
+$('ext').onchange=e=>{ext=+e.target.checked;metric='price';draw()}
+$('unit').onchange=e=>{unit=+e.target.checked;metric='price';draw()}
+all('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;draw()})
+$('reset').onclick=reset
+window.addEventListener('resize',graphs)
+draw()
+
+</script>
+</body>
+</html>

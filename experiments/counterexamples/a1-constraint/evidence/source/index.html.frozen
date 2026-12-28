@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Can one less command help? · CAPE A1</title>
+  <link rel="stylesheet" href="../journal.css"><link rel="stylesheet" href="style.css">
+  <script defer src="../journal.js"></script><script defer src="model.js"></script>
+  <script defer src="summary.js"></script><script defer src="display.js"></script>
+</head>
+<body data-study="A1"><main>
+  <h1>Can one less command <em>help?</em></h1>
+  <p class="intro" id="brief">Both planners can swap any pair of cards. One can also reverse the row and toggle its featured status in a single move. They have three moves to match both the order and the requested status.</p>
+  <section class="controls" aria-label="Set up the comparison">
+    <label>Task<select id="task"><option value="cards">Four cards</option><option value="switches">Four switches</option></select></label>
+    <label>Lookahead<select id="depth"><option value="1">One move</option><option value="2">Two moves</option></select></label>
+    <label>Featured requests <span id="pct" aria-hidden="true"></span><input type="range" min="0" max="100" value="20" step="1" id="demand"></label>
+    <div id="mix" role="group" aria-label="Request mix"><button>20%</button><button>50%</button><button>80%</button></div>
+    <button id="reset">Reset</button>
+  </section>
+  <div class="spread">
+    <section>
+      <div class="label">01 &nbsp; / &nbsp; All requests and priorities</div>
+      <h2>Who completes more?</h2>
+      <div class="figures">
+        <div>Restricted<strong id="restricted"></strong></div>
+        <div>Open<strong id="open"></strong></div>
+      </div>
+      <figure>
+        <svg id="chart" viewBox="0 0 400 249" role="img" aria-labelledby="trend"></svg>
+        <figcaption id="trend" class="small" aria-live="polite"></figcaption>
+      </figure>
+      <p id="reference"></p>
+    </section>
+    <section>
+      <div class="label">02 &nbsp; / &nbsp; Replay one request</div>
+      <h2>Where do they diverge?</h2>
+      <div class="pick"><button id="loss">Shortcut hurts</button><button id="gain">Shortcut helps</button></div>
+      <div class="selects">
+        <label>Goal<select id="goal"></select></label>
+        <label>Priority <span id="counter"></span><input id="priority" type="range" min="1" max="5040" value="1" aria-label="Priority order"></label>
+      </div>
+      <div id="paths"></div>
+      <p id="trace" aria-live="polite"></p>
+    </section>
+  </div>
+  <p id="insight" class="insight" aria-live="polite"></p>
+  <details>
+    <summary>How does the planner choose a move?</summary>
+    <p id="rule"></p>
+    <p id="rank"></p>
+    <p>Gold marks the first different decision. A dash indicates a plain request and a star indicates featured. A correct row with the wrong status fails. A planner stops when it succeeds, uses all three edits or finds no improvement. Every attempt includes one final audit.</p>
+    <p id="checks"></p>
+    <p>Every menu has the same width. A disabled slot still consumes an evaluation. Replacing the shortcut with a duplicate of the first primitive or voluntarily ignoring the shortcut gives the same completion totals as restricting it in these tests.</p>
+  </details>
+  <section class="positions">
+    <div class="label">Follow-up &nbsp; / &nbsp; Exploratory</div>
+    <h2>What if the shortcut wins <em>fewer ties?</em></h2>
+    <p>Keep every command. Move only the shortcut within the priority order and average over all arrangements of the other commands. The chart shows the resulting change from restricted coverage in percentage points.</p>
+    <div id="effects"></div>
+    <p id="effect-note" class="small"></p>
+  </section>
+</main></body></html>

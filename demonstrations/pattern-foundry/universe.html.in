@@ -1,0 +1,49 @@
+<div class="mapLayout">
+ <figure class="plate">
+  <div class="line"><span class="label red" id="mapTitle"></span><span class="label" id="mapUnits"></span></div>
+  <div id="surface">
+   <div id="grid">
+    <canvas id="plot" width="1024" height="1024" tabindex="0" role="group" aria-label="Pattern map, use the arrow keys to move between patterns" aria-describedby="mapHelp"></canvas>
+    <div id="pointer"></div>
+   </div>
+  </div>
+  <div class="key"><span><i class="solid"></i>Within budget</span><span><i class="over"></i>Over budget</span><span id="shade"></span></div>
+  <figcaption id="mapHelp"></figcaption>
+ </figure>
+ <div class="metrics">
+  <div class="switch" role="group" aria-label="Brush for the map" id="brushBar">
+    <button data-brush="A"><i>A</i> Individual</button><button data-brush="B"><i>B</i> Symmetry</button><button data-brush="C"><i>C</i> Adaptive</button>
+  </div>
+  <div class="headline" aria-live="polite">
+   <p class="label red" id="available"></p>
+   <h2><em id="count"></em> <span id="outOf"></span></h2>
+   <p id="message"></p>
+  </div>
+  <div id="choices"></div>
+  <div class="inspector">
+   <div class="line"><span class="label">Inspect a pattern</span><span class="label" id="selected"></span></div>
+   <div class="insides">
+    <div id="inspect"></div>
+    <div>
+     <div id="prices"></div>
+     <div class="seek"><button id="prev" aria-label="Previous pattern">‹</button><input type="number" aria-label="Pattern number" min="1" id="ordinal"><button id="next" aria-label="Next pattern">›</button><button class="plain" id="seek">Go</button></div>
+     <a class="other" href="index.html">Replay in the Workshop ↗</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+@@BREAK@@
+<section class="overlap">
+ <div><span class="label red">After the freeze &nbsp; / &nbsp; All canvases</span>
+ <h2>Equal counts,<br><em id="overlapTitle"></em></h2>
+ <p id="compareCopy"></p>
+ <p id="mixCopy"></p>
+ <button class="plain" id="onlyC">Inspect a pattern only C can afford at five ↑</button></div>
+ <div>
+  <div class="line"><span class="label">Within reach of A or B</span><span id="union" class="label"></span></div>
+  <div id="overlapBar"></div>
+  <div id="sets"></div>
+  <p class="aside">The strip shows the union of the two fixed brushes. A pattern in the middle works with either. Adaptive starts with A and can add paired strokes for a switching fee.</p>
+ </div>
+</section>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cost of Forgetting · CAPE E03</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="observations.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body id="top">
+<main>
+<nav>
+ <a class="brand" href="#top"><svg viewBox="-21 -21 42 42" aria-hidden="true"><g id="rosette"></g><circle r="3" fill="currentColor"/></svg>CAPE <i>Field Studies</i></a>
+ <div class="links"><a href="#replay">Replay</a><a href="#coverage">Coverage</a><a href="#choice">Future choices</a><a href="#audit">Evidence</a></div>
+</nav>
+<header>
+ <div><div class="kicker">Case study 03 &nbsp; / &nbsp; The energy cost of intelligence &nbsp; / &nbsp; E03</div>
+ <h1>The Cost <i>of Forgetting</i></h1>
+ <p>Two histories can leave the same screen. Can we still tell what to do next?</p></div>
+ <svg id="seal" viewBox="0 0 202 112" aria-hidden="true"></svg>
+</header>
+<noscript>Enable JavaScript to explore the offline recordings.</noscript>
+<p id="problem" role="alert" hidden></p>
+<section id="replay">
+ <div class="examples" role="group" aria-label="Load an experiment">
+  <button data-case="0"><span>01</span> The missing fact</button>
+  <button data-case="1"><span>02</span> Where it sits</button>
+  <button data-case="2"><span>03</span> The lost order</button>
+  <button data-case="3"><span>04</span> A free answer</button>
+ </div>
+ <div class="settings">
+  <label>Next request<select id="task"><option value="withdraw">Withdraw the leader</option><option value="audit">Audit arrival order</option><option value="arrive">Deliver revision 4</option></select></label>
+  <label>Memory &amp; reading rule<select id="store"><option value="max">Maximum alone</option><option value="log">Log · stop when certain</option><option value="index">Index · ranked IDs</option><option value="bulk">Log · all or nothing</option></select></label>
+  <div class="allowance"><label for="budget">Read budget <output id="price" for="budget"></output></label>
+   <div class="ruler"><span>0</span><input type="range" id="budget" min="0" max="6" value="2"><span>6</span></div>
+  </div>
+ </div>
+ <div class="rule"><span id="scenario"></span><button id="nextPair" class="textlink">Another matched pair ↻</button></div>
+ <div class="twins" id="twins" aria-live="polite"></div>
+ <div id="insight"></div>
+ <div class="actions"><button id="action" class="textlink"></button><button class="textlink" id="reset">Return to the opening pair ↺</button></div>
+ <details id="detail"><summary>Inspect the records and see how the possibilities are counted</summary><div id="witness"></div>
+ <p>Each tile represents one history compatible with the controller’s observations. Above 240 histories the chart uses proportional bands. A reply is certified when all compatible histories agree. The controller can stop before spending the whole budget.</p>
+ <p>In the opening pair, two reads reveal two lower IDs. Four positions remain, one for 7 and three for IDs chosen from the four lower values still unseen. Four choices of set and 24 orders per set give 96 histories. Seeing 6 settles the runner-up immediately. Seeing 3 and 4 leaves one of the four sets without 6.</p></details>
+ <details><summary>Try any two histories</summary>
+  <p>Choose two to six distinct IDs per history from 1 through 8. Give both histories the same length. The visible leader can differ.</p>
+  <form id="custom"><label>History A<input id="orderA" inputmode="numeric" maxlength="6" required></label><label>History B<input id="orderB" inputmode="numeric" maxlength="6" required></label><button type="submit">Compare →</button></form>
+  <p id="invalid" hidden role="alert">Use two different valid orders of equal length. Enter the digits without spaces.</p>
+ </details>
+ <details><summary>What does the controller know?</summary>
+  <p>The controller knows how many distinct revisions arrived, their possible IDs (1–8), and the highest ID. Only the reader sees the original orders above. Earlier screen snapshots and the cost of building the memory are hidden from the controller.</p>
+  <p>Each read buys one ID. The log opens at the newest end. A careful reader stops at the first point where every compatible history requires the same reply. The bulk reader demands enough budget for the whole log unless the answer is already public. A ranked index gives direct access to the runner-up and discards chronology. The maximum has no recovery channel.</p>
+  <p>A continuation is a single independent request. A repeated delivery of 4 is harmless. A withdrawal removes the highest ID. An audit asks for the entire original order. A refusal is safe but can leave an affordable answer unused.</p>
+ </details>
+</section>
+<section class="chapter" id="coverage">
+ <div class="kicker">02 &nbsp; / &nbsp; All histories</div>
+ <h2>Lost, expensive <i>or overlooked?</i></h2>
+ <p>Hold the source records and the request fixed. Change what survives the handoff or how the controller reads it.</p>
+ <div class="settings">
+  <label>Prefix length<select id="size"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label>
+  <label>Next request<select id="request"><option value="withdraw">Withdrawal</option><option value="audit">Ordered audit</option><option value="arrive">Arrival</option></select></label>
+  <div class="allowance"><label for="cap">Read budget <output id="capValue" for="cap"></output></label>
+   <div class="ruler"><span>0</span><input id="cap" type="range" min="0" max="6" value="3"><span>6</span></div>
+  </div>
+ </div>
+ <div class="head"><h3 id="total"></h3><button class="textlink" id="sync">Use settings from the replay</button></div>
+ <div class="legend" id="legend"></div>
+ <div id="summary" aria-live="polite"></div>
+ <p class="small">Each bar accounts for all histories. Read totals include work before refusal. Storage counts extra IDs beyond the public length and leader. No physical energy was measured.</p>
+ <p class="overview" id="context"></p>
+ <details><summary>See every refusal and the storage bill</summary>
+  <div id="counts"></div>
+  <p class="small">All three architectures pay the same public display cost. Log writes one extra ID per arrival. Index writes each arriving ID and shifts the lower IDs. The write totals below the outcome counts are separate from the read budget.</p>
+ </details>
+ <div class="bet">
+  <div><div class="kicker">An unguarded reply</div><h3>Right <i>by accident</i></h3><p id="guessIntro"></p></div>
+  <div><div class="head" id="hit"></div><div id="guesses"></div><div id="guessLegend" class="legend"></div></div>
+ </div>
+</section>
+<section id="choice" class="chapter">
+ <div class="kicker">03 &nbsp; / &nbsp; Post-run comparison</div>
+ <h2>Which future <i>must stay open?</i></h2>
+ <p>Six arrivals. Five reads. Log and Index each keep six IDs. Change the share of future requests that require an ordered audit. The rest are withdrawals.</p>
+ <div class="compare">
+  <div><div class="cluster"><h3>Expected coverage</h3><button id="equal" class="textlink">Equal mix</button></div>
+   <div class="allowance"><label for="share">Audits <output for="share" id="shareValue"></output></label>
+    <div class="ruler"><span>0%</span><input type="range" min="0" max="100" step=".5" value="50" id="share"><span>100%</span></div></div>
+   <div id="mixChart"></div>
+   <p id="mixStory" aria-live="polite"></p><button id="tie" class="textlink">Find the tie →</button>
+  </div>
+  <div><h3>Both choices preserved</h3>
+   <p>How often could the controller answer either request on the same history, whichever one arrives?</p>
+   <div id="bothChart"></div>
+   <p>Recovering the complete order always identifies the runner-up. Even the complete ranked index leaves the order ambiguous.</p>
+   <p class="small">Each branch gets five reads. This test asks whether both options are available before choosing one. It does not execute two requests in sequence.</p>
+  </div>
+ </div>
+</section>
+<section class="chapter" id="audit">
+ <div class="kicker">04 &nbsp; / &nbsp; Independent verification</div>
+ <div class="head"><h2>The frozen <i>record</i></h2><button class="textlink" id="download">Save results.json ↓</button></div>
+ <p>Four controls, one exact count and seven numerical estimates held. These tests share mathematical dependencies. The count of passes is descriptive.</p>
+ <div id="scores"></div>
+ <details><summary>Inspect the commitment and verification</summary>
+ <p>Frozen locally on 21 December 2026 at 22:51:31 UTC. SHA-256 of the six-file manifest</p><code id="hash"></code>
+ <p>JavaScript grouped every prefix by the facts visible to the controller. A separate Python verifier counted legal completions and bounded the runner-up without using the JavaScript implementation. It reproduced 28,952 histories, 162,400 display steps and all 315 budget, request and memory combinations.</p>
+ <p>The silent implementation passed no traces. Adding an illegal zero before the correct display passed all 28,952 ending checks and failed every full trace.</p>
+ </details>
+</section>
+<footer><span>CAPE &nbsp; / &nbsp; E03 &nbsp; · &nbsp; The Cost of Forgetting</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

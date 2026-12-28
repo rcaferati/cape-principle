@@ -1,0 +1,97 @@
+[
+  {
+    "id": "solo",
+    "claim": "Failed single-panel histories under non-silent rules, either layout",
+    "expected": 0
+  },
+  {
+    "id": "private",
+    "claim": "Non-silent collisions on private settings",
+    "expected": 0
+  },
+  {
+    "id": "disjoint",
+    "claim": "Non-silent collisions with disjoint lifetimes",
+    "expected": 0
+  },
+  {
+    "id": "nested",
+    "claim": "Non-silent collisions with nested lifetimes",
+    "expected": 10
+  },
+  {
+    "id": "partial",
+    "claim": "Non-silent collisions with partial overlaps",
+    "expected": 40
+  },
+  {
+    "id": "snapshot",
+    "claim": "Wrong owner observations with Snapshot, shared partial overlaps, both panels",
+    "expected": 20
+  },
+  {
+    "id": "owner",
+    "claim": "Wrong owner observations with Owner guard, shared partial overlaps, both panels",
+    "expected": 10
+  },
+  {
+    "id": "value",
+    "claim": "Wrong owner observations with Value guard, shared partial overlaps, both panels",
+    "expected": 12
+  },
+  {
+    "id": "default",
+    "claim": "Failed joint Reset histories ending at the correct owners",
+    "expected": 20
+  },
+  {
+    "id": "hidden",
+    "claim": "Collisions with a correct ending",
+    "expected": 22
+  },
+  {
+    "id": "blind",
+    "claim": "Collisions with no wrong displayed value at any checkpoint",
+    "expected": 18
+  },
+  {
+    "id": "excess",
+    "claim": "Primary interaction for ABab, shared, distinct values, Snapshot",
+    "expected": 2
+  },
+  {
+    "id": "missed",
+    "claim": "Missed-update interaction for ABab, shared, distinct values, Snapshot",
+    "expected": 1
+  },
+  {
+    "id": "valueOnly",
+    "claim": "Value guard collisions with a correct ending for shared equal non-base overrides",
+    "expected": 2
+  },
+  {
+    "id": "repaired",
+    "claim": "Failed histories under Live registry or Splice",
+    "expected": 0
+  },
+  {
+    "id": "public",
+    "claim": "Matched Live registry and Splice cases with any different publication or installed owner",
+    "expected": 0
+  },
+  {
+    "id": "internal",
+    "claim": "Matched Live registry and Splice cases with different saved slots at any tick",
+    "expected": 10
+  },
+  {
+    "id": "silence",
+    "claim": "Negative primary interactions in the Silence control",
+    "expected": 20
+  },
+  {
+    "id": "agreement",
+    "claim": "Histories with any cross-language trace disagreement",
+    "expected": 0
+  }
+]

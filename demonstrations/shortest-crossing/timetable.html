@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Evening Timetable · The Shortest Crossing · CAPE</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f9f6ea;--ink:#183644;--muted:#53615d;--blue:#173644;--teal:#066560;--gold:#f6c676;--red:#ab4021;--line:#bdbfb0;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.page{width:min(1232px,92%);margin:auto}
+nav,header,footer,.row,.brand,.links,.seg,.refs,.filters,.toolbar label,.legend,.milestones,.key,#legend,#legend span,#curveKey{display:flex;align-items:center;gap:12px}
+nav,header,footer,.row,.filters{justify-content:space-between}
+nav{min-height:72px;border-bottom:1px solid var(--ink)}
+a{color:inherit;text-underline-offset:4px}
+a:hover,.links a:hover,.next:hover,.link:hover:not(:disabled){color:var(--red);text-decoration:underline}
+.brand,.links a,.next{text-decoration:none}
+.brand{font:25px var(--serif);gap:9px;letter-spacing:.075em}
+.brand svg,.red,.links a[aria-current],.next,.link,.textlink{color:var(--red)}
+.teal,h1 em{color:var(--teal)}
+.brand:hover{text-decoration:none}
+.brand small,.label,.links span,.mono{font:11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.105em}
+.brand small{border-left:1px solid var(--line);padding-left:17px;margin-left:9px;color:var(--muted)}
+.links{gap:31px;font-size:14px}
+.links a{padding:24px 0 22px;border-bottom:2px solid transparent}
+.links a[aria-current]{border-color:var(--red)}
+.links span{margin-right:8px;font-size:10px}
+header{gap:4%;align-items:flex-end;padding:31px 0 26px}
+header p{max-width:385px;margin:0 0 2px;color:var(--muted);font:19px/1.4 var(--serif)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 32px/1.1 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(47px,5.7vw,82px);letter-spacing:-.056em;margin-top:7px;line-height:1.04}
+body:not(.index) h1{font-size:clamp(43px,5.1vw,71px)}
+h2{font-size:clamp(27px,2.6vw,38px);text-wrap:balance}
+h3{font-size:25px}
+p,.small{color:var(--muted);line-height:1.5}
+p+p{margin-top:11px}
+.small,.below,details,.ticket .link{font-size:13px}
+button,select,input{font:inherit;accent-color:var(--teal);min-width:0;color:inherit;cursor:pointer}
+button,select{background:transparent;border:1px solid var(--line);border-radius:3px;line-height:1.3;font-size:14px;padding:9px 12px}
+select{background-color:var(--bg);padding-right:7px;max-width:100%}
+button:hover:not(:disabled),select:hover{border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid #bf5823;outline-offset:3px;z-index:2}
+button:disabled{opacity:.45;cursor:default}
+.seg{gap:0}
+.seg button{border-radius:0;padding:9px 14px}
+.seg button+button{margin-left:-1px}
+.seg button:first-child{border-radius:3px 0 0 3px}
+.seg button:last-child{border-radius:0 3px 3px 0}
+.seg button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button.link{border:0;padding:4px 0;border-radius:0}
+input[type=range]{width:100%;min-height:25px;margin:0;display:block}
+.boardgrid,.proofgrid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(323px,1fr);border-block:1px solid var(--ink);gap:26px;padding-bottom:20px}
+.mapArea,.mini,.trace,.shiftControls>*,.lesson>*,.ticketdetail>*{min-width:0}
+.toolbar{padding:16px 0;min-height:68px}
+.map{border:1px solid #b2b9a6;overflow:hidden;position:relative}
+.map svg{display:block;width:100%}
+.map .routes{text-anchor:middle;font:600 18px system-ui,sans-serif}
+.line path{stroke:var(--tone);fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.hot{--tone:#006560}.open{--tone:#b44b23}.cold{--tone:#686e6c}.done{--tone:#334962}
+.line.hot path{stroke-width:8}
+.line.open path{stroke-dasharray:13 6}
+.line.cold path{stroke-dasharray:3 7;stroke-width:4}
+.line.done path{stroke-dasharray:13 4 2 4;stroke-width:4}
+.line .underlay path{stroke:#fffdf1;stroke-width:11;stroke-dasharray:none}
+.time rect{stroke:var(--tone);fill:var(--tone);stroke-width:1.5}
+.time.cold rect,.time.done rect{fill:#fffdf1}
+.time text{fill:#fffef3;font:600 19px var(--mono)}
+.time.cold text,.time.done text,.station text{fill:var(--ink)}
+.time path{fill:var(--tone);stroke:var(--tone)}
+.station circle{fill:#fffdf0;stroke:var(--ink);stroke-width:4}
+.station .core{fill:var(--ink);stroke:none}
+.station text{font:650 21px system-ui;paint-order:stroke;stroke:#fcf8e9;stroke-width:6px;stroke-linejoin:round}
+.legend{gap:8px 22px;flex-wrap:wrap;font-size:13px;padding:14px 0;color:var(--muted)}
+.legend span:before{display:inline-block;vertical-align:middle;content:'';width:20px;border-top:3px solid var(--tone);margin-right:8px}
+.legend .open:before{border-top-style:dashed}
+.legend .cold:before{border-top-style:dotted}
+.legend .done:before{border-top-style:double}
+.legend small{margin-left:auto;font:11px var(--mono);text-transform:uppercase}
+.journey{padding:13px 0 9px;border-top:1px solid var(--line)}
+.journey h3{margin-top:4px}
+#journeyTime{font:34px var(--serif);white-space:nowrap;color:var(--teal)}
+#journeyTime i{font-size:20px}
+summary{width:fit-content;cursor:pointer;color:var(--teal)}
+.edges{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;margin-top:10px}
+.edges span{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:5px}
+.ticket{background:var(--blue);color:var(--bg);align-self:start;margin-top:18px;padding:24px;position:relative;border-radius:5px;min-width:0}
+.ticket .label{color:#d7e2dc}
+.ticket #case,.ticket .link:hover:not(:disabled),.ticket #clockLabel{color:var(--gold)}
+.ticket .link{color:var(--bg)}
+.ticket .seg{margin:14px 0 18px}
+.ticket .seg button{flex:1;padding:9px 3px;color:var(--bg);border-color:#88a1a5;font-size:13px}
+.ticket .seg button[aria-pressed=true]{background:#f9f6ea;color:var(--ink)}
+.ticket .seg button:hover{border-color:white}
+.ticket h2{font-size:clamp(27px,2.25vw,32px);line-height:1.16}
+.fliprow{justify-content:flex-start;margin:18px 0}
+#flip{display:flex;gap:4px}
+#flip span{position:relative;font:42px/1.26 var(--mono);background:#102731;border:1px solid #41606a;color:var(--gold);padding:0 7px;border-radius:4px}
+#flip span:after{position:absolute;height:1px;background:#233a41;content:"";left:0;right:0;top:50%}
+#clockNote{margin-top:3px;font-size:14px}
+.sub{border-top:1px dashed #90a5a5;padding-top:18px;font-size:10px;letter-spacing:.06em}
+#pending{padding:9px 0 12px;font-size:14px}
+#pending .row{margin:4px 0}
+#pending b{font:12px var(--mono);color:#b8d9d2;white-space:nowrap}
+.ticket .fee{border-top:1px dashed #90a5a5;padding:12px 0}
+.ticket #price{margin:0;flex:none}
+.ticket #price button{width:34px;padding:7px 0}
+#quote{font-size:14px;line-height:1.5}
+#quote strong{color:var(--gold);white-space:nowrap}
+#quote .parts{font:12px/1.5 var(--mono);color:#c2ddd7;margin-top:3px}
+.ticket button.primary,.ticket button.secondary{display:block;width:100%;min-height:44px;margin-top:9px;background:var(--gold);border:1px solid transparent;color:#102d37;font-weight:600}
+.ticket button.secondary{background:transparent;border-color:#74949b;color:var(--bg)}
+.ticket button.primary:hover:not(:disabled){background:#ffdba1}
+.ticket button.secondary:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.end{margin-top:13px}
+#verdict{border-top:1px solid #74949b;padding-top:12px}
+#verdict h3{color:var(--gold)}
+#verdict p{font-size:14px;color:var(--bg);margin:6px 0}
+#verdict .bill,#verdict .truth{font:12px/1.5 var(--mono);color:#c2ddd7}
+.lesson,.ticketdetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6%;padding:30px 0 40px}
+.lesson h2,.ticketdetail h2{margin:9px 0 14px}
+.lesson p{font-size:16px}
+.lesson .small{font-size:14px}
+footer{border-top:1px solid var(--ink);padding:22px 0 35px;gap:15px}
+.refs{gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.next{font:italic 20px var(--serif);white-space:nowrap}
+.filters,.shiftControls{border-top:1px solid var(--ink)}
+.filters{flex-wrap:wrap}
+.proofgrid{grid-template-columns:1.23fr 1fr;padding:23px 0;gap:0}
+.trace{padding-right:29px}
+.mini{border-left:1px solid var(--line);padding-left:29px}
+.scrub{margin:12px 0}
+.scrub button{min-width:40px}
+.milestones{gap:0}
+.milestones button{flex:1;line-height:1.3;padding:10px 5px;border-radius:0;text-align:center}
+.milestones button+button{margin-left:-1px}
+.milestones button strong{display:block;font:21px var(--serif);margin-top:4px}
+.milestones button span{font-size:13px}
+.milestones button[aria-pressed=true]{background:#dfeae0;color:var(--teal)}
+.explanation{margin:22px 0 15px}
+.explanation h2{font-size:29px}
+.explanation .label{text-align:right}
+.bar{margin-bottom:10px;font-size:14px}
+.bar b{font:18px var(--serif)}
+.track{display:block;height:9px;background:#e1e1d5;margin-top:4px}
+.track div,.track i{height:100%;background:var(--teal);display:block}
+.bound .track div{background:repeating-linear-gradient(110deg,#b14b28 0 4px,#e49770 4px 6px)}
+.deadline .track div{background:var(--ink)}
+#testText{font-size:15px;color:var(--ink);margin:15px 0 18px}
+.frontier{border-block:1px solid var(--line);padding:9px 0;margin-bottom:11px}
+.branch{margin-top:8px;font-size:14px}
+.branch span:first-child{flex:1}
+.branch b{font:13px var(--mono);min-width:52px;text-align:right}
+.below{padding:12px 0;color:var(--muted)}
+.below a,.below button{white-space:nowrap;flex-shrink:0}
+.tag{border-top:1px solid var(--line);padding:16px 0}
+.total{background:var(--ink);color:var(--bg);padding:17px 21px;border-radius:4px}
+.total h2{color:var(--gold);margin:4px 0}
+.total p{color:#fff7e8;font-size:14px}
+#runResult{margin-top:15px;font-size:15px}
+.proof .lesson{border-top:1px solid var(--line)}
+.cases{justify-content:flex-start;flex-wrap:wrap;gap:7px}
+.lesson .cases{margin-top:14px}
+.compare button,.jobrow{display:grid;align-items:center;width:100%;text-align:left;gap:14px;padding:13px 7px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.compare button{grid-template-columns:145px 1fr 23px 85px}
+.compare button .track{margin:0}
+.compare small,.compare strong{text-align:right}
+.compare button[aria-pressed=true],.jobrow[aria-pressed=true]{background:#e3eadf;color:var(--teal)}
+.shiftControls{display:grid;grid-template-columns:1.6fr 1fr auto auto;align-items:end;gap:3%;border-bottom:1px solid var(--line);padding:18px 0}
+.shiftControls .label{display:block;margin-bottom:6px}
+.shiftControls .row{align-items:baseline}
+.shiftControls select{width:100%;min-height:38px}
+.shiftControls output{font:23px var(--serif)}
+.shiftControls #reset{margin-bottom:6px}
+.outcome{margin:26px 0 17px;align-items:flex-end;flex-wrap:wrap}
+.outcome h2{margin-top:6px;font-size:clamp(29px,2.5vw,38px)}
+#grid{border-block:1px solid var(--ink)}
+.strip{display:grid;grid-template-columns:175px minmax(0,1fr) 158px;gap:16px;align-items:center;padding:14px 0}
+.strip+.strip{border-top:1px solid var(--line)}
+.strip h3{font-size:21px}
+.strip p,.summary span{font-size:12px;color:var(--muted);margin-top:4px}
+.summary{text-align:right}
+.summary span{display:block}
+.summary strong{font:30px/.95 var(--serif)}
+.summary small{font-size:16px}
+.cells{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.cell{padding:8px 0 6px;display:grid;gap:5px;place-items:center;border:1px solid transparent;position:relative;line-height:1;border-radius:3px}
+.cell[aria-pressed=true],.cell:hover:not(:disabled){outline:2px solid var(--ink);outline-offset:1px}
+.cell:hover:not(:disabled){color:var(--tone)}
+.cell small{font:11px var(--mono)}
+.cell b{font:600 19px system-ui}
+.verified{--tone:#fffaf0;color:var(--tone);background:#136a62}
+.unproved{--tone:#543808;color:var(--tone);background:#f8d899}
+.wrong{--tone:white;color:var(--tone);background:#af4625}
+.unfinished{--tone:#565c57;color:var(--tone);background:#e9e6d9}
+.cell.partial{background:repeating-linear-gradient(-45deg,#e9e6d9 0 4px,#dbd8c9 4px 7px)}
+.key{padding:12px 0 17px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#legend,#curveKey{flex-wrap:wrap;font-size:13px;gap:10px 18px}
+#legend span{gap:6px}
+#legend i{font:600 13px system-ui;width:22px;height:22px;display:grid;place-items:center;border-radius:3px}
+.ticketdetail{padding:23px 0 30px;gap:5%}
+.ticketdetail h2{font-size:30px}
+#inspect{display:inline-block;margin-top:13px}
+.jobrow{grid-template-columns:1.2fr 60px 1fr}
+.jobrow span:last-child{text-align:right}
+.overview{border-top:1px solid var(--ink);padding:25px 0 30px}
+.overview>p{margin:7px 0}
+#curve{text-align:center;margin:10px 0}
+#curve svg{width:100%;display:block;cursor:crosshair}
+#curve line{stroke:var(--line)}
+#curve text{fill:var(--muted);font:11px var(--mono);text-anchor:middle}
+#curveKey{margin:12px 0 20px}
+#curveKey span:before{content:"";display:inline-block;width:19px;border-top:3px solid var(--tone);vertical-align:middle;margin-right:8px}
+#curveKey span:nth-child(1):before,#curveKey span:nth-child(3):before{border-top-style:dashed}
+#curveKey span:nth-child(2):before{border-top-style:dotted}
+.tableWrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+td,th{padding:9px 7px;border-bottom:1px solid var(--line)}
+th:first-child,caption{text-align:left}
+caption{padding:12px 0}
+@media(max-width:1090px){
+ .brand small{display:none}
+ .links{gap:19px}
+ .boardgrid{gap:18px}
+ .ticket{padding:19px}
+ .strip{grid-template-columns:147px minmax(0,1fr) 123px;gap:10px}
+ .strip h3{font-size:19px}
+ .cell small{font-size:10px}
+ .summary span{font-size:11px}
+ .legend{gap:7px 12px}
+ .filters{gap:10px}
+ .filters label{gap:7px}
+ .filters .seg button{padding:9px}
+ .trace{padding-right:19px}.mini{padding-left:19px}
+ .compare button{grid-template-columns:135px 1fr 20px 72px;gap:9px}
+}
+@media(max-width:940px){
+ .strip{grid-template-columns:145px minmax(0,1fr) 135px}
+ .cells{grid-template-columns:repeat(8,1fr);gap:5px}
+ .cell{padding:5px 0;gap:1px}
+ .cell b{font-size:15px}
+ .shiftControls{grid-template-columns:1.4fr 1fr 170px}
+ .shiftControls #reset{grid-column:3;text-align:right;font-size:13px}
+ .mini .tag{flex-wrap:wrap}
+ header p{max-width:310px;font-size:17px}
+}
+@media(max-width:820px){
+ .links a{font-size:13px}
+ .links span{margin-right:4px}
+ header{display:block;padding:21px 0}
+ header p{margin-top:11px;max-width:600px}
+ .boardgrid,.proofgrid,.lesson,.ticketdetail{grid-template-columns:100%;gap:19px}
+ .ticket{margin:0}
+ .proofgrid{grid-template-columns:minmax(0,1fr)}
+ .trace,.mini{padding:0;border:0}
+ .mini{border-top:1px solid var(--line);padding-top:20px}
+ .ticket h2{font-size:27px}
+ .fliprow{margin:12px 0}
+ .lesson,.ticketdetail{padding:24px 0}
+ .outcome{gap:17px}
+ .outcome h2{font-size:30px}
+ footer{flex-wrap:wrap}
+ .strip{grid-template-columns:132px minmax(0,1fr) 118px}
+ .strip p,.summary span{font-size:11px}
+ .filters label{flex-direction:column;align-items:start}
+ .filters{align-items:end}
+}
+@media(max-width:700px){
+ nav,footer{flex-direction:column;align-items:stretch}
+ .brand small{display:block;font-size:10px}
+ .brand{font-size:22px;padding:12px 0 6px}
+ .brand svg{width:28px;height:28px}
+ .links{gap:10px;justify-content:space-between}
+ .links a{padding:6px 0 10px;font-size:12px;line-height:1.2;min-width:0}
+ .links span{display:block;font-size:10px}
+ .shiftControls{grid-template-columns:1fr auto;gap:13px}
+ .shiftControls>div:first-child{grid-column:1/-1}
+ .shiftControls #reset{grid-column:auto;text-align:left;width:fit-content;margin:0}
+ .shiftControls .seg button{padding:9px 12px}
+ .strip{grid-template-columns:1fr auto;gap:9px;align-items:center}
+ .cells{grid-column:1/-1;grid-row:2}
+ .strip h3{font-size:22px}
+ .summary{display:flex;gap:12px;align-items:center}
+ .summary strong{font-size:24px}
+ .row.toolbar{align-items:end}
+ .toolbar label{align-items:flex-start;flex-direction:column;gap:6px}
+ .toolbar .link{font-size:13px}
+ .toolbar label,.row>*{min-width:0}
+ .toolbar select{width:100%}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters .seg{grid-row:2;grid-column:1/-1}
+ .filters .seg button{flex:1}
+ .overview .row{flex-wrap:wrap}
+ .refs{gap:10px;font-size:12px}
+ .milestones button span,.branch{font-size:12px}
+ .milestones button strong{font-size:17px}
+ .compare button{font-size:13px;grid-template-columns:123px 1fr 18px 66px;gap:5px}
+ .jobrow{gap:6px;font-size:13px}
+ .row.below{flex-wrap:wrap}
+ .journey h3{font-size:21px}
+ .legend{font-size:12px;gap:6px 9px}
+ .legend span:before{width:16px;margin-right:4px}
+ .legend small{margin:0}
+ .map .station text{font-size:24px}
+ .map .time text{font-size:21px}
+ .edges{grid-template-columns:1fr}
+ .cases button{font-size:13px;padding:8px}
+ .seg button{padding:9px 12px}
+ .below{gap:9px}
+}
+@media(max-width:465px){
+ h1,body:not(.index) h1{font-size:clamp(36px,9.7vw,46px)}
+ .brand small{margin-left:0;padding-left:10px}
+ .links a{font-size:11px}
+ .toolbar .link{max-width:113px;text-align:right}
+ .toolbar select{font-size:13px}
+ .legend{justify-content:flex-start}
+ .legend small{width:100%}
+ .fliprow{gap:12px}
+ .ticket{padding:17px}
+ .ticket h2{font-size:25px}
+ .label,.mono{font-size:10px}
+ .shiftControls .seg button{padding:9px}
+ .summary span{font-size:10px}
+ .summary{gap:6px}
+ .strip h3{font-size:18px}
+ .cases{gap:5px}
+ .cases button{padding:8px 6px;font-size:12px}
+ .refs{font-size:11px}
+ #curve text{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.milestones{align-items:stretch}
+.milestones button{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.milestones button span{margin-block:auto}
+#runResult p{margin-top:5px}
+</style>
+</head>
+<body class="timetable">
+<div class="page">
+<nav aria-label="The Shortest Crossing">
+ <a class="brand" data-page="index" href="index.html"><svg viewBox="-24 -24 48 48" width="37" height="37" aria-hidden="true" fill="none" stroke="currentColor"><circle r="19"/><circle r="16.5" stroke-dasharray="1.5 3.68" stroke-width="3"/><path d="M0-23L4-4L23 0L4 4L0 23L-4 4L-23 0L-4-4Z" fill="#f8f5e9"/><path fill="currentColor" d="M0-23V0L4-4M23 0H0L4 4M0 23V0L-4 4M-23 0H0L-4-4"/><circle r="2.5" fill="currentColor"/></svg>CAPE <small>Demonstration 07</small></a>
+ <div class="links"><a data-page="index" href="index.html"><span>01</span>Departure board</a><a data-page="proof" href="proof.html"><span>02</span>Proof of arrival</a><a aria-current="page" data-page="timetable" href="timetable.html"><span>03</span>Evening timetable</a></div>
+</nav>
+<header><div><div class="label red">03 &nbsp; / &nbsp; The Shortest Crossing</div><h1>The Evening <em>Timetable</em></h1></div><p>Sixteen passengers. Four stopping rules. How many answers can each planner justify before the end of the shift?</p></header>
+<noscript>Enable JavaScript or read the <a href="README.md">mathematical derivation</a>.</noscript>
+<main><section class="shift">
+ <div class="shiftControls">
+  <div>
+    <div class="row"><label class="label" for="budget">Work per planner</label><output id="work" for="budget"></output></div>
+    <input id="budget" type="range" min="0" max="192" step="1">
+  </div>
+  <label><span class="label">Queue order</span><select id="order"><option value="forward">Forward</option><option value="reverse">Reverse</option><option value="ferry">Ferry requests first</option></select></label>
+  <div><div class="label" id="priceTitle">Cost per new bound</div><div id="price" class="seg" role="group" aria-labelledby="priceTitle"></div></div>
+  <button class="link" id="reset">Start over ↻</button>
+ </div>
+ <div class="row outcome"><div><span class="label" id="context"></span><h2 id="leader" aria-live="polite"></h2></div>
+  <div class="row cases"><button id="original">Primary case</button><button id="reverse">Reverse queue</button><button id="expensive">Costly checks</button></div></div>
+ <div id="grid"></div>
+ <div class="row key">
+  <div id="legend"></div>
+  <span class="small">F · Ferry &nbsp; T · Fastest &nbsp; / &nbsp; Choose a ticket to inspect it</span>
+ </div>
+</section>
+<section class="ticketdetail">
+ <div>
+  <div class="row"><span class="label red" id="tag"></span><div class="seg"><button id="prev" aria-label="Previous passenger">←</button><button id="next" aria-label="Next passenger">→</button></div></div>
+  <h2 id="case"></h2>
+  <p id="story"></p>
+  <a class="textlink" data-page="proof" data-full-job href="proof.html" id="inspect">Inspect the full job →</a>
+ </div>
+ <div><div class="label">This request · spent / required</div>
+ <div id="jobs"></div></div>
+</section>
+<section class="overview">
+ <div class="row"><h2>Where the lead changes</h2><span class="label">Verified answers · 0 to 16</span></div>
+ <p>Compare every work allowance. Select a step on the chart or use the budget control above.</p>
+ <div id="curve"></div>
+ <div id="curveKey"></div>
+ <div class="row below"><p id="takeaway"></p><button class="link" id="difference">Inspect first difference ↑</button></div>
+ <details><summary>Read the shift totals</summary><div class="tableWrap"><table><caption>Outcome counts and work remaining by rule</caption><thead><tr><th>Rule</th><th>Verified</th><th>Unproved</th><th>Wrong</th><th>Unfinished</th><th>Work left</th></tr></thead><tbody id="totals"></tbody></table></div></details>
+</section>
+</main>
+<footer>
+ <div class="refs"><a href="README.md">Derivation</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Audit</a></div>
+ <a class="next" data-page="index" href="index.html">The Departure Board →</a>
+</footer>
+</div>
+<script>
+'use strict'
+// Directed timetables. The search state contains only work already inspected.
+const networks = {
+ detour:'SP14 SA6 SB15 AP5 BP1',
+ twin:'SP14 SA6 SB15 AP10 BP1',
+ clear:'SP14 SA14 SB16 AP2 AC1 BP1 BD2 CP1 DP1',
+ tie:'SP14 SA6 SB15 AP8 BP1',
+ late:'SP18 SA9 SB16 AP9 BP1',
+ weak:'SP14 SA4 SB3 AP12 AC1 BP9 BD2 CP12 DP8',
+ rescue:'SP19 SA8 SB4 AP10 BP8',
+ link:'SA4 SB6 AP12 AC3 BP12 BD3 CP5 DP2'
+}
+const rules=['first','fixed','all','enough']
+const orders=['forward','reverse','ferry']
+const prices=[0,1,2,3]
+const deadline=15
+function parseEdge(s){
+ if(!/^[A-Z]{2}[1-9]\d*$/.test(s))throw Error('Bad leg')
+ return [s[0],s[1],Number(s.slice(2))]
+}
+function search(edges){
+ const graph=edges.map(parseEdge)
+ const pending=[['S',0]],steps=[]
+ let route=null,time=null,work=0
+ while(pending.length){
+   const [path,elapsed]=pending.shift()
+   for(const [u,v,length] of graph){
+     if(u!==path.at(-1))continue
+     work++
+     if(path.includes(v))continue
+     const next=path+v,minutes=elapsed+length
+     if(v!=='P')pending.push([next,minutes])
+     else if(time===null||minutes<time){route=next;time=minutes}
+   }
+   steps.push({expanded:path,work,open:pending.slice(),route,time})
+ }
+ return steps
+}
+// Evidence available at a boundary. The worker consumes this test only at
+// its selected checkpoints. All other uses are retrospective annotations.
+function evidence(step,brief){
+ const candidate=step.time!==null
+ const direct=brief==='F'&&candidate&&step.time<=deadline
+ const needed=!candidate||direct?[]:step.open
+ const blocks=needed.filter(([,t])=>brief==='F'?t<=deadline:t<step.time)
+ const sufficient=candidate?blocks.length===0:step.open.length===0
+ return {needed,blocks,sufficient,answer:!candidate||(brief==='F'&&!direct)?'NONE':step.route}
+}
+function inspect(steps,brief,rule,manual=0){
+ const checked=new Set(),tests=[]
+ for(const [i,s] of steps.entries()){
+   const end=!s.open.length
+   if(!end&&(s.time===null||(manual?i+1<manual:rule==='all'||(rule==='fixed'&&i<1))))continue
+   const e=evidence(s,brief)
+   const fresh=e.needed.map(pair=>pair[0]).filter(path=>!checked.has(path))
+   for(const path of fresh)checked.add(path)
+   tests.push([i+1,fresh])
+   if(!manual&&rule==='enough'&&!e.sufficient)continue
+   const legs=e.answer==='NONE'?0:e.answer.length-1
+   return {rule,stop:i+1,answer:e.answer,certified:e.sufficient,tests,
+     costs:[s.work,checked.size,legs,prices.map(b=>s.work+b*checked.size+legs)]}
+ }
+ throw Error('Exhaustion must permit stopping')
+}
+// Offline adjudication can see the optimum. No policy can consult it.
+function assess(map,brief,attempt){
+ const {rule,stop,answer,certified,tests,costs}=attempt
+ const duration=map.steps[stop-1].time
+ const possible=map.best!==null&&(brief==='T'||map.best<=deadline)
+ let correct=!possible
+ if(answer!=='NONE'){
+   const legs=map.edges.map(parseEdge)
+   if(!/^S[A-Z]*P$/.test(answer)||new Set(answer).size!==answer.length)throw Error('Invalid journey')
+   let minutes=0
+   for(let i=1;i<answer.length;i++){
+     const leg=legs.find(([u,v])=>u===answer[i-1]&&v===answer[i])
+     if(!leg)throw Error('Missing leg')
+     minutes+=leg[2]
+   }
+   if(minutes!==duration||costs[2]!==answer.length-1)throw Error('Validation error')
+   correct=possible&&(brief==='F'?minutes<=deadline:minutes===map.best)
+ }
+ return {rule,stop,answer,verdict:!correct?'wrong':certified?'verified':'unproved',tests,costs}
+}
+function jobFor(map,brief){
+ const first=map.steps.findIndex(s=>s.route!==null)+1
+ const sufficient=map.steps.findIndex(s=>evidence(s,brief).sufficient)+1
+ const runs=rules.map(rule=>assess(map,brief,inspect(map.steps,brief,rule)))
+ return {id:map.id+'-'+brief,first,sufficient,runs}
+}
+function arranged(jobs,order){
+ if(order==='reverse')return jobs.slice().reverse()
+ if(order==='ferry')return ['F','T'].flatMap(t=>jobs.filter(j=>j.id.endsWith(t)))
+ return jobs.slice()
+}
+function schedule(jobs,order,b,rule){
+ let elapsed=0
+ const finish=arranged(jobs,order).map(j=>elapsed+=j.runs[rules.indexOf(rule)].costs[3][b])
+ return {order,b,rule,finish}
+}
+function ledger(jobs,queue,budget){
+ const {order,b,rule,finish}=queue
+ const count={verified:0,unproved:0,wrong:0,unfinished:0}
+ const rows=arranged(jobs,order).map((job,i)=>{
+   const run=job.runs[rules.indexOf(rule)],start=finish[i]-run.costs[3][b]
+   const verdict=finish[i]<=budget?run.verdict:'unfinished'
+   const spent=Math.max(0,Math.min(finish[i],budget)-start)
+   count[verdict]++
+   return {id:job.id,run,start,finish:finish[i],spent,verdict}
+ })
+ const spent=rows.reduce((v,x)=>v+x.spent,0)
+ return {rows,count,spent,left:budget-spent}
+}
+
+;
+const record={"seal":"c799a24ad9f03aa41ebd03d31cbca20cc39dce8167824462e0b273c1a16c0aad","maps":[{"id":"detour","edges":["SP14","SA6","SB15","AP5","BP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",6],["SB",15]],"route":"SP","time":14},{"expanded":"SA","work":4,"open":[["SB",15]],"route":"SAP","time":11},{"expanded":"SB","work":5,"open":[],"route":"SAP","time":11}],"best":11},{"id":"twin","edges":["SP14","SA6","SB15","AP10","BP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",6],["SB",15]],"route":"SP","time":14},{"expanded":"SA","work":4,"open":[["SB",15]],"route":"SP","time":14},{"expanded":"SB","work":5,"open":[],"route":"SP","time":14}],"best":14},{"id":"clear","edges":["SP14","SA14","SB16","AP2","AC1","BP1","BD2","CP1","DP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",14],["SB",16]],"route":"SP","time":14},{"expanded":"SA","work":5,"open":[["SB",16],["SAC",15]],"route":"SP","time":14},{"expanded":"SB","work":7,"open":[["SAC",15],["SBD",18]],"route":"SP","time":14},{"expanded":"SAC","work":8,"open":[["SBD",18]],"route":"SP","time":14},{"expanded":"SBD","work":9,"open":[],"route":"SP","time":14}],"best":14},{"id":"tie","edges":["SP14","SA6","SB15","AP8","BP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",6],["SB",15]],"route":"SP","time":14},{"expanded":"SA","work":4,"open":[["SB",15]],"route":"SP","time":14},{"expanded":"SB","work":5,"open":[],"route":"SP","time":14}],"best":14},{"id":"late","edges":["SP18","SA9","SB16","AP9","BP1"],"steps":[{"expanded":"S","work":3,"open":[["SA",9],["SB",16]],"route":"SP","time":18},{"expanded":"SA","work":4,"open":[["SB",16]],"route":"SP","time":18},{"expanded":"SB","work":5,"open":[],"route":"SBP","time":17}],"best":17},{"id":"weak","edges":["SP14","SA4","SB3","AP12","AC1","BP9","BD2","CP12","DP8"],"steps":[{"expanded":"S","work":3,"open":[["SA",4],["SB",3]],"route":"SP","time":14},{"expanded":"SA","work":5,"open":[["SB",3],["SAC",5]],"route":"SP","time":14},{"expanded":"SB","work":7,"open":[["SAC",5],["SBD",5]],"route":"SBP","time":12},{"expanded":"SAC","work":8,"open":[["SBD",5]],"route":"SBP","time":12},{"expanded":"SBD","work":9,"open":[],"route":"SBP","time":12}],"best":12},{"id":"rescue","edges":["SP19","SA8","SB4","AP10","BP8"],"steps":[{"expanded":"S","work":3,"open":[["SA",8],["SB",4]],"route":"SP","time":19},{"expanded":"SA","work":4,"open":[["SB",4]],"route":"SAP","time":18},{"expanded":"SB","work":5,"open":[],"route":"SBP","time":12}],"best":12},{"id":"link","edges":["SA4","SB6","AP12","AC3","BP12","BD3","CP5","DP2"],"steps":[{"expanded":"S","work":2,"open":[["SA",4],["SB",6]],"route":null,"time":null},{"expanded":"SA","work":4,"open":[["SB",6],["SAC",7]],"route":"SAP","time":16},{"expanded":"SB","work":6,"open":[["SAC",7],["SBD",9]],"route":"SAP","time":16},{"expanded":"SAC","work":7,"open":[["SBD",9]],"route":"SACP","time":12},{"expanded":"SBD","work":8,"open":[],"route":"SBDP","time":11}],"best":11}],"jobs":[{"id":"detour-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SAP","verdict":"verified","tests":[[2,[]]],"costs":[4,0,2,[6,6,6,6]]},{"rule":"all","stop":3,"answer":"SAP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"detour-T","first":1,"sufficient":2,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SAP","verdict":"verified","tests":[[2,["SB"]]],"costs":[4,1,2,[6,7,8,9]]},{"rule":"all","stop":3,"answer":"SAP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":2,"answer":"SAP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]]],"costs":[4,2,2,[6,8,10,12]]}]},{"id":"twin-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,[]]],"costs":[4,0,1,[5,5,5,5]]},{"rule":"all","stop":3,"answer":"SP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"twin-T","first":1,"sufficient":2,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"unproved","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,["SB"]]],"costs":[4,1,1,[5,6,7,8]]},{"rule":"all","stop":3,"answer":"SP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"enough","stop":2,"answer":"SP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]]],"costs":[4,2,1,[5,7,9,11]]}]},{"id":"clear-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"all","stop":5,"answer":"SP","verdict":"verified","tests":[[5,[]]],"costs":[9,0,1,[10,10,10,10]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"clear-T","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,["SB","SAC"]]],"costs":[5,2,1,[6,8,10,12]]},{"rule":"all","stop":5,"answer":"SP","verdict":"verified","tests":[[5,[]]],"costs":[9,0,1,[10,10,10,10]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]}]},{"id":"tie-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,[]]],"costs":[4,0,1,[5,5,5,5]]},{"rule":"all","stop":3,"answer":"SP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"tie-T","first":1,"sufficient":2,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"unproved","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,["SB"]]],"costs":[4,1,1,[5,6,7,8]]},{"rule":"all","stop":3,"answer":"SP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"enough","stop":2,"answer":"SP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]]],"costs":[4,2,1,[5,7,9,11]]}]},{"id":"late-F","first":1,"sufficient":2,"runs":[{"rule":"first","stop":1,"answer":"NONE","verdict":"unproved","tests":[[1,["SA","SB"]]],"costs":[3,2,0,[3,5,7,9]]},{"rule":"fixed","stop":2,"answer":"NONE","verdict":"verified","tests":[[2,["SB"]]],"costs":[4,1,0,[4,5,6,7]]},{"rule":"all","stop":3,"answer":"NONE","verdict":"verified","tests":[[3,[]]],"costs":[5,0,0,[5,5,5,5]]},{"rule":"enough","stop":2,"answer":"NONE","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]]],"costs":[4,2,0,[4,6,8,10]]}]},{"id":"late-T","first":1,"sufficient":3,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"wrong","tests":[[2,["SB"]]],"costs":[4,1,1,[5,6,7,8]]},{"rule":"all","stop":3,"answer":"SBP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":3,"answer":"SBP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]],[3,[]]],"costs":[5,2,2,[7,9,11,13]]}]},{"id":"weak-F","first":1,"sufficient":1,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"verified","tests":[[2,[]]],"costs":[5,0,1,[6,6,6,6]]},{"rule":"all","stop":5,"answer":"SBP","verdict":"verified","tests":[[5,[]]],"costs":[9,0,2,[11,11,11,11]]},{"rule":"enough","stop":1,"answer":"SP","verdict":"verified","tests":[[1,[]]],"costs":[3,0,1,[4,4,4,4]]}]},{"id":"weak-T","first":1,"sufficient":5,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SP","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[5,2,1,[6,8,10,12]]},{"rule":"all","stop":5,"answer":"SBP","verdict":"verified","tests":[[5,[]]],"costs":[9,0,2,[11,11,11,11]]},{"rule":"enough","stop":5,"answer":"SBP","verdict":"verified","tests":[[1,["SA","SB"]],[2,["SAC"]],[3,["SBD"]],[4,[]],[5,[]]],"costs":[9,4,2,[11,15,19,23]]}]},{"id":"rescue-F","first":1,"sufficient":3,"runs":[{"rule":"first","stop":1,"answer":"NONE","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,0,[3,5,7,9]]},{"rule":"fixed","stop":2,"answer":"NONE","verdict":"wrong","tests":[[2,["SB"]]],"costs":[4,1,0,[4,5,6,7]]},{"rule":"all","stop":3,"answer":"SBP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":3,"answer":"SBP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]],[3,[]]],"costs":[5,2,2,[7,9,11,13]]}]},{"id":"rescue-T","first":1,"sufficient":3,"runs":[{"rule":"first","stop":1,"answer":"SP","verdict":"wrong","tests":[[1,["SA","SB"]]],"costs":[3,2,1,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"SAP","verdict":"wrong","tests":[[2,["SB"]]],"costs":[4,1,2,[6,7,8,9]]},{"rule":"all","stop":3,"answer":"SBP","verdict":"verified","tests":[[3,[]]],"costs":[5,0,2,[7,7,7,7]]},{"rule":"enough","stop":3,"answer":"SBP","verdict":"verified","tests":[[1,["SA","SB"]],[2,[]],[3,[]]],"costs":[5,2,2,[7,9,11,13]]}]},{"id":"link-F","first":2,"sufficient":4,"runs":[{"rule":"first","stop":2,"answer":"NONE","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[4,2,0,[4,6,8,10]]},{"rule":"fixed","stop":2,"answer":"NONE","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[4,2,0,[4,6,8,10]]},{"rule":"all","stop":5,"answer":"SBDP","verdict":"verified","tests":[[5,[]]],"costs":[8,0,3,[11,11,11,11]]},{"rule":"enough","stop":4,"answer":"SACP","verdict":"verified","tests":[[2,["SB","SAC"]],[3,["SBD"]],[4,[]]],"costs":[7,3,3,[10,13,16,19]]}]},{"id":"link-T","first":2,"sufficient":5,"runs":[{"rule":"first","stop":2,"answer":"SAP","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[4,2,2,[6,8,10,12]]},{"rule":"fixed","stop":2,"answer":"SAP","verdict":"wrong","tests":[[2,["SB","SAC"]]],"costs":[4,2,2,[6,8,10,12]]},{"rule":"all","stop":5,"answer":"SBDP","verdict":"verified","tests":[[5,[]]],"costs":[8,0,3,[11,11,11,11]]},{"rule":"enough","stop":5,"answer":"SBDP","verdict":"verified","tests":[[2,["SB","SAC"]],[3,["SBD"]],[4,[]],[5,[]]],"costs":[8,3,3,[11,14,17,20]]}]}],"queues":[{"order":"forward","b":0,"rule":"first","finish":[4,8,12,16,20,24,28,32,35,39,43,47,50,54,58,64]},{"order":"forward","b":0,"rule":"fixed","finish":[6,12,17,22,28,34,39,44,48,53,59,65,69,75,79,85]},{"order":"forward","b":0,"rule":"all","finish":[7,14,20,26,36,46,52,58,63,70,81,92,99,106,117,128]},{"order":"forward","b":0,"rule":"enough","finish":[4,10,14,19,23,27,31,36,40,47,51,62,69,76,86,97]},{"order":"forward","b":1,"rule":"first","finish":[4,10,14,20,24,30,34,40,45,51,55,61,66,72,78,86]},{"order":"forward","b":1,"rule":"fixed","finish":[6,13,18,24,30,38,43,49,54,60,66,74,79,86,92,100]},{"order":"forward","b":1,"rule":"all","finish":[7,14,20,26,36,46,52,58,63,70,81,92,99,106,117,128]},{"order":"forward","b":1,"rule":"enough","finish":[4,12,16,23,27,33,37,44,50,59,63,78,87,96,109,123]},{"order":"forward","b":2,"rule":"first","finish":[4,12,16,24,28,36,40,48,55,63,67,75,82,90,98,108]},{"order":"forward","b":2,"rule":"fixed","finish":[6,14,19,26,32,42,47,54,60,67,73,83,89,97,105,115]},{"order":"forward","b":2,"rule":"all","finish":[7,14,20,26,36,46,52,58,63,70,81,92,99,106,117,128]},{"order":"forward","b":2,"rule":"enough","finish":[4,14,18,27,31,39,43,52,60,71,75,94,105,116,132,149]},{"order":"forward","b":3,"rule":"first","finish":[4,14,18,28,32,42,46,56,65,75,79,89,98,108,118,130]},{"order":"forward","b":3,"rule":"fixed","finish":[6,15,20,28,34,46,51,59,66,74,80,92,99,108,118,130]},{"order":"forward","b":3,"rule":"all","finish":[7,14,20,26,36,46,52,58,63,70,81,92,99,106,117,128]},{"order":"forward","b":3,"rule":"enough","finish":[4,16,20,31,35,45,49,60,70,83,87,110,123,136,155,175]},{"order":"reverse","b":0,"rule":"first","finish":[6,10,14,17,21,25,29,32,36,40,44,48,52,56,60,64]},{"order":"reverse","b":0,"rule":"fixed","finish":[6,10,16,20,26,32,37,41,46,51,57,63,68,73,79,85]},{"order":"reverse","b":0,"rule":"all","finish":[11,22,29,36,47,58,65,70,76,82,92,102,108,114,121,128]},{"order":"reverse","b":0,"rule":"enough","finish":[11,21,28,35,46,50,57,61,66,70,74,78,83,87,93,97]},{"order":"reverse","b":1,"rule":"first","finish":[8,14,20,25,31,35,41,46,52,56,62,66,72,76,82,86]},{"order":"reverse","b":1,"rule":"fixed","finish":[8,14,21,26,34,40,46,51,57,62,70,76,82,87,94,100]},{"order":"reverse","b":1,"rule":"all","finish":[11,22,29,36,47,58,65,70,76,82,92,102,108,114,121,128]},{"order":"reverse","b":1,"rule":"enough","finish":[14,27,36,45,60,64,73,79,86,90,96,100,107,111,119,123]},{"order":"reverse","b":2,"rule":"first","finish":[10,18,26,33,41,45,53,60,68,72,80,84,92,96,104,108]},{"order":"reverse","b":2,"rule":"fixed","finish":[10,18,26,32,42,48,55,61,68,73,83,89,96,101,109,115]},{"order":"reverse","b":2,"rule":"all","finish":[11,22,29,36,47,58,65,70,76,82,92,102,108,114,121,128]},{"order":"reverse","b":2,"rule":"enough","finish":[17,33,44,55,74,78,89,97,106,110,118,122,131,135,145,149]},{"order":"reverse","b":3,"rule":"first","finish":[12,22,32,41,51,55,65,74,84,88,98,102,112,116,126,130]},{"order":"reverse","b":3,"rule":"fixed","finish":[12,22,31,38,50,56,64,71,79,84,96,102,110,115,124,130]},{"order":"reverse","b":3,"rule":"all","finish":[11,22,29,36,47,58,65,70,76,82,92,102,108,114,121,128]},{"order":"reverse","b":3,"rule":"enough","finish":[20,39,52,65,88,92,105,115,126,130,140,144,155,159,171,175]},{"order":"ferry","b":0,"rule":"first","finish":[4,8,12,16,19,23,26,30,34,38,42,46,50,54,58,64]},{"order":"ferry","b":0,"rule":"fixed","finish":[6,11,17,22,26,32,36,40,46,51,57,62,67,73,79,85]},{"order":"ferry","b":0,"rule":"all","finish":[7,13,23,29,34,45,52,63,70,76,86,92,99,110,117,128]},{"order":"ferry","b":0,"rule":"enough","finish":[4,8,12,16,20,24,31,41,47,52,56,61,68,79,86,97]},{"order":"ferry","b":1,"rule":"first","finish":[4,8,12,16,21,25,30,36,42,48,54,60,66,72,78,86]},{"order":"ferry","b":1,"rule":"fixed","finish":[6,11,17,22,27,33,38,44,51,57,65,71,77,85,92,100]},{"order":"ferry","b":1,"rule":"all","finish":[7,13,23,29,34,45,52,63,70,76,86,92,99,110,117,128]},{"order":"ferry","b":1,"rule":"enough","finish":[4,8,12,16,22,26,35,48,56,63,69,76,85,100,109,123]},{"order":"ferry","b":2,"rule":"first","finish":[4,8,12,16,23,27,34,42,50,58,66,74,82,90,98,108]},{"order":"ferry","b":2,"rule":"fixed","finish":[6,11,17,22,28,34,40,48,56,63,73,80,87,97,105,115]},{"order":"ferry","b":2,"rule":"all","finish":[7,13,23,29,34,45,52,63,70,76,86,92,99,110,117,128]},{"order":"ferry","b":2,"rule":"enough","finish":[4,8,12,16,24,28,39,55,65,74,82,91,102,121,132,149]},{"order":"ferry","b":3,"rule":"first","finish":[4,8,12,16,25,29,38,48,58,68,78,88,98,108,118,130]},{"order":"ferry","b":3,"rule":"fixed","finish":[6,11,17,22,29,35,42,52,61,69,81,89,97,109,118,130]},{"order":"ferry","b":3,"rule":"all","finish":[7,13,23,29,34,45,52,63,70,76,86,92,99,110,117,128]},{"order":"ferry","b":3,"rule":"enough","finish":[4,8,12,16,26,30,43,62,74,85,95,106,119,142,155,175]}],"observed":{"P1":[[14,1,2,11],[14,1,2,14]],"P2":[[6,3,2,5],[9,0,1,6],[8,0,0,8],[10,0,0,6]],"P3":[86,100,128,123],"P4":[97,123,149,175],"P5":[[11,15],[10,6]],"P6":[0,4]}}
+const pageId="timetable"
+;
+const $=id=>document.getElementById(id)
+const all=sel=>Array.from(document.querySelectorAll(sel))
+const params=new URLSearchParams(location.hash.slice(1))
+const choose=(key,list,def)=>list.includes(params.get(key))?params.get(key):def
+function number(key,lo,hi,def){
+ const val=params.get(key)
+ return val&&/^\d{1,3}$/.test(val)&&+val>=lo&&+val<=hi?+val:def
+}
+const pad=v=>String(v).padStart(2,'0')
+const units=n=>n+' unit'+(n===1?'':'s')
+const maps=record.maps
+const mapIds=maps.map(m=>m.id)
+const names=['Alder line','Alder line · Twin','High ground','East junction','Night express','Outer loop','South connection','Two transfers']
+const titleOf=id=>names[mapIds.indexOf(id)]
+const stations={S:'Central',P:'Pier',A:'Alder',B:'Birch',C:'Cedar',D:'Dock'}
+const ruleNames={first:'First candidate',fixed:'Two expansions',all:'Exhaustive',enough:'Sufficient evidence'}
+const briefs={F:'Catch the ferry',T:'Fastest journey'}
+const statusNames={verified:'Verified',unproved:'Correct, unproved',wrong:'Wrong',unfinished:'Unfinished'}
+const routeName=path=>path==='NONE'?'No qualifying trip':path?Array.from(path,v=>stations[v]).join(' → '):'No route found yet'
+const lower=s=>s.open.length?Math.min(...s.open.map(x=>x[1])):Infinity
+const fmt=x=>x===Infinity?'∞':x===null?'—':String(x)
+const currentMap=()=>maps.find(m=>m.id===id)
+const currentJob=()=>record.jobs.find(j=>j.id===id+'-'+brief)
+const currentStep=()=>currentMap().steps[step-1]
+const selectedRun=()=>currentJob().runs[rules.indexOf(rule)]
+const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on))
+let id=choose('map',mapIds,'detour'),brief=choose('brief',['F','T'],pageId==='proof'?'T':'F')
+let b=number('b',0,3,1),rule=choose('rule',rules,'enough')
+let step=number('step',1,currentMap().steps.length,currentJob().first)
+let budget=number('budget',0,192,60),order=choose('order',orders,'forward')
+// A manual decision belongs to one passenger at one search boundary.
+// A change in the price can reprice the same evidence.
+const manualStop=number('commit',0,1,0)&&currentStep().route?{id,brief,step}:null
+function sync(extra={}){
+ const sameStop=manualStop?.id===id&&manualStop.brief===brief&&manualStop.step===step
+ const state={map:id,brief,step,b,rule,budget,order,commit:+sameStop,...extra}
+ const hash='#'+new URLSearchParams(state)
+ if(location.hash!==hash)history.replaceState(null,'',hash)
+ all('[data-page]').forEach(a=>{
+   // Only an explicit request for the full job jumps to the rule's stopping point.
+   const target=a.hasAttribute('data-full-job')?selectedRun().stop:step
+   const suffix=target===step?hash:'#'+new URLSearchParams({...state,step:target,commit:0})
+   a.setAttribute('href',a.dataset.page+'.html'+suffix)
+ })
+}
+function reset(){history.replaceState(null,'',location.pathname);location.reload()}
+function initControls(change){
+ if($('network')){
+   $('network').innerHTML=mapIds.map((key,i)=>'<option value="'+key+'">'+pad(i+1)+' · '+names[i]+'</option>').join('')
+   $('network').onchange=e=>{id=e.target.value;step=currentJob().first;change('network')}
+ }
+ if($('brief')){
+   $('brief').innerHTML=Object.entries(briefs).map(([v,name])=>'<button data-brief="'+v+'">'+name+'</button>').join('')
+   all('[data-brief]').forEach(t=>t.onclick=()=>{brief=t.dataset.brief;change('brief')})
+ }
+ if($('price')){
+   $('price').innerHTML=prices.map(v=>'<button data-price="'+v+'">'+v+'</button>').join('')
+   all('[data-price]').forEach(t=>t.onclick=()=>{b=+t.dataset.price;change('price')})
+ }
+ $('reset').onclick=reset
+}
+function showControls(){
+ if($('network'))$('network').value=id
+ all('[data-brief]').forEach(t=>pressed(t,t.dataset.brief===brief))
+ all('[data-price]').forEach(t=>pressed(t,+t.dataset.price===b))
+}
+function diagnosis(m,s,run){
+ if(run.verdict==='wrong')return run.answer==='NONE'?'A timely train was still possible.':'A faster train was still possible.'
+ if(run.verdict==='unproved')return 'The answer happens to be correct. The open paths still left room for a different answer.'
+ if(brief==='F'&&s.time!==null&&s.time<=deadline)return 'The checked route arrives within 15 minutes. Finding a shorter one is optional.'
+ if(!s.open.length)return 'Every possible journey has been examined.'
+ if(brief==='F')return 'Every complete route is late, and all open paths already exceed 15 minutes.'
+ return 'No open path can beat the best journey. A tie would also satisfy the request.'
+}
+
+;
+
+;
+
+;
+const icons={verified:'✓',unproved:'?',wrong:'×',unfinished:'·'}
+const colors=['#b34c29','#83652e','#203b53','#076c69']
+const queues=()=>rules.map(mode=>record.queues.find(q=>q.b===b&&q.order===order&&q.rule===mode))
+const passenger=()=>id+'-'+brief
+const selectedPosition=()=>arranged(record.jobs,order).findIndex(j=>j.id===passenger())
+function focusJob(key,mode){
+ const changed=key!==passenger()
+ const pair=key.split('-')
+ id=pair[0];brief=pair[1]
+ rule=mode
+ if(changed)step=currentJob().first
+}
+function chooseDifference(){
+ const rows=queues().map(q=>ledger(record.jobs,q,budget).rows)
+ const changed=rows[3].findIndex((v,i)=>v.verdict!==rows[2][i].verdict)
+ const index=changed>=0?changed:Math.max(0,rows[3].findLastIndex(v=>v.verdict==='verified'))
+ focusJob(rows[3][index].id,rows[3][index].verdict==='unfinished'?'all':'enough')
+}
+function paymentOverview(){
+ const node=$('curve'),width=Math.max(278,Math.round(node.clientWidth))
+ const x=i=>30+(width-48)*i/192,y=s=>193-s*11
+ const hlines=[0,4,8,12,16].map(i=>'<line x1="30" x2="'+x(192)+'" y1="'+y(i)+'" y2="'+y(i)+'"/><text x="17" y="'+(y(i)+4)+'">'+i+'</text>').join('')
+ const ticks=[0,32,64,96,128,160,192].map(i=>'<text x="'+x(i)+'" y="213">'+i+'</text>').join('')
+ const lines=queues().map((q,i)=>{
+   const l=ledger(record.jobs,q,budget)
+   let v=0,d='M30 193'
+   l.rows.forEach((r,j)=>{
+     if(r.run.verdict==='verified')d+='H'+x(q.finish[j])+'V'+y(++v)
+   })
+   return '<path d="'+d+'H'+x(192)+'" fill="none" stroke-width="2.4" stroke="'+colors[i]+'" stroke-dasharray="'+['4 3','1 3','10 3','none'][i]+'"/><circle cx="'+x(budget)+'" cy="'+y(l.count.verified)+'" r="'+(6-i)+'" fill="'+colors[i]+'"/>'
+ }).join('')
+ node.innerHTML='<svg viewBox="0 0 '+width+' 222" role="img" aria-label="Verified answers by work budget for the four rules. Exact values at the selected budget are given in the shift totals.">'+hlines+ticks+'<path d="M'+x(budget)+' 6V196" stroke="#b53f21" opacity=".65"/>'+lines+'</svg><div class="label">Work units</div>'
+ node.onclick=e=>{
+  const pos=e.clientX-node.getBoundingClientRect().left
+  budget=Math.max(0,Math.min(192,Math.round(192*(pos-30)/(width-48))))
+  draw()
+ }
+ $('curveKey').innerHTML=rules.map((r,i)=>'<span style="--tone:'+colors[i]+'">'+ruleNames[r]+' <b>'+ledger(record.jobs,queues()[i],budget).count.verified+'</b></span>').join('')
+}
+function draw(){
+ showControls()
+ $('budget').value=budget;$('work').textContent=units(budget);$('order').value=order
+ const shifts=queues().map(q=>ledger(record.jobs,q,budget))
+ const ix=selectedPosition(),active=rules.indexOf(rule),chosen=shifts[active].rows[ix]
+ const best=Math.max(...shifts.map(s=>s.count.verified))
+ const leaders=rules.filter((_,i)=>shifts[i].count.verified===best)
+ $('leader').textContent=leaders.length===1?ruleNames[leaders[0]]+' leads with '+best+' verified':leaders.length===4?'All four tie at '+best+' verified':leaders.map(r=>ruleNames[r]).join(' and ')+' tie at '+best+' verified'
+ $('context').textContent=order==='forward'&&b===1&&budget===60?'Frozen primary comparison':'Sensitivity · same 16 requests'
+ $('grid').innerHTML=shifts.map((s,i)=>{
+   const cells=s.rows.map((v,j)=>{
+     const [map,t]=v.id.split('-'),name=pad(mapIds.indexOf(map)+1)+' '+t
+     const title=ruleNames[rules[i]]+' · '+titleOf(map)+' · '+briefs[t]+' · '+statusNames[v.verdict]+(v.verdict==='unfinished'&&v.spent?' · partial':'')
+     return '<button class="cell '+v.verdict+(v.verdict==='unfinished'&&v.spent?' partial':'')+'" data-rule="'+i+'" data-job="'+v.id+'" aria-pressed="'+(ix===j&&i===active)+'" aria-label="'+title+'" title="'+title+'"><small>'+name+'</small><b>'+icons[v.verdict]+'</b></button>'
+   }).join('')
+   const c=s.count
+   return '<section class="strip"><div class="striplabel"><h3>'+ruleNames[rules[i]]+'</h3><p>'+s.spent+' spent · '+s.left+' left</p></div><div class="cells">'+cells+'</div><div class="summary"><strong>'+c.verified+'<small> / 16</small></strong><span>'+c.unproved+' unproved · '+c.wrong+' wrong<br>'+c.unfinished+' unfinished</span></div></section>'
+ }).join('')
+ all('[data-job]').forEach(t=>t.onclick=()=>{
+   const j=t.dataset.rule,key=t.dataset.job
+   focusJob(key,rules[+j]);draw()
+   document.querySelector('[data-rule="'+j+'"][data-job="'+key+'"]').focus({preventScroll:true})
+   if($('story').getBoundingClientRect().bottom>innerHeight)document.querySelector('.ticketdetail').scrollIntoView({block:'center'})
+ })
+ $('tag').textContent='Queue '+pad(ix+1)+' · Map '+pad(mapIds.indexOf(id)+1)+' '+brief+' · '+ruleNames[rule]
+ $('case').textContent=titleOf(id)+' · '+briefs[brief]
+ $('prev').disabled=!ix;$('next').disabled=ix===15
+ const full=chosen.run.costs[3][b]
+ const summary=chosen.verdict==='unfinished'?(chosen.spent?'The budget ran out after '+units(chosen.spent)+' of this '+full+'-unit job. No answer was submitted.':'The allowance ran out before this request began. The full job would cost '+units(full)+'.'):statusNames[chosen.verdict]+'. '+diagnosis(currentMap(),currentMap().steps[chosen.run.stop-1],chosen.run)
+ $('story').textContent=summary
+ const a=shifts[2],e=shifts[3],finish=queues().map(q=>q.finish.at(-1))
+ $('takeaway').textContent='To verify all 16, exhaustive search needs '+finish[2]+' work units and sufficient evidence needs '+finish[3]+'. At this cutoff, they have verified '+a.count.verified+' and '+e.count.verified+' respectively.'
+ $('difference').disabled=!a.rows.some((r,i)=>r.verdict!==e.rows[i].verdict)
+ $('difference').onclick=()=>{chooseDifference();draw();document.querySelector('.ticketdetail').scrollIntoView({block:'center'})}
+ $('jobs').innerHTML=shifts.map((s,i)=>{
+   const item=s.rows[ix],cost=item.run.costs[3][b]
+   return '<button class="jobrow" data-compare="'+i+'" aria-pressed="'+(i===active)+'"><span>'+ruleNames[rules[i]]+'</span><span>'+item.spent+' / '+cost+'</span><span>'+statusNames[item.verdict]+'</span></button>'
+ }).join('')
+ all('[data-compare]').forEach(t=>t.onclick=()=>{
+   const i=+t.dataset.compare
+   focusJob(passenger(),rules[i]);draw()
+   all('[data-compare]')[i].focus({preventScroll:true})
+ })
+ $('totals').innerHTML=shifts.map((v,i)=>'<tr><th>'+ruleNames[rules[i]]+'</th>'+[...Object.values(v.count),v.left].map(z=>'<td>'+z+'</td>').join('')+'</tr>').join('')
+ paymentOverview()
+ sync()
+}
+function preset(mode,fee,cap){order=mode;b=fee;budget=cap;chooseDifference();draw()}
+function shiftTicket(dir){
+ const j=arranged(record.jobs,order)[selectedPosition()+dir]
+ if(j){focusJob(j.id,rule);draw()}
+}
+initControls(draw)
+$('legend').innerHTML=Object.keys(icons).map(key=>'<span><i class="'+key+'">'+icons[key]+'</i>'+statusNames[key]+'</span>').join('')
+$('budget').oninput=e=>{budget=+e.target.value;draw()}
+$('order').onchange=e=>{order=e.target.value;draw()}
+$('original').onclick=()=>preset('forward',1,60)
+$('reverse').onclick=()=>preset('reverse',1,60)
+$('expensive').onclick=()=>preset('forward',3,128)
+$('prev').onclick=()=>shiftTicket(-1)
+$('next').onclick=()=>shiftTicket(1)
+if(!params.has('map'))chooseDifference()
+window.addEventListener('resize',paymentOverview)
+draw()
+
+</script>
+</body>
+</html>

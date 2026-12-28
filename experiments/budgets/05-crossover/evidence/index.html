@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CAPE 05 · When the weaker agent wins</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main>
+  <header><span>CAPE &nbsp; / &nbsp; Experiment 05</span><span>Creative Agency, Predictable Execution</span></header>
+  <h1>When the weaker agent <em>wins.</em></h1>
+  <p class="intro">Two agents must find the narrowest width that fits each title. A tries widths in order. B uses binary search, cutting the worst case from ten checks to four. Can the interface erase that advantage?</p>
+  <noscript>Enable JavaScript to compare the two search strategies.</noscript>
+  <section class="controls" aria-label="Shared computational budget">
+    <div>
+      <label for="budget" class="label">Budget per attempt</label>
+      <div class="value"><output id="b" for="budget">50</output> units each</div>
+    </div>
+    <div class="scale">
+      <input id="budget" type="range" min="0" max="130" step="1" value="50">
+      <div class="ends"><span>0</span><span id="limit">130</span></div>
+    </div>
+    <div class="actions" role="group" aria-label="Example budgets">
+      <button type="button" data-b="23">23</button>
+      <button type="button" data-b="24">24</button>
+      <button type="button" data-b="50">50</button>
+      <button type="button" data-b="1488">1,488</button>
+    </div>
+  </section>
+  <section class="study" aria-label="Results">
+    <figure>
+      <div class="row">
+        <h2>Objective coverage</h2>
+        <div class="switch" role="group" aria-label="Chart budget range">
+          <button type="button" data-range="130" aria-pressed="true">0–130</button>
+          <button type="button" data-range="1560" aria-pressed="false">0–1,560</button>
+        </div>
+      </div>
+      <div class="scores">
+        <div class="linear">● A · Linear <strong id="aScore"></strong></div>
+        <div class="binary">◆ B · Binary <strong id="bScore"></strong></div>
+      </div>
+      <svg id="curve" role="img" aria-labelledby="chartTitle chartDesc"></svg>
+      <figcaption>One objective per packet size, from 1 to 120 titles. Each gets a fresh budget of ten inspections per unit.</figcaption>
+    </figure>
+    <aside>
+      <h2>Assign the interfaces</h2>
+      <p class="hint">Choose a row to plot it. Each number counts the packet sizes an agent can solve on every input.</p>
+      <div id="choices" role="group" aria-label="Interface pairs">
+        <div class="pair heading" aria-hidden="true"><span></span><span class="linear">● Agent A</span><span class="binary">◆ Agent B</span></div>
+        <button type="button" class="pair" data-pair="cc" aria-pressed="false"></button>
+        <button type="button" class="pair" data-pair="cq" aria-pressed="true"></button>
+        <button type="button" class="pair" data-pair="qc" aria-pressed="false"></button>
+        <button type="button" class="pair" data-pair="qq" aria-pressed="false"></button>
+      </div>
+      <p class="hint">The constant interface requires copying 100 settings. The quadratic interface requires one per ordered pair of titles, including each title with itself.</p>
+    </aside>
+  </section>
+  <section class="insight" role="status" aria-live="polite" aria-atomic="true">
+    <div><span class="label" id="status"></span><h2 id="lead"></h2></div>
+    <p id="note"></p>
+  </section>
+  <section class="cost">
+    <div class="row">
+      <div><span class="label">One objective</span><h2>What tips the balance?</h2></div>
+      <div class="target">
+        <label for="demand">Titles in the packet <output id="d" for="demand">14</output></label>
+        <input type="range" id="demand" min="1" max="120" step="1" value="14">
+      </div>
+    </div>
+    <div class="row key">
+      <div><i class="work"></i>Width checks <i class="extra"></i>Settings copied</div>
+      <span id="costLimit"></span>
+    </div>
+    <div id="bars"></div>
+    <p id="reason" aria-live="polite"></p>
+  </section>
+  <details>
+    <summary>Why does B need only four checks?</summary>
+    <p>Once a title fits, it fits at every larger width. There are ten widths and eleven possible answers, including “none”. A starts at the smallest width. B uses each answer to discard a group of candidates. The numbers below show the order of the checks for one title.</p>
+    <div class="target">
+      <label for="first">First width that fits <output id="fit" for="first">None</output></label>
+      <input id="first" type="range" min="1" max="11" value="11" step="1">
+    </div>
+    <div id="trace" aria-live="polite"></div>
+    <p id="pathNote"></p>
+    <p>The chart above always uses the worst case. An objective requires a correct answer for every title on every possible input. A packet where nothing fits makes both agents do their maximum work.</p>
+  </details>
+  <details>
+    <summary>What does effective intelligence mean here?</summary>
+    <p>We count the share of packet sizes from 1 through 120 for which an agent can always return the right widths and preserve every setting. Each size counts once. We measure ability on this search task through worst-case inspection efficiency. A can be faster on particular titles.</p>
+    <p>Both interfaces expose the same task. Each preserves one group of settings automatically and requires the agent to read and return the other. Every width check and every setting read costs one inspection. Internal arithmetic and final submission are free.</p>
+    <p>For D titles, A needs up to 10D checks and B needs 4D. With constant overhead for A and quadratic overhead for B, A costs less when D² − 100 &gt; 6D. This first happens at 14 titles. A lower cost changes the score only when a budget lets one agent finish an objective that the other cannot guarantee.</p>
+    <p id="verified"></p>
+    <p>The interface costs are illustrative. This experiment establishes a possibility under explicit rules. It makes no estimate of an AI model’s general intelligence or creative quality.</p>
+  </details>
+  <footer>
+    <a href="../../04-scaling/evidence/index.html">← CAPE 04 · One agent, four interfaces</a>
+    <div><a href="README.md">Derivation</a> · <a href="model.js">Model</a> · <a href="model.test.mjs">Tests</a></div>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Amplification · S11 · CAPE Field Studies</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+  <nav aria-label="Study sections">
+    <a class="brand" href="#top">
+      <svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+        <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+        <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+      </svg>
+      <span>CAPE <i>Field Studies</i></span>
+    </a>
+    <div><a href="#replay">Replay</a><a href="#comparison">Overlap</a><a href="#interaction">Interaction</a><a href="#evidence">Evidence</a></div>
+  </nav>
+  <header>
+    <div>
+      <p class="eyebrow">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S11</p>
+      <h1>The <i>Amplification</i></h1>
+    </div>
+    <p>Two listeners save the same revision. Each store needs one copy. <i>When does a shared destination turn into a duplicate save?</i></p>
+  </header>
+  <noscript>Enable JavaScript to explore these offline recordings.</noscript>
+  <section id="replay" aria-label="Replay the recorded requests">
+    <div class="controls">
+      <label>Stores each<select id="n"></select></label>
+      <label>Shared <output id="overlap" for="k"></output><input type="range" id="k" min="0" step="1"></label>
+      <label>Delivery order<select id="order"></select></label>
+      <label>Save rule<select id="policy"></select></label>
+      <label>Listeners<select id="mask"></select></label>
+      <label>Remove request<select id="cut"></select></label>
+    </div>
+    <div class="plate">
+      <div class="machine">
+        <p class="eyebrow">I &nbsp; / &nbsp; Delivery by delivery</p>
+        <h3 id="title"></h3>
+        <p id="routes"></p>
+        <div id="history"></div>
+        <div class="legend">
+          <span><b class="saved"></b>First save</span><span><b class="duplicate"></b>Duplicate</span><span><b class="refused"></b>Refused</span><span><b class="skipped"></b>Cut or off</span>
+        </div>
+        <div class="transport">
+          <button class="filled" id="play">Play</button>
+          <button id="prev" aria-label="Previous slot">←</button>
+          <button id="next" aria-label="Next slot">→</button>
+          <input id="tick" aria-label="Current slot" type="range" min="0" step="1">
+          <span id="position"></span>
+          <button id="first">First duplicate</button>
+        </div>
+        <p id="description"></p>
+      </div>
+      <aside>
+        <div class="between"><span class="eyebrow">Final outcome</span><span class="micro">Line <a id="line" href="#replay"></a></span></div>
+        <div class="totals" aria-live="polite">
+          <div><span id="duplicates"></span>Duplicates</div><div><span id="missed"></span>Missed stores</div>
+        </div>
+        <dl>
+          <div><dt>Successful writes</dt><dd id="writes"></dd></div>
+          <div><dt>Required stores reached</dt><dd id="coverage"></dd></div>
+          <div><dt>First duplicate</dt><dd id="onset"></dd></div>
+        </dl>
+        <p id="verdict"></p>
+        <p class="micro" id="sample"></p>
+        <button class="link" id="export">Save this record ↓</button>
+      </aside>
+    </div>
+    <div class="guide">
+      <div>
+        <h3>Change <i>one thing.</i></h3>
+        <p>Compare two orders for the same 64 requests. Then try removing a single request in a four-slot history.</p>
+      </div>
+      <div class="examples">
+        <button id="batch">32 · In batches</button><button id="paired">32 · Alternating</button>
+        <button id="double">Cut a shared save</button><button id="remote">Cut a private save</button>
+      </div>
+    </div>
+  </section>
+  <section id="comparison" class="section">
+    <p class="eyebrow">II &nbsp; / &nbsp; Amplification</p>
+    <h2>How fast do duplicates <i>grow?</i></h2>
+    <p id="scope" class="intro"></p>
+    <div class="split">
+      <div>
+        <div class="between">
+          <span class="small">Duplicate saves · Both on · Intact</span>
+          <label class="sweep">Shared <output id="point" for="sweep"></output><input type="range" id="sweep" min="0" step="1"></label>
+        </div>
+        <div id="growth"></div>
+        <p class="micro" id="axis"></p>
+      </div>
+      <div>
+        <p class="small">Selected run · Switch save rule</p>
+        <p class="micro" id="activeScope"></p>
+        <table class="policies">
+          <thead><tr><th>Rule</th><th>Extra</th><th>Missed</th></tr></thead>
+          <tbody id="policyRows"></tbody>
+        </table>
+        <p id="ruleNote"></p>
+      </div>
+    </div>
+    <div class="split orders">
+      <div>
+        <h3>All <i>70 orders</i> at four shared stores</h3>
+        <p id="orderNote"></p>
+        <button id="small">Replay a clean order ↑</button>
+      </div>
+      <div>
+        <p class="small">Orders by duplicate count · Last receipt</p>
+        <div class="distribution"></div>
+        <p class="micro">Choose a bar to replay an order with that many duplicates.</p>
+      </div>
+    </div>
+  </section>
+  <section id="interaction" class="section">
+    <p class="eyebrow">III &nbsp; / &nbsp; Four matched runs</p>
+    <div class="between">
+      <h2>What did they cause <i>together?</i></h2>
+      <label>Measure<select id="metric"><option value="duplicates">Duplicate saves</option><option value="missed">Missed stores</option><option value="writes">Successful writes</option></select></label>
+    </div>
+    <p class="micro" id="context"></p>
+    <div id="arms"></div>
+    <div class="equation"><span id="formula"></span><strong id="contrast"></strong></div>
+    <p class="intro" id="meaning"></p>
+    <p class="micro">Choose a listener setting above to inspect its trace. Each run keeps the original set of required stores.</p>
+  </section>
+  <section id="evidence" class="section">
+    <p class="eyebrow">IV &nbsp; / &nbsp; Independent verification</p>
+    <h2>Three languages, <i>one record.</i></h2>
+    <p class="intro" id="record"></p>
+    <p class="intro">JavaScript and TypeScript share one implementation. Native Koka implements the same rules separately. Python reconstructed the schedules and identified the accepted requests independently, then checked every slot, interaction, forecast and display record.</p>
+    <details id="forecast">
+      <summary><span id="tally"></span><span aria-hidden="true">＋</span></summary>
+      <table><thead><tr><th>Prediction</th><th>Expected</th><th>Observed</th></tr></thead><tbody id="forecasts"></tbody></table>
+    </details>
+    <div class="resources"><a href="README.md">Report</a><a href="PROTOCOL.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Verifier</a><a href="analysis.py">Follow-up</a></div>
+    <p class="micro">Execution manifest · SHA-256 <span id="seal"></span></p>
+  </section>
+  <footer><a href="../README.md">Case Study 2 &nbsp; / &nbsp; The Cost of Side Effects</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

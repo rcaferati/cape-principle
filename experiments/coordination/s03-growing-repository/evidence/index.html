@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Growing Repository · CAPE Field Studies</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="sources.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav aria-label="Sections">
+  <a class="brand" href="#top"><svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+  <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+  <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+  </svg><span>CAPE <i>Field Studies</i></span></a>
+  <div><a href="#growth">Growth</a><a href="#replay">Replay</a><a href="#atlas">Histories</a><a href="#method">Method</a></div>
+</nav>
+<noscript>Enable JavaScript for this offline study.</noscript>
+<header>
+  <div>
+    <p class="kicker">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S03</p>
+    <h1>The <i>Growing Repository</i></h1>
+    <p class="lede">Seven writers can finish in 5,040 orders. How many of those orders matter to a display that must always show the newest revision received?</p>
+  </div>
+  <figure id="fan" aria-hidden="true"></figure>
+</header>
+<section id="growth" aria-label="Compare three kinds of repository growth">
+  <div class="controls">
+    <div><span class="micro">Change one thing</span>
+      <div class="pair" id="axes" role="group" aria-label="Growth dimension">
+        <button data-axis="n">Modules</button><button data-axis="w">Writers</button><button data-axis="k">Shared writers</button>
+      </div>
+    </div>
+    <div><span class="micro" id="variable"></span><div class="pair" id="scale" role="group" aria-labelledby="variable"></div></div>
+    <div><span class="micro">Recording</span><div class="pair languages" role="group" aria-label="Language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div></div>
+  </div>
+  <div class="context"><span id="held"></span><button id="reset">Reset example ↺</button></div>
+  <div class="panels">
+    <article>
+      <div class="row"><h3>The repository</h3><span class="micro" id="repoCount"></span></div>
+      <div id="repository"><figure id="files"></figure><div id="roles"></div></div>
+    </article>
+    <article>
+      <div class="row"><h3>What changes?</h3><span class="micro" id="domain"></span></div>
+      <div id="curves"></div>
+      <p class="fine">Each line uses its own scale from zero to its maximum.</p>
+    </article>
+  </div>
+  <p class="finding" id="lesson" aria-live="polite"></p>
+  <div class="guided"><span class="kicker">Compare</span>
+    <button data-tour="n">8 to 256 modules</button>
+    <button data-tour="w">Five private writers</button>
+    <button data-tour="k">Seven shared writers</button>
+    <a href="#replay">Replay this case ↓</a>
+  </div>
+  <details id="witness"><summary>Which writers can change the display?</summary>
+    <p>The display starts at zero. Give each writer the first turn on an empty display, then move it to the end of an otherwise ascending order. The two right columns show all publications under “Publish all”. Private writes leave those sequences unchanged.</p>
+    <div id="proof"></div>
+  </details>
+</section>
+<section id="replay" class="chapter">
+  <p class="kicker">Plate I &nbsp; / &nbsp; Recorded deliveries</p>
+  <h2>One order, <i>three rules</i></h2>
+  <p class="lede">Each writer brings a numbered revision. The display must show the highest revision it has received so far. Private writers update only their own caches.</p>
+  <div class="context">
+    <span class="micro status"></span>
+    <div class="pair languages" role="group" aria-label="Replay language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div>
+    <a href="#growth">Change repository ↑</a>
+  </div>
+  <div class="transport">
+    <div class="pair"><button id="previous" aria-label="Previous order">←</button><button id="next" aria-label="Next order">→</button></div>
+    <label>Order <input type="number" id="rank" min="1" step="1" aria-label="Order number"> <span id="of"></span></label>
+    <input id="scrub" type="range" min="1" aria-label="Browse arrival orders">
+    <button id="play" class="primary">Replay</button>
+  </div>
+  <div class="guided" id="presets">
+    <span class="kicker">Try</span>
+    <button data-order="hidden">A hidden error</button>
+    <button data-order="up">Oldest first</button>
+    <button data-order="down">Newest first</button>
+    <button data-order="cache">Move private arrivals</button>
+  </div>
+  <div id="board"></div>
+  <div class="legend"><span><b class="ok">✓</b> Correct</span><span><b class="bad">×</b> Incorrect</span><span><b>·</b> No display write</span><span><b class="ok">C</b> Private cache</span><span>0 means empty</span></div>
+  <p id="explain" aria-live="polite"></p>
+  <p class="fine">Select two writer numbers to swap their positions. Select a displayed value to inspect that step. Replaying changes the view of an existing recording.</p>
+  <h3 class="subheading">Across all <span id="allOrders"></span> orders</h3>
+  <div id="score"></div>
+  <p id="scoreText"></p>
+  <details><summary>How to read the three rules</summary>
+    <p><b>Publish all</b> lets every display writer replace the current revision. An older revision can overwrite a newer one.</p>
+    <p><b>Newest so far</b> commits only if the incoming revision is higher. Every useful intermediate revision remains available.</p>
+    <p><b>Wait for final</b> knows the highest eligible revision in advance and publishes only that one. It can withhold an update the display needs now.</p>
+    <p>“End” tests just the last value. “Every step” checks the entire history, including required updates and cache writes. “Hidden” counts incorrect histories with a correct ending.</p>
+  </details>
+</section>
+<section id="atlas" class="chapter">
+  <p class="kicker">Plate II &nbsp; / &nbsp; Required variation</p>
+  <h2>Which histories <i>must survive?</i></h2>
+  <p class="lede">A useful display keeps every new high. Any subset of the earlier revisions can set a record before the highest one arrives. Each column below is one possible sequence of those records.</p>
+  <div class="context">
+    <div><span class="micro">Shared writers</span><div id="atlasScale" class="pair" role="group" aria-label="Shared writers in history chart"></div></div>
+    <span class="micro" id="atlasTotal"></span>
+    <div class="pair"><button id="short">Fewest updates</button><button id="long">Most updates</button></div>
+  </div>
+  <div id="punch"></div>
+  <div class="legend"><span class="swatch">Published</span><span class="swatch quiet">Never visible</span><span class="swatch active">Selected history</span></div>
+  <div class="row history">
+    <div><span class="micro">Published revisions</span><span id="path"></span></div>
+    <div><span class="micro">Orders producing it</span><span id="frequency"></span></div>
+    <button class="primary" id="jump">Replay an order ↗</button>
+  </div>
+  <p class="finding" id="bound"></p>
+  <p class="fine">This plate holds the repository at 64 modules and seven writers. It groups the recorded “Newest so far” runs by their display publications. Choose a column to see how many full arrival orders lead to that exact history.</p>
+</section>
+<section id="method" class="chapter">
+  <p class="kicker">Notebook &nbsp; / &nbsp; Independent verification</p>
+  <h2>Before the <i>first run</i></h2>
+  <p class="lede">We froze ten predictions, the two language controls, the generator and the independent verifier. Python reconstructed every delivery from its input prefix and checked the totals using counting formulas.</p>
+  <div id="audit"></div>
+  <details><summary>Compare frozen predictions and observations</summary>
+    <p>Each record requires exact agreement. Arrays follow increasing size. Rule vectors follow Publish all, Newest so far and Wait for final.</p>
+    <div id="predictions"></div>
+  </details>
+  <details id="code"><summary>Inspect the paired source files</summary>
+    <div class="context"><div class="pair languages" role="group" aria-label="Source language"><button data-lang="js">JavaScript</button><button data-lang="ts">TypeScript</button></div>
+      <select id="file" aria-label="Source file"><option value="fixture">Display and caches</option><option value="display-1">Display writer 1</option><option value="cache-7">Private writer 7</option><option value="helper-8">Helper 8</option></select>
+    </div>
+    <pre id="source" tabindex="0"></pre>
+    <p id="compiler"></p>
+  </details>
+  <details><summary>Read the commitment and export the evidence</summary>
+    <p>The local SHA-256 commitment covers 13 inputs. Both complete sets of recordings are included in this page. The project folder contains the independent verifier and reproduction instructions.</p>
+    <code id="digest"></code>
+    <button class="primary" id="download">Save recorded evidence ↓</button>
+  </details>
+  <p class="fine">This is a finite experiment with generated modules and one delivery per writer. It measures observable behavior. Effects on coding agents, repository navigation and production failure rates remain open questions.</p>
+</section>
+<footer><span>CAPE &nbsp; / &nbsp; Field Studies &nbsp; · &nbsp; S03</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

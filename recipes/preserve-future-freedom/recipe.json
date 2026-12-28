@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "slug": "preserve-future-freedom",
+  "objective": "Keep each promised option usable through a handoff until the person who owns the decision chooses.",
+  "searchTerms": [
+    "context compression",
+    "handoff",
+    "review two patches",
+    "lost alternatives",
+    "keep options open",
+    "resume work",
+    "agent memory",
+    "future freedom",
+    "lost options",
+    "lost choices after handoff",
+    "missing draft after handoff",
+    "handoffs",
+    "lost a draft"
+  ],
+  "conclusions": [
+    "02",
+    "03",
+    "05",
+    "12"
+  ],
+  "incompatibleWith": [],
+  "examples": []
+}

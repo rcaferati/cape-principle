@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@ · The Shortest Crossing · CAPE</title>
+<style>@@STYLE@@</style>
+</head>
+<body class="@@ID@@">
+<div class="page">
+<nav aria-label="The Shortest Crossing">
+ <a class="brand" data-page="index" href="index.html"><svg viewBox="-24 -24 48 48" width="37" height="37" aria-hidden="true" fill="none" stroke="currentColor"><circle r="19"/><circle r="16.5" stroke-dasharray="1.5 3.68" stroke-width="3"/><path d="M0-23L4-4L23 0L4 4L0 23L-4 4L-23 0L-4-4Z" fill="#f8f5e9"/><path fill="currentColor" d="M0-23V0L4-4M23 0H0L4 4M0 23V0L-4 4M-23 0H0L-4-4"/><circle r="2.5" fill="currentColor"/></svg>CAPE <small>Demonstration 07</small></a>
+ <div class="links">@@NAV@@</div>
+</nav>
+<header><div><div class="label red">@@KICKER@@</div><h1>@@HEAD@@</h1></div><p>@@DECK@@</p></header>
+<noscript>Enable JavaScript or read the <a href="README.md">mathematical derivation</a>.</noscript>
+<main>@@CONTENT@@</main>
+<footer>
+ <div class="refs"><a href="README.md">Derivation</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Audit</a></div>
+ <a class="next" data-page="@@NEXT@@" href="@@NEXT@@.html">@@UP@@ →</a>
+</footer>
+</div>
+<script>
+'use strict'
+@@JS@@
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Local dependencies and runtime files
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.log
+coverage/
+
+# Private inputs and live records
+.env
+.env.*
+.live/
+*.pem
+*.key
+*.p12
+*.pfx
+*-firebase-adminsdk-*.json

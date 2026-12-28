@@ -1,0 +1,59 @@
+let old=Boolean(int('old',0,1,0))
+// Retain the reader's draft when shrinking the working set and expanding again.
+const stash=approved(12).fields.slice()
+target.forEach((x,i)=>stash[i]=x)
+$('size').value=n
+$('swatch').innerHTML=names.map((name,b)=>'<button data-border="'+b+'"><span class="sample">'+frame(b)+'</span>'+name+'</button>').join('')
+function draw(){
+ showPress()
+ const {q,route}=presses[p]
+ const unsupported=target.flatMap((v,i)=>i&&v>=q?[roman[i]]:[])
+ const res=execute(base,p,submit(base,target,route))
+ const ok=judge(base,target,res)==='pass'
+ $('sizeOut').textContent=n
+ $('pick').textContent='Border for plate '+roman[sel]
+ $('unusual').textContent='Try a rosette on Plate '+roman[Math.min(n,4)]+' →'
+ $('currentPlate').textContent='Plate '+roman[sel]+' · '+species(sel)
+ $('display').innerHTML=plate(sel,(old?base.fields:target)[sel])
+ $('changeNote').textContent='Approved · '+names[base.fields[sel]]+'   /   Requested · '+names[target[sel]]
+ selected('old',old);selected('new',!old)
+ $('prev').disabled=sel===1;$('next').disabled=sel===n
+ if($('strip').childElementCount!==n){
+   $('strip').innerHTML=seq(n,1).map(i=>'<button data-select="'+i+'"><span class="thumb">'+specimen(i)+'</span>'+roman[i]+'</button>').join('')
+   all('[data-select]').forEach(b=>b.onclick=()=>choose(+b.dataset.select))
+ }
+ all('[data-select]').forEach(b=>{
+   const i=+b.dataset.select
+   b.setAttribute('aria-label',species(i)+' · '+names[target[i]]+(target[i]>=q?' · unavailable':''))
+   b.setAttribute('aria-pressed',sel===i)
+   b.className=target[i]>=q?'unavailable':target[i]!==base.fields[i]?'altered':''
+ })
+ all('[data-border]').forEach(b=>{
+   const i=+b.dataset.border
+   b.setAttribute('aria-pressed',i===target[sel])
+   b.className=i>=q?'outside':''
+   b.title=names[i]+(i>=q?' · unavailable on this press':'')
+   b.setAttribute('aria-label',b.title)
+ })
+ $('canPrint').className=ok?'success':'warning'
+ $('canPrint').textContent=ok?'Printable. This edition requires '+plural(res.detail.values,'value')+' on press '+p+'.':'Unavailable on '+p+'. '+(unsupported.length>1?'Plates ':'Plate ')+unsupported.join(', ')+' need a wider palette. The request is preserved.'
+ $('ranges').innerHTML=[2,8].map((v,j)=>'<div class="'+(v===q?'chosen':'')+'"><span class="label">Presses '+(j?'C &amp; D':'A &amp; B')+' · '+v+' borders</span><strong>'+count(v**n)+'</strong><span>'+v+'<sup>'+n+'</sup> editions at a fixed year</span></div>').join('')
+ $('ratio').textContent=count(4**n)+'× as many editions with eight borders'
+ $('caption').textContent='A wider palette multiplies the choices on every plate. A date-only correction still needs '+plural(n+1,'value')+' on A or C, and one on B or D.'
+ writeState({old:+old})
+}
+function choose(i){sel=i;old=false;draw()}
+function setBorder(i){stash[sel]=target[sel]=i;old=false;draw()}
+initPress(draw)
+$('old').onclick=()=>{old=true;draw()}
+$('new').onclick=()=>{old=false;draw()}
+$('prev').onclick=()=>choose(Math.max(sel-1,1))
+$('next').onclick=()=>choose(Math.min(sel+1,n))
+$('reset').onclick=reset
+$('unusual').onclick=()=>{sel=Math.min(n,4);setBorder(7)}
+$('restore').onclick=()=>setBorder(base.fields[sel])
+$('size').oninput=e=>{
+ n=+e.target.value;sel=Math.min(n,sel);k=Math.min(n+1,k);base=approved(n);target=stash.slice(0,n+1);draw()
+}
+all('[data-border]').forEach(b=>b.onclick=()=>setBorder(+b.dataset.border))
+draw()

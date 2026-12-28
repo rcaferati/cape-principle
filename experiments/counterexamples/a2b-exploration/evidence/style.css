@@ -1,0 +1,77 @@
+.controls label{display:block;font:13px/1.45 var(--mono);flex:1 0 145px}
+.controls label:nth-child(2),.controls label:nth-child(4){flex:1.2 0 175px}
+.controls select,.shift input{display:block;width:100%;margin-top:7px}
+.shift input{height:36px;margin-top:7px}
+#turnLabel{color:var(--red);float:right}
+.examples{gap:12px}
+.examples p{flex:1 1 440px;color:var(--muted)}
+.examples .row,.modes{gap:6px}
+.board{display:grid;grid-template-columns:9fr 10fr;gap:30px;margin-top:20px;border-top:1px solid var(--ink);padding-top:23px}
+.board>div{min-width:0}
+.trip{border-right:1px solid var(--line);padding-right:30px}
+#tree{display:block;width:100%;max-height:265px;margin:8px auto 0;overflow:visible}
+#tree text{text-anchor:middle}
+.legend{gap:6px 14px;justify-content:center}
+.legend span:before{content:"";display:inline-block;vertical-align:middle;margin-right:6px;width:18px;border-bottom:2px solid var(--green)}
+.legend span+span:before{border-bottom:2px dashed var(--red)}
+#move,#mixed,#paired{margin-top:13px}
+#move,#mixed{line-height:1.4}
+.sheet .small,#denominator,.sample p{margin:10px 0}
+#timeline{display:grid;grid-template-columns:minmax(106px,1.68fr) repeat(5,1fr);align-items:stretch;gap:6px;margin-top:20px}
+#timeline>span{align-self:center;font-size:16px;letter-spacing:-.03em}
+#timeline .small{text-align:center;font:12px var(--mono);margin:0}
+#timeline button{padding:8px 2px;display:grid;place-items:center;font-size:13px;gap:1px}
+#timeline button span{font-size:12px}
+#timeline .landed{border-color:var(--green);color:var(--green)}
+#timeline .missed{color:var(--red);border-color:var(--red)}
+#timeline button[aria-pressed=true]{background:var(--green);color:var(--paper);border-color:var(--green)}
+#timeline .marked{box-shadow:inset 0 -3px var(--red)}
+#timeline .active{color:var(--green);font-weight:bold}
+#timeline .header{text-align:left}
+#denominator{max-width:79ch}
+.metrics{margin-top:18px;padding:3px 0;border-block:1px solid var(--line)}
+.metric{display:grid;gap:15px;grid-template-columns:135px 1fr 100px 74px;align-items:center;margin:16px 0}
+.metric b{height:14px;background:var(--wash)}
+.metric b i{height:100%;display:block;background:var(--green)}
+.metric .small,.metric em{text-align:right}
+.metric em{font:21px/1 var(--serif);color:var(--green)}
+.metric.focus i{background:var(--red)}
+.metric.focus em,.metric.focus>span:first-child{color:var(--red)}
+.sample{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin:26px 0 10px;padding:20px 0;border-top:1px solid var(--ink)}
+.sample h2{margin-top:10px}
+#byTurn{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#byTurn button{padding:8px 0;display:grid;grid-template-rows:1fr 80px 1fr;justify-items:center;align-items:end;gap:5px;font:12px var(--mono);border-color:transparent}
+#byTurn button:hover{border-color:var(--red)}
+#byTurn b{font-weight:normal}
+#byTurn i{background:var(--purple);width:45%}
+#byTurn [aria-pressed=true] i{background:var(--paper)}
+@media(max-width:940px){
+ .board{gap:20px}
+ .trip{padding-right:20px}
+ .controls label,.controls label:nth-child(2),.controls label:nth-child(4){flex:1 0 27%}
+ #timeline{gap:4px}
+ .sample{gap:20px}
+}
+@media(max-width:790px){
+ .board,.sample{grid-template-columns:1fr}
+ .trip{border-right:0;padding:0}
+ .sheet{border-top:1px solid var(--line);padding-top:17px}
+ .metric{grid-template-columns:110px 1fr 85px 60px;gap:8px}
+}
+@media(max-width:590px){
+ .controls label,.controls label:nth-child(2),.controls label:nth-child(4){flex:1 0 43%;font-size:11px}
+ .controls select{font-size:11px;padding-left:5px}
+ #timeline{grid-template-columns:minmax(78px,1.45fr) repeat(5,1fr)}
+ #timeline>span{font-size:15px}
+ #timeline button{font-size:12px}
+ #timeline .small,.legend,#byTurn button{font-size:11px}
+ .metric{grid-template-columns:1fr auto auto;gap:7px 15px;margin:15px 0}
+ .metric em{font-size:18px;min-width:54px}
+ .metric b{grid-row:2;grid-column:1/-1;height:8px}
+ .metric .small{font-size:11px}
+ #byTurn{gap:2px}
+ .sample{gap:2px}
+ table{font-size:14px}
+ th,td{padding-inline:3px}
+ thead th{font-size:10px}
+}

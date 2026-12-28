@@ -1,0 +1,51 @@
+<div class="tabs" role="group" aria-label="Select an experiment">
+ <button data-tab="A"><span>A</span> Feedback cost</button>
+ <button data-tab="B"><span>B</span> Information</button>
+ <button data-tab="C"><span>C</span> Analysis</button>
+ <button data-tab="D"><span>D</span> Agents</button>
+</div>
+<section class="box lab">
+ <div class="between labtop">
+  <div><div id="labtag" class="kicker"></div><h2 id="labname"></h2></div>
+  <div class="fields">
+   <label>Sky<select id="distribution"><option value="paired">Paired</option><option value="mixed">Mixed</option></select></label>
+   <label>Evidence<select id="evidence"></select></label>
+   <label>Architecture<select id="arch"></select></label>
+   <label>Worker<select id="policy"></select></label>
+   <label>Analysis allowance<select id="cap"><option value="0">None</option><option value="1">One scan</option><option value="2" selected>Two scans</option></select></label>
+  </div>
+ </div>
+ <div class="dash">
+  <div>
+   <div class="between axis"><span>Mean resolved</span><span id="axisnote"></span></div>
+   <div id="chart"></div>
+   <div id="control">
+    <div class="between"><label for="budget" id="budgetLabel"></label><strong id="units"></strong></div>
+    <div class="scrub"><button class="square" id="less" aria-label="Decrease">−</button><input type="range" id="budget" min="0" max="12" value="4"><button id="more" class="square" aria-label="Increase">+</button></div>
+    <div id="curve"></div>
+   </div>
+  </div>
+  <aside class="analysis" aria-live="polite">
+   <p class="kicker" id="focus"></p>
+   <dl class="stats" id="reading"></dl>
+   <div id="finding"></div>
+   <div id="account"></div>
+  </aside>
+ </div>
+</section>
+<section id="extra" class="box lab" hidden>
+ <div class="between labtop">
+  <div><div class="kicker" id="compareTag"></div><h2 id="compareTitle"></h2></div>
+  <label id="lens">Compare<select id="measure"><option value="mean">Mean delivered</option><option value="gap">Allocation gap</option><option value="floor">Worst night</option><option value="waste">Redundant exposures</option></select></label>
+ </div>
+ <div id="cross"></div>
+ <p id="compareText"></p>
+</section>
+<div class="statement" id="coda"></div>
+<details class="miss">
+ <summary>Forecast review · The 12-tick miss</summary>
+ <p>The survey identifies three unfinished fields. They need 2, 4 and 6 more exposures in unknown order. We predicted 96 completions across 24 skies. Both the zero-scan and optional two-scan policies delivered 72.</p>
+ <p>Without a scan, each unfinished field receiving <em>x</em> follow-ups has at most <em>x</em>/6 probability of completion. Twelve ticks buy at most two additional objects on average. Giving four exposures to each unfinished field guarantees that outcome.</p>
+ <p>The <strong>best mean is three of four</strong>. Guessing the order of 2, 4 and 6 can still resolve all four on one of the six possible assignments. Two scans reveal the order before commitment but leave only ten exposure ticks. A free exact report lets the scheduler finish all four every time.</p>
+ <button id="see">Inspect this case →</button>
+</details>

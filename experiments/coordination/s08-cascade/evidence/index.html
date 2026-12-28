@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Cascade · S08 · CAPE Field Studies</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+  <nav aria-label="Study sections">
+    <a class="brand" href="#top">
+      <svg viewBox="-20 -20 40 40" width="32" height="32" aria-hidden="true">
+        <defs><ellipse id="leaf" rx="3.4" ry="18" stroke="currentColor" fill="none" stroke-width="1.2"/></defs>
+        <use href="#leaf"/><use href="#leaf" transform="rotate(22.5)"/><use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(67.5)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(112.5)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(157.5)"/>
+      </svg>
+      <span>CAPE <i>Field Studies</i></span>
+    </a>
+    <div><a href="#replay">Replay</a><a href="#policies">Checks</a><a href="#interaction">Interaction</a><a href="#evidence">Evidence</a></div>
+  </nav>
+  <header>
+    <div>
+      <p class="eyebrow">Case study 02 &nbsp; / &nbsp; The cost of side effects &nbsp; / &nbsp; S08</p>
+      <h1>The <i>Cascade</i></h1>
+    </div>
+    <p>You switch from genome A to genome B. A reply for A arrives late. If the screen accepts it, <i>how far does the mistake travel?</i></p>
+  </header>
+  <noscript>Enable JavaScript to explore the local recordings.</noscript>
+  <section id="replay" aria-label="Recorded cascade">
+    <div class="controls">
+      <div><div class="small" id="replyLabel">Incoming reply</div>
+        <div class="choice" role="group" aria-labelledby="replyLabel">
+          <button data-reply="1">Stale A1</button><button data-reply="2">Valid B1</button>
+        </div>
+      </div>
+      <label><span class="small">Fan-out</span>
+        <select id="b" aria-label="Children per parent"><option>1</option><option>2</option><option selected>3</option></select>
+      </label>
+      <label><span class="small">Depth</span>
+        <select id="d"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option></select>
+      </label>
+      <label><span class="small">Freshness check</span>
+        <select id="policy"><option value="0">None · relay all</option><option value="1">At the screen</option><option value="2">At storage</option><option value="3">First child only</option><option value="4">Deny both replies</option></select>
+      </label>
+      <label><span class="small">Notification links</span><select id="cut"></select></label>
+    </div>
+    <div class="plate">
+      <div class="tree-wrap">
+        <div class="between"><h2 class="eyebrow">I &nbsp; / &nbsp; A single reply</h2><span class="micro" id="treeMeta"></span></div>
+        <svg id="tree" role="img" aria-label="Reply history"></svg>
+        <div id="legend" class="legend">
+          <span><b class="mark bad"></b>A1 written</span>
+          <span><b class="mark good"></b>B1 written</span>
+          <span><b class="mark refused"></b>Refused</span>
+          <span><b class="mark idle"></b>Untouched</span>
+          <span><b class="snip">×</b> Cut</span>
+        </div>
+      </div>
+      <aside aria-label="Current replay">
+        <p class="small" id="headline"></p>
+        <div class="big" id="count"></div>
+        <p id="balance"></p>
+        <dl id="measurements"></dl>
+        <p id="reading"></p>
+      </aside>
+    </div>
+    <div class="transport">
+      <button id="play" class="filled">Replay</button>
+      <div class="seek">
+        <button id="before" aria-label="Previous delivery">←</button>
+        <input id="tick" type="range" min="0" step="1" aria-label="Delivery number">
+        <button id="after" aria-label="Next delivery">→</button>
+      </div>
+      <output id="position" for="tick"></output>
+      <button id="first">First violation</button>
+      <button id="end">End</button>
+    </div>
+    <div class="between caption"><span id="event"></span><button class="link" id="cutHere">Cut this link</button><button class="link" id="export">Save this trace ↓</button></div>
+    <div id="announce" class="sr" role="status"></div>
+    <div class="cut-comparison">
+      <div>
+        <h3>What would a cut change?</h3>
+        <p id="cutStory"></p>
+        <div class="actions"><button id="branch">Cut first branch</button><button id="restore">Restore all</button></div>
+      </div>
+      <div class="pair">
+        <div><span class="small">Stale writes avoided</span><strong id="saved"></strong></div>
+        <div><span class="small">Valid updates lost</span><strong id="lost"></strong></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="policies">
+    <div class="between"><div class="eyebrow">II &nbsp; / &nbsp; Same tree, different rules</div><div class="micro" id="scope"></div></div>
+    <h2>Where should the check <i>live?</i></h2>
+    <p class="intro">Each row pairs the stale and valid replies with every link intact. Select a row to see how the rule changes the replay.</p>
+    <div id="policyPlot">
+      <div class="columns headings small"><span>Rule</span><span>Stale writes</span><span>Valid updates delivered</span></div>
+      <div id="policyRows"></div>
+    </div>
+    <div class="between caption"><span id="policyNote"></span><a href="#replay">See replay ↑</a></div>
+    <p class="observation" id="routes"></p>
+  </section>
+  <section class="section" id="interaction">
+    <p class="eyebrow">III &nbsp; / &nbsp; Interaction</p>
+    <h2>Two links, <i>four replays.</i></h2>
+    <div class="between">
+      <p class="intro">Do the links depend on each other? Keep every other link connected. Measure how much the first link changes the outcome with the second link present and absent.</p>
+      <div class="choice" role="group" aria-label="Relationship of links"><button data-kind="series">In series</button><button data-kind="parallel">In parallel</button></div>
+    </div>
+    <div id="interactionGrid">
+      <div>
+        <div class="small" id="pairScope"></div>
+        <svg id="links" viewBox="0 0 286 100" role="img" aria-label="Two selected links"></svg>
+        <p id="relation"></p>
+      </div>
+      <div>
+        <div class="small">Link availability · select to replay</div>
+        <div id="arms"></div>
+      </div>
+      <div>
+        <div class="small">Signed interaction</div>
+        <div class="big" id="delta"></div>
+        <div class="micro" id="calculation"></div>
+        <p id="meaning"></p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="seriesExample">Stale relay example</button>
+      <button id="costExample">Valid relay example</button>
+    </div>
+  </section>
+  <section class="section" id="evidence">
+    <p class="eyebrow">IV &nbsp; / &nbsp; The record</p>
+    <h2>What was <i>verified?</i></h2>
+    <p class="intro" id="evidenceText"></p>
+    <p class="intro">The programs use one fixed delivery order on synthetic trees. Python worked backward from each record’s path and checked the saved events and scores. These are deductions about the specified rules. They do not estimate real error rates or agent performance.</p>
+    <details id="forecast">
+      <summary><span id="tally"></span><span aria-hidden="true">＋</span></summary>
+      <table><thead><tr><th>Prediction</th><th>Expected</th><th>Observed</th></tr></thead><tbody id="forecasts"></tbody></table>
+    </details>
+    <div class="resources"><a href="README.md">Report</a><a href="PROTOCOL.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.py">Verifier</a></div>
+    <p class="micro">Execution manifest · SHA-256 <span id="seal"></span></p>
+  </section>
+  <footer><a href="../README.md">Case Study 2 &nbsp; / &nbsp; The Cost of Side Effects</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>08 · The cost of interference · CAPE</title>
+  <link rel="stylesheet" href="../journal.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../journal.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body data-study="08">
+<main>
+  <h1>Whose work <em>survives?</em></h1>
+  <p class="intro">Two editors share one page and a deadline. A writes the title, B the caption. Each gets six turns. A publication only counts as a success if the editor’s entire change survives at the deadline.</p>
+  <div class="controls">
+    <label>Assignment <select id="edit">
+      <option value="disjoint">Separate fields</option>
+      <option value="agree">Both want red</option>
+      <option value="conflict">Opposing colors</option>
+    </select></label>
+    <label>A’s work <select id="a"><option value="1">1 turn</option><option value="2">2 turns</option><option value="3">3 turns</option></select></label>
+    <label>B’s work <select id="b"><option value="1">1 turn</option><option value="2">2 turns</option><option value="3">3 turns</option></select></label>
+    <label>After a rejected write <select id="retry"><option value="1">Rebase in 1 turn</option><option value="0">Rebase included</option></select></label>
+  </div>
+  <div class="row" id="method" role="group" aria-label="Publication method">
+    <button data-method="lock">Exclusive lock</button>
+    <button data-method="draft">Whole draft</button>
+    <button data-method="cas">Conditional</button>
+    <button data-method="patch">Field patch</button>
+  </div>
+  <p id="rule"></p>
+  <div class="rulers">
+    <label for="shift">A’s turns before B starts <span class="range-value" aria-hidden="true" id="shiftN"></span>
+      <input type="range" id="shift" min="0" max="6" value="2"></label>
+    <label for="cut">Deadline <span class="range-value" aria-hidden="true" id="cutN"></span>
+      <input type="range" id="cut" min="1" max="12" value="8"></label>
+    <label for="order">Schedule <span class="range-value" aria-hidden="true" id="orderN"></span>
+      <input type="range" id="order" min="1" max="924" value="1"></label>
+  </div>
+  <div class="row" id="presets">
+    <button id="aFirst">A first</button><button id="bFirst">B first</button>
+    <button id="ab">Alternate</button><button id="mirror">Swap turns</button>
+    <button id="one">Lock wins</button><button id="two">Conditional wins</button>
+    <button id="trade">Individual vs team</button>
+    <button id="joint">Both gain separately</button>
+    <button id="reset">Reset</button>
+  </div>
+  <figure>
+    <figcaption class="small">Choose a turn to set the deadline. The bottom track counts published revisions. Faded turns lie beyond the deadline.</figcaption>
+    <div id="track"></div>
+  </figure>
+  <div id="reading" aria-live="polite">
+    <div id="document">
+      <div class="small"><span>FIELD ARCHIVE</span><span id="version"></span></div>
+      <div id="title"></div>
+      <svg aria-hidden="true" viewBox="0 0 222 84" fill="none" stroke="currentColor" stroke-linecap="round">
+        <defs>
+          <g id="flower" stroke-width=".85">
+            <path d="M0 0Q-7 -13 -23 -15M0 0Q-2 -18 -14 -22M0 0Q-9 -17 -3 -26M0 0Q5 -16 9 -25M0 0Q8 -14 20 -17M0 0Q13 -12 23 -10"/>
+            <g fill="currentColor">
+              <ellipse cx="-23" cy="-15" rx="2.3" ry="1.4"/>
+              <ellipse cx="-14" cy="-22" rx="2.2" ry="1.4"/>
+              <ellipse cx="-3" cy="-26" rx="1.6" ry="2.2"/>
+              <ellipse cx="9" cy="-25" rx="1.6" ry="2.4"/>
+              <ellipse cx="20" cy="-17" rx="2.4" ry="1.4"/>
+              <ellipse cx="23" cy="-10" rx="2.2" ry="1.2"/>
+            </g>
+          </g>
+        </defs>
+        <g transform="translate(1,1)" stroke-width="1.15">
+          <path d="M111 82Q105 48 111 31M109 70Q94 42 68 41M109 63Q116 43 153 42M106 77Q94 56 53 62M112 77Q133 53 170 57"/>
+          <use href="#flower" transform="translate(111 31)"/>
+          <use href="#flower" transform="translate(68 41) rotate(-31) scale(.94)"/>
+          <use href="#flower" transform="translate(153 42) rotate(38) scale(.91)"/>
+          <use href="#flower" transform="translate(53 62) rotate(-69) scale(.65)"/>
+          <use href="#flower" transform="translate(170 57) rotate(69) scale(.69)"/>
+          <path d="M98 68Q83 57 83 50M92 66Q70 63 62 70M127 66Q147 62 156 66M119 69Q125 55 136 52"/>
+        </g>
+      </svg>
+      <p id="caption"></p>
+    </div>
+    <div id="report">
+      <div id="at" class="label"></div>
+      <h2 id="outcome"></h2>
+      <div id="authors"></div>
+      <p id="effect"></p>
+    </div>
+  </div>
+  <h2>Across <em>all 924</em> schedules</h2>
+  <p id="tableNote"></p>
+  <table>
+    <thead><tr><th scope="col">Method</th><th class="trend">Joint success by deadline</th><th scope="col">A kept</th><th scope="col">B kept</th><th scope="col">Both</th><th scope="col">Lost</th><th scope="col">Erased</th></tr></thead>
+    <tbody id="totals"></tbody>
+  </table>
+  <p class="small">Lost counts published objectives that no longer hold. Erased counts a missing title or caption after it was published. Counts refer to this finite set of schedules. They carry no assumed probability.</p>
+  <p id="finding" class="insight"></p>
+  <section id="bonusLab">
+    <div class="row">
+      <h3>How much is finishing together worth?</h3>
+      <button id="crossover">Try the 0.55 tie</button>
+    </div>
+    <p>Give one point per surviving edit. Add a bonus when both survive. Compare the same 924 schedules under a lock and conditional publication.</p>
+    <label for="bonus">Bonus for a complete page <span class="range-value" id="points" aria-hidden="true"></span>
+      <input id="bonus" type="range" min="0" max="2" value="0" step=".05">
+    </label>
+    <div id="breakdown"></div>
+    <p id="social" aria-live="polite"></p>
+  </section>
+  <details>
+    <summary>What the two “wins” buttons do</summary>
+    <p>Each chooses a schedule where both editors succeed under the named procedure and they fail to finish together under the other. A disabled button means there is no such schedule for the current task, deadline and retry cost. With opposing requests the color of one heading cannot satisfy both editors, even with perfect coordination.</p>
+    <p>“Individual vs team” changes the task. A needs three work turns and B needs two. Compare the lock with conditional publication, then look at the table. Giving A time to finish can come at B’s expense.</p>
+    <p>“Both gain separately” sets one work turn each and a deadline of seven. Both editors individually succeed more often under conditional publication. They succeed together less often. Move the bonus past 0.55 to change which procedure earns more points.</p>
+  </details>
+  <details>
+    <summary>What each turn buys</summary>
+    <p>Opening a copy, each work step and publication take one turn apiece. Blocked turns, rejected writes and separate rebases each take one turn. A finished writer idles. Each editor has six assigned turns and cannot donate any. The first slider moves B’s first turn across A’s work. The schedule slider visits every legal order.</p>
+    <p>A lock protects the entire open-to-publication interval. A whole draft carries all fields it read, including any it never meant to change. Conditional publication checks the document version. After rejection it refreshes and reapplies the edit before retrying. A field patch writes only the intended fields into the latest copy in one turn. The external auditor observes each public state for free.</p>
+  </details>
+</main>
+</body>
+</html>

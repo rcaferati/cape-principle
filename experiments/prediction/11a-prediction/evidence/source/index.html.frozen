@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Island Post · CAPE 11A</title>
+<link rel="stylesheet" href="../adversarial/journal.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="model.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="chart.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+  <nav class="cape-nav" aria-label="Research">
+    <a href="../../AGENT_DESIGN_PRINCIPLE.md" class="cape-brand">
+      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor">
+        <defs><ellipse id="leaf" cx="20" cy="20" rx="7" ry="18.5"/></defs>
+        <use href="#leaf"/><use href="#leaf" transform="rotate(22.5 20 20)"/>
+        <use href="#leaf" transform="rotate(45 20 20)"/><use href="#leaf" transform="rotate(67.5 20 20)"/>
+        <use href="#leaf" transform="rotate(90 20 20)"/><use href="#leaf" transform="rotate(112.5 20 20)"/>
+        <use href="#leaf" transform="rotate(135 20 20)"/><use href="#leaf" transform="rotate(157.5 20 20)"/>
+        <circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+      </svg>
+      <span>CAPE <em>Experiments</em></span>
+    </a>
+    <div class="navlinks"><a href="#conditions">All 54 conditions ↓</a><a href="#verification">Verification ↓</a><a href="FORECAST.md">Frozen forecast ↗</a></div>
+  </nav>
+  <header>
+    <div>
+      <div class="label">Experiment 11A &nbsp; / &nbsp; Exact prediction</div>
+      <h1>The Island <em>Post</em></h1>
+    </div>
+    <div>
+      <h2>Can we predict the <em>realization gap?</em></h2>
+      <p>A courier always takes the lowest quoted time. How many more letters could the best plan deliver by the deadline, with exactly the same information?</p>
+    </div>
+  </header>
+  <noscript>Turn on JavaScript to use the simulator. The <a href="README.md">results</a> and <a href="FORECAST.md">forecast</a> are also available as text.</noscript>
+  <div id="warning" role="alert" hidden></div>
+  <section id="controls" aria-label="Experiment settings">
+    <div class="settings">
+      <div><span class="caption">Timetable</span><div class="segments" id="display" role="group" aria-label="Timetable"></div></div>
+      <div><span class="caption">Tide signal</span><div class="segments" id="signal" role="group" aria-label="Tide signal"></div></div>
+      <div class="deadline">
+        <label class="caption" for="budget">Deadline <output id="ticks" for="budget"></output></label>
+        <div><span>4</span><input type="range" min="4" max="12" step="1" value="6" id="budget"><span>12</span></div>
+      </div>
+      <button class="link" id="reset">↺ Primary case</button>
+    </div>
+    <p id="rule"></p>
+  </section>
+  <section class="spread" aria-label="One delivery and all jobs">
+    <figure>
+      <div class="row"><h2>One letter</h2><span class="small" id="number"></span></div>
+      <div id="chart"></div>
+      <figcaption class="row">
+        <span class="key">Courier</span><span id="altKey" class="key dashed">Optimal plan</span>
+        <span id="mapResult"></span>
+      </figcaption>
+      <div class="row" id="jobControls">
+        <select id="port" aria-label="Destination"></select>
+        <div role="group" class="segments" aria-label="Actual tide" id="tide"></div>
+      </div>
+    </figure>
+    <div class="summary">
+      <div class="row"><h2>Realization <em>gap</em></h2><span class="small">Percentage points</span></div>
+      <div id="metrics" aria-live="polite" aria-atomic="true"></div>
+      <div id="bars"></div>
+      <div id="insight"></div>
+      <p id="safe"></p>
+    </div>
+  </section>
+  <section class="log">
+    <div class="row">
+      <h2 id="logTitle">Delivery log</h2>
+      <div class="row turn"><button id="back" aria-label="Previous job">←</button><button id="next" aria-label="Next job">→</button><button id="miss">Next missed opportunity ↗</button></div>
+    </div>
+    <div class="priorities">
+      <label>Break harbor ties in this order <select id="priority"></select></label>
+      <label>Break lane ties with <select id="firstLane"><option>Inner first</option><option>Outer first</option></select></label>
+    </div>
+    <div class="twins">
+      <div>
+        <h3>At departure</h3>
+        <div id="quotes"></div>
+        <p class="note" id="departure"></p>
+      </div>
+      <div>
+        <h3>Against the clock</h3>
+        <div id="timeline"></div>
+        <p class="note" id="finding" aria-live="polite"></p>
+      </div>
+    </div>
+    <details>
+      <summary>Compare this job with its frozen prediction</summary>
+      <div id="caseData"></div>
+      <p class="note">The harbor loss uses the tides that were possible at departure. Lane loss uses the actual tide at transfer. A loss of ⅓ means one fewer delivery across three equally likely tides.</p>
+    </details>
+  </section>
+  <section id="examples">
+    <span class="label">Three letters worth opening</span>
+    <div class="examples">
+      <button data-example="0"><i>01</i><span>Fastest on average</span>North Light accounts for 12 misses. Pine is faster on average, but Bell meets every six-tick deadline. <b>Replay ↗</b></button>
+      <button data-example="50"><i>02</i><span>The price of a tie</span>Gull Rock accounts for the other six. Pine and Bell tie on mean time. Reverse their order and watch High tide. <b>Replay ↗</b></button>
+      <button data-example="198"><i>03</i><span>When the courier wins</span>Switch to Sailing. At Drift Isle, a wise decision across all tides can still lose on a single crossing. <b>Replay ↗</b></button>
+    </div>
+  </section>
+  <section id="conditions">
+    <div class="row">
+      <h2>All <em>54</em> conditions</h2>
+      <div class="segments" role="group" aria-label="Grid measure" id="measure"></div>
+    </div>
+    <p class="note" id="matrixIntro"></p>
+    <div id="matrix"></div>
+    <div class="reading row">
+      <div aria-live="polite" id="gridReadout"></div><a href="#controls">Inspect this crossing ↑</a>
+    </div>
+    <div class="twins paired">
+      <div><h3>Which letters arrived?</h3><div id="pairs"></div></div>
+      <div><h3>Where did the gap open?</h3><div id="losses"></div></div>
+    </div>
+  </section>
+  <section id="verification">
+    <span class="label">The prediction test</span>
+    <h2 id="verdict"></h2>
+    <div class="twins">
+      <div id="baseline"></div>
+      <div>
+        <p id="audit"></p>
+        <p class="note">This is a finite test of a known decision rule. Predicting how a new agent will rank the choices remains an open question.</p>
+      </div>
+    </div>
+    <details>
+      <summary>How was the prediction frozen and checked?</summary>
+      <p>Before the first run, the forecast committed to each route, time, failure stage, decision loss and total. A single wrong entry rejects exact agreement. The manifest fingerprint was posted in the conversation before execution.</p>
+      <p>This page runs the simulator again and compares the resulting rows with a copy of the frozen predictions. The separate Node checker reconstructs the timetable from the written protocol, enumerates legal plans and audits the traces. Run <code>node experiment.mjs --check</code> to repeat the full check.</p>
+      <p class="small">SHA-256 of <a href="freeze.sha256">freeze.sha256</a></p>
+      <code id="fingerprint"></code><p class="small" id="integrity"></p>
+    </details>
+  </section>
+  <footer class="cape-links"><div><a href="README.md">Methods &amp; findings</a><a href="FREEZE.md">Protocol</a><a href="predictions.json">Predictions</a><a href="results.json">Results</a><a href="verify.mjs">Verifier</a></div><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

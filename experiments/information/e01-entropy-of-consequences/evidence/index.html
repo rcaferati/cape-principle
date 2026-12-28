@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Entropy of Consequences · CAPE E01</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body id="top">
+<main>
+<nav>
+  <a class="brand" href="#top"><svg viewBox="-21 -21 42 42" aria-hidden="true"><g id="rosette"></g><circle r="3" fill="currentColor"/></svg>CAPE <i>Field Studies</i></a>
+  <div class="links"><a href="#atlas">Atlas</a><a href="#next">Next decision</a><a href="#proof">The miss</a><a href="#audit">Evidence</a></div>
+</nav>
+<header>
+ <div><div class="kicker">Case study 03 &nbsp; / &nbsp; The energy cost of intelligence</div>
+ <h1>The Entropy <i>of Consequences</i></h1>
+ <p>How much of the past must we keep to make the next decision?</p></div>
+ <svg id="seal" viewBox="0 0 204 112" aria-hidden="true"></svg>
+</header>
+<noscript>Enable JavaScript to explore the offline recordings.</noscript>
+<p role="alert" id="problem" hidden></p>
+<section id="atlas">
+ <div class="controls">
+  <div><span class="label">Events</span><div id="size" class="switch" role="group" aria-label="Events"></div></div>
+  <div><span class="label">Display rule</span><div id="mode" class="switch" role="group" aria-label="Display rule"></div></div>
+  <div><span class="label">Arrival weights</span><div id="prior" class="switch" role="group" aria-label="Arrival weights"></div></div>
+  <button id="reset" class="textlink">Reset ↺</button>
+ </div>
+ <div class="rule"><span id="scenario"></span><span id="base"></span></div>
+ <div id="views" role="group" aria-label="Which record must survive?"></div>
+ <div class="plate">
+  <figure>
+   <div class="head"><h2 id="heading"></h2><span class="micro">Area ∝ probability</span></div>
+   <div id="mapbox"><canvas id="map" role="img" aria-describedby="mapnote"></canvas><span id="tooltip" hidden></span></div>
+   <figcaption id="mapnote"><span><b class="swatch"></b> One answer per tile &nbsp; <b class="swatch selected"></b> Selected</span><span>Choose a tile or use the rank control.</span></figcaption>
+  </figure>
+  <aside>
+   <div class="kicker">01 &nbsp; / &nbsp; Answer entropy</div>
+   <p class="big"><span id="hy"></span> <i>bits</i></p>
+   <div class="bar"><div id="bar"></div></div>
+   <div class="statline"><span id="retained"></span><span id="residual"></span></div>
+   <p id="interpret"></p>
+   <div class="rank">
+    <div class="head">
+     <label for="group" class="label">Answer by probability</label>
+     <div class="steps"><button id="prev" aria-label="Previous answer">‹</button><input type="number" id="group" min="1" aria-label="Answer rank"><button id="nextGroup" aria-label="Next answer">›</button></div>
+    </div>
+    <input type="range" min="1" id="rank" aria-label="Select answer by rank">
+    <p id="answer" class="tokens"></p>
+    <p id="mass" aria-live="polite"></p>
+   </div>
+  </aside>
+ </div>
+ <div id="inside">
+   <div class="head">
+     <h3>Inside the <i>selected answer</i></h3>
+     <div class="steps"><button class="textlink" id="another">Another pair ↻</button><button class="textlink" id="split">Separate these orders →</button></div>
+   </div>
+   <div id="traces"></div>
+   <p class="caption" id="comparison"></p>
+   <details class="small"><summary>How to read this experiment</summary>
+    <p>Each number is a revision. Blank is shown as –. A new high appears immediately while the display is open. A close (×) freezes the display. The same events can arrive in any order. A snapshot records the display after every arrival, even when nothing changed.</p>
+    <p>Within a view, each tile contains every order giving one exact answer. The area is their combined probability. The largest groups appear first in the rank control, with ties sorted by answer. At high densities a tile may be smaller than a pixel. Enter its rank to inspect it. A change of view follows the first selected order. The symbol ∅ means that nothing was published.</p>
+    <p>Uniform gives all orders equal weight. Early doubles the weight with each step the marked event moves toward the beginning. Late does the reverse. The marked event is the highest revision in Open and × in Closing. Every order remains possible.</p>
+    <p>For each answer with probability <i>p</i>, add <i>p</i> × log₂(1/<i>p</i>) bits. The sum is the entropy of the answer distribution. Subtract it from order entropy to obtain the uncertainty left about the input. A zero-bit ending can coexist with a demanding sequence of updates.</p>
+   </details>
+ </div>
+</section>
+<section id="next" class="chapter">
+ <div class="kicker">02 &nbsp; / &nbsp; One more event</div>
+ <h2>What did we <i>forget?</i></h2>
+ <p>Two identical records can call for different next moves. Pick what the observer remembers, then try a new arrival or withdraw the highest revision. Here × means the display closed.</p>
+ <div class="probeparam"><div class="switch" id="branch" role="group" aria-label="Next operation"></div><span id="probecontext"></span><button class="textlink" id="preset">Show the hidden close ↗</button></div>
+ <div class="probes">
+  <div><div class="head"><span class="label">Memory kept</span><span class="label">Ambiguous / groups</span></div>
+   <div id="memory" role="group" aria-label="Memory kept"></div>
+  </div>
+  <article><div id="witness" aria-live="polite"></div></article>
+ </div>
+ <p class="caption" id="probefoot"></p>
+</section>
+<section id="proof" class="chapter">
+ <div class="kicker">03 &nbsp; / &nbsp; Prediction 07 · Miss</div>
+ <h2>The last revision <i>disappears.</i></h2>
+ <p>We expected a close to spread probability more evenly over the answers. Replace the highest revision with a close and follow the two records below.</p>
+ <div class="paircase">
+  <div>
+   <div class="head"><label class="label" for="pair">Matched order <span id="pairid"></span></label><button id="pairnext" class="textlink">Next example ↻</button></div>
+   <input type="range" min="1" id="pair">
+   <div id="mirror"></div>
+  </div>
+  <div id="invariant"></div>
+ </div>
+ <p class="insight">Every open publication sequence ends in the maximum. Remove that one symbol to get its closing counterpart. Append it to go back. The grouping survives, down to the probability of each answer.</p>
+ <p class="caption">This explanation came after scoring. It applies when corresponding orders receive equal weights. Endings and snapshots can still change.</p>
+</section>
+<section id="audit" class="chapter">
+ <div class="kicker">04 &nbsp; / &nbsp; Research record</div>
+ <h2>Evidence <i>&amp; predictions</i></h2>
+ <p id="verdict"></p>
+ <div id="ledger"></div>
+ <details class="small"><summary>What was verified?</summary>
+  <p>The JavaScript runner visited every order of three through eight events in each display rule. It recorded the publications and all snapshots. Python independently reconstructed the histories, aggregated exact weights and checked the entropy calculations within 10⁻⁹ bits. It also compared the counterexamples and rescored each prediction.</p>
+  <p>The uniform seven-event Open example comes from the earlier S03 study. P1–P5 include known relationships and controls. P6–P12 were estimates at eight events. The local manifest was committed before the first run. No physical energy or reasoning effort was measured.</p>
+  <p class="label">SHA-256 of the frozen inputs manifest</p><code id="digest"></code>
+ </details>
+ <footer><div>Case study 03 &nbsp; / &nbsp; E01 · Offline edition</div><button class="textlink" id="download">Download records ↓</button><a href="#top">Back to top ↑</a></footer>
+</section>
+</main>
+</body>
+</html>

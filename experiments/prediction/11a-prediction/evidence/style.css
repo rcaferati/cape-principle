@@ -1,0 +1,174 @@
+html{scroll-padding-top:12px}
+:root{--gold:#976733;--sea:#d7ebe3;--soft:#e9ddd0}
+main{width:min(100% - 72px,1100px)}
+.navlinks,.segments,.deadline>div,.priorities,.key{display:flex;align-items:center}
+.navlinks{gap:24px}
+header,.spread,.twins{display:grid;grid-template-columns:1.06fr 1fr;gap:0 5%}
+header{margin:30px 0 26px;align-items:center}
+header h1{font-size:clamp(50px,6.3vw,80px);margin:5px 0 0}
+header h2{font-size:clamp(24px,2.35vw,30px);margin:0 0 7px}
+header p{line-height:1.38;text-wrap:pretty}
+.settings{display:grid;grid-template-columns:1fr .78fr 1.15fr auto;align-items:end;gap:12px 4%}
+.segments button{flex:auto;margin:0;border-radius:0;padding:9px 14px}
+.segments button:first-child{border-radius:3px 0 0 3px}
+.segments button:last-child{border-radius:0 3px 3px 0}
+.segments button+button{margin-left:-1px}
+.segments button[aria-pressed=true],.segments button:hover{position:relative}
+button.link{border:0;padding-inline:0;text-decoration:underline;text-underline-offset:4px;color:var(--red)}
+button.link:hover{color:var(--ink)}
+#controls{border-block:1px solid var(--ink);padding:16px 0 12px}
+.caption,#metrics span,.key,#mapResult,.deadline>div,th,.tick,.laneLabels,.cost,.reading a{font:12px/1.4 var(--mono)}
+.caption{display:block;margin-bottom:7px;color:var(--muted)}
+.deadline>div{gap:10px;height:36px}
+.deadline input{flex:1;width:100%}
+#ticks{float:right;color:var(--red)}
+#rule{margin-top:10px;font-size:16px;color:var(--muted)}
+.spread{padding:26px 0}
+.spread h2,.log h2{font-size:clamp(26px,2.5vw,32px)}
+#chart{margin:16px 0 9px}
+figcaption.row{gap:6px 14px}
+.key{gap:7px}
+.key:before{content:"";display:block;width:22px;border-top:3px solid var(--red)}
+.key.dashed:before{border-color:var(--green);border-top-style:dashed}
+.key.same:before{display:none}
+#mapResult{margin-left:auto}
+#jobControls{margin-top:18px}
+#jobControls select{flex:1}
+#jobControls .segments{flex:1.2}
+#jobControls button{padding-inline:7px}
+#metrics{display:grid;grid-template-columns:1fr 1fr .85fr;padding:14px 0;margin:16px 0;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+#metrics>div+div{border-left:1px solid var(--line);padding-left:18%}
+#metrics span{display:block;color:var(--muted);margin-bottom:4px}
+#metrics strong{font:normal clamp(36px,4vw,54px)/1 var(--serif);letter-spacing:-.05em}
+.r{color:var(--red)}
+.g{color:var(--green)}
+#bars .row{gap:3px 8px;line-height:1.2}
+#bars .small{font-size:13px;color:var(--ink)}
+.track{display:flex;height:10px;background:var(--wash);margin:7px 0 14px}
+.track i{background:var(--green)}
+.track:last-child i{background:var(--red)}
+.track b{background:repeating-linear-gradient(-45deg,transparent,transparent 3px,var(--red) 3px,var(--red) 4px)}
+#insight{font-size:19px;line-height:1.37;margin:18px 0 9px;padding-top:13px;border-top:1px solid var(--line);text-wrap:pretty}
+#safe,.note,#audit,.reading{font-size:16px;line-height:1.45;color:var(--muted);text-wrap:pretty}
+.log,#examples,#conditions,#verification{border-top:3px double var(--ink);padding:25px 0 30px}
+.turn{gap:6px}
+.priorities{gap:10px 30px;flex-wrap:wrap;margin-top:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.priorities label{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:16px}
+.priorities select{padding:6px}
+.twins{margin-top:20px;grid-template-columns:1fr 1fr;gap:24px 5%}
+.twins h3{margin-bottom:10px}
+.twins .note,details .note{margin-top:12px}
+#quotes td,#quotes th,#baseline td,#baseline th,#caseData td,#caseData th{font-size:15px;padding:8px 5px}
+#quotes th,#baseline th,#caseData th{font-size:12px}
+#quotes .current{background:var(--wash)}
+#quotes .chosen{background:#f9dfd3;color:var(--red)}
+#quotes .optimal{background:var(--sea);color:var(--green)}
+.laneLabels{display:flex;justify-content:space-between;gap:5px;margin-top:15px}
+.timeline{margin:8px 0;display:grid;gap:2px}
+.tick{background:var(--wash);display:grid;place-items:center;height:30px;color:var(--ink)}
+.tick.wait{background:#ebd5ac}
+.tick.sail{background:#bedad0}
+.tick.receipt{background:var(--green);color:var(--paper)}
+.tick.unpaid{color:var(--red);background:repeating-linear-gradient(45deg,#f9e5dc 0 2px,transparent 2px 5px)}
+.tick.empty{background:transparent;border-bottom:1px solid var(--line)}
+.tick.last{border-right:2px solid var(--ink)}
+.cost{color:var(--muted)}
+.log details{margin-top:20px;border-bottom:0;padding-bottom:0}
+#caseData{margin:12px 0}
+#examples{border-top:1px solid var(--line)}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;gap:3%}
+.examples button{border:none;text-align:left;font:16px/1.4 var(--serif);padding:0 4px 0 0;border-radius:0;color:var(--muted);text-wrap:pretty}
+.examples button+button{border-left:1px solid var(--line);padding-left:9%}
+.examples button:hover span{color:var(--red)}
+.examples i{float:right;font-size:21px}
+.examples span{display:block;color:var(--ink);margin-bottom:4px;font-size:22px;letter-spacing:-.035em}
+.examples b,.examples i{color:var(--red);font-weight:normal}
+.examples b{font:12px var(--mono);white-space:nowrap}
+#matrixIntro{margin:10px 0 16px}
+#matrix{display:grid;grid-template-columns:140px repeat(9,1fr);gap:5px;align-items:stretch}
+#matrix>span{display:flex;align-items:center;justify-content:center;font:12px/1.3 var(--mono);padding:6px 0;color:var(--muted)}
+#matrix>span:nth-child(10n+1){justify-content:space-between}
+#matrix b{font:17px var(--serif);color:var(--ink)}
+#matrix button{padding:12px 2px;font-size:14px;border-radius:0;line-height:1;border:0;color:var(--ink);background:color-mix(in srgb,var(--red) var(--weight),var(--wash))}
+#matrix button.dark{color:var(--paper)}
+#matrix button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;text-decoration:underline;text-underline-offset:4px}
+#matrix button:hover,#matrix button:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.reading{margin-top:15px;color:var(--ink)}
+.paired{border-top:1px solid var(--line);padding-top:17px}
+.paired h3{margin-bottom:6px}
+#verification h2{margin-top:10px}
+#verification details{margin-top:20px}
+#fingerprint{overflow-wrap:anywhere;font-size:13px}
+#warning{padding:10px;border:1px solid var(--red);color:var(--red);margin-bottom:16px}
+.cape-links{margin:0}
+@media(max-width:950px){
+  main{width:calc(100% - 44px)}
+  .settings{gap:14px 3%}
+  .segments button{padding-inline:9px}
+  .spread,.twins{gap:24px 3.5%}
+  #metrics>div+div{padding-left:13%}
+  #matrix{grid-template-columns:130px repeat(9,1fr)}
+  #matrix button{font-size:12px}
+  .priorities{gap:10px}
+  .priorities label{font-size:15px}
+  .examples i{display:none}
+  #jobControls{gap:8px}
+}
+@media(max-width:780px){
+  header,.spread,.twins{grid-template-columns:1fr;gap:18px}
+  main{width:min(100% - 36px,600px)}
+  .navlinks{gap:12px}
+  .navlinks a:last-child{display:none}
+  header{margin:20px 0}
+  .settings{grid-template-columns:auto auto}
+  .deadline>div{height:32px}
+  #reset{justify-self:end}
+  .summary{grid-row:1}
+  #metrics{padding:10px 0;margin:12px 0}
+  .spread figure{border-top:1px solid var(--line);padding-top:16px}
+  .spread{padding:18px 0}
+  .examples{grid-template-columns:1fr;gap:12px}
+  .examples button+button{border:0;padding:0}
+  .examples i{display:block}
+  .priorities label{width:100%;justify-content:space-between}
+  #matrix{grid-template-columns:88px repeat(9,1fr);gap:4px}
+  #matrix>span:nth-child(10n+1){flex-direction:column;align-items:flex-start;justify-content:center;padding-block:0}
+  #matrix button{font-size:11px}
+}
+@media(max-width:580px){
+  header h1{font-size:clamp(41px,12.8vw,58px)}
+  header .label{font-size:10px;letter-spacing:.06em}
+  #matrix button{font-size:12px;min-height:44px}
+  main{width:calc(100% - 32px)}
+  .navlinks{font-size:11px;gap:10px}
+  .caption,#metrics span,.key,#mapResult,.deadline>div,th,.tick,.laneLabels,.cost,.reading a,.small{font-size:11px}
+  .segments button,#jobControls button{padding-inline:7px;font-size:12px}
+  #matrix{grid-template-columns:repeat(9,1fr)}
+  #matrix>span:first-child{display:none}
+  #matrix>span:nth-child(10n+1):not(:first-child){grid-column:1/-1;flex-direction:row;gap:8px;align-items:center;justify-content:flex-start;padding-top:6px}
+  .priorities select{max-width:54%}
+  #caseData td,#caseData th,#quotes td,#quotes th,#baseline td,#baseline th{font-size:12px;padding-inline:3px}
+  #baseline td:first-child{max-width:76px}
+  .turn button{padding:8px 11px}
+  #insight{font-size:18px}
+  .navlinks a{white-space:nowrap}
+  .log,#examples,#conditions,#verification{padding-block:19px}
+}
+@media(max-width:405px){
+  .navlinks a:nth-child(2){display:none}
+  .navlinks{gap:6px}
+  #matrix button{padding-inline:0}
+  #matrix{gap:4px 3px}
+  #jobControls{display:grid;grid-template-columns:1fr}
+  .settings{grid-template-columns:1fr 1fr}
+  #controls .settings>div:first-child{grid-column:1/-1}
+  #reset{grid-column:1/-1;width:100%;padding:4px 0}
+  .key:before{width:14px}
+  figcaption.row{gap:5px 10px}
+  #mapResult{margin-left:0}
+  #metrics>div+div{padding-left:9%}
+  #metrics strong{font-size:31px}
+  .navlinks{font-size:11px}
+  #measure button{padding-inline:6px}
+}
+@media print{.turn,.settings,.examples b{display:none}.spread,.twins{break-inside:avoid}}

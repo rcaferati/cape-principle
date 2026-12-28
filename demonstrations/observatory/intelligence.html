@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The Architecture of Intelligence · The Observatory · CAPE</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f2f1e9;--bg:#080f1c;--sheet:#101c2b;--line:#2d3c50;--soft:#a7b8cc;--gold:#f4c98c;--ice:#95dfd3;--red:#f39882;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.54 system-ui,-apple-system,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 45% -20%,#162b42aa,transparent 62%),var(--bg);min-height:100vh;font-variant-numeric:tabular-nums}
+.wrap{width:min(1240px,92%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover:not(:disabled){color:var(--gold)}
+button,input,select{font:inherit;color:inherit;min-width:0;cursor:pointer}
+button,select{border:1px solid #425269;background:#122033;border-radius:6px;min-height:38px;font-size:13px;padding:7px 13px;line-height:1.3;transition:background .12s}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+button:hover:not(:disabled),select:hover:not(:disabled){background:#1a2a40;border-color:#9aa9bc}
+input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.primary{font-weight:650;background:var(--gold);color:#171912;border-color:var(--gold);min-height:44px;padding:10px 20px;font-size:14px}
+button.primary:hover:not(:disabled){background:#ffdbac;color:#111820;border-color:transparent}
+.square{width:36px;min-height:36px;font-size:18px;padding:0;flex-shrink:0}
+label{font-size:12px;line-height:1.4;color:#bacad9;display:grid;gap:5px}
+label select{color:var(--ink);width:100%}
+strong,b{font-weight:600}
+nav,footer,.between,header,.routes,.brand,.controls,.scrub,.scope-head,.trail,.gamehead,.fields,.tabs,.adder,.steps,#chips,.actions>div,.stats,.minirow,footer div{display:flex;align-items:center}
+nav,footer,.between,header,.scope-head,.trail,.gamehead,.stats{justify-content:space-between}
+nav{height:72px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font:21px var(--serif);letter-spacing:.07em}
+.brand svg{color:var(--gold);width:36px}
+.brand small,.kicker,.legend,.axis,.code,.meta,.plateid,.count,.waste,#tick,#chips,.actions #summary{font:11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+.brand small{padding-left:16px;border-left:1px solid #425064;margin-left:5px}
+.routes{gap:32px;height:100%}
+.routes a{display:flex;height:100%;align-items:center;gap:9px;color:#bfccda;font-size:14px;position:relative}
+.routes a b{font:11px var(--mono);opacity:.8}
+.routes a[aria-current],.routes a:hover,.next,.kicker,.tabs [aria-pressed=true],.code,.chartrow.hit strong,.chartrow.hit span,.statement em,h1 em,h2 em{color:var(--gold)}
+.routes a[aria-current]:after{content:"";position:absolute;bottom:-1px;width:100%;height:2px;background:currentColor}
+header{padding:32px 0 30px;gap:26px;align-items:flex-end}
+header>p{max-width:420px;font-size:16px;line-height:1.55;margin:0 0 2px;color:#c2cfdf}
+.kicker{margin:0 0 8px;letter-spacing:.15em;font-size:11px}
+h1,h2,h3{font:normal clamp(47px,5.3vw,76px)/1.03 var(--serif);letter-spacing:-.045em;margin:0}
+body:not(.index) h1{font-size:clamp(44px,4.1vw,62px)}
+h2{font-size:clamp(27px,2.6vw,37px);line-height:1.15;letter-spacing:-.03em}
+h3{font-size:24px;letter-spacing:-.015em}
+p{color:#bac9da}
+p strong,.message strong{color:var(--ink)}
+.controls,.box,.scope,.miss{border:1px solid var(--line);background:linear-gradient(120deg,#121f30,#0d1928);border-radius:12px}
+.controls{gap:22px;padding:13px 19px;align-items:center}
+.controls>label{width:14%}
+#play{min-width:190px}
+.scrub{flex:1;gap:14px}
+.scrub>div{flex:1}
+#clock{color:var(--ink);font-size:13px}
+input[type=range]{margin:0;appearance:none;display:block;width:100%;height:24px;background:transparent;padding:0;accent-color:var(--gold)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--gold) var(--ratio),#39485b var(--ratio));border-radius:3px}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--gold);width:14px;height:14px;border-radius:50%;margin-top:-5px;box-shadow:0 0 0 4px #f5ce8521}
+input[type=range]::-moz-range-track{height:4px;background:#39485b}
+input[type=range]::-moz-range-progress{background:var(--gold);height:4px}
+input[type=range]::-moz-range-thumb{border:0;background:var(--gold)}
+.legend{margin:22px 2px 12px;gap:8px;letter-spacing:.06em}
+.swatch{display:inline-block;width:7px;height:7px;background:var(--ice);border-radius:50%;vertical-align:1px}
+.gold{background:var(--gold)}.red{background:var(--red)}
+#panels,.explain,.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scope{padding:16px 18px 13px;min-width:0}
+.scope.chosen{background:linear-gradient(130deg,#122a31,#0c1b29);border-color:#426864}
+.scope-head{gap:11px;margin-bottom:13px}
+.code{border:1px solid #665949;background:#312e2a;padding:3px 7px;border-radius:50%}
+.scope-head h2{font-size:25px;margin-right:auto}
+.scope-head strong{color:var(--ice);font-size:23px;font-weight:500;line-height:1;white-space:nowrap}
+.scope-head small{font-size:14px;color:var(--soft)}
+.meta{font-size:10px;letter-spacing:.04em;margin-right:12px}
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.plate{position:relative;aspect-ratio:1.09;background:#06101d;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #283f53}
+.plate canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.plate:after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#020711a6,transparent 29%,transparent 66%,#020711cf)}
+.plateid,.count{position:absolute;left:8px;top:6px;z-index:1;color:#eff6ff;font-weight:600;text-shadow:0 1px 4px #000}
+.count{top:auto;left:auto;bottom:6px;right:7px;letter-spacing:.04em}
+.resolved .count{color:var(--ice)}
+.plate.active{box-shadow:0 0 0 2px var(--gold)}
+.trail{gap:8px;margin-top:12px}
+.steps{gap:4px}
+.steps span{font:11px/22px var(--mono);min-width:24px;text-align:center;background:#192538;color:#8394ac;border-radius:4px}
+.steps .taken{background:#2a4054;color:#d1e4f4}
+.steps .excess{color:var(--red);background:#452e32}
+.steps span:nth-child(5){margin-left:7px}
+.steps .latest{box-shadow:inset 0 0 0 1px var(--gold)}
+.waste{letter-spacing:0;font-size:10px}
+.statement{border-left:2px solid var(--gold);padding:3px 20px;font:clamp(20px,1.8vw,25px)/1.45 var(--serif);margin:26px 0 30px}
+.explain{padding:30px 0;border-top:1px solid var(--line);gap:7%}
+.explain .kicker{margin:0 0 15px}
+.minirow{gap:14px;margin:16px 0}
+.minirow span{width:83px}
+.track{position:relative;height:9px;background:#26364a;border-radius:3px;flex:1}
+.track i{display:block;height:100%;background:var(--ice);border-radius:3px}
+.track b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold)}
+footer{border-top:1px solid var(--line);padding:24px 0 42px;gap:16px;font-size:13px;color:var(--soft)}
+footer div{gap:20px}
+.next{font:20px var(--serif)}
+.settings{display:grid;grid-template-columns:1.1fr .9fr .9fr 1.1fr 1fr 1fr;gap:15px}
+.settings>label{width:auto}
+.game,.lab{padding:clamp(16px,2.2vw,32px)}
+.gamehead{margin-bottom:22px}
+#chips{gap:5px;align-self:center}
+#chips i{background:#354960;border-radius:3px;width:18px;height:29px}
+#chips .base{background:var(--soft)}
+#chips .tax{background:var(--red)}
+#chips .taken{background:var(--gold)}
+#tiles{gap:18px}
+.target{text-align:center}
+.target .plate{aspect-ratio:1.4}
+.target .plateid,.target .count{font-size:12px;left:12px;top:10px}
+.target .count{top:auto;left:auto;right:12px;bottom:10px}
+.target h3{margin-top:14px}
+.fact{font-size:13px;margin:6px 0 0}
+.adder{justify-content:center;gap:16px;margin-top:12px}
+output{font-size:18px;min-width:2em}
+.message{margin:22px 0;padding:15px 0;border:solid var(--line);border-width:1px 0;color:#d5dfeb}
+.actions>div{gap:8px}
+.actions #summary{letter-spacing:.03em}
+#review{margin-top:28px}
+#review .explain{border:0;padding:0}
+#review .kicker{margin-bottom:12px}
+#review p strong{white-space:nowrap}
+.tabs{gap:8px;margin:5px 0 14px}
+.tabs button{font-size:14px;flex:1;line-height:2.2;color:#c2cfdf;border:1px solid var(--line);background:#0f1b2c}
+.tabs span{font-family:var(--mono);margin-right:.55em;opacity:.7}
+.tabs [aria-pressed=true]{border-color:#917955;background:#2d2b29}
+.labtop{flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.labtop h2{font-size:clamp(26px,2.35vw,34px)}
+.fields{gap:12px;flex-wrap:wrap}
+.dash{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4%}
+.analysis{border-left:1px solid var(--line);padding:0 0 0 9%}
+.axis{margin-bottom:17px;font-size:10px}
+.chartrow{margin-bottom:15px}
+.chartrow .between{gap:10px;margin-bottom:6px}
+.chartrow span{margin-right:auto}
+.chartrow small,.linechart+p{color:var(--soft);font-size:12px}
+.chartrow strong{font-weight:500;width:38px;text-align:right}
+.chartrow.hit .track i{background:var(--gold)}
+.stats{gap:10px;margin:18px 0 22px}
+.stats>div{flex:1}
+dt{font-size:12px;color:var(--soft)}
+dd{margin:0;font:36px/1.3 var(--serif)}
+#finding{font:22px/1.45 var(--serif)}
+#account,#control{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+#account p{font-size:14px;margin:5px 0}
+#budgetLabel{font-size:14px;color:var(--ink)}
+#units{color:var(--gold);font-size:14px}
+#control .scrub{margin:6px 0 15px}
+.linechart{display:flex;gap:6px;height:65px;align-items:stretch;margin-bottom:28px}
+.linechart button{min-width:0;border:0;border-radius:0;flex:1;background:#172638;padding:0;position:relative}
+.linechart i{position:absolute;bottom:0;left:0;right:0;background:#485d77}
+.linechart [aria-pressed=true] i{background:var(--gold)}
+.linechart button:hover i{background:var(--ice)}
+.linechart span{position:absolute;top:103%;left:0;right:0;font:11px/21px var(--mono)}
+.linechart+p{margin:0}
+.miss{margin:10px 0 35px;padding:17px 24px}
+.miss summary{cursor:pointer;color:var(--gold)}
+.miss>p{max-width:80ch}
+@media(max-width:1050px){
+ .wrap{width:94%}header>p{max-width:340px;font-size:14px}.controls{gap:12px}.scope{padding:13px}.meta{margin-right:4px}.scope-head{gap:8px}.steps span{min-width:20px}
+ .plates{gap:5px}.scope-head h2{font-size:23px}.dash{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+}
+@media(max-width:890px){
+ header{align-items:start;flex-direction:column;gap:12px;padding:25px 0}header>p{max-width:60ch}
+ .brand small{display:none}.routes{gap:20px}.controls{flex-wrap:wrap}.controls>label{flex:1}.index .scrub{min-width:50%}
+ #panels{gap:10px}.meta{order:4;width:100%}.scope-head{flex-wrap:wrap;row-gap:5px}
+ .trail{flex-wrap:wrap}.waste{margin-left:auto}.steps span{min-width:16px}.legend{font-size:10px}
+ .settings{grid-template-columns:repeat(3,1fr)}#tiles{gap:12px}.target .plate{aspect-ratio:1}
+ .tabs button{font-size:13px;padding:8px 3px}.stats{gap:6px}dd{font-size:29px}#finding{font-size:19px}
+}
+@media(max-width:740px){
+ .wrap{width:92%}nav{height:auto;align-items:start;flex-direction:column;padding-top:12px}.brand small{display:inline}.brand{font-size:20px}
+ .routes{width:100%;justify-content:space-between;gap:8px}.routes a{height:46px;font-size:13px;gap:6px}
+ .kicker{font-size:10px}h1,body:not(.index) h1{font-size:clamp(37px,8.8vw,52px)}
+ header{padding:23px 0 20px}.controls{padding:14px;gap:10px}.index .scrub{order:-1;min-width:100%}#play{flex:1;min-width:68%;order:0}#reset{order:1}.index .controls label:not(#clock){min-width:42%;order:2}
+ #panels,.explain,.dash{grid-template-columns:minmax(0,1fr);gap:18px}
+ .scope-head{position:relative}.scope-head .meta{width:auto;order:0}.plate{aspect-ratio:1.2}.steps span{min-width:21px}
+ .legend,.actions,.gamehead,footer{flex-direction:column;align-items:stretch;gap:12px}.legend{gap:6px;margin:15px 0 11px}.statement{padding:0 14px}
+ footer{gap:24px}footer div{flex-wrap:wrap;gap:12px 17px}footer .next{order:-1}
+ .settings,.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}
+ #chips{align-self:stretch;gap:4px}#chips i{flex:1;height:14px}.target .plate{aspect-ratio:1.3}.target h3{font-size:20px;margin-top:10px}
+ .adder{gap:8px;margin-top:6px}.fact{font-size:12px}.message{font-size:14px;margin:16px 0}
+ .actions>div{justify-content:space-between}.actions button{padding:10px;min-height:44px}
+ .analysis{border-left:0;padding:22px 0 0;border-top:1px solid var(--line)}.labtop{margin-bottom:18px}
+ .fields{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields:has(label:not([hidden])){margin-top:4px}
+ .chartrow{font-size:14px}.tabs button{font-size:14px}.axis{letter-spacing:.05em;flex-wrap:wrap}.lab{padding:18px}
+}
+@media(max-width:485px){
+ .scope-head .meta{width:100%;order:4}.steps span{min-width:17px}.steps{gap:3px}.plate{aspect-ratio:.95}
+ .count{font-size:10px;bottom:3px;right:4px}.plateid{top:3px;left:5px}.steps span:nth-child(5){margin-left:4px}
+ .routes a{font-size:12px;gap:4px}.routes a b{font-size:10px}.target .plate{aspect-ratio:1.1}
+ .scope{padding:12px}.scrub{gap:9px}.waste{font-size:9px}.linechart{gap:3px}.chartrow small{font-size:11px}
+ .tabs button{font-size:12px}.chartrow .between{gap:4px}.analysis .kicker{letter-spacing:.07em}
+ .index .legend>span:last-child{font-size:9px;letter-spacing:0}.actions #summary{font-size:10px}
+}
+@media(max-width:369px){
+ .routes a b{display:none}.steps span{min-width:15px}.steps{gap:2px}.scope{padding:10px}
+ .adder{gap:3px}.legend,.axis{font-size:9px;letter-spacing:0}.actions button{font-size:12px;padding:7px}.tabs span{display:none}.chartrow .between{flex-wrap:wrap}.chartrow strong{width:auto}
+ .lab{padding:13px}.fields select,.settings select{padding:6px;font-size:12px}.stats dt{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#extra{margin-top:16px}
+#extra h2{font-size:clamp(24px,2.1vw,33px)}
+#extra p{margin:15px 0 0;font-size:14px;max-width:92ch}
+#cross table{width:100%;border-spacing:4px;table-layout:fixed}
+#cross th{font-weight:450;font-size:13px;color:var(--soft)}
+#cross th:first-child{text-align:left}
+#cross td button{width:100%;border-color:transparent;background:rgba(118,218,216,var(--shade));font-size:15px}
+#cross button[aria-pressed=true],#cross button:hover{border-color:var(--gold);color:var(--gold)}
+.scanplot{display:flex;gap:6px;align-items:stretch;height:115px;margin:0 0 32px}
+.scanplot button{position:relative;flex:1;border-color:transparent;padding:0;border-radius:4px 4px 0 0}
+.scanplot i{background:rgba(105,199,202,.3);inset:auto 0 0;position:absolute}
+.scanplot button[aria-pressed=true] i{background:#f4c98c4d}
+.scanplot b,.scanplot span{position:absolute;inset:auto 0 0;bottom:6px;font:13px var(--mono)}
+.scanplot span{bottom:-22px;color:var(--soft)}
+@media(max-width:720px){
+ #cross table{border-spacing:2px}#cross th span{display:none}#cross th:first-child{width:80px}
+ #cross th{font-size:12px}#cross td button{padding:0;font-size:12px}
+ .scanplot{gap:2px}.scanplot b{font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);margin:auto}
+ .scanplot span{font-size:11px}#extra{padding:12px}
+}
+
+</style>
+</head>
+<body class="intelligence">
+<div class="wrap">
+<nav aria-label="Demonstration pages">
+ <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="14"/><ellipse rx="20" ry="6" cx="20" cy="20" transform="rotate(-32 20 20)"/><path fill="currentColor" stroke="none" d="M20 1 Q21 19 31 20 Q21 21 20 39 Q19 21 9 20 Q19 19 20 1"/><circle cx="31.7" cy="12.5" r="2.3" fill="currentColor"/></svg>CAPE <small>Study &nbsp;04</small></a>
+ <div class="routes"><a href="index.html" ><b>01</b> Night shift</a><a href="allocation.html" ><b>02</b> Allocation</a><a href="intelligence.html" aria-current="page"><b>03</b> Intelligence</a></div>
+</nav>
+<header>
+ <div><div class="kicker">Four experiments</div><h1>The Architecture <em>of Intelligence</em></h1></div>
+ <p>How much could this agent deliver, and how much does it actually deliver? Change one constraint at a time.</p>
+</header>
+<noscript>This interactive study requires JavaScript. <a href="README.md">Read the mathematical derivation</a>.</noscript>
+<main>
+<div class="tabs" role="group" aria-label="Select an experiment">
+ <button data-tab="A"><span>A</span> Feedback cost</button>
+ <button data-tab="B"><span>B</span> Information</button>
+ <button data-tab="C"><span>C</span> Analysis</button>
+ <button data-tab="D"><span>D</span> Agents</button>
+</div>
+<section class="box lab">
+ <div class="between labtop">
+  <div><div id="labtag" class="kicker"></div><h2 id="labname"></h2></div>
+  <div class="fields">
+   <label>Sky<select id="distribution"><option value="paired">Paired</option><option value="mixed">Mixed</option></select></label>
+   <label>Evidence<select id="evidence"></select></label>
+   <label>Architecture<select id="arch"></select></label>
+   <label>Worker<select id="policy"></select></label>
+   <label>Analysis allowance<select id="cap"><option value="0">None</option><option value="1">One scan</option><option value="2" selected>Two scans</option></select></label>
+  </div>
+ </div>
+ <div class="dash">
+  <div>
+   <div class="between axis"><span>Mean resolved</span><span id="axisnote"></span></div>
+   <div id="chart"></div>
+   <div id="control">
+    <div class="between"><label for="budget" id="budgetLabel"></label><strong id="units"></strong></div>
+    <div class="scrub"><button class="square" id="less" aria-label="Decrease">−</button><input type="range" id="budget" min="0" max="12" value="4"><button id="more" class="square" aria-label="Increase">+</button></div>
+    <div id="curve"></div>
+   </div>
+  </div>
+  <aside class="analysis" aria-live="polite">
+   <p class="kicker" id="focus"></p>
+   <dl class="stats" id="reading"></dl>
+   <div id="finding"></div>
+   <div id="account"></div>
+  </aside>
+ </div>
+</section>
+<section id="extra" class="box lab" hidden>
+ <div class="between labtop">
+  <div><div class="kicker" id="compareTag"></div><h2 id="compareTitle"></h2></div>
+  <label id="lens">Compare<select id="measure"><option value="mean">Mean delivered</option><option value="gap">Allocation gap</option><option value="floor">Worst night</option><option value="waste">Redundant exposures</option></select></label>
+ </div>
+ <div id="cross"></div>
+ <p id="compareText"></p>
+</section>
+<div class="statement" id="coda"></div>
+<details class="miss">
+ <summary>Forecast review · The 12-tick miss</summary>
+ <p>The survey identifies three unfinished fields. They need 2, 4 and 6 more exposures in unknown order. We predicted 96 completions across 24 skies. Both the zero-scan and optional two-scan policies delivered 72.</p>
+ <p>Without a scan, each unfinished field receiving <em>x</em> follow-ups has at most <em>x</em>/6 probability of completion. Twelve ticks buy at most two additional objects on average. Giving four exposures to each unfinished field guarantees that outcome.</p>
+ <p>The <strong>best mean is three of four</strong>. Guessing the order of 2, 4 and 6 can still resolve all four on one of the six possible assignments. Two scans reveal the order before commitment but leave only ten exposure ticks. A free exact report lets the scheduler finish all four every time.</p>
+ <button id="see">Inspect this case →</button>
+</details>
+
+</main>
+<footer>
+ <div><a href="README.md">Mathematics</a><a href="PLAN.md">Protocol</a><a href="predictions.json">Forecast</a><a href="results.json">Results</a></div>
+ <a class="next" href="index.html">The Night Shift &nbsp; →</a>
+</footer>
+</div>
+<script>
+'use strict'
+// All allocations below are additional to the required four-field sweep.
+// A worker gets an entire information set, never the evaluator's private sky.
+const reports = ['none','count','ids','exact','history']
+const workers = ['cycle','finish','greedy','lookahead','optimal']
+const arms = ['A','B','C','D']
+const fields = [0,1,2,3]
+const zeros = () => [0,0,0,0]
+const sum = a => a.reduce((s,v) => s+v,0)
+function skies(family) {
+  const out = []
+  function perm(prefix,rest) {
+    if (!rest.length) out.push(prefix)
+    for (const v of new Set(rest)) {
+      const next=rest.slice()
+      next.splice(next.indexOf(v),1)
+      perm([...prefix,v],next)
+    }
+  }
+  perm([],family==='paired'?[1,1,3,3]:[1,3,5,7])
+  return out
+}
+
+function signal(sky,report) {
+  switch(report) {
+    case 'none': return '-'
+    case 'count': return String(sky.filter(t=>t===1).length)
+    case 'ids': return sky.map(t=>Number(t===1)).join('')
+    case 'exact': return sky.map(t=>t-1).join(',')
+    case 'history': return JSON.stringify(sky.map((t,i)=>[i,1,t===1,t-1]))
+    default: throw Error('Unknown report')
+  }
+}
+function split(group,key) {
+  const bins=new Map()
+  for (const s of group) {
+    const tag=key(s)
+    if (!bins.has(tag)) bins.set(tag,[])
+    bins.get(tag).push(s)
+  }
+  return [...bins.values()]
+}
+function resources(arm,report,k,fee=0) {
+  if (!arms.includes(arm) || !reports.includes(report) || !Number.isInteger(k) || k<0 ||
+      !Number.isInteger(fee) || fee<0) throw Error('Invalid setting')
+  const early = (arm==='B'||arm==='D') && report!=='none'
+  const cost = early ? fee : 0
+  if (cost>k) throw Error('Report costs more than available')
+  return {cost,slots:k-cost,early,view:arm==='D'?report:'none'}
+}
+function allocations(k) {
+  const vectors=[]
+  for(let a=k;a>=0;a--) for(let b=k-a;b>=0;b--) for(let c=k-a-b;c>=0;c--)
+    vectors.push([a,b,c,k-a-b-c])
+  return vectors
+}
+function mark(sky,x) {
+  let score=0,waste=0,partial=0
+  for(const i of fields) {
+    const n=1+x[i]
+    if (n>=sky[i]) {score++;waste+=n-sky[i]}
+    else partial+=n
+  }
+  return {score,waste,partial}
+}
+function summarize(group,x) {
+  const hist=[0,0,0,0,0]
+  let sum=0,waste=0
+  for (const sky of group) {
+    const m=mark(sky,x)
+    hist[m.score]++
+    sum+=m.score
+    waste+=m.waste
+  }
+  return {sum,waste,hist}
+}
+function best(group,k) {
+  // Descending lexicographic generation supplies the final tie break.
+  let winner
+  for (const x of allocations(k)) {
+    const s=summarize(group,x)
+    if (!winner||s.sum>winner.sum||(s.sum===winner.sum&&s.waste<winner.waste))
+      winner={x,...s}
+  }
+  return winner
+}
+function plan(group,k,agent) {
+  if (!group.length||!workers.includes(agent)) throw Error('Invalid decision')
+  if (agent==='optimal') {
+    const {x}=best(group,k)
+    return {x,order:x.flatMap((n,i)=>Array(n).fill(i))}
+  }
+  const x=zeros(),order=[]
+  const gain=(i,d)=>group.filter(s=>s[i]>x[i]+1 && s[i]<=x[i]+1+d).length
+  let next=0
+  while(order.length<k) {
+    const left=k-order.length
+    const active=fields.filter(i=>group.some(s=>s[i]>1+x[i]))
+    let chosen=active[0]??0,steps=1
+    if (active.length && agent==='cycle') chosen=active.find(i=>i>=next)??active[0]
+    if (active.length && agent==='greedy') {
+      let high=0
+      for(let d=1;d<=left;d++) for (const i of active) {
+        const n=gain(i,d)
+        if(n*steps>high*d) {high=n;steps=d;chosen=i}
+      }
+    }
+    if (active.length && agent==='lookahead') {
+      let high=-1
+      for (const i of active) {
+        let value=gain(i,1)
+        if(left>=2) {
+          x[i]++
+          value+=Math.max(...fields.map(j=>gain(j,1)))
+          x[i]--
+        }
+        if(value>high || (value===high && x[i]<x[chosen])) {chosen=i;high=value}
+      }
+    }
+    x[chosen]+=steps
+    for(let j=0;j<steps;j++) order.push(chosen)
+    next=(chosen+1)%4
+  }
+  return {x,order}
+}
+
+// Analysis may stop on different branches at different times. No hindsight.
+// At each node sums are over the same conditional group, so need no rounding.
+function diagnose(group,k,cap,forced=false,seen=[]) {
+  if (forced && cap>k) return null
+  const stop=()=> {
+    const {sum,x}=best(group,k)
+    return {sum,scans:0,x}
+  }
+  if(k===0||cap===0) return stop()
+  const i=fields.find(j=>!seen.includes(j)&&group.every(s=>s[j]>1))
+  const children=split(group,s=>s[i]).map(bin=>({
+    need:bin[0][i]-1,n:bin.length,...diagnose(bin,k-1,cap-1,forced,[...seen,i])
+  }))
+  const scan={sum:sum(children.map(c=>c.sum)),scans:group.length+sum(children.map(c=>c.scans)),i,children}
+  if(forced) return scan
+  const now=stop()
+  return scan.sum>now.sum ? scan : now
+}
+
+;
+
+;
+const record={"seal":"06658642a5b81f40ca0c3a60364b3af714d00afc873312a8a8b5f4a0dbc3757c","grid":{"paired":{"none":[{"groups":1,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":0,"hist":[0,0,6,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":12,"waste":3,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":3,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":3,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":3,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":3,"hist":[0,0,6,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":12,"waste":6,"hist":[0,0,6,0,0]},"finish":{"sum":15,"waste":6,"hist":[0,0,3,3,0]},"greedy":{"sum":15,"waste":6,"hist":[0,0,3,3,0]},"lookahead":{"sum":15,"waste":6,"hist":[0,0,3,3,0]},"optimal":{"sum":15,"waste":6,"hist":[0,0,3,3,0]}}},{"groups":1,"agents":{"cycle":{"sum":12,"waste":9,"hist":[0,0,6,0,0]},"finish":{"sum":15,"waste":9,"hist":[0,0,3,3,0]},"greedy":{"sum":15,"waste":9,"hist":[0,0,3,3,0]},"lookahead":{"sum":15,"waste":9,"hist":[0,0,3,3,0]},"optimal":{"sum":15,"waste":9,"hist":[0,0,3,3,0]}}},{"groups":1,"agents":{"cycle":{"sum":12,"waste":12,"hist":[0,0,6,0,0]},"finish":{"sum":18,"waste":12,"hist":[0,0,1,4,1]},"greedy":{"sum":18,"waste":12,"hist":[0,0,1,4,1]},"lookahead":{"sum":18,"waste":12,"hist":[0,0,1,4,1]},"optimal":{"sum":18,"waste":12,"hist":[0,0,1,4,1]}}},{"groups":1,"agents":{"cycle":{"sum":15,"waste":15,"hist":[0,0,3,3,0]},"finish":{"sum":18,"waste":15,"hist":[0,0,1,4,1]},"greedy":{"sum":18,"waste":15,"hist":[0,0,1,4,1]},"lookahead":{"sum":18,"waste":15,"hist":[0,0,1,4,1]},"optimal":{"sum":18,"waste":15,"hist":[0,0,1,4,1]}}},{"groups":1,"agents":{"cycle":{"sum":18,"waste":18,"hist":[0,0,1,4,1]},"finish":{"sum":21,"waste":18,"hist":[0,0,0,3,3]},"greedy":{"sum":21,"waste":18,"hist":[0,0,0,3,3]},"lookahead":{"sum":21,"waste":18,"hist":[0,0,0,3,3]},"optimal":{"sum":21,"waste":18,"hist":[0,0,0,3,3]}}},{"groups":1,"agents":{"cycle":{"sum":21,"waste":21,"hist":[0,0,0,3,3]},"finish":{"sum":21,"waste":21,"hist":[0,0,0,3,3]},"greedy":{"sum":21,"waste":21,"hist":[0,0,0,3,3]},"lookahead":{"sum":21,"waste":21,"hist":[0,0,0,3,3]},"optimal":{"sum":21,"waste":21,"hist":[0,0,0,3,3]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":24,"hist":[0,0,0,0,6]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":30,"hist":[0,0,0,0,6]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":36,"hist":[0,0,0,0,6]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":42,"hist":[0,0,0,0,6]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":48,"hist":[0,0,0,0,6]}}}],"count":[{"groups":1,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":0,"hist":[0,0,6,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":12,"waste":3,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":3,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":3,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":3,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":3,"hist":[0,0,6,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":12,"waste":6,"hist":[0,0,6,0,0]},"finish":{"sum":15,"waste":6,"hist":[0,0,3,3,0]},"greedy":{"sum":15,"waste":6,"hist":[0,0,3,3,0]},"lookahead":{"sum":15,"waste":6,"hist":[0,0,3,3,0]},"optimal":{"sum":15,"waste":6,"hist":[0,0,3,3,0]}}},{"groups":1,"agents":{"cycle":{"sum":12,"waste":9,"hist":[0,0,6,0,0]},"finish":{"sum":15,"waste":9,"hist":[0,0,3,3,0]},"greedy":{"sum":15,"waste":9,"hist":[0,0,3,3,0]},"lookahead":{"sum":15,"waste":9,"hist":[0,0,3,3,0]},"optimal":{"sum":15,"waste":9,"hist":[0,0,3,3,0]}}},{"groups":1,"agents":{"cycle":{"sum":12,"waste":12,"hist":[0,0,6,0,0]},"finish":{"sum":18,"waste":12,"hist":[0,0,1,4,1]},"greedy":{"sum":18,"waste":12,"hist":[0,0,1,4,1]},"lookahead":{"sum":18,"waste":12,"hist":[0,0,1,4,1]},"optimal":{"sum":18,"waste":12,"hist":[0,0,1,4,1]}}},{"groups":1,"agents":{"cycle":{"sum":15,"waste":15,"hist":[0,0,3,3,0]},"finish":{"sum":18,"waste":15,"hist":[0,0,1,4,1]},"greedy":{"sum":18,"waste":15,"hist":[0,0,1,4,1]},"lookahead":{"sum":18,"waste":15,"hist":[0,0,1,4,1]},"optimal":{"sum":18,"waste":15,"hist":[0,0,1,4,1]}}},{"groups":1,"agents":{"cycle":{"sum":18,"waste":18,"hist":[0,0,1,4,1]},"finish":{"sum":21,"waste":18,"hist":[0,0,0,3,3]},"greedy":{"sum":21,"waste":18,"hist":[0,0,0,3,3]},"lookahead":{"sum":21,"waste":18,"hist":[0,0,0,3,3]},"optimal":{"sum":21,"waste":18,"hist":[0,0,0,3,3]}}},{"groups":1,"agents":{"cycle":{"sum":21,"waste":21,"hist":[0,0,0,3,3]},"finish":{"sum":21,"waste":21,"hist":[0,0,0,3,3]},"greedy":{"sum":21,"waste":21,"hist":[0,0,0,3,3]},"lookahead":{"sum":21,"waste":21,"hist":[0,0,0,3,3]},"optimal":{"sum":21,"waste":21,"hist":[0,0,0,3,3]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":24,"hist":[0,0,0,0,6]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":30,"hist":[0,0,0,0,6]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":36,"hist":[0,0,0,0,6]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":42,"hist":[0,0,0,0,6]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":48,"hist":[0,0,0,0,6]}}}],"ids":[{"groups":6,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":0,"hist":[0,0,6,0,0]}}},{"groups":6,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":0,"hist":[0,0,6,0,0]}}},{"groups":6,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"greedy":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"lookahead":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"optimal":{"sum":18,"waste":0,"hist":[0,0,0,6,0]}}},{"groups":6,"agents":{"cycle":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"finish":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"greedy":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"lookahead":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"optimal":{"sum":18,"waste":0,"hist":[0,0,0,6,0]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":0,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":6,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":12,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":18,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":24,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":30,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":36,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":42,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":48,"hist":[0,0,0,0,6]}}}],"exact":[{"groups":6,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":0,"hist":[0,0,6,0,0]}}},{"groups":6,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":0,"hist":[0,0,6,0,0]}}},{"groups":6,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"greedy":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"lookahead":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"optimal":{"sum":18,"waste":0,"hist":[0,0,0,6,0]}}},{"groups":6,"agents":{"cycle":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"finish":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"greedy":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"lookahead":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"optimal":{"sum":18,"waste":0,"hist":[0,0,0,6,0]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":0,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":6,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":12,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":18,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":24,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":30,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":36,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":42,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":48,"hist":[0,0,0,0,6]}}}],"history":[{"groups":6,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":0,"hist":[0,0,6,0,0]}}},{"groups":6,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"greedy":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"lookahead":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"optimal":{"sum":12,"waste":0,"hist":[0,0,6,0,0]}}},{"groups":6,"agents":{"cycle":{"sum":12,"waste":0,"hist":[0,0,6,0,0]},"finish":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"greedy":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"lookahead":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"optimal":{"sum":18,"waste":0,"hist":[0,0,0,6,0]}}},{"groups":6,"agents":{"cycle":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"finish":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"greedy":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"lookahead":{"sum":18,"waste":0,"hist":[0,0,0,6,0]},"optimal":{"sum":18,"waste":0,"hist":[0,0,0,6,0]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":0,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":0,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":6,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":6,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":12,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":12,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":18,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":18,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":24,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":24,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":30,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":30,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":36,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":36,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":42,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":42,"hist":[0,0,0,0,6]}}},{"groups":6,"agents":{"cycle":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"finish":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"greedy":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"lookahead":{"sum":24,"waste":48,"hist":[0,0,0,0,6]},"optimal":{"sum":24,"waste":48,"hist":[0,0,0,0,6]}}}]},"mixed":{"none":[{"groups":1,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":0,"hist":[0,24,0,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":6,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":6,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":6,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":6,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":6,"hist":[0,24,0,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":12,"hist":[0,24,0,0,0]},"finish":{"sum":30,"waste":12,"hist":[0,18,6,0,0]},"greedy":{"sum":30,"waste":12,"hist":[0,18,6,0,0]},"lookahead":{"sum":30,"waste":12,"hist":[0,18,6,0,0]},"optimal":{"sum":30,"waste":12,"hist":[0,18,6,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":18,"hist":[0,24,0,0,0]},"finish":{"sum":30,"waste":24,"hist":[0,18,6,0,0]},"greedy":{"sum":30,"waste":24,"hist":[0,18,6,0,0]},"lookahead":{"sum":30,"waste":18,"hist":[0,18,6,0,0]},"optimal":{"sum":30,"waste":18,"hist":[0,18,6,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":24,"hist":[0,24,0,0,0]},"finish":{"sum":36,"waste":36,"hist":[0,12,12,0,0]},"greedy":{"sum":36,"waste":36,"hist":[0,12,12,0,0]},"lookahead":{"sum":36,"waste":24,"hist":[0,12,12,0,0]},"optimal":{"sum":36,"waste":24,"hist":[0,12,12,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":30,"waste":30,"hist":[0,18,6,0,0]},"finish":{"sum":36,"waste":54,"hist":[0,12,12,0,0]},"greedy":{"sum":36,"waste":54,"hist":[0,12,12,0,0]},"lookahead":{"sum":36,"waste":30,"hist":[0,12,12,0,0]},"optimal":{"sum":36,"waste":30,"hist":[0,12,12,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":36,"waste":36,"hist":[0,12,12,0,0]},"finish":{"sum":42,"waste":72,"hist":[0,6,18,0,0]},"greedy":{"sum":42,"waste":72,"hist":[0,6,18,0,0]},"lookahead":{"sum":42,"waste":36,"hist":[0,6,18,0,0]},"optimal":{"sum":42,"waste":36,"hist":[0,6,18,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":42,"waste":42,"hist":[0,6,18,0,0]},"finish":{"sum":42,"waste":78,"hist":[0,6,18,0,0]},"greedy":{"sum":42,"waste":78,"hist":[0,6,18,0,0]},"lookahead":{"sum":42,"waste":42,"hist":[0,6,18,0,0]},"optimal":{"sum":42,"waste":42,"hist":[0,6,18,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":48,"hist":[0,0,24,0,0]},"finish":{"sum":48,"waste":84,"hist":[0,4,16,4,0]},"greedy":{"sum":48,"waste":84,"hist":[0,4,16,4,0]},"lookahead":{"sum":48,"waste":48,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":48,"hist":[0,0,24,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":60,"hist":[0,0,24,0,0]},"finish":{"sum":48,"waste":96,"hist":[0,4,16,4,0]},"greedy":{"sum":48,"waste":96,"hist":[0,4,16,4,0]},"lookahead":{"sum":48,"waste":60,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":60,"hist":[0,0,24,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":72,"hist":[0,0,24,0,0]},"finish":{"sum":54,"waste":108,"hist":[0,2,14,8,0]},"greedy":{"sum":54,"waste":108,"hist":[0,2,14,8,0]},"lookahead":{"sum":54,"waste":72,"hist":[0,0,18,6,0]},"optimal":{"sum":54,"waste":72,"hist":[0,0,18,6,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":84,"hist":[0,0,24,0,0]},"finish":{"sum":54,"waste":126,"hist":[0,2,14,8,0]},"greedy":{"sum":54,"waste":126,"hist":[0,2,14,8,0]},"lookahead":{"sum":54,"waste":84,"hist":[0,0,18,6,0]},"optimal":{"sum":54,"waste":84,"hist":[0,0,18,6,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":96,"hist":[0,0,24,0,0]},"finish":{"sum":60,"waste":144,"hist":[0,0,12,12,0]},"greedy":{"sum":60,"waste":144,"hist":[0,0,12,12,0]},"lookahead":{"sum":60,"waste":96,"hist":[0,0,12,12,0]},"optimal":{"sum":60,"waste":96,"hist":[0,0,12,12,0]}}}],"count":[{"groups":1,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":0,"hist":[0,24,0,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":6,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":6,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":6,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":6,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":6,"hist":[0,24,0,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":12,"hist":[0,24,0,0,0]},"finish":{"sum":30,"waste":12,"hist":[0,18,6,0,0]},"greedy":{"sum":30,"waste":12,"hist":[0,18,6,0,0]},"lookahead":{"sum":30,"waste":12,"hist":[0,18,6,0,0]},"optimal":{"sum":30,"waste":12,"hist":[0,18,6,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":18,"hist":[0,24,0,0,0]},"finish":{"sum":30,"waste":24,"hist":[0,18,6,0,0]},"greedy":{"sum":30,"waste":24,"hist":[0,18,6,0,0]},"lookahead":{"sum":30,"waste":18,"hist":[0,18,6,0,0]},"optimal":{"sum":30,"waste":18,"hist":[0,18,6,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":24,"waste":24,"hist":[0,24,0,0,0]},"finish":{"sum":36,"waste":36,"hist":[0,12,12,0,0]},"greedy":{"sum":36,"waste":36,"hist":[0,12,12,0,0]},"lookahead":{"sum":36,"waste":24,"hist":[0,12,12,0,0]},"optimal":{"sum":36,"waste":24,"hist":[0,12,12,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":30,"waste":30,"hist":[0,18,6,0,0]},"finish":{"sum":36,"waste":54,"hist":[0,12,12,0,0]},"greedy":{"sum":36,"waste":54,"hist":[0,12,12,0,0]},"lookahead":{"sum":36,"waste":30,"hist":[0,12,12,0,0]},"optimal":{"sum":36,"waste":30,"hist":[0,12,12,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":36,"waste":36,"hist":[0,12,12,0,0]},"finish":{"sum":42,"waste":72,"hist":[0,6,18,0,0]},"greedy":{"sum":42,"waste":72,"hist":[0,6,18,0,0]},"lookahead":{"sum":42,"waste":36,"hist":[0,6,18,0,0]},"optimal":{"sum":42,"waste":36,"hist":[0,6,18,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":42,"waste":42,"hist":[0,6,18,0,0]},"finish":{"sum":42,"waste":78,"hist":[0,6,18,0,0]},"greedy":{"sum":42,"waste":78,"hist":[0,6,18,0,0]},"lookahead":{"sum":42,"waste":42,"hist":[0,6,18,0,0]},"optimal":{"sum":42,"waste":42,"hist":[0,6,18,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":48,"hist":[0,0,24,0,0]},"finish":{"sum":48,"waste":84,"hist":[0,4,16,4,0]},"greedy":{"sum":48,"waste":84,"hist":[0,4,16,4,0]},"lookahead":{"sum":48,"waste":48,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":48,"hist":[0,0,24,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":60,"hist":[0,0,24,0,0]},"finish":{"sum":48,"waste":96,"hist":[0,4,16,4,0]},"greedy":{"sum":48,"waste":96,"hist":[0,4,16,4,0]},"lookahead":{"sum":48,"waste":60,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":60,"hist":[0,0,24,0,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":72,"hist":[0,0,24,0,0]},"finish":{"sum":54,"waste":108,"hist":[0,2,14,8,0]},"greedy":{"sum":54,"waste":108,"hist":[0,2,14,8,0]},"lookahead":{"sum":54,"waste":72,"hist":[0,0,18,6,0]},"optimal":{"sum":54,"waste":72,"hist":[0,0,18,6,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":84,"hist":[0,0,24,0,0]},"finish":{"sum":54,"waste":126,"hist":[0,2,14,8,0]},"greedy":{"sum":54,"waste":126,"hist":[0,2,14,8,0]},"lookahead":{"sum":54,"waste":84,"hist":[0,0,18,6,0]},"optimal":{"sum":54,"waste":84,"hist":[0,0,18,6,0]}}},{"groups":1,"agents":{"cycle":{"sum":48,"waste":96,"hist":[0,0,24,0,0]},"finish":{"sum":60,"waste":144,"hist":[0,0,12,12,0]},"greedy":{"sum":60,"waste":144,"hist":[0,0,12,12,0]},"lookahead":{"sum":60,"waste":96,"hist":[0,0,12,12,0]},"optimal":{"sum":60,"waste":96,"hist":[0,0,12,12,0]}}}],"ids":[{"groups":4,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":0,"hist":[0,24,0,0,0]}}},{"groups":4,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":0,"hist":[0,24,0,0,0]}}},{"groups":4,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"greedy":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"lookahead":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"optimal":{"sum":32,"waste":0,"hist":[0,16,8,0,0]}}},{"groups":4,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":32,"waste":8,"hist":[0,16,8,0,0]},"greedy":{"sum":32,"waste":8,"hist":[0,16,8,0,0]},"lookahead":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"optimal":{"sum":32,"waste":0,"hist":[0,16,8,0,0]}}},{"groups":4,"agents":{"cycle":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"finish":{"sum":40,"waste":16,"hist":[0,8,16,0,0]},"greedy":{"sum":40,"waste":16,"hist":[0,8,16,0,0]},"lookahead":{"sum":40,"waste":0,"hist":[0,8,16,0,0]},"optimal":{"sum":40,"waste":0,"hist":[0,8,16,0,0]}}},{"groups":4,"agents":{"cycle":{"sum":40,"waste":0,"hist":[0,8,16,0,0]},"finish":{"sum":40,"waste":32,"hist":[0,8,16,0,0]},"greedy":{"sum":40,"waste":32,"hist":[0,8,16,0,0]},"lookahead":{"sum":40,"waste":0,"hist":[0,8,16,0,0]},"optimal":{"sum":40,"waste":0,"hist":[0,8,16,0,0]}}},{"groups":4,"agents":{"cycle":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"finish":{"sum":48,"waste":48,"hist":[0,0,24,0,0]},"greedy":{"sum":48,"waste":48,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":0,"hist":[0,0,24,0,0]}}},{"groups":4,"agents":{"cycle":{"sum":48,"waste":8,"hist":[0,0,24,0,0]},"finish":{"sum":48,"waste":48,"hist":[0,0,24,0,0]},"greedy":{"sum":48,"waste":48,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":8,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":8,"hist":[0,0,24,0,0]}}},{"groups":4,"agents":{"cycle":{"sum":48,"waste":16,"hist":[0,0,24,0,0]},"finish":{"sum":56,"waste":48,"hist":[0,0,16,8,0]},"greedy":{"sum":56,"waste":48,"hist":[0,0,16,8,0]},"lookahead":{"sum":56,"waste":16,"hist":[0,0,16,8,0]},"optimal":{"sum":56,"waste":16,"hist":[0,0,16,8,0]}}},{"groups":4,"agents":{"cycle":{"sum":48,"waste":24,"hist":[0,0,24,0,0]},"finish":{"sum":56,"waste":56,"hist":[0,0,16,8,0]},"greedy":{"sum":56,"waste":56,"hist":[0,0,16,8,0]},"lookahead":{"sum":56,"waste":24,"hist":[0,0,16,8,0]},"optimal":{"sum":56,"waste":24,"hist":[0,0,16,8,0]}}},{"groups":4,"agents":{"cycle":{"sum":56,"waste":32,"hist":[0,0,16,8,0]},"finish":{"sum":64,"waste":64,"hist":[0,0,8,16,0]},"greedy":{"sum":64,"waste":64,"hist":[0,0,8,16,0]},"lookahead":{"sum":64,"waste":32,"hist":[0,0,8,16,0]},"optimal":{"sum":64,"waste":32,"hist":[0,0,8,16,0]}}},{"groups":4,"agents":{"cycle":{"sum":64,"waste":40,"hist":[0,0,8,16,0]},"finish":{"sum":64,"waste":80,"hist":[0,0,8,16,0]},"greedy":{"sum":64,"waste":80,"hist":[0,0,8,16,0]},"lookahead":{"sum":64,"waste":40,"hist":[0,0,8,16,0]},"optimal":{"sum":64,"waste":40,"hist":[0,0,8,16,0]}}},{"groups":4,"agents":{"cycle":{"sum":72,"waste":48,"hist":[0,0,0,24,0]},"finish":{"sum":72,"waste":96,"hist":[0,0,0,24,0]},"greedy":{"sum":72,"waste":96,"hist":[0,0,0,24,0]},"lookahead":{"sum":72,"waste":48,"hist":[0,0,0,24,0]},"optimal":{"sum":72,"waste":48,"hist":[0,0,0,24,0]}}}],"exact":[{"groups":24,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":0,"hist":[0,24,0,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":0,"hist":[0,24,0,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"greedy":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":0,"hist":[0,0,24,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"greedy":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":0,"hist":[0,0,24,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"finish":{"sum":40,"waste":0,"hist":[0,8,16,0,0]},"greedy":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":0,"hist":[0,0,24,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":40,"waste":0,"hist":[0,8,16,0,0]},"finish":{"sum":40,"waste":0,"hist":[0,8,16,0,0]},"greedy":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":0,"hist":[0,0,24,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"finish":{"sum":56,"waste":0,"hist":[0,0,16,8,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"finish":{"sum":56,"waste":0,"hist":[0,0,16,8,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":56,"waste":0,"hist":[0,0,16,8,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"finish":{"sum":64,"waste":0,"hist":[0,0,8,16,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":60,"waste":0,"hist":[0,0,12,12,0]},"finish":{"sum":64,"waste":0,"hist":[0,0,8,16,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"finish":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"finish":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":96,"waste":0,"hist":[0,0,0,0,24]},"finish":{"sum":96,"waste":0,"hist":[0,0,0,0,24]},"greedy":{"sum":96,"waste":0,"hist":[0,0,0,0,24]},"lookahead":{"sum":96,"waste":0,"hist":[0,0,0,0,24]},"optimal":{"sum":96,"waste":0,"hist":[0,0,0,0,24]}}}],"history":[{"groups":24,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":0,"hist":[0,24,0,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"greedy":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"lookahead":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"optimal":{"sum":24,"waste":0,"hist":[0,24,0,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"greedy":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":0,"hist":[0,0,24,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":24,"waste":0,"hist":[0,24,0,0,0]},"finish":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"greedy":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":0,"hist":[0,0,24,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":32,"waste":0,"hist":[0,16,8,0,0]},"finish":{"sum":40,"waste":0,"hist":[0,8,16,0,0]},"greedy":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":0,"hist":[0,0,24,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":40,"waste":0,"hist":[0,8,16,0,0]},"finish":{"sum":40,"waste":0,"hist":[0,8,16,0,0]},"greedy":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":48,"waste":0,"hist":[0,0,24,0,0]}}},{"groups":24,"agents":{"cycle":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"finish":{"sum":56,"waste":0,"hist":[0,0,16,8,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"finish":{"sum":56,"waste":0,"hist":[0,0,16,8,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":56,"waste":0,"hist":[0,0,16,8,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":48,"waste":0,"hist":[0,0,24,0,0]},"finish":{"sum":64,"waste":0,"hist":[0,0,8,16,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":60,"waste":0,"hist":[0,0,12,12,0]},"finish":{"sum":64,"waste":0,"hist":[0,0,8,16,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"finish":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"finish":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"greedy":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"lookahead":{"sum":72,"waste":0,"hist":[0,0,0,24,0]},"optimal":{"sum":72,"waste":0,"hist":[0,0,0,24,0]}}},{"groups":24,"agents":{"cycle":{"sum":96,"waste":0,"hist":[0,0,0,0,24]},"finish":{"sum":96,"waste":0,"hist":[0,0,0,0,24]},"greedy":{"sum":96,"waste":0,"hist":[0,0,0,0,24]},"lookahead":{"sum":96,"waste":0,"hist":[0,0,0,0,24]},"optimal":{"sum":96,"waste":0,"hist":[0,0,0,0,24]}}}]}},"diagnosis":[{"optional":[[24,0],[24,0],[24,0]],"forced":[[24,0],null,null]},{"optional":[[24,0],[24,0],[24,0]],"forced":[[24,0],[24,24],null]},{"optional":[[32,0],[32,0],[32,0]],"forced":[[32,0],[24,24],[24,48]]},{"optional":[[32,0],[40,24],[40,24]],"forced":[[32,0],[40,24],[24,48]]},{"optional":[[40,0],[40,0],[48,40]],"forced":[[40,0],[40,24],[48,48]]},{"optional":[[40,0],[48,24],[48,24]],"forced":[[40,0],[48,24],[48,48]]},{"optional":[[48,0],[48,0],[48,0]],"forced":[[48,0],[48,24],[48,48]]},{"optional":[[48,0],[60,24],[60,24]],"forced":[[48,0],[60,24],[48,48]]},{"optional":[[56,0],[60,24],[72,48]],"forced":[[56,0],[60,24],[72,48]]},{"optional":[[56,0],[72,24],[72,24]],"forced":[[56,0],[72,24],[72,48]]},{"optional":[[64,0],[72,24],[72,24]],"forced":[[64,0],[72,24],[72,48]]},{"optional":[[64,0],[72,24],[72,24]],"forced":[[64,0],[72,24],[72,48]]},{"optional":[[72,0],[72,0],[72,0]],"forced":[[72,0],[72,24],[72,48]]}],"observed":{"primary":{"nights":6,"allocations":35,"blindPairHistogram":[0,0,1,4,1],"cycleMean":[2,2,2,4],"bestMean":[3,3,3,4],"gap":[1,1,1,0],"interaction":2},"price":{"mandatoryMean":[4,3,3,2,2],"optionalMean":[4,3,3,3,3],"mandatoryFloor":[4,3,3,2,2],"blindFloor":2},"information":{"pairedGroups":[1,1,6,6,6],"mixedGroups":[1,1,4,24,24],"mixedAtTwoSums":[30,30,32,48,48],"countEqualsNone":true,"historyEqualsExact":true,"pairedIdsEqualExact":true},"reasoning":{"at":[2,3,4,12],"forcedSums":[[32,24,24],[32,40,24],[40,40,48],[72,72,72]],"optionalPairsAtCapTwo":[[32,0],[40,24],[48,40],[72,0]]},"agents":{"pairedBlindAtFourSums":[12,18,18,18,18],"pairedAdaptiveAtFourSums":[24,24,24,24,24],"mixedExactAtSixSums":[48,56,72,48,72]}}};
+;
+const $=selector=>document.querySelector(selector)
+const all=selector=>[...document.querySelectorAll(selector)]
+const show=n=>Number(n.toFixed(2)).toString()
+const armNames={A:'Blind',B:'Informed',C:'Flexible',D:'Adaptive'}
+const fieldNames=['Spiral','Veil','Ring','Cluster']
+const ruleNames={cycle:'Cycle',finish:'Finish',greedy:'Greedy',lookahead:'Lookahead',optimal:'Optimal'}
+const reportNames={none:'No report',count:'Count only',ids:'Identities',exact:'Exact needs',history:'Full history'}
+const options=(keys,labels,selected)=>keys.map(k=>`<option value="${k}" ${k===selected?'selected':''}>${labels[k]}</option>`).join('')
+const digit=i=>String(i).padStart(2,'0')
+const letter=i=>'ABCD'[i]
+function describe(arm,report){
+  const timing=report==='none'?'No report':arm==='A'||arm==='C'?'Dawn report':'Early report'
+  return timing+' · '+(arm==='A'||arm==='B'?'Locked':'Open')
+}
+function paint(canvas,i,clarity) {
+  const box=canvas.getBoundingClientRect()
+  const scale=Math.min(window.devicePixelRatio||1,2)
+  const w=Math.round(box.width*scale),h=Math.round(box.height*scale)
+  if(!w||!h)return
+  const stamp=[w,h,i,clarity].join('/')
+  if (canvas.dataset.stamp===stamp)return
+  canvas.width=w
+  canvas.height=h
+  canvas.dataset.stamp=stamp
+  drawSky(canvas,i,clarity)
+}
+function resizePaint(fn) {
+  let r=0
+  window.addEventListener('resize',()=>{cancelAnimationFrame(r);r=requestAnimationFrame(fn)})
+}
+function gauge(selector) {
+  const el=$(selector)
+  el.style.setProperty('--ratio',((+el.value-Number(el.min))/(Number(el.max)-el.min)*100)+'%')
+}
+function effort(name,n) {
+  return `<div><dt>${name}</dt><dd>${n}</dd></div>`
+}
+
+;
+const slider=$('#budget')
+const tabKeys=['A','B','C','D']
+const names=['What is a report worth?','How much must you know?','When should you stop analyzing?','Who uses the opportunity?']
+const defaultBudgets={A:1,B:2,C:4,D:4}
+let tab='A'
+const countOf=f=>f==='paired'?6:24
+const floorOf=m=>m.hist.findIndex(n=>n>0)
+const col=(label,value,detail,accent=false)=>({label,value,detail,accent})
+const chartRows=rows=>rows.map(o=>`<div class="chartrow ${o.accent?'hit':''}"><div class="between"><span>${o.label}</span><small>${o.detail}</small><strong>${o.value==null?'—':show(o.value)}</strong></div><div class="track"><i style="width:${(o.value||0)*25}%"></i></div></div>`).join('')
+const metric=(name,n)=>effort(name,show(n))
+function research(k) {
+  const family=tab==='C'?'mixed':tab==='A'?'paired':$('#distribution').value
+  const N=countOf(family)
+  const m=record.grid[family]
+  const config=$('#evidence').value
+  const arm=$('#arch').value,policy=$('#policy').value
+  const view=resources(arm,config,k).view
+  const via=(r,agent='optimal',n=k)=>m[r][n].agents[agent]
+  const mean=s=>s.sum/N
+  const score=(r,agent,n)=>mean(via(r,agent,n))
+  const choice=+$('#cap').value
+  let rows,tag,focus,metrics,explanation,account='',curve,coda
+  if(tab==='A'){
+    const paid=via('ids','optimal',4-k),blind=via('none','optimal',4)
+    const prefer=mean(paid)>mean(blind)||(mean(paid)===mean(blind)&&floorOf(paid)>floorOf(blind))
+    const take=prefer?paid:blind
+    const item=(name,m,em)=>col(name,mean(m),'worst night · '+floorOf(m),em)
+    tag='Paired sky · 8 ticks · Optimal'
+    rows=[item('At dawn',blind),item('Early, locked',via('none','optimal',4-k)),item('Early, open',paid,true),item('Optional report',take)]
+    focus='Early report · Open schedule'
+    metrics=metric('Mean',mean(paid))+metric('Worst',floorOf(paid))+metric('Fee',k)
+    explanation=k===0?'Free identities let the scheduler finish every object. A blind schedule averages three and can finish as few as two.':k<3?'The blind and adaptive plans both average three. Paying still protects a third completion on the worst night. Which guarantee matters to you?':'The fee leaves too little time to finish either faint object. A planner allowed to decline the report can still average three.'
+    account=`<b>Optional decision</b><p>${prefer?'Buy the report':'Decline the report'}. Choose before seeing the sky. Break equal means by the higher minimum.</p>`
+    coda='An early report has a price. <em>Keeping the choice to decline it</em> protects the old route.'
+    curve=n=>score('ids','optimal',4-n)
+  } else if(tab==='B'){
+    tag=(family==='paired'?'Paired':'Mixed')+' sky · Adaptive · Optimal'
+    rows=reports.map(r=>col(reportNames[r],score(r),m[r][k].groups+' signal'+(m[r][k].groups>1?'s':''),r==='ids'))
+    focus='Beyond identities'
+    metrics=metric('IDs',score('ids'))+metric('Exact',score('exact'))+metric('Gain',score('exact')-score('ids'))
+    explanation=family==='paired'?'Here unfinished always means two more exposures. Identifying the completed fields already tells you everything the exact report would say.':score('exact')>score('ids')?'Only one field is already complete. The others need 2, 4 and 6 more exposures. Knowing which is which changes the best allocation at this deadline.':'The identities leave the remaining needs ambiguous. At this deadline a more detailed report cannot raise the best mean.'
+    account='<b>What counts as a signal?</b><p>One distinct report the scheduler can receive. Every sky has the same initial completion count. A full history here adds no distinctions to exact needs.</p>'
+    coda='A useful report distinguishes cases that call for <em>different decisions</em>. All five reports are free here.'
+    curve=n=>score('ids','optimal',n)
+  } else if(tab==='C'){
+    tag='Mixed sky · Adaptive · Identities'
+    const sample=record.diagnosis[k],best=sample.optional[choice],fixed=sample.forced
+    const scans=best[1]/N
+    rows=fixed.map((pair,i)=>col(['No analysis','Force one scan','Force two scans'][i],pair?pair[0]/N:null,pair?(k-i)+' follow-ups':'infeasible'))
+    rows.push(col('Stop or scan',best[0]/N,'cap · '+choice,true))
+    focus='Optional analysis'
+    metrics=metric('Resolved',best[0]/N)+metric('Scans',scans)+metric('Exposures',4+k-scans)
+    if(k===12){
+      const tradeoff=[
+        'With no scans allowed, the scheduler has 12 exposures but cannot tell which field needs which share.',
+        'One scan identifies one need before commitment. It leaves 11 exposures, one short of the 12 required.',
+        'Two scans reveal all three needs before commitment. That leaves 10 exposures, two short of the 12 required.'
+      ]
+      explanation=tradeoff[choice]+' Giving each unfinished field four exposures without scanning guarantees the best mean of three. Our forecast missed this limit.'
+    }else if(!choice)explanation='No analysis is allowed. The forced rows show what a different allowance would permit.'
+    else if(scans===0)explanation='Stopping now is optimal. No allowed scan improves the mean enough to offset its cost.'
+    else if(!Number.isInteger(scans))explanation='If the first scan finds the field needing just two more exposures, stop analyzing and capture it. Otherwise scan again. The mean analysis cost is lower than forcing both scans.'
+    else if(scans===2)explanation='Two scans identify all three remaining needs by elimination. Enough time remains to put that distinction to work.'
+    else explanation='One scan improves the expected score. The scheduler chooses the final allocation after seeing its answer.'
+    account='<b>One scan costs one tick</b><p>Analyze one unfinished field to learn its remaining need. The allowance limits scans. The deadline also limits exposures. Ties favor fewer scans.</p>'
+    coda='The best analysis depth can <em>rise and fall</em> as the same agent gets more time. Try 2, 3, 4, 6 and 8 ticks.'
+    curve=n=>record.diagnosis[n].optional[choice][0]/N
+  } else {
+    tag=(family==='paired'?'Paired':'Mixed')+' · '+describe(arm,config)
+    const ceiling=score(view),current=via(view,policy)
+    rows=workers.map(w=>col(ruleNames[w],score(view,w),'gap · '+show(ceiling-score(view,w)),w===policy))
+    focus=ruleNames[policy]+' · '+armNames[arm]
+    metrics=metric('Delivered',mean(current))+metric('Best',ceiling)+metric('Gap',ceiling-mean(current))
+    const reasons={cycle:'Visit fields in order and skip any known to be complete.',finish:'Stay on the first candidate until it is certainly complete.',greedy:'Buy the single-field block with the highest expected gain per tick.',lookahead:'Plan up to two exposures ahead. Commit the first and recompute.',optimal:'Compare all allocations across the skies compatible with the evidence.'}
+    const groups=m[view][k].groups
+    const evidence=config==='none'?'No survey report is available.':view!==config?'This report arrives after commitment.':groups===1?'Every sky has the same completion count.':''
+    explanation=reasons[policy]+' '+(groups===1?evidence+' The planner must use one allocation for every possible sky.':'The planner can distinguish '+groups+' groups of skies at commitment.')
+    account=`<b>Exposure budget · ${4+k}</b><p>${show(current.waste/N)} redundant on average. All remaining exposures build signal, including partial work. No separate analysis fee.</p>`
+    coda='The allocation gap compares this worker with the best allocation <em>under the same evidence</em>. A zero gap can coexist with poor delivery.'
+    curve=n=>score(view,policy,n)
+  }
+  extraPanel(tab,family,config,policy,arm,k,choice)
+  $('#labtag').textContent=tag
+  $('#axisnote').textContent=N+' skies · Out of 4'
+  $('#chart').innerHTML=chartRows(rows)
+  $('#focus').textContent=focus
+  $('#reading').innerHTML=metrics
+  $('#finding').textContent=explanation
+  $('#account').innerHTML=account
+  $('#coda').innerHTML=coda
+  $('#budgetLabel').textContent=tab==='A'?'Report fee':'Ticks after survey'
+  $('#units').textContent=k+(k===1?' tick':' ticks')
+  $('#less').disabled=k===0
+  $('#more').disabled=k===+slider.max
+  gauge('#budget')
+  const profile=Array.from({length:+slider.max+1},(_,n)=>curve(n))
+  $('#curve').innerHTML='<div class="linechart">'+profile.map((v,n)=>`<button data-k="${n}" aria-pressed="${k===n}" title="${n} ticks · ${show(v)} resolved" aria-label="${n} ticks, ${show(v)} resolved"><i style="height:${v*25}%"></i><span>${n}</span></button>`).join('')+'</div><p>Gold row across '+(tab==='A'?'report fees':'budgets')+' · Choose any bar</p>'
+}
+function setK(n,restore=false){
+  slider.value=n
+  research(+slider.value)
+  if(restore)$('#curve button[aria-pressed=true]').focus({preventScroll:true})
+}
+function setTab(key) {
+  tab=key
+  all('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.tab===key))
+  $('#labname').textContent=names[tabKeys.indexOf(tab)]
+  for(const e of all('.fields select'))e.parentElement.hidden=!(key==='D'&&e.id!=='cap'||key==='B'&&e.id==='distribution'||key==='C'&&e.id==='cap')
+  $('#distribution').value=key==='B'?'mixed':'paired'
+  slider.max=key==='A'?4:12
+  setK(defaultBudgets[key])
+}
+$('#evidence').innerHTML=options(reports,reportNames,'ids')
+$('#arch').innerHTML=options(arms,armNames,'D')
+$('#policy').innerHTML=options(workers,ruleNames,'cycle')
+all('[data-tab]').forEach(e=>e.onclick=()=>setTab(e.dataset.tab))
+for(const sel of all('.fields select'))sel.onchange=()=>research(+slider.value)
+$('#curve').onclick=e=>{const b=e.target.closest('button');if(b)setK(+b.dataset.k,e.detail===0)}
+$('#less').onclick=()=>setK(+slider.value-1)
+$('#more').onclick=()=>setK(+slider.value+1)
+slider.oninput=()=>research(+slider.value)
+$('#see').onclick=()=>{$('#cap').value=2;setTab('C');setK(12);$('.tabs').scrollIntoView()}
+setTab('A')
+
+function extraPanel(key,family,r,worker,arm,k,cap) {
+  $('#extra').hidden=!['C','D'].includes(key)
+  if($('#extra').hidden)return
+  const matrix=key==='D'
+  $('#lens').hidden=!matrix
+  $('#compareTag').textContent=matrix?reportNames[r]+' · '+countOf(family)+' skies':'Analysis time · Mean scans per night'
+  $('#compareTitle').textContent=matrix?'The same workers in every observatory':'How much analysis did the scheduler choose?'
+  if(matrix) {
+    const lens=$('#measure').value,N=countOf(family)
+    const line=w=>arms.map(a=>{
+      const group=record.grid[family][resources(a,r,k).view][k].agents
+      const obs=group[w]
+      const v={mean:obs.sum/N,gap:(group.optimal.sum-obs.sum)/N,waste:obs.waste/N,floor:floorOf(obs)}[lens]
+      const weight=v/(lens==='waste'?Math.max(1,k):4)
+      return `<td><button data-worker="${w}" data-arch="${a}" aria-label="${ruleNames[w]} in ${armNames[a]}, ${show(v)}" aria-pressed="${w===worker&&arm===a}" style="--shade:${.03+.26*weight}">${show(v)}</button></td>`
+    }).join('')
+    $('#cross').innerHTML=`<table><thead><tr><th>Worker</th>${arms.map(a=>`<th scope="col">${a}<span> · ${armNames[a]}</span></th>`).join('')}</tr></thead><tbody>${workers.map(w=>`<tr><th scope="row">${ruleNames[w]}</th>${line(w)}</tr>`).join('')}</tbody></table>`
+    const comparison=r==='none'?'No observatory receives a survey report. All four use the same evidence.':r==='count'?'Every sky has the same completion count. Even an early count leaves all four observatories with the same choices.':'A and B lock before the survey. C and D choose after it. Only D receives the report in time to guide the schedule.'
+    $('#compareText').textContent='Select a cell to inspect it above. '+comparison
+  } else {
+    $('#cross').innerHTML='<div class="scanplot">'+record.diagnosis.map((d,i)=>{
+      const n=d.optional[cap][1]/24
+      return `<button aria-pressed="${k===i}" data-time="${i}" aria-label="${i} ticks, ${show(n)} scans"><i style="height:${n*45}%"></i><b>${show(n)}</b><span>${i}</span></button>`
+    }).join('')+'</div>'
+    $('#compareText').textContent='Ticks after survey run from 0 to 12. Select a budget to inspect it above. '+(cap===2?'At four ticks, stopping early on eight of 24 nights saves eight scans while matching the score of always using two.':'The allowance currently limits the scheduler to '+cap+' scan'+(cap===1?'':'s')+'.')
+  }
+}
+$('#measure').onchange=()=>research(+slider.value)
+$('#cross').onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  if(b.dataset.worker){
+    $('#policy').value=b.dataset.worker
+    $('#arch').value=b.dataset.arch
+    research(+slider.value)
+  }else setK(+b.dataset.time)
+  if(!e.detail)$('#cross [aria-pressed=true]').focus({preventScroll:true})
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence room · The Same Agent · CAPE 08</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f8f5ec;--ink:#1d343b;--green:#11675d;--accent:#a23d24;--line:#c7c6b9;--muted:#52625e;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1240px,92%);margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,header p,.next,.brand{font:normal 30px/1.1 var(--serif);letter-spacing:-.032em;text-wrap:balance}
+h1{font-size:clamp(55px,6.1vw,86px);letter-spacing:-.057em;margin-top:6px}
+body:not(.index) h1{font-size:clamp(45px,5.1vw,74px)}
+h1 em{color:var(--accent)}
+h2{font-size:clamp(27px,2.6vw,37px)}
+h3{font-size:26px}
+p{color:var(--muted)}
+h3+p,h2+p{margin-top:6px}
+nav,header,footer,.flex,.row,.brand,.buttons,.links,.current,.figure{display:flex;align-items:center;gap:12px}
+nav,header,footer,.flex,.figure{justify-content:space-between}
+nav{border-bottom:1px solid var(--ink);min-height:70px}
+a{color:inherit;text-underline-offset:4px}
+a:hover,.plain:hover{color:var(--accent);text-decoration:underline}
+.links a,.brand,.next{text-decoration:none}
+.brand{font:26px var(--serif);letter-spacing:.075em;gap:10px}
+.brand svg,.accent,.links a[aria-current],.textlink,.next{color:var(--accent)}
+.brand small,.label,.links span,.filters label,.num{font:11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.brand small{border-left:1px solid var(--line);padding-left:16px;margin-left:6px}
+.links{gap:clamp(18px,2.3vw,35px)}
+.links a{font-size:14px;padding:24px 0 23px;border-bottom:2px solid transparent}
+.links a[aria-current]{border-color:var(--accent)}
+.links span{margin-right:7px}
+header{padding:27px 0 23px;align-items:end;gap:4%}
+header p{font:19px/1.4 var(--serif);letter-spacing:-.01em;max-width:374px;padding-bottom:3px}
+footer{padding:21px 0 32px;border-top:1px solid var(--ink);font-size:14px;margin-top:13px}
+footer .row{gap:24px}
+.next{font-size:21px}
+input,select,button,summary{font:inherit;cursor:pointer;min-width:0;color:inherit;accent-color:var(--green)}
+input[type=range]{display:block;width:100%;margin:0;height:32px}
+select,button{font:14px/1.3 system-ui,sans-serif;border:1px solid var(--line);background:transparent;border-radius:3px;padding:9px 13px;letter-spacing:normal;text-transform:none}
+button:disabled,input:disabled{opacity:.55;cursor:default}
+button:hover:not(:disabled),select:hover{border-color:var(--ink);background:#eae6d9}
+button.plain{border:0;padding:7px 0;color:var(--accent)}
+button.plain:hover:not(:disabled){background:transparent}
+:focus-visible{outline:3px solid #b35528;outline-offset:3px;z-index:2;position:relative}
+button.solid,button[aria-pressed=true]{color:#fffdf5;background:var(--ink);border-color:var(--ink)}
+button.solid:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disabled){background:var(--green)}
+.buttons{gap:0}
+.buttons>button{border-radius:0}
+.buttons>button+button{margin-left:-1px}
+.buttons button:first-child{border-radius:3px 0 0 3px}
+.buttons button:last-child{border-radius:0 3px 3px 0}
+.filters{display:grid;grid-template-columns:1fr 1.4fr .95fr 1.35fr 1.5fr auto;gap:17px;align-items:end;padding:13px 0 15px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.index .filters{grid-template-columns:1fr 1.36fr .87fr .88fr 1.45fr 1.37fr auto}
+.filters label{display:block;min-width:0;color:var(--muted);font-size:10.5px}
+.filters select{display:block;margin-top:5px;width:100%;padding:8px 5px;background:var(--bg);color:var(--ink);min-height:37px}
+.allow{position:relative}
+.allow output{position:absolute;right:0;top:-6px;font:22px var(--serif);color:var(--ink)}
+.filters .allow input{height:37px;margin-top:5px}
+.filters #primary{min-width:120px}
+.commission,.ledgerHead{padding:21px 0;border-bottom:1px solid var(--ink)}
+.commission h2,.ledgerHead h2{margin-top:5px}
+.stamp{border-left:1px solid var(--line);padding:4px 0 4px 24px;min-width:282px}
+#limits{font:21px/1.4 var(--serif);letter-spacing:-.025em}
+.stamp p,.commission p,.reveal p,.tiny,.inspector p,.ledgerHead p,.legend p,.notes,details{font-size:14px}
+.predict{justify-content:flex-start;padding:12px 0;gap:20px}
+#question{font:20px var(--serif);letter-spacing:-.025em}
+.predict .buttons button{padding:7px 14px}
+#swap{margin-left:auto}
+#sides,.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#sides{border-block:1px solid var(--line);background:linear-gradient(90deg,transparent,#f4f0e4,transparent)}
+#sides section{padding:15px 4% 14px 0}
+#sides section+section{padding:15px 0 14px 4%;border-left:1px solid var(--line)}
+#sides svg{margin:10px 0 13px}
+.good,.gainedText{color:var(--green)}
+.bad{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.cards button{padding:8px 0;min-height:37px;font:14px var(--mono);background:#fcfaf2;border-radius:2px;box-shadow:0 2px 0 #e1ded0}
+.cards .read{background:#dcded2;border-color:#88938a}
+.cards .now{background:var(--ink);color:white}
+.cards .now:hover{color:var(--ink)}
+.tiny{color:var(--muted);font-size:12px}
+#sides .tiny{margin:7px 0 9px}
+.current{border-top:1px dotted #adb2a3;padding-top:10px;font-size:14px}
+.current small{font:12px var(--mono)}
+.transport{display:grid;grid-template-columns:90px auto 98px 1fr auto;align-items:center;gap:15px;padding:16px 0}
+#time{font:13px var(--mono);text-align:center}
+#clock{width:calc(100% - 12px)}
+.reveal{padding:20px 0;border-block:1px solid var(--line);gap:24px}
+.reveal p{max-width:80ch}
+.reveal button{white-space:nowrap}
+.index .reveal .buttons{flex-wrap:wrap;max-width:100%}
+.inspector{margin:13px 0;padding:14px 21px;background:#ede9db}
+.inspector h3{font-size:21px;margin:4px 0}
+details{border-top:1px solid var(--line)}
+summary{padding:14px 0;font-weight:550}
+.halves{gap:4%;padding:15px 0}
+#log ol{padding-left:2.5em;font:13px/1.7 var(--mono)}
+#net{text-align:right}
+#net strong{font:34px var(--serif);letter-spacing:-.045em}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ink)}
+.summary button,.summary button[aria-pressed=true]{text-align:left;border:0;border-radius:0;padding:18px 6%;display:flex;align-items:center;gap:12px;color:var(--ink);background:none;font:21px/1.3 var(--serif)}
+.summary button[aria-pressed=true],.summary button[aria-pressed=true]:hover{background:#e4e5d9;box-shadow:inset 0 -3px var(--ink)}
+.summary button+button{border-left:1px solid var(--line)}
+.summary small{display:block;font:12px/1.6 system-ui,sans-serif;color:var(--muted)}
+.summary strong{margin-left:auto;font:33px var(--serif)}
+.token{display:inline-grid;place-items:center;width:24px;height:24px;vertical-align:middle;font:16px var(--mono)}
+.kept{background:var(--ink);color:var(--bg)}
+.lost{background:var(--accent);color:white}
+.gained{background:var(--green);color:white}
+.missed{background:#e5e2d6;color:#4f5c58}
+.legend{padding:10px 0}
+.legend button{white-space:nowrap}
+.matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5%;padding:10px 0 26px}
+.matrix.single{grid-template-columns:minmax(0,630px);justify-content:center}
+.matrix h3{font-size:25px}
+.num{font-size:13px;letter-spacing:0}
+.matrix p{font-size:14px}
+.tiles{display:grid;grid-template-columns:32px repeat(12,1fr);gap:3px;text-align:center;align-items:center;margin-top:3px}
+.tiles b{font:12px var(--mono);text-align:left}
+.ticks{margin-top:13px;font:11px var(--mono);color:var(--muted)}
+.tile,.blank{height:clamp(20px,1.9vw,28px);display:grid;place-items:center;text-decoration:none;font:15px/1 var(--mono);border-radius:2px}
+.tile:hover{outline:2px solid var(--ink);outline-offset:1px;color:inherit;text-decoration:none;background:#faf9f0}
+.blank{background:#f2efe5}
+.notes{padding:8px 0 20px}
+.notes p{max-width:91ch;margin-block:8px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin-block:10px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line)}
+th:first-child,caption{text-align:left}
+td{font-variant-numeric:tabular-nums}
+.chartHead{padding:19px 0}
+.chartHead h2{margin-top:5px}
+.graph{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(285px,1fr);gap:4%;padding:12px 0 24px}
+.graph>div+div{padding-left:7%;border-left:1px solid var(--line)}
+#plot{cursor:crosshair;min-height:270px}
+#plot svg{width:100%;display:block}
+#plot text{fill:var(--muted);font:11px var(--mono)}
+.graph .tiny{text-align:center;margin-top:9px}
+.figure{border-bottom:1px dotted #abb3a6;padding:16px 0;line-height:1.2}
+.figure i{display:inline-block;width:21px;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.figure strong{margin-left:auto;font:24px var(--serif);letter-spacing:-.03em}
+.figure small{font:12px var(--mono);min-width:67px;text-align:right}
+#capText{font-size:14px;margin:15px 0}
+.textlink{font-size:14px}
+.examples{padding:25px 0}
+.examples h3{margin-bottom:12px}
+.examples .flex,.list button{border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}
+.list button{display:block;border-width:0 0 1px;border-radius:0;width:100%;text-align:left;padding:14px 0}
+@media(max-width:1130px){
+ .filters,.index .filters{gap:12px}
+ .brand small{display:none}
+ .summary button{gap:8px;padding-inline:4%}
+ .summary strong{font-size:27px}
+ .summary small{font-size:11px}
+ .current{display:grid;gap:4px}
+ .filters label{letter-spacing:.025em}
+ .index .filters{grid-template-columns:1fr 1.45fr .85fr .82fr 1.27fr 1.2fr auto}
+}
+@media(max-width:1010px){
+ .filters,.index .filters{grid-template-columns:1fr 1.3fr 1fr 1.1fr;gap:10px 18px}
+ .allow{grid-column:span 2}
+ .index .filters .allow{grid-column:span 2}
+ .filters #primary{justify-self:start}
+ .links a{font-size:13px}
+ .links span{margin-right:3px}
+ header p{font-size:17px;max-width:310px}
+ .cards{grid-template-columns:repeat(6,1fr)}
+ .matrix:not(.single){grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+ .summary button{display:grid;grid-template-columns:auto 1fr auto;font-size:19px}
+ .summary small{display:none}
+ .graph{gap:2%}
+ .graph>div+div{padding-left:4%}
+ .stamp{padding-left:14px;min-width:245px}
+ #limits{font-size:18px}
+}
+@media(max-width:890px){
+ .links span{display:none}
+ .links{gap:15px}
+ .links a{font-size:13px}
+ .graph{grid-template-columns:1fr;gap:20px}
+ .graph>div+div{padding-left:0;border:0}
+ .figure{padding:9px 0}
+ .reveal{align-items:start;flex-direction:column;gap:14px}
+ .summary .token{font-size:13px;width:18px;height:18px}
+ .summary button{font-size:18px;gap:6px}
+ .summary strong{font-size:23px}
+ .stamp{min-width:225px}
+ .predict{gap:11px}
+ .predict .buttons button{padding:8px 9px;font-size:13px}
+}
+@media(max-width:760px){
+ .brand small,.links span{display:inline}
+ nav,header{display:block}
+ .brand{width:fit-content;margin:14px auto}
+ .links{justify-content:space-between;border-top:1px solid var(--line)}
+ .links a{padding:11px 0}
+ header{padding:20px 0 15px}
+ header p{max-width:49ch;margin-top:9px}
+ .filters,.index .filters{grid-template-columns:1fr 1.2fr 1fr;gap:11px}
+ .filters .allow,.index .filters .allow{grid-column:auto}
+ .filters #primary{min-width:0}
+ .index .filters #primary{grid-column:3;justify-self:end}
+ .stamp{border:0;padding:0;min-width:0}
+ .stamp p{display:none}
+ .stamp .label{display:none}
+ .commission{display:block;padding:15px 0}
+ #limits{margin-top:10px;font-size:17px}
+ .predict{flex-wrap:wrap}
+ .predict .buttons{order:3;width:100%}
+ .predict .buttons button{flex:auto}
+ .matrix:not(.single){grid-template-columns:minmax(0,520px);justify-content:center}
+ .summary{grid-template-columns:1fr 1fr}
+ .summary button:nth-child(3){border-left:0}
+ .summary button:nth-child(n+3){border-top:1px solid var(--line)}
+ .summary button{padding:10px 5%}
+ .summary small{display:block}
+ .transport{gap:8px;grid-template-columns:auto auto 1fr auto}
+ #clock{grid-row:2;grid-column:1/-1;width:100%}
+ .transport button{padding-inline:10px}
+ .halves{grid-template-columns:1fr;gap:16px}
+ footer{align-items:start;flex-direction:column}
+}
+@media(max-width:640px){
+ .links span{display:none}
+ .links{gap:7px}
+ .links a{text-align:center;font-size:12px;flex:1}
+ .label,.filters label{font-size:10px}
+ .filters,.index .filters{grid-template-columns:1fr 1fr}
+ .filters label.allow,.index .filters label.allow{grid-column:span 2}
+ .index .filters #primary{grid-column:2;grid-row:3;align-self:end;justify-self:center}
+ #sides{grid-template-columns:minmax(0,1fr)}
+ #sides section,#sides section+section{border:0;padding:14px 0}
+ #sides section+section{border-top:1px solid var(--ink)}
+ #sides svg{max-width:480px;margin-inline:auto}
+ .cards{grid-template-columns:repeat(12,1fr);gap:2px}
+ .cards button{font-size:12px}
+ .current{display:flex;gap:7px;flex-wrap:wrap}
+ .ledgerHead{flex-wrap:wrap;gap:8px}
+ #net{text-align:left;display:flex;align-items:center;gap:10px}
+ #net strong{font-size:26px}
+ .legend{align-items:start;flex-wrap:wrap;gap:0}
+ .tile,.blank{height:27px}
+ .reveal button{padding-inline:10px;font-size:13px}
+ .filters label:nth-child(5):not(.allow){grid-row:3}
+}
+@media(max-width:470px){
+ h1{font-size:47px}
+ body:not(.index) h1{font-size:41px}
+ header .label{letter-spacing:.035em}
+ header p{font-size:16px}
+ .summary small{display:none}
+ .summary button{padding-inline:7px}
+ .links{align-items:stretch}
+ .links a{display:flex;align-items:center;justify-content:center}
+ .predict .buttons button{padding-inline:4px;font-size:12px}
+ .tiles{grid-template-columns:27px repeat(12,1fr);gap:2px}
+ .num{font-size:12px}
+ .filters select{font-size:13px}
+ #time{font-size:11px}
+ .transport{gap:5px}
+ .transport button{font-size:12px;padding-inline:8px}
+ .examples .flex{font-size:13px;gap:5px}
+ .figure{gap:6px}
+}
+@media(max-width:375px){
+ .filters .allow output{font-size:18px;top:-4px}
+ .summary button{gap:4px;font-size:17px}
+ .summary strong{font-size:21px}
+ .cards{grid-template-columns:repeat(6,1fr)}
+ .filters label{letter-spacing:0}
+ .reveal button{padding-inline:6px}
+ .current{display:grid}
+ .tile{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.legend button,.reveal button,.reveal .buttons{flex-shrink:0}
+@media(max-height:960px) and (min-width:761px){
+  .index header{padding-block:18px}
+  .index .commission{padding-block:14px}
+  .index .filters{padding-block:10px}
+  .index .stamp{padding-block:0}
+}
+@media(min-height:520px){
+ .transport{position:sticky;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--ink)}
+ .index button,.index select,.index input,.index .inspector{scroll-margin-bottom:104px}
+}
+#sides{border-bottom:0}
+.predict .buttons [aria-pressed=true]:disabled{opacity:1}
+.current small{white-space:nowrap}
+#inspectHint{font-size:14px}
+@media(max-width:390px){.reveal .buttons{flex-wrap:wrap}}
+
+.segment{padding:9px 0 2px;color:var(--muted);font-size:10px}
+#sides .current>span{overflow-wrap:anywhere}
+.arc{font-size:15px;line-height:1.52;font-variant-numeric:tabular-nums}
+.arc [hidden]{display:none!important}
+.arc :is(p,h2,h3,h4,dl,dd){margin:0}
+.arc :is(h2,h3,h4){color:var(--ink);font:normal 29px/1.12 var(--serif);letter-spacing:-.025em}
+.arc h2{font-size:clamp(28px,3vw,43px);text-wrap:balance}
+.arc h3{font-size:25px}
+.arc :is(p,dd){color:var(--muted)}
+.arc :is(small,dt,label,#archiveTabs button span){display:block;font:11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.arc :is(strong,b){font-weight:620;color:var(--ink)}
+.arc :is(button,select){color:var(--ink)}
+#archiveTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--ink)}
+#archiveTabs button{border:none;border-radius:0;box-shadow:none;padding:15px 16px;background:transparent;text-align:left;font:normal clamp(20px,2vw,27px)/1.15 var(--serif);letter-spacing:-.025em}
+#archiveTabs button+button{border-left:1px solid var(--line)}
+#archiveTabs button:hover{background:#ececdf}
+#archiveTabs button[aria-pressed=true]{background:var(--ink);color:#fffdf3}
+#archiveTabs button span{margin-bottom:5px;opacity:.92}
+.arc-head,.arc-panels,.arc-cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:5%}
+.arc .arc-head{align-items:end;padding:28px 0 23px;grid-template-columns:1fr auto}
+.arc-head p{max-width:75ch;margin-top:10px}
+#arcSelect{display:flex;gap:15px}
+#arcSelect select{display:block;width:100%;font:15px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none;padding:8px 10px;margin-top:4px;min-height:42px}
+.arc-panels{border-block:1px solid var(--line);padding:26px 0;row-gap:24px}
+#arcChart,#arcEffect{min-width:0}
+.arc small{color:var(--muted);margin-bottom:6px}
+.arc-bar{margin:18px 0}
+.arc-bar>div:first-child,.arc-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.arc-bar>div:first-child{margin-bottom:6px}
+.arc-bar span,.arc-count{font:13px/1.5 var(--mono)}
+.arc-track{position:relative;display:flex;background:#e7e5d9;background-image:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#faf8ef calc(25% - 1px) 25%);height:17px}
+.arc-cap{background:repeating-linear-gradient(-45deg,#c1cdc3 0 2px,transparent 2px 4px)}
+.arc-track i{display:block;background:var(--ink);height:100%;position:absolute;inset:0 auto 0 0}
+.arc-bar:last-of-type i{background:var(--green)}
+.arc-legend,.arc-count,#arcEffect p{font-size:14px}
+.arc-legend{display:flex;gap:6px 17px;align-items:center;flex-wrap:wrap}
+.arc-legend span{display:inline-flex;align-items:center;gap:7px}
+.arc-legend i{display:inline-block;width:20px;height:11px}
+.arc-legend span:first-child i{background:var(--ink)}
+.arc-count{display:block;margin-top:4px;color:var(--muted)}
+#arcEffect{border-left:1px solid var(--line);padding-left:9%}
+#arcEffect .arc-big{font:clamp(47px,5vw,76px)/1.05 var(--serif);letter-spacing:-.045em;color:var(--ink)}
+#arcEffect .arc-big span{font-size:26px;letter-spacing:-.02em}
+.arc-axis{margin:21px 10px 27px;position:relative;height:26px;background:linear-gradient(to bottom,transparent 12px,var(--line) 12px 13px,transparent 13px)}
+.arc-axis span{position:absolute;top:27px;font:12px var(--mono);color:var(--muted);transform:translateX(-50%)}
+.arc-axis i,.arc-axis b{position:absolute;top:0;height:100%;border-left:1px solid var(--ink)}
+.arc-axis i{height:8px;top:9px;border-right:1px solid var(--green);border-left-color:var(--green);background:var(--green)}
+.arc-axis i:after{content:"";position:absolute;left:var(--point);top:-4px;width:13px;height:13px;border-radius:50%;transform:translateX(-50%);background:var(--green);border:1.5px solid var(--bg,#f8f5ec)}
+#arcEffect p:last-child{margin-top:12px}
+#arcNotes{padding:23px 0 27px}
+#arcNotes h3{margin:0 0 8px}
+.arc :is(details,summary){font-size:15px}
+.arc details{border:0;border-top:1px solid var(--line);padding:0}
+.arc summary{padding:15px 0;color:var(--ink);font-weight:580;cursor:pointer}
+.arc-check{display:grid;align-items:baseline;grid-template-columns:65px 1fr minmax(180px,auto) 67px;gap:15px;border-top:1px dotted var(--line);padding:12px 0}
+.arc-check p{font-size:14px}
+.arc-check .arc-count{margin:0}
+.arc-check strong{color:var(--green);text-align:right;font-size:14px}
+.arc-check .arc-miss{color:var(--accent)}
+#arcChecks>p{margin:0 0 15px;max-width:83ch}
+#arcRefs{display:grid;grid-template-columns:1fr 1fr;gap:4%;padding:4px 0 20px}
+#arcRefs dd{font:12px/1.55 var(--mono);overflow-wrap:anywhere}
+#arcRefs dd+dt{margin-top:9px}
+.arc p.arc-limit{padding:16px 0;border-top:1px solid var(--ink);font-size:14px}
+@media(max-width:920px){
+.arc .arc-head{grid-template-columns:1fr;gap:16px}
+.arc-head p{max-width:none}
+.arc-check{grid-template-columns:50px 1fr minmax(135px,auto) 53px;gap:8px}
+}
+@media(max-width:730px){
+.arc-panels,.arc-cols,#arcRefs{grid-template-columns:1fr;gap:20px}
+#arcEffect{padding:18px 0 0;border-left:none;border-top:1px solid var(--line)}
+.arc #archiveTabs button{padding:13px 7px;align-content:start}
+.arc #archiveTabs button span{min-height:3em;font-size:10px}
+.arc .arc-check{grid-template-columns:1fr auto;gap:4px 9px}
+.arc-check p{grid-row:2;grid-column:1/-1}
+.arc-check .arc-count{grid-row:3;grid-column:1/-1}
+.arc-check strong{grid-row:1;grid-column:2}
+}
+@media(max-width:480px){
+.arc #archiveTabs button{font:normal 18px/1.1 var(--serif)}
+.arc #archiveTabs button span{font-size:9px;letter-spacing:0}
+.arc #arcSelect{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.arc #arcSelect select{padding-inline:6px}
+.arc .arc-bar span,.arc .arc-count{font-size:12px}
+.arc-head p,.arc p{font-size:14px}
+}
+</style></head><body class="evidence">
+<main>
+<nav aria-label="Demonstration pages">
+<a class="brand" href="index.html" data-page="index">
+<svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="currentColor" aria-hidden="true">
+<path d="M1 10 15 2 29 10H1ZM4 8h22M2 13h26M5 14v12m3 0V14m5 0v12m4 0V14m5 0v12m3 0V14M3 27h24M1 30h28" stroke-width="1.6"/></svg>
+CAPE <small>Study 08</small></a>
+<div class="links"><a data-page="index" href="index.html"><span>01</span>Split replay</a><a data-page="ledger" href="ledger.html"><span>02</span>Ledger of outcomes</a><a data-page="curves" href="curves.html"><span>03</span>Performance curves</a><a aria-current="page" data-page="evidence" href="evidence.html"><span>04</span>Evidence room</a></div>
+</nav>
+<header><div><div class="label accent">08B · Recorded studies &nbsp; / &nbsp; 04 · Evidence room</div><h1>The Evidence <em>Room</em></h1></div><p>What happened when real models encountered a different tool, a different order or a shorter route?</p></header>
+<section class="arc" aria-label="Three historical studies">
+  <div id="archiveTabs" role="group" aria-label="Recorded study">
+    <button type="button" data-study="10D"><span>10D · Luna</span>Another tool</button>
+    <button type="button" data-study="12D"><span>12D · Qwen &amp; SmolLM2</span>Another order</button>
+    <button type="button" data-study="13E.2"><span>13E.2 · Qwen</span>Two shortcuts</button>
+  </div>
+  <div class="arc-head">
+    <div id="arcIntro"></div>
+    <div id="arcSelect" hidden>
+      <label>Worker<select id="archiveModel"><option value="qwen">Qwen</option><option value="smol">SmolLM2</option></select></label>
+      <label>Report allowance<select id="archiveCap"><option value="0">Direct</option><option value="128">128 tokens</option><option value="512">512 tokens</option></select></label>
+    </div>
+  </div>
+  <div class="arc-panels">
+    <div id="arcChart"></div>
+    <div id="arcEffect" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div id="arcNotes"></div>
+  <details id="archiveTests">
+    <summary></summary>
+    <div id="arcChecks"></div>
+  </details>
+  <details id="archiveSources">
+    <summary>Source records and interval method</summary>
+    <div id="arcRefs"></div>
+  </details>
+  <p class="arc-limit">These studies changed different things and used different measures. Each stands on its own. None contributes to the score in the paired simulation.</p>
+</section>
+
+<footer><div class="row"><button id="reset" class="plain">↺ Reset view</button><a href="README.md">Methods &amp; findings</a></div><a class="next" href="index.html" data-page="index">Split replay ↗</a></footer>
+</main>
+<script>'use strict'
+const archive={"10D":{"checks":[{"claim":"Combined improves delivery over Move by at least 5 points and the lower 95% limit exceeds zero.","held":true,"id":"P1","unit":"pp","value":13.45639054},{"claim":"Combined delivers at least 10% of attempts that require mixing.","held":true,"id":"P2","unit":"%","value":34.16666667},{"claim":"On targets reachable by Move, Combined loses fewer than 5 points or improves.","held":true,"id":"P3","unit":"pp","value":-2.9830367},{"claim":"Combined uses more reasoning tokens per request than Move.","held":true,"id":"P4","unit":"tokens","value":365.75020895},{"claim":"Move delivers more targets than Swap.","held":true,"id":"P5","unit":"pp","value":32.00505332}],"ci":[8.927376,17.98540509],"delta":13.45639054,"menus":[{"mode":"swap","passed":108,"rate":20.37010169,"reachable":9080},{"mode":"move","passed":190,"rate":52.37515501,"reachable":24553},{"mode":"both","passed":261,"rate":65.83154555,"reachable":38710}],"mixed":[41,120],"oldCI":[-8.67143402,2.70536062],"source":{"directory":"10d-realization-gap","manifest":"freeze.sha256","results":"f0deea3996e27010480ec0ddf7f8e7887a6203ac43d95d09edc94bb9f5ebe683","seal":"bbaaee64e0400c05251fcc0e3868e9e7a767a5cd44985bf1695ebdd624db8ea4"}},"12D":{"checks":[{"ci":[16.276042,25.651042],"claim":"Qwen improves over direct choice across views at 512.","held":true,"id":"P1","unit":"pp","value":20.963542},{"ci":[16.276042,23.567708],"claim":"Qwen beats the 25% benchmark across views at 512.","held":true,"id":"P2","unit":"pp","value":19.921875},{"ci":[9.375,22.135417],"claim":"Qwen benefits from aligned order over mixed order at 512.","held":true,"id":"P3","unit":"pp","value":15.885417},{"ci":[5.729167,22.65625],"claim":"Qwen gains more from alignment than at direct choice at 512.","held":true,"id":"P4","unit":"pp","value":14.322917},{"ci":[-6.25,2.473958],"claim":"SmolLM2 improves over direct choice across views at 512.","held":false,"id":"P5","unit":"pp","value":-1.822917},{"ci":[-1.171875,4.817708],"claim":"SmolLM2 beats the 25% benchmark across views at 512.","held":false,"id":"P6","unit":"pp","value":1.822917},{"ci":[1.041667,12.239583],"claim":"SmolLM2 benefits from aligned order over mixed order at 512.","held":true,"id":"P7","unit":"pp","value":6.770833},{"ci":[-1.302083,12.5],"claim":"SmolLM2 gains more from alignment than at direct choice at 512.","held":false,"id":"P8","unit":"pp","value":5.729167}],"observations":[{"agent":"qwen","aligned":95,"cap":0,"ci":[-4.166667,7.291667],"delta":1.5625,"losses":61,"mixed":89,"pairs":384,"wins":67},{"agent":"qwen","aligned":134,"cap":128,"ci":[3.385417,15.364583],"delta":9.375,"losses":52,"mixed":98,"pairs":384,"wins":88},{"above":19.921875,"aboveCI":[16.276042,23.567708],"agent":"qwen","aligned":203,"cap":512,"ci":[9.375,22.135417],"delta":15.885417,"interaction":14.322917,"interactionCI":[5.729167,22.65625],"losses":55,"mixed":142,"pairs":384,"wins":116,"workCI":[16.276042,25.651042],"workGain":20.963542},{"agent":"smol","aligned":112,"cap":0,"ci":[-3.90625,5.989583],"delta":1.041667,"losses":45,"mixed":108,"pairs":384,"wins":49},{"agent":"smol","aligned":117,"cap":128,"ci":[3.125,14.322917],"delta":8.854167,"losses":45,"mixed":83,"pairs":384,"wins":79},{"above":1.822917,"aboveCI":[-1.171875,4.817708],"agent":"smol","aligned":116,"cap":512,"ci":[1.041667,12.239583],"delta":6.770833,"interaction":5.729167,"interactionCI":[-1.302083,12.5],"losses":50,"mixed":90,"pairs":384,"wins":76,"workCI":[-6.25,2.473958],"workGain":-1.822917}],"source":{"directory":"12d-competence-window","manifest":"main.sha256","results":"9eff441ff564fef1139a15c0a66aa2b4019edbba54c4e0be0ce0ec43871763e7","seal":"aeeb22b353dec4d4c785e83f4dd4fea10bc792dd27bf10a8aca2d410bad3c027"}},"13E.2":{"cells":{"neither":[48,0,0],"new":[144,0,1],"shared":[288,17,12]},"checks":[{"ci":[-2.29166667,0.625],"claim":"Joined gains at least 5 points with a positive lower endpoint, full reach and preserved protections.","held":false,"id":"Primary","unit":"pp","value":-0.83333333}],"ci":[-2.29166667,0.625],"delta":-0.83333333,"losses":17,"source":{"directory":"13e-architecture/worker","manifest":"run.sha256","results":"17f161405d249273c1696ae0f2ec705c971641c5a38d3c6405f672f065b186e0","seal":"28d7b6742effc4fc50460b7a6f210fbdca0384de9e50551e4424e3e448913ace"},"wins":13}}
+
+;
+const pageId="evidence"
+;
+const $=id=>document.getElementById(id)
+const all=q=>[...document.querySelectorAll(q)]
+const names=['Interleaved','Grouped','Shuffled']
+const policies=['Scan','Batch','Full']
+const families=['museum','ensemble','atlas']
+const title=s=>s[0].toUpperCase()+s.slice(1)
+const defaults={job:'M09',r:2,p:0,b:8,alt:1,t:0,swap:0,pick:'none',card:'',family:'all',size:0,filter:'all',study:'10D',model:'qwen',cap:512}
+const trial=s=>[s.job,s.r,s.p,s.alt,s.b].join('.')
+const setOf={family:['all',...families],filter:['all','kept','gained','lost','missed'],study:['10D','12D','13E.2'],model:['qwen','smol'],pick:['none','0','1','2','both','neither'],job:families.flatMap(f=>Array.from({length:24},(_,j)=>title(f)[0]+String(j+1).padStart(2,'0')))}
+const numbers={r:[0,11],p:[0,2],b:[0,40],alt:[1,2],t:[0,40],swap:[0,1],size:[0,1,3],cap:[0,128,512]}
+function parse(){
+  const s={...defaults}, q=new URLSearchParams(location.hash.slice(1))
+  for(const k of Object.keys(s)){
+    const v=q.get(k)
+    if(v===null) continue
+    if(setOf[k]?.includes(v))s[k]=v
+    const a=numbers[k]
+    if(a && /^(0|[1-9][0-9]?)$|^128$|^512$/.test(v) && (a.length===2?+v>=a[0]&&+v<=a[1]:a.includes(+v)))s[k]=+v
+  }
+  s.t=Math.min(s.t,s.b)
+  const card=q.get('card')
+  if(/^[012][A-D][123]$/.test(card)&&(+card[0]===0||+card[0]===s.alt))s.card=card
+  if(q.get('predictionFor')!==trial(s))s.pick='none'
+  if(s.pick==='1'||s.pick==='2')s.pick=+s.pick===s.alt?s.pick:'none'
+  return s
+}
+let state=parse()
+function hash(patch={}){
+  const s={...state,...patch}
+  if(s.pick!=='none')s.predictionFor=trial(s)
+  return '#'+new URLSearchParams(s)
+}
+function changeBudget(value){
+  if(value!==state.b)state.pick='none'
+  state.b=value
+  state.t=Math.min(state.t,value)
+  redraw()
+}
+function sync(){
+  if(location.hash!==hash())history.replaceState(null,'',hash())
+  for(const a of all('a[data-page]')){
+    const patch={}
+    if(a.dataset.page==='index'&&pageId!=='index'){
+      const family=state.family==='all'?state.job[0]:title(state.family)[0]
+      const local=Number(state.job.slice(1))<=8
+      const id=family+(state.size===1&&!local?'01':state.size===3&&local?'09':state.job.slice(1))
+      if(id!==state.job)Object.assign(patch,{job:id,t:0,pick:'none',card:''})
+    }
+    a.href=a.dataset.page+'.html'+hash(patch)
+  }
+}
+const option=(v,label)=>'<option value="'+v+'">'+label+'</option>'
+const link=(file,patch={})=>file+'.html'+hash(patch)
+const briefLabel=n=>n===1?'Local':'Distributed'
+function initFilters(){
+  const onReplay=pageId==='index'
+  $('policy').innerHTML=policies.map((v,i)=>option(i,v)).join('')
+  $('family').innerHTML=(onReplay?'':option('all','All three'))+families.map(v=>option(v,title(v))).join('')
+  for(const [id,k] of Object.entries({policy:'p',compare:'alt',family:'family',size:'size',budget:'b',job:'job',round:'r'})){
+    if(!$(id))continue
+    $(id).addEventListener(k==='b'?'input':'change',e=>{
+      const v=e.target.value
+      if(k==='b')return changeBudget(+v)
+      const before=trial(state)
+      if(onReplay&&k==='family'){
+        state.job=title(v)[0]+state.job.slice(1)
+        state.family=v
+      }else state[k]=typeof state[k]==='number'?+v:v
+      if(k==='job'&&state.size&&state.size!==jobs.find(j=>j.id===v).targets.length)state.size=0
+      if(trial(state)!==before)Object.assign(state,{t:0,pick:'none',card:''})
+      redraw()
+    })
+  }
+  $('primary').onclick=()=>{
+    Object.assign(state,{b:8,p:0,alt:1,t:0,pick:'none',card:'',family:'all',size:0,filter:'all'})
+    redraw()
+  }
+}
+function filters(){
+  const j=jobs.find(j=>j.id===state.job)
+  const replay=pageId==='index'
+  $('family').value=replay?j.family:state.family
+  $('compare').value=state.alt
+  $('policy').value=state.p
+  $('budget').value=state.b
+  $('allowance').textContent=state.b
+  if(replay){
+    $('job').innerHTML=jobs.filter(x=>x.family===j.family).map(x=>option(x.id,x.id+' · '+briefLabel(x.targets.length))).join('')
+    $('round').innerHTML=j.rounds.map((_,i)=>option(i,(i+1)+' of 12')).join('')
+    $('job').value=state.job
+    $('round').value=state.r
+  }else $('size').value=state.size
+  $('primary').textContent=state.p===0&&state.alt===1&&state.b===8&&(replay||state.size===0&&state.family==='all')?'Primary setting ✓':'Primary setting ↗'
+}
+function boot(){
+  if(pageId!=='evidence')initFilters()
+  $('reset').onclick=()=>{state={...defaults};redraw()}
+  window.addEventListener('hashchange',()=>{state=parse();redraw()})
+  redraw()
+}
+
+;
+
+;
+// Study-specific evidence. The controlled trial has no dependency on this archive.
+const renderEvidence = (() => {
+  const fixed = x => Math.abs(x).toFixed(2)
+  const signed = x => (x < 0 ? '−' : x > 0 ? '+' : '') + fixed(x)
+  const range = ci => ci.map(signed).join(' to ')
+  const percent = (n,d) => 100*n/d
+  const count = n => n.toLocaleString('en-US')
+  const note = (title,copy) => '<div><h3>'+title+'</h3><p>'+copy+'</p></div>'
+  const pair = (...notes) => '<div class="arc-cols">'+notes.join('')+'</div>'
+
+  function bar(label,value,explanation,limit=null) {
+    return '<div class="arc-bar"><div><b>'+label+'</b><span>'+fixed(value)+'%</span></div>'+
+      '<div class="arc-track" aria-hidden="true">'+(limit===null?'':'<div class="arc-cap" style="width:'+limit+'%"></div>')+
+      '<i style="width:'+value+'%"></i></div><span class="arc-count">'+explanation+'</span></div>'
+  }
+  function legend(reach=true) {
+    return '<p class="arc-legend"><span><i></i>Delivered</span>'+
+      (reach?'<span><i class="arc-cap"></i>Attainable but missed</span>':'')+'<span>Full width · 100%</span></p>'
+  }
+  function interval(title,d,ci,domain,description) {
+    const pos = n => 100*(n-domain[0])/(domain[1]-domain[0])
+    return '<small>'+title+'</small><div class="arc-big">'+signed(d)+' <span>pp</span></div>'+
+      '<div class="arc-axis" aria-hidden="true">'+
+      [domain[0],0,domain[1]].map(n=>'<span style="left:'+pos(n)+'%">'+(n>0?'+':'')+n+'</span>').join('')+
+      '<b style="left:'+pos(0)+'%"></b><i style="left:'+pos(ci[0])+'%;width:'+(pos(ci[1])-pos(ci[0]))+
+      '%;--point:'+percent(d-ci[0],ci[1]-ci[0])+'%"></i></div>'+
+      '<p>Paired 95% interval · '+range(ci)+' percentage points</p><p>'+description+'</p>'
+  }
+  function luna(record) {
+    const names = {swap:'Swap',move:'Move',both:'Combined'}
+    return {
+      title:'Can Luna use a second operation?',
+      question:'Rearrange eight letters in four actions or fewer. The combined menu adds a swap to a move. That changes which orders the worker can achieve.',
+      chart:'<small>GPT-6 Luna · Weighted delivery</small>'+record.menus.map(m=>
+        bar(names[m.mode],m.rate,m.passed+' / 400 sample replies · '+count(m.reachable)+' / 40,320 orders attainable',
+            percent(m.reachable,40320))).join('')+legend(),
+      effect:interval('Combined minus Move',record.delta,record.ci,[-5,20],
+        'The predicted gain cleared five points and the interval lies above zero. The increase in reach was larger at '+
+        fixed(percent(record.menus[2].reachable-record.menus[1].reachable,40320))+' points.'),
+      notes:pair(note('What the bars measure','Luna tried each of 200 target orders twice per menu. The study weighted five target groups by their shares of all 40,320 orders. The raw counts describe the 1,200 sampled replies.'),
+        note('Where the gain came from','Luna solved '+record.mixed[0]+' of '+record.mixed[1]+' attempts that required both operations. On targets already feasible with Move, estimated delivery fell by '+fixed(record.checks[2].value)+' points. Its exploratory 95% interval runs from '+range(record.oldCI)+' points.')),
+      tests:'P1 was primary. P2 through P5 reused the same trials. P3 used a point threshold alone. Its result leaves uncertainty about losses on previously feasible orders.',
+      method:'The interval uses one paired difference per target, averaging its two attempts under each menu. The study weighted the five strata by population and used a normal approximation to the stratified standard error. Each successful plan had to reach the exact order.'
+    }
+  }
+  function order(record) {
+    const model = state.model === 'smol' ? 'smol' : 'qwen'
+    const name = model === 'qwen' ? 'Qwen2.5-Coder 7B' : 'SmolLM2 1.7B'
+    const cap = [0,128,512].includes(Number(state.cap)) ? Number(state.cap) : 512
+    $('archiveModel').value = model
+    $('archiveCap').value = String(cap)
+    const obs = record.observations.find(row=>row.agent===model&&row.cap===cap)
+    const rates = [['mixed','Mixed'],['aligned','Aligned']].map(([key,label])=>
+      bar(label,percent(obs[key],obs.pairs),obs[key]+' / '+obs.pairs+' correct choices')).join('')
+    const text = cap!==512
+      ? 'This setting is descriptive. The original test used 512 tokens.'
+      : (model==='smol'
+        ? 'Alignment cleared its threshold here. The model missed the separate test of performance above chance.'
+        : 'Qwen cleared both the alignment threshold and the separate performance threshold above chance.')
+    return {
+      title:'Does the order of evidence matter?',
+      question:'Choose the one test that catches every fault the first test missed. Aligned rows list faults in the same order. Mixed rows rearrange the labels and their values together.',
+      chart:'<small>'+name+' · '+(cap?cap+' report tokens at most':'Direct choice')+'</small>'+rates+
+        '<p class="arc-legend">Full width · 100% &nbsp; / &nbsp; Chance · 25%</p>',
+      effect:interval('Aligned minus mixed',obs.delta,obs.ci,[-10,25],
+        obs.wins+' gains, '+obs.losses+' losses and '+(obs.pairs-obs.wins-obs.losses)+' ties on the same '+obs.pairs+' menus. '+text),
+      notes:pair(note('One menu, six decisions per model','Each of 384 menus appeared in two orders. Workers saw either no report or up to 128 or 512 tokens from a report for that order. Each worker then chose one letter. An early stop could leave a shorter report.'),
+        note('What changed across models','At 512 tokens, both workers gained from alignment. Averaging both orders, the report changed accuracy over direct choice by '+signed(record.checks[0].value)+' points for Qwen and '+signed(record.checks[4].value)+' for SmolLM2. See the intervals below.')),
+      tests:'All eight forecasts used a 512-token report allowance. Each needed at least +5 points and a positive lower endpoint. P1 was the replication test. P3 and P7 tested alignment. P2 and P6 compared average accuracy with 25%.',
+      method:'Pointwise paired 95% bootstrap intervals use 10,000 draws of whole menus within eight groups defined by fault count and correct letter. Each draw preserves both orders and every allowance. The 4,608 decisions share 384 menus. Repeated inputs could reuse answers.'
+    }
+  }
+  function shortcuts(record) {
+    const {shared,new:fresh,neither} = record.cells
+    const n = shared[0]+fresh[0]+neither[0]
+    const raw = [1,2].map(i=>shared[i]+fresh[i]+neither[i])
+    return {
+      title:'Can the worker exploit two shortcuts?',
+      question:'Rearrange four letters with at most three commands. Joined swaps adds two reliable sequences. One answer must survive normal execution, a lost reply and an interruption while preserving the shared preview.',
+      chart:'<small>Qwen2.5-Coder 7B · Verified delivery</small>'+
+        raw.map((hits,i)=>{
+          const reach = shared[0]+i*fresh[0]
+          return bar(i?'Joined swaps':'Single swaps',percent(hits,n),hits+' / '+n+' verified · '+reach+' / '+n+' attainable',percent(reach,n))
+        }).join('')+legend(),
+      effect:interval('Joined minus Single',record.delta,record.ci,[-5,6],
+        'The interval includes zero. Even its upper endpoint falls below the predicted five-point gain. Both menus passed the protection checks.'),
+      notes:pair(note('One gain on newly available work','Joined swaps delivered '+fresh[2]+' of '+fresh[0]+' newly attainable cases. On the '+shared[0]+' shared cases, it delivered '+shared[2]+' against '+shared[1]+' for Single. Neither menu could solve the other '+neither[0]+' cases.'),
+        note('What the comparison includes','The same 40 jobs ran with 12 matched seed sets per menu. Adding operations also changed key assignments and prompt length. The worker had eight output tokens and no separate planning pass.')),
+      tests:'The frozen test needed at least 24 net gains over 480 matched cases, a lower endpoint above zero and intact protections. Joined recorded '+record.wins+' gains and '+record.losses+' losses.',
+      method:'The paired 95% bootstrap interval resamples 12 whole seed blocks, preserving all 40 jobs, for 10,000 draws. It describes variation across those seeds on a fixed panel. The three disturbance simulations share one reply. This view covers the primary pair of reliable menus.'
+    }
+  }
+  function draw() {
+    const id = state.study
+    $('arcSelect').hidden=id!=='12D'
+    document.querySelectorAll('#archiveTabs button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.study===id)))
+    const record = archive[id]
+    const report = ({'10D':luna,'12D':order,'13E.2':shortcuts})[id](record)
+    $('arcIntro').innerHTML='<h2>'+report.title+'</h2><p>'+report.question+'</p>'
+    $('arcChart').innerHTML=report.chart
+    $('arcEffect').innerHTML=report.effect
+    $('arcNotes').innerHTML=report.notes
+    const held = record.checks.filter(c=>c.held).length
+    document.querySelector('#archiveTests summary').textContent='Original forecasts · '+held+' held, '+(record.checks.length-held)+' missed'
+    $('arcChecks').innerHTML='<p>'+report.tests+'</p>'+record.checks.map(c=>{
+      const ci = c.ci || (c.id==='P1'?record.ci:null)
+      return '<div class="arc-check"><b>'+c.id+'</b><p>'+c.claim+'</p><span class="arc-count">'+
+        (c.unit==='%'?fixed(c.value):signed(c.value))+' '+c.unit+(ci?'<br>95% ['+ci.map(signed).join(', ')+']':'')+
+        '</span><strong class="'+(c.held?'':'arc-miss')+'">'+(c.held?'Held':'Missed')+'</strong></div>'
+    }).join('')
+    const source = record.source
+    $('arcRefs').innerHTML='<p>'+report.method+'</p><dl><dt>Local study folder</dt><dd>cape/'+source.directory+
+      '/</dd><dt>Protocol · '+source.manifest+' · SHA-256</dt><dd>'+source.seal+'</dd><dt>results.json · SHA-256</dt><dd>'+source.results+'</dd></dl>'
+  }
+  document.querySelectorAll('#archiveTabs button').forEach(button=>button.onclick=()=>{
+    state.study=button.dataset.study
+    draw()
+    sync()
+  })
+  $('archiveModel').onchange=()=>{state.model=$('archiveModel').value;draw();sync()}
+  $('archiveCap').onchange=()=>{state.cap=Number($('archiveCap').value);draw();sync()}
+  return draw
+})()
+
+;
+function redraw(){renderEvidence();sync()}
+;
+boot()
+</script>
+</body></html>

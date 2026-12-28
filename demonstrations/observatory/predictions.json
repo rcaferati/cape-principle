@@ -1,0 +1,35 @@
+{
+  "primary": {
+    "nights": 6,
+    "allocations": 35,
+    "blindPairHistogram": [0, 0, 1, 4, 1],
+    "cycleMean": [2, 2, 2, 4],
+    "bestMean": [3, 3, 3, 4],
+    "gap": [1, 1, 1, 0],
+    "interaction": 2
+  },
+  "price": {
+    "mandatoryMean": [4, 3, 3, 2, 2],
+    "optionalMean": [4, 3, 3, 3, 3],
+    "mandatoryFloor": [4, 3, 3, 2, 2],
+    "blindFloor": 2
+  },
+  "information": {
+    "pairedGroups": [1, 1, 6, 6, 6],
+    "mixedGroups": [1, 1, 4, 24, 24],
+    "mixedAtTwoSums": [30, 30, 32, 48, 48],
+    "countEqualsNone": true,
+    "historyEqualsExact": true,
+    "pairedIdsEqualExact": true
+  },
+  "reasoning": {
+    "at": [2, 3, 4, 12],
+    "forcedSums": [[32, 24, 24], [32, 40, 24], [40, 40, 48], [96, 72, 72]],
+    "optionalPairsAtCapTwo": [[32, 0], [40, 24], [48, 40], [96, 0]]
+  },
+  "agents": {
+    "pairedBlindAtFourSums": [12, 18, 18, 18, 18],
+    "pairedAdaptiveAtFourSums": [24, 24, 24, 24, 24],
+    "mixedExactAtSixSums": [48, 56, 72, 48, 72]
+  }
+}

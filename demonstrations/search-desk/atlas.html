@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Outcome Atlas · Search Desk 02 · CAPE</title>
+<style>
+:root{--ink:#2c211f;--muted:#674f45;--paper:#fffaf1;--wash:#f6ede1;--rule:#d8c2ad;--red:#a92d19;--green:#006653;--mono:ui-monospace,'SFMono-Regular',Menlo,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.38 Georgia,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums}
+.page{max-width:1340px;margin:auto;width:92%}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.08;letter-spacing:-.047em}
+h1{font-size:clamp(66px,6.6vw,105px);margin-top:6px}
+h2{font-size:clamp(36px,3.4vw,53px)}
+h3{font-size:26px}
+a,em,.red,summary,.plain{color:var(--red)}
+button,input,select{color:inherit;font:inherit;font-variant-numeric:lining-nums tabular-nums;accent-color:var(--red)}
+button,input[type=number],select{padding:7px 13px;border:1px solid #b8a080;border-radius:2px;background:transparent}
+button,select,input[type=checkbox],summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--red);background:var(--wash)}
+a,.plain{text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,.plain:hover{color:var(--ink)}
+button.plain{background:none;border:0;text-decoration:underline;color:var(--red);padding:4px 0}
+:focus-visible{outline:3px solid #226f8a;outline-offset:3px}
+nav,footer,.mark,.navlinks,header,.caption,.bar,.tools,.switch,.figuretop,.scope,.line,.actions,.matrixLabels,.matrixKey,.picker,form,.field{display:flex;gap:12px;align-items:center;justify-content:space-between}
+nav{border-bottom:1px solid var(--ink);padding:12px 0}
+.mark{letter-spacing:-1.2px;font-size:29px;gap:6px;line-height:1}
+.mark svg{width:32px;height:32px;color:var(--red)}
+.mark span,.label,.caption,.lab,small,.matrixLabels,.bracket,.matrixKey,footer{font:11px/1.5 var(--mono)}
+.mark span,.label,.lab,.matrixLabels{text-transform:uppercase;letter-spacing:1px}
+.mark span{border-left:1px solid var(--rule);margin-left:10px;padding-left:15px}
+.navlinks{font-size:16px;gap:22px}
+.navlinks span{border-left:1px solid var(--rule);padding-left:22px}
+header{gap:5%;padding:26px 0 22px;align-items:flex-end}
+header>p{max-width:37%;padding-bottom:7px;font-size:clamp(17px,1.5vw,22px)}
+header i,.switch i{color:var(--red)}
+section{border-top:3px double var(--ink)}
+.bar{padding:13px 0;border-bottom:1px solid var(--ink)}
+.tools{font-size:16px;gap:20px}
+#noCheck{font-style:italic;color:var(--muted)}
+.tools select{font-size:15px;padding:5px 8px;margin-left:5px}
+.switch{gap:0}
+.switch button{border-radius:0;font-size:17px;margin-right:-1px}
+.switch i{margin-right:6px}
+button[aria-pressed=true],button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);position:relative}
+[aria-pressed=true] i{color:inherit}
+button.primary:hover{background:var(--red)}
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:3%;padding:20px 0 28px}
+figure{padding-right:5%;border-right:1px solid var(--rule)}
+.figuretop{color:var(--muted)}
+.wheel{width:100%;max-width:685px;position:relative;aspect-ratio:1;isolation:isolate;margin:0 auto}
+#plot{display:block;width:100%}
+#pin{position:absolute;border:1.5px solid var(--ink);box-shadow:0 0 0 2px var(--paper),inset 0 0 0 1px var(--paper);width:12px;height:12px;border-radius:100%;transform:translate(-50%,-50%);pointer-events:none}
+#tip{z-index:5;position:absolute;transform:translate(-50%,-110%);font:11px/1.4 var(--mono);color:var(--paper);background:var(--ink);padding:5px 9px;white-space:nowrap;pointer-events:none}
+#ring button{position:absolute;transform:translate(-50%,-50%);border:1px solid transparent;border-radius:50%;aspect-ratio:1;width:5.45%;font:12px var(--mono);padding:0}
+#ring button:hover{border-color:var(--red);background:var(--paper);color:var(--red)}
+#hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;pointer-events:none;border-radius:50%;width:23%;aspect-ratio:1;outline:1px solid var(--rule);border:1px solid var(--ink);outline-offset:3px;line-height:1}
+#hubTitle{font-size:10px;color:var(--muted)}
+#distinct{font-weight:400;font-size:clamp(41px,5.2vw,75px);line-height:.98;letter-spacing:-.04em;margin-bottom:4px}
+#hubText{font-style:italic;font-size:17px}
+figcaption,.meta,.tools,.caption,#slotNote{color:var(--muted)}
+figcaption{font-size:16px;max-width:74ch}
+#inspect,footer a{white-space:nowrap}
+.analysis{align-self:center}
+#lens button{width:50%;font-size:17px;padding:10px 4px}
+#lens button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.scope{margin-top:24px;min-height:25px;line-height:1;font-size:15px}
+.scope .label{color:var(--red)}
+#headline{margin:5px 0 10px}
+#copy{min-height:3.9em}
+#key{margin:12px 0 25px}
+.line{display:grid;grid-template-columns:1.25fr 1.15fr .68fr .66fr;gap:12px;font-size:18px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.line.lab{font-size:10px;border-bottom-color:var(--ink);line-height:1.5}
+.lab span:first-child{grid-column:1/3}
+.line span{text-align:right}
+.line span:first-child{text-align:left}
+.line b{font-weight:400;display:flex;gap:10px;align-items:center}
+.line b i,.matrixKey i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.rail{height:6px;background:#e9dece}
+.rail i{display:block;height:100%}
+#profile .label{font-size:10px;color:var(--muted)}
+#bars{display:grid;grid-template-columns:repeat(8,1fr);margin:8px 0;gap:3px}
+#bars>div{text-align:center}
+#bars small{display:block;font-size:11px}
+#bars small:last-child{padding-top:4px;color:var(--muted)}
+#bars>div>div{margin-top:4px;display:flex;align-items:end;justify-content:center;height:76px;border-bottom:1px solid var(--ink);background:linear-gradient(transparent 49%,var(--rule) 50%,transparent 51%)}
+#bars i{display:block;background:#b34528;width:69%}
+#slotNote,.meta{font-size:15px}
+.caption{margin:19px 0 26px}
+.recovered,.explain{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:7%;padding-bottom:20px}
+.recovered h2{font-size:clamp(45px,4.6vw,65px)}
+.recovered p,.explain p,.notes p,details p{margin-top:13px}
+.actions{flex-wrap:wrap;margin-top:20px;justify-content:flex-start;gap:20px;font-size:16px}
+#matrix{display:block;width:100%;margin:11px 0 4px}
+.bracket{display:grid;grid-template-columns:306fr 534fr;text-align:center}
+.bracket span{border:1px solid var(--ink);border-top:0;height:7px;line-height:33px}
+.bracket span+span{border-left:0}
+.matrixKey{margin-top:31px;flex-wrap:wrap;justify-content:center;gap:16px}
+.matrixKey i{background:#a1c9b9;margin-right:6px}.matrixKey span+span i{background:#ad3522}
+details{border-top:1px solid var(--rule);margin:15px 0 30px;padding-top:12px}
+details p{max-width:92ch}
+form{font-size:16px;gap:6px}
+form label{margin-left:9px}
+input[type=number]{padding:7px 5px;width:87px}
+#orderNote{margin:15px 0}
+#tape{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+#tape>div{border-top:2px solid;padding:11px;display:grid;gap:5px}
+.bad{color:var(--red);background:#fae2d5}
+.ok{color:var(--green);background:#e3f0e8}
+#tape b{font-weight:400}
+#tape span,#tape strong{font:11px var(--mono)}
+#tape span{color:var(--muted)}
+#tape strong{margin-top:8px}
+.explain{border-top:1px solid var(--rule);padding-top:21px;margin:24px 0 15px;align-items:start}
+.field{display:grid;grid-template-columns:.8fr 1fr 1fr;border-bottom:1px solid var(--rule);gap:4px}
+#fields{margin-top:12px}
+.field span{padding:4px 6px;font-size:16px}
+.field.lab span{font-size:10px;grid-column:auto}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-bottom:24px}
+.notes>div+div{border-left:1px solid var(--rule);padding-left:27px}
+footer{border-top:3px double var(--red);padding:18px 0 40px}
+@media(max-width:1100px){
+  .stage{grid-template-columns:1.1fr 1fr}
+  header{gap:12px}header>p{max-width:39%;font-size:17px}
+  .line{gap:8px;padding:6px 0;font-size:16px}
+  .line.lab{font-size:9px}
+  .scope{margin-top:15px}
+  #copy{font-size:17px;min-height:0}
+  #key{margin:14px 0 19px}
+  #tape>div{padding:7px 4px}
+  #bars small{font-size:10px}
+  #tape small{font-size:10px}
+  #tape b{font-size:16px}
+  #hubText{font-size:14px}
+  #ring button{font-size:11px}
+  #hubTitle{font-size:9px}
+  .actions{gap:12px}
+  .wheel{margin:12px auto}
+}
+@media(max-width:930px){
+  .page{width:94%}body{font-size:16px}
+  h1{font-size:54px}
+  h2{font-size:33px}
+  header>p{max-width:42%;font-size:16px;padding:0}
+  .switch button{font-size:15px;padding:7px 8px}
+  #lens button{font-size:16px;padding:6px}
+  .tools{font-size:14px;gap:9px}
+  #noCheck{display:none}
+  #tape{grid-template-columns:repeat(4,1fr)}
+  #tape>div{padding:10px}
+  #bars>div>div{height:55px}
+  #bars small{font-size:9px}
+  .figuretop,.label{font-size:10px}
+  .line{grid-template-columns:1.1fr .9fr .65fr .7fr}
+  .line.lab{font-size:9px}
+  .notes{gap:17px}
+  .notes>div+div{padding-left:17px}
+  .recovered,.explain{gap:4%}
+  figure{padding-right:3%;align-self:center}
+  .actions,.matrixKey{font-size:14px}
+  #hubTitle{display:none}
+  #hubText{font-size:13px}
+  #ring button{font-size:10px}
+  #tip{font-size:9px}
+}
+@media(max-width:760px){
+  .page{width:92%}
+  nav,.bar,.picker{flex-wrap:wrap;gap:9px}
+  .mark{font-size:26px}.mark svg{width:27px}.mark span{font-size:10px}
+  .navlinks{font-size:15px}.navlinks span{padding-left:12px}.navlinks{gap:12px}
+  header{display:block;padding:22px 0 16px}header>p{max-width:48ch;margin-top:8px;font-size:18px}
+  h1{font-size:clamp(39px,11vw,65px)}
+  .stage,.recovered,.explain,.notes{display:block}
+  #architecture{width:100%}
+  .switch button{flex:1;font-size:15px;padding:8px 2px;line-height:1.2}
+  .switch i{margin-right:2px}
+  .tools{width:100%;justify-content:space-between;min-height:29px}
+  #noCheck{display:initial}
+  .bar{padding:9px 0}
+  .stage{padding:13px 0 22px}
+  figure{padding:0;border:0}
+  .wheel{width:100%;max-width:510px;margin:4px auto}
+  #ring button{width:6.9%;font-size:11px}
+  #hubTitle{display:block;font-size:8px}
+  #distinct{font-size:clamp(32px,10vw,54px)}
+  #hubText{font-size:13px}
+  #pin{width:9px;height:9px}
+  figcaption{font-size:14px}
+  #lens{margin-top:20px}#lens button{padding:10px}
+  .scope{margin-top:13px}
+  .line{font-size:17px}
+  #bars small{font-size:11px}
+  #tip{white-space:normal;width:44%;text-align:center}
+  #headline{font-size:37px}
+  .caption{gap:10px;font-size:10px;flex-wrap:wrap;margin:14px 0}
+  .matrixBox,.explain>div+div{margin-top:20px}
+  .matrixKey{font-size:10px;gap:10px}
+  .recovered{padding-bottom:5px}
+  .recovered h2{font-size:41px}
+  .actions{font-size:15px}
+  .notes>div+div{border:0;padding:0;margin-top:18px}
+  .notes p{margin-top:5px}
+  #tape>div{padding:7px}
+  #tape small{font-size:9px;min-height:2.8em}
+  #tape strong,#tape span{font-size:10px}
+  #tape b{font-size:15px}
+  .field.lab span{font-size:9px}
+  .field span{padding:4px 5px}
+}
+@media(max-width:410px){
+  #architecture button{font-size:13px;min-height:40px}
+  .tools select{font-size:14px}
+  #bars small{font-size:9px}
+  #tape{grid-template-columns:repeat(2,1fr)}
+  #tape small{min-height:0}
+  #tape span{grid-column:1}
+  #tape strong{margin-top:3px}
+  .line{gap:5px}
+  .line.lab{letter-spacing:.4px}
+  #hubTitle{display:none}
+  form button{padding:7px 10px}
+  form label{margin-left:3px}
+  .scope{font-size:14px}
+  .actions{font-size:14px}
+  #ring button{font-size:10px}
+}
+@media print{#tip,button.plain,.actions,form{display:none}body{print-color-adjust:exact}.discovery,#trace{break-before:page}}
+
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="Search Desk visualizations">
+  <div class="mark">
+    <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M19 19C19 11 4 13 8 3C18 1 17 11 19 19M21 19Q22 2 32 3Q36 12 21 19M19 21Q18 36 8 37Q4 28 19 21M21 21Q37 23 32 37Q22 36 21 21M1 20Q9 12 18 20Q9 28 1 20M39 20Q31 12 22 20Q31 28 39 20M20 1Q17 11 20 16Q23 11 20 1M20 39Q17 29 20 24Q23 29 20 39"/></svg>
+    CAPE <span>The Search Desk</span>
+  </div>
+  <div class="navlinks"><a href="index.html">01 &nbsp; Replay ↗</a><span aria-current="page">02 &nbsp; Outcome atlas</span></div>
+</nav>
+<header>
+ <div><p class="label red">Predictable execution &nbsp; / &nbsp; Full overlap</p><h1>The Outcome <em>Atlas</em></h1></div>
+ <p>One person searches for <i>Eye</i>, then <i>Eye color</i>. Both searches start before any reply arrives. What can timing alone change?</p>
+</header>
+<noscript>Enable JavaScript for this interactive atlas. The <a href="README.md">written results</a> are also available.</noscript>
+<main>
+ <section id="atlas" aria-label="Compare the three architectures">
+  <div class="bar">
+   <div id="architecture" class="switch" role="group" aria-label="Execution policy">
+    <button data-policy="A"><i>A</i> No guards</button>
+    <button data-policy="B"><i>B</i> Local guards</button>
+    <button data-policy="C"><i>C</i> Shared gate</button>
+   </div>
+   <div class="tools">
+     <span id="noCheck">All replies can write</span>
+     <label id="faultB" hidden>Local check <select id="omit"><option value="B">All enabled</option><option value="B-R">Omit results</option><option value="B-F">Omit filters</option><option value="B-C">Omit count</option><option value="B-P">Omit preview</option></select></label>
+     <label id="faultC" hidden><input type="checkbox" id="off"> Disable shared gate</label>
+     <button class="plain" id="reset">Reset ↺</button>
+   </div>
+  </div>
+  <div class="stage">
+   <figure>
+    <div class="figuretop label"><span>Each dot is one order</span><span id="dotCount">10,080 orders</span></div>
+    <div class="wheel" id="wheel">
+      <canvas width="1400" height="1400" id="plot" aria-label="One point per response order, grouped by its unguarded ending. Select a numbered sector to inspect it." role="img"></canvas>
+      <div id="pin" hidden></div>
+      <div id="ring" role="group" aria-label="Choose an unguarded ending"></div>
+      <div id="hub"><span class="label" id="hubTitle">Policy A</span><b id="distinct">16</b><span id="hubText">final states</span></div>
+      <div id="tip" hidden></div>
+    </div>
+    <figcaption>Select a dot or a sector number. Positions stay fixed across policies. The 16 sectors group orders by the screen they produce without guards. <a href="#trace" id="inspect"></a></figcaption>
+   </figure>
+   <div class="analysis">
+    <div id="lens" class="switch" role="group" aria-label="What to measure">
+      <button data-lens="end">Final screen</button><button data-lens="path">Whole history</button>
+    </div>
+    <div class="scope"><span class="label" id="scope"></span><button id="clear" class="plain" hidden>Show all ×</button></div>
+    <div id="summary" aria-live="polite">
+      <h2 id="headline"></h2>
+      <p id="copy"></p>
+    </div>
+    <div id="key"></div>
+    <div id="profile">
+     <div class="label">Orders showing stale data after each slot</div>
+     <div id="bars"></div>
+     <p id="slotNote"></p>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section class="discovery" id="discover">
+  <div class="caption"><span class="label red">An ending can hide its history</span><span>Policy A &nbsp; / &nbsp; 840 correct endings</span></div>
+  <div class="recovered">
+    <div>
+      <h2><em>534</em> looked right<br>only at the end.</h2>
+      <p>Of the 840 orders that finish correctly without guards, 534 show old data after <strong>each of the first seven slots</strong>. The eighth reply overwrites the last stale field.</p>
+      <div class="actions"><button id="isolate" class="primary">Isolate the 534 ↑</button><button id="protect" class="plain">Apply the shared gate ↑</button></div>
+    </div>
+    <div class="matrixBox">
+      <div class="matrixLabels"><span>840 orders</span><span>Response slots 01–08</span></div>
+      <canvas id="matrix" width="840" height="336" role="img" aria-label="Each column follows one of the 840 correct endings without guards. Each row is one response slot."></canvas>
+      <div class="bracket"><span>306</span><span>534</span></div>
+      <div class="matrixKey"><span><i></i> No stale field</span><span><i></i> Stale field visible</span></div>
+    </div>
+  </div>
+  <details><summary>Why do all 840 show old data at slots 1, 3, 5 and 7?</summary>
+   <p>To finish correctly without guards, each old reply must arrive before its new counterpart. After any odd number of replies, at least one pair has started but has yet to finish. Its old value is still visible. At an even slot, all started pairs might be complete.</p>
+   <p>Columns are ordered by how many slots show obsolete data and then by the order number. The 534 columns on the right have seven such slots. Slots count steps in a model. They do not measure wall time or browser paints.</p>
+  </details>
+ </section>
+ <section id="trace">
+  <div class="caption"><span class="label red">Inside a point</span><span id="traceGroup"></span></div>
+  <div class="picker">
+    <h2>Order <em id="orderID"></em></h2>
+    <form id="seek"><button type="button" id="before" aria-label="Previous in selection">←</button><button type="button" id="after" aria-label="Next in selection">→</button><label>Go to <input aria-label="Order number" type="number" id="ordinal" min="1" max="10080" required></label><button type="submit">Find</button></form>
+  </div>
+  <p id="orderNote"></p>
+  <div id="tape"></div>
+  <p class="meta" id="choice"></p>
+  <div class="explain">
+    <div><h3>Which query filled each field?</h3><div id="fields"></div></div>
+    <div><h3 id="compareTitle"></h3><p id="compareNote"></p>
+    <p>To follow this order in <a href="index.html#replay">Visualization 01 ↗</a>, choose Full overlap and enter <strong id="handoff"></strong> in the Order box.</p></div>
+  </div>
+ </section>
+ <section id="reading">
+   <div class="caption"><span class="label red">Reading the atlas</span><span>Constructed example &nbsp; / &nbsp; Offline</span></div>
+   <div class="notes">
+    <div><h3>Why 10,080?</h3><p>Each query has results, filters, count and preview. A preview must follow its own results. Those two constraints leave 8! / 4 legal orders. Every order gets one dot. Actual networks may favor some timings.</p></div>
+    <div><h3>Why keep every dot?</h3><p>Every point represents the same potential order across the three policies. If old results are rejected, their preview request never starts. Its slot becomes a no-op. A no-op still occupies a position in this comparison.</p></div>
+    <div><h3>What is held fixed?</h3><p>The person chose the latest search once. Sixteen possible endings under A reflect variation caused by timing. B and C let fresh replies appear progressively and prevent obsolete writes. This model measures the screen, not an agent’s intelligence.</p></div>
+   </div>
+   <details><summary>Source and verification</summary>
+   <p>The original <a href="PLAN.md">Search Desk plan</a> and <a href="results.json">verified counts</a> supply the full-overlap scenario. This retrospective view groups the same orders by their unguarded ending. It measures visible stale fields after each slot, including any skipped slot. Loading fields are neither old nor current.</p>
+   <p>The original forecast covered final screens and obsolete writes. The timing profiles and the group of 534 were derived afterward. An <a href="atlas.test.mjs">independent check</a> reconstructs the data from event positions and verifies the placement of every dot. See the <a href="README.md">derivation and reproduction steps</a>.</p>
+   </details>
+ </section>
+</main>
+<footer><span>Creative Agency, Predictable Execution</span><a href="#atlas">Return to atlas ↑</a></footer>
+</div>
+<script>
+// The browser and exhaustive runner share this file. All effects stay in memory.
+const panels = Object.freeze({
+  overlap:  ['A','B','C','B-R','B-F','B-C','B-P','C-off'],
+  preview:  ['A','B','C','B-R','B-F','B-C','B-P','C-off'],
+  extension:['A','B','C','B-S']
+})
+const fields = panel => panel === 'extension' ? 'RFCPS' : 'RFCP'
+const alphabet = panel => panel === 'extension' ? 'rRfFcCpPsS' : 'rRfFcCpP'
+const names = {R:'Results',F:'Filters',C:'Count',P:'Preview',S:'Suggestions'}
+const origin = token => token === token.toLowerCase() ? 1 : 2
+const tokenOf = (field,revision) => revision === 1 ? field.toLowerCase() : field
+
+// Distinct synthetic payloads make every cross-revision mix observable.
+function query(rev, text, rows, filters, count, suggestion, preview) {
+  const data = {R:rows, F:filters, C:count, S:suggestion, P:{id:rows[0]?.id, text:preview}}
+  const replies = {}
+  for (const [field,value] of Object.entries(data)) {
+    replies[field] = Object.freeze({field,rev,value})
+  }
+  return {rev,text,replies}
+}
+
+const samples = [
+  query(1,'Eye',[{id:'iris',title:'Iris structure'},{id:'vision',title:'Visual acuity'}],
+    'All traits',24,'Eye anatomy','Structure of the iris'),
+  query(2,'Eye color',[{id:'color',title:'Eye color'},{id:'pigment',title:'Iris pigmentation'}],
+    'Pigmentation',6,'Iris color','Variation in iris color')
+]
+
+function start(q) {
+  return {rev:q.rev, text:q.text, url:'?q='+encodeURIComponent(q.text),
+    selected:null, R:null, F:null, C:null, P:null, S:null}
+}
+
+function display(state,key) {
+  const reply = state[key]
+  if (!reply) return state.R?.value.length === 0 && key === 'P' ? 'No preview' : 'Loading…'
+  if (key === 'R') return reply.value[0]?.title ?? 'No results'
+  if (key === 'P') return reply.value.text
+  return String(reply.value)
+}
+
+// A and B use event-specific callbacks. B adds a local freshness decision
+// in each callback. omit names one fault-injection site. A has no checks.
+function uncoordinated(state,e,issue) {
+  switch (e.field) {
+    case 'R':
+      state.R=e
+      state.selected=e.value[0]?.id ?? null
+      if (state.selected !== null) issue('P',e.rev,state.selected)
+      break
+    case 'P': state.P=e; break
+    case 'F': state.F=e; break
+    case 'C': state.C=e; break
+    case 'S': state.S=e; break
+    default: throw Error('Unknown callback')
+  }
+  return true
+}
+
+function coordinated(state,e,issue,cost,omit) {
+  switch (e.field) {
+    case 'R':
+      if (omit !== 'R') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.R=e
+      state.selected=e.value[0]?.id ?? null
+      if (state.selected !== null) issue('P',e.rev,state.selected)
+      break
+    case 'P':
+      if (omit !== 'P') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.P=e
+      break
+    case 'F':
+      if (omit !== 'F') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.F=e
+      break
+    case 'C':
+      if (omit !== 'C') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.C=e
+      break
+    case 'S':
+      if (omit !== 'S') {
+        cost.checks++
+        if (e.rev !== state.rev) return false
+      }
+      state.S=e
+      break
+    default: throw Error('Unknown callback')
+  }
+  return true
+}
+
+// C is a pure transition. The only way to request a preview is a command
+// returned by an admitted transition. The driver interprets that command.
+function transition(state,e,guard=true) {
+  if (guard && e.rev !== state.rev) return {state,command:null,checked:true}
+  const next = {...state,[e.field]:e}
+  let command=null
+  if (e.field==='R') {
+    next.selected=e.value[0]?.id ?? null
+    if (next.selected !== null) command={field:'P',rev:e.rev,id:next.selected}
+  }
+  return {state:next,command,checked:guard}
+}
+
+function createDesk(variant,extended=false) {
+  if (!panels[extended?'extension':'overlap'].includes(variant)) throw Error('Unknown implementation')
+  let state=null
+  const pending=new Map()
+  const cost={requests:0,writes:0,staleWrites:0,checks:0,skipped:0}
+  const omit=variant.slice(2)
+  function issue(field,rev,id=null) {
+    const key=field+rev
+    if (pending.has(key)) throw Error('Duplicate request')
+    pending.set(key,id)
+    cost.requests++
+  }
+  function submit(q) {
+    if (state && state.rev>=q.rev) throw Error('A fresh revision is required')
+    state=start(q)
+    for (const f of (extended?'RFCS':'RFC')) issue(f,q.rev)
+  }
+  function receive(e) {
+    const key=e.field+e.rev
+    if (!pending.has(key)) {
+      cost.skipped++
+      return '.'
+    }
+    if (e.field==='P' && pending.get(key)!==e.value.id) throw Error('Preview target')
+    pending.delete(key)
+    let accepted
+    if (variant==='A') accepted=uncoordinated(state,e,issue)
+    else if (variant[0]==='B') accepted=coordinated(state,e,issue,cost,omit)
+    else {
+      const out=transition(state,e,variant!=='C-off')
+      if (out.checked) cost.checks++
+      accepted=state!==out.state
+      state=out.state
+      if (out.command) issue(out.command.field,out.command.rev,out.command.id)
+    }
+    if (!accepted) return '-'
+    cost.writes++
+    // Observer only. This check never controls the worker or its writes.
+    if (e.rev!==state.rev) cost.staleWrites++
+    return '+'
+  }
+  return {submit,receive,cost,get state(){return state},get pending(){return pending.size}}
+}
+
+const legal = (panel,s) => Object.hasOwn(panels,panel) &&
+  s.length===alphabet(panel).length && [...alphabet(panel)].every(ch=>s.includes(ch)) &&
+  s.indexOf('r')<s.indexOf('p') && s.indexOf('R')<s.indexOf('P') &&
+  (panel!=='preview'||s[0]==='r')
+
+function allowed(remaining,ch) {
+  return !(ch==='p' && remaining.includes('r') || ch==='P' && remaining.includes('R'))
+}
+
+// Generate only linear extensions, in alphabet order, without any clock.
+function* schedules(panel) {
+  function* next(tail,prefix) {
+    if (!tail.length) { yield prefix; return }
+    for (let i=0;i<tail.length;i++) {
+      if (!allowed(tail,tail[i])) continue
+      yield* next(tail.slice(0,i)+tail.slice(i+1),prefix+tail[i])
+    }
+  }
+  const all=alphabet(panel)
+  if (panel==='preview') yield* next(all.slice(1),'r')
+  else yield* next(all,'')
+}
+
+// Rank and unrank without materializing 907,200 schedules in the browser.
+function completions(tail) {
+  let n=1
+  for (let i=2;i<=tail.length;i++) n*=i
+  if (tail.includes('R')) n/=2
+  if (tail.includes('r')) n/=2
+  return n
+}
+function address(panel,input) {
+  const lookup=typeof input==='string'
+  let tail=alphabet(panel), order='', rank=lookup?0:input
+  if (panel==='preview') { tail=tail.slice(1); order='r' }
+  if (lookup ? !legal(panel,input) : !Number.isInteger(rank)||rank<0||rank>=completions(tail))
+    throw RangeError('Schedule outside panel')
+  while (tail) {
+    for (let i=0;i<tail.length;i++) {
+      const ch=tail[i]
+      if (!allowed(tail,ch)) continue
+      const rest=tail.slice(0,i)+tail.slice(i+1)
+      const size=completions(rest)
+      if (lookup ? ch===input[order.length] : rank<size) {
+        order+=ch
+        tail=rest
+        break
+      }
+      rank+=lookup?size:-size
+    }
+  }
+  return lookup ? rank : order
+}
+
+function terminal(state,panel) {
+  let vector=''
+  for (const f of fields(panel)) vector+=state[f]?.rev ?? '0'
+  return vector
+}
+const verdict = v => v.includes('0')?'loading':!v.includes('1')?'correct':!v.includes('2')?'stale':'mixed'
+
+// Step zero is the point just after both submissions, with r already
+// accounted for in the preview panel. Each following frame costs one slot.
+function trace(panel,order,variant) {
+  if (!legal(panel,order)) throw Error('Illegal order')
+  const desk=createDesk(variant,panel==='extension')
+  desk.submit(samples[0])
+  if (panel==='preview') desk.receive(samples[0].replies.R)
+  desk.submit(samples[1])
+  function frame(token,action) {
+    return {token,action,state:{...desk.state},cost:{...desk.cost},pending:desk.pending}
+  }
+  const frames=[frame('','')]
+  for (const token of order.slice(panel==='preview'?1:0)) {
+    const e=samples[origin(token)-1].replies[token.toUpperCase()]
+    frames.push(frame(token,desk.receive(e)))
+  }
+  return frames
+}
+
+// Read-only projections of the frozen Search Desk. Each row keeps its replay number.
+
+function atlasRows(variant) {
+  const rows=[]
+  for(const order of schedules('overlap')){
+    const frames=trace('overlap',order,variant)
+    const end=frames.at(-1), last=end.state
+    const base=variant==='A'?last:trace('overlap',order,'A').at(-1).state
+    const masks=frames.map(f=>{
+      let n=0
+      for(const k of fields('overlap')) if(f.state[k]?.rev===1) n++
+      return n
+    })
+    rows.push({order,base:terminal(base,'overlap'),final:terminal(last,'overlap'),
+      masks,exposed:masks.filter(Boolean).length,writes:end.cost.staleWrites})
+  }
+  return rows
+}
+
+const oldCount=v=>v.split('1').length-1
+
+// Allocate sectors by the unguarded run. Keep their sizes and point identities
+// fixed when applying protection. This makes before/after comparisons paired.
+function atlasLayout(rows) {
+  const bins=new Map()
+  rows.forEach(({base},i)=>{
+    if(!bins.has(base))bins.set(base,[])
+    bins.get(base).push(i)
+  })
+  const cohorts=[...bins].sort(([a],[b])=>oldCount(a)-oldCount(b)||Number(b)-Number(a))
+  let start=-Math.PI/12
+  return cohorts.map(([base,indices])=>{
+    const span=2*Math.PI*indices.length/rows.length
+    // Sort within each sector by its original number of stale slots, then ID.
+    // In other policies reconstruct that order from the unchanged reply stream.
+    const durations=indices.map(i=>{
+      const seen=new Set()
+      let count=0
+      for(const ch of rows[i].order){
+        const key=ch.toUpperCase()
+        if(ch===key)seen.delete(key)
+        else seen.add(key)
+        if(seen.size)count++
+      }
+      return [count,i]
+    })
+    durations.sort(([a,i],[b,j])=>a-b||i-j)
+    const dots=[]
+    // 42 concentric rows. The counts of symmetric rows sum to 20 per 420 orders.
+    for(let ring=0;ring<42;ring++){
+      const n=Math.round(4.6+10.8*ring/41)*(indices.length/420)
+      const radius=88+(ring+.5)*4.8
+      for(let i=0;i<n;i++){
+        const a=start+span*(i+.9)/(n+.8)
+        dots.push({x:350+radius*Math.sin(a), y:350-radius*Math.cos(a)})
+      }
+    }
+    if(dots.length!==indices.length)throw Error('Incomplete sector')
+    const group={base,indices:durations.map(pair=>pair[1]),dots,start,end:start+span}
+    start+=span
+    return group
+  })
+}
+
+// No timers, live requests or sampling. Point i always means replay order i+1.
+const get=id=>document.getElementById(id)
+const num=x=>x.toLocaleString('en-US')
+const pct=(a,b)=>(100*a/b).toFixed(1).replace(/\.0$/,'')+'%'
+const pair=x=>String(x).padStart(2,'0')
+const colors=['#006653','#c3922f','#d16131','#ad3522','#6b2030']
+const cached=new Map()
+function dataset(key){
+  if(!cached.has(key))cached.set(key,atlasRows(key))
+  return cached.get(key)
+}
+const baseline=dataset('A'), groups=atlasLayout(baseline)
+const allIDs=baseline.map((_,i)=>i)
+const restored=groups[0].indices
+const lastOnly=restored.filter(i=>baseline[i].exposed===7)
+const lookup=[]
+groups.forEach((g,n)=>g.indices.forEach((id,i)=>{lookup[id]={...g.dots[i],n}}))
+if(baseline.length!==10080||restored.length!==840||lastOnly.length!==534)throw Error('Atlas population changed')
+let policy='A',lens='end',scope='all',chosen=lastOnly[0]
+const type=()=>policy[0]
+const cohort=()=>scope==='all'?allIDs:scope==='last'?lastOnly:groups[scope].indices
+const measure=row=>lens==='end'?row.masks[8]:Math.ceil(row.exposed/2)
+const angle=(r,a)=>[350+r*Math.sin(a),350-r*Math.cos(a)]
+const contexts={A:'All callbacks write',B:'Each handler checks the revision',C:'One gate checks the revision'}
+const labelFor=p=>p==='C-off'?'C · Gate disabled':p.length>1?'B · '+names[p[2]]+' unchecked':({A:'A · No guards',B:'B · Local guards',C:'C · Shared gate'})[p]
+const policyNames=['A','B','C']
+const tagFor=k=>origin(k)===1?'Eye':'Eye color'
+const noteFor=p=>p==='B-P'?'The old preview was never issued. This timing cannot expose the missing check.':p==='C-off'?'Disabling the common gate makes every callback behave like A.':p[0]==='B'&&p.length>1?'Only '+names[p[2]].toLowerCase()+' can now accept an obsolete reply.':contexts[p]+'.'
+const ring=get('ring')
+const canvas=get('plot')
+function pos(el,x,y) {
+  el.style.left=x/7+'%'
+  el.style.top=y/7+'%'
+}
+function numberButtons(){
+  groups.forEach((g,n)=>{
+    const b=document.createElement('button')
+    b.type='button'
+    b.textContent=pair(n+1)
+    const old=[...g.base].map((digit,i)=>digit==='1'?names['RFCP'[i]]:'').filter(Boolean)
+    b.title='Sector '+pair(n+1)+' · '+num(g.indices.length)+' orders · '+(old.length?'Old in A: '+old.join(', '):'All current in A')
+    b.setAttribute('aria-label',b.title)
+    pos(b,...angle(325,(g.start+g.end)/2))
+    b.onclick=()=>focusGroup(scope===n?'all':n)
+    ring.appendChild(b)
+  })
+}
+
+function draw(){
+  const ctx=canvas.getContext('2d')
+  const rows=dataset(policy), active=new Set(cohort())
+  ctx.setTransform(2,0,0,2,0,0)
+  ctx.clearRect(0,0,700,700)
+  // One circle for each order. Pack the same locations for every policy.
+  const buckets=colors.map(()=>new Path2D()), dim=new Path2D()
+  for(const [n,g] of groups.entries()){
+    const on=scope==='all'||scope===n||scope==='last'&&n===0
+    const mid=(g.start+g.end)/2
+    const button=ring.children[n]
+    button.setAttribute('aria-pressed',scope===n||scope==='last'&&n===0)
+    ctx.lineWidth=scope!=='all'&&on?3:1
+    ctx.strokeStyle=on?'#5a382e':'#d5c0a8'
+    ctx.beginPath()
+    ctx.arc(350,350,296,g.start-Math.PI/2+.006,g.end-Math.PI/2-.006)
+    ctx.stroke()
+    ctx.lineWidth=1
+    ctx.beginPath()
+    ctx.moveTo(...angle(294,mid));ctx.lineTo(...angle(303,mid));ctx.stroke()
+    for(let j=0;j<g.indices.length;j++){
+      const id=g.indices[j]
+      const {x,y}=g.dots[j]
+      const path=active.has(id)?buckets[measure(rows[id])]:dim
+      path.moveTo(x+1.87,y)
+      path.arc(x,y,1.87,0,2*Math.PI)
+    }
+  }
+  ctx.fillStyle='#e9dfd1'
+  ctx.fill(dim)
+  buckets.forEach((path,i)=>{ctx.fillStyle=colors[i];ctx.fill(path)})
+  get('dotCount').textContent=num(active.size)+(active.size===baseline.length?' orders':' highlighted')
+  get('hubTitle').textContent='Policy '+type()
+  const states=new Set(Array.from(active,i=>rows[i].final)).size
+  get('distinct').textContent=states
+  get('hubText').textContent=states===1?'final state':'final states'
+}
+
+function nearest(e){
+  const box=canvas.getBoundingClientRect()
+  const x=700*(e.clientX-box.left)/box.width, y=700*(e.clientY-box.top)/box.height
+  const r=Math.hypot(x-350,y-350)
+  if(r<87||r>297)return null
+  let a=Math.atan2(x-350,350-y)
+  if(a<groups[0].start)a+=2*Math.PI
+  const group=groups.find(g=>a>=g.start&&a<g.end)
+  if(!group)return null
+  let best=Infinity, result=null
+  group.dots.forEach(({x:cx,y:cy},j)=>{
+    const dist=(x-cx)**2+(y-cy)**2
+    if(dist<best){best=dist;result=group.indices[j]}
+  })
+  return result
+}
+
+function hideTip(){
+  get('tip').hidden=true
+  canvas.style.cursor='default'
+}
+canvas.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return
+  const id=nearest(e)
+  if(id===null){hideTip();return}
+  canvas.style.cursor='crosshair'
+  const row=dataset(policy)[id], dot=lookup[id]
+  const tip=get('tip')
+  tip.hidden=false
+  tip.textContent='Order '+num(id+1)+' · '+row.masks[8]+' old at end · '+row.exposed+'/8 slots with old data'
+  pos(tip,Math.min(530,Math.max(170,dot.x)),dot.y-12)
+})
+get('wheel').addEventListener('pointerleave',hideTip)
+canvas.addEventListener('click',e=>{
+  const id=nearest(e)
+  if(id===null)return
+  focusGroup(scope==='last' && lastOnly.includes(id)?'last':lookup[id].n,id)
+})
+
+function summarize(){
+  const ids=cohort(), total=ids.length, rows=dataset(policy)
+  const bins=Array(5).fill(0), slots=Array(8).fill(0)
+  let current=0, clean=0
+  for(const i of ids){
+    const row=rows[i]
+    bins[measure(row)]++
+    current+=Number(row.final==='2222')
+    clean+=Number(row.exposed===0)
+    for(let s=0;s<8;s++)slots[s]+=Number(row.masks[s+1]>0)
+  }
+  const end=lens==='end'
+  const label=scope==='all'?'Full overlap':scope==='last'?'Last-slot recoveries':'Sector '+pair(scope+1)
+  get('scope').textContent=label+' · '+num(total)+' orders'
+  get('clear').hidden=scope==='all'
+  get('headline').innerHTML='<em>'+num(end?current:clean)+'</em> '+(end?'end correctly.':'avoid stale data.')
+  let detail=end?num(current-clean)+' of those pass through stale data before finishing correctly.':
+     num(current-clean)+' finish correctly after showing stale data.'
+  if(current===clean)detail=clean===total?'No obsolete reply changes the screen. Fresh results still appear as they arrive.':'Every order in this group ends with at least one stale field.'
+  if(policy==='B')detail='Four local checks protect the fields. Each handler rejects old replies before it writes or requests more data.'
+  if(policy==='C')detail='One gate protects every field. The same orders stay safe with the same seven checks per run as B.'
+  if(policy==='A'&&scope==='all')detail=end?'All 840 show stale data along the way. Switch to Whole history to see how often.':'Even the 840 orders that end correctly showed stale data after at least four slots.'
+  if(scope==='last'&&policy==='A')detail='Every order here has an old field at all seven earlier slots. The last reply replaces it.'
+  if(policy.length>1)detail=noteFor(policy)+' '+detail
+  if(typeof scope==='number'){
+    const namesOld=[...groups[scope].base].flatMap((v,i)=>v==='1'?[names['RFCP'[i]].toLowerCase()]:[])
+    const baseLabel=namesOld.length?'Stale fields without guards include '+namesOld.join(', ')+'.':'Without guards, this sector ends correctly after four obsolete writes.'
+    detail=baseLabel+' '+(policy==='A'?'Each dot has this same ending.':noteFor(policy))
+  }
+  get('copy').textContent=detail
+  const key=end?['None','One','Two','Three','All four']:['None','1–2 slots','3–4 slots','5–6 slots','7–8 slots']
+  get('key').innerHTML='<div class="line lab"><span>'+(end?'Stale fields at finish':'Slots with stale data')+'</span><span>Orders</span><span>Share</span></div>'+
+   key.map((k,i)=>'<div class="line"><b><i style="background:'+colors[i]+'"></i>'+k+'</b><span class="rail"><i style="width:'+100*bins[i]/total+'%;background:'+colors[i]+'"></i></span><span>'+num(bins[i])+'</span><span>'+pct(bins[i],total)+'</span></div>').join('')
+  get('bars').innerHTML=slots.map((n,i)=>'<div title="Slot '+(i+1)+' · '+num(n)+' of '+num(total)+' with stale data"><small>'+num(n)+'</small><div><i style="height:'+n/total*100+'%"></i></div><small>'+pair(i+1)+'</small></div>').join('')
+  get('slotNote').textContent='One slot is one potential response, including skipped replies. The positions do not measure elapsed time.'
+}
+
+function renderOrder(){
+  const row=dataset(policy)[chosen]
+  const original=baseline[chosen], group=lookup[chosen].n
+  const point=lookup[chosen]
+  get('pin').hidden=false
+  pos(get('pin'),point.x,point.y)
+  get('ordinal').value=chosen+1
+  get('orderID').textContent=num(chosen+1)
+  get('handoff').textContent=num(chosen+1)
+  get('inspect').textContent='Inspect order '+num(chosen+1)+' ↓'
+  get('traceGroup').textContent='Sector '+pair(group+1)+' · '+labelFor(policy)
+  const history=trace('overlap',row.order,policy).slice(1)
+  get('orderNote').textContent='Under '+labelFor(policy)+', this order shows obsolete data after '+row.exposed+' of 8 slots and ends with '+row.masks[8]+' stale field'+(row.masks[8]===1?'':'s')+'.'
+  get('tape').innerHTML=history.map((frame,i)=>{
+    const k=frame.token, state=row.masks[i+1]
+    return '<div class="'+(state?'bad':'ok')+'"><small>'+pair(i+1)+' · '+tagFor(k)+'</small><b>'+names[k.toUpperCase()]+'</b><span>'+({'+':'Written','-':'Rejected','.':'No request'})[frame.action]+'</span><strong>'+(state?state+' stale':'No stale')+'</strong></div>'
+  }).join('')
+  get('choice').textContent='The shading describes the entire screen after each slot. Use the arrows for another order in the highlighted group.'
+  get('fields').innerHTML='<div class="field lab"><span>Field</span><span>Without guards</span><span>Selected policy</span></div>'+
+    [...fields('overlap')].map((k,i)=>{
+      const badge=d=>'<span class="'+(d==='1'?'bad':'ok')+'">'+(d==='1'?'Eye':'Eye color')+'</span>'
+      return '<div class="field"><span>'+names[k]+'</span>'+badge(original.final[i])+badge(row.final[i])+'</div>'
+    }).join('')
+  get('compareTitle').textContent='What changed for this order?'
+  const before=original.masks[8], now=row.masks[8]
+  get('compareNote').textContent=policy==='A'?
+    'The last write to each field wins. Old replies made '+row.writes+' writes. Apply local guards or the shared gate above to keep the order fixed and change the policy.':
+    'The policy changes obsolete writes from '+original.writes+' to '+row.writes+', and stale fields at the finish from '+before+' to '+now+'. '+noteFor(policy)
+}
+function update(){
+  hideTip()
+  for(const b of get('architecture').children)b.setAttribute('aria-pressed',b.dataset.policy===type())
+  for(const b of get('lens').children)b.setAttribute('aria-pressed',b.dataset.lens===lens)
+  for(const p of policyNames)get(p==='A'?'noCheck':'fault'+p).hidden=type()!==p
+  draw()
+  summarize()
+  renderOrder()
+}
+function selectPolicy(p){
+  policy=p
+  get('off').checked=p==='C-off'
+  get('omit').value=type()==='B'?p:'B'
+  update()
+}
+function focusGroup(next,id){
+  scope=next
+  const ids=cohort()
+  chosen=id??(ids.includes(chosen)?chosen:ids[Math.floor(ids.length/2)])
+  update()
+}
+get('architecture').onclick=e=>{
+  const b=e.target.closest('button')
+  if(b)selectPolicy(b.dataset.policy)
+}
+get('omit').onchange=e=>selectPolicy(e.target.value)
+get('off').onchange=e=>selectPolicy(e.target.checked?'C-off':'C')
+get('lens').onclick=e=>{
+  const b=e.target.closest('button')
+  if(b){lens=b.dataset.lens;update()}
+}
+get('clear').onclick=()=>focusGroup('all')
+get('reset').onclick=()=>{
+  scope='all';lens='end';chosen=lastOnly[0];selectPolicy('A')
+}
+function showRecoveries(p){
+  lens='path'
+  scope='last'
+  if(!lastOnly.includes(chosen))chosen=lastOnly[0]
+  selectPolicy(p)
+  get('atlas').scrollIntoView()
+}
+get('isolate').onclick=()=>showRecoveries('A')
+get('protect').onclick=()=>showRecoveries('C')
+function advance(by){
+  const ids=cohort()
+  chosen=ids[(ids.indexOf(chosen)+by+ids.length)%ids.length]
+  renderOrder()
+}
+get('before').onclick=()=>advance(-1)
+get('after').onclick=()=>advance(1)
+get('seek').onsubmit=e=>{
+  e.preventDefault()
+  const target=get('ordinal').valueAsNumber-1
+  focusGroup(cohort().includes(target)?scope:'all',target)
+}
+function drawRecoveries(){
+  const ctx=get('matrix').getContext('2d')
+  for (let i=0;i<restored.length;i++) {
+    const r=baseline[restored[i]]
+    for(let s=0;s<8;s++){
+      ctx.fillStyle=r.masks[s+1]?'#ad3522':'#a1c9b9'
+      ctx.fillRect(i,s*42,1,39)
+    }
+  }
+}
+numberButtons()
+drawRecoveries()
+update()
+
+</script>
+</body></html>

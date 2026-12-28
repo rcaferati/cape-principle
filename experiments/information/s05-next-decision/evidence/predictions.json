@@ -1,0 +1,12 @@
+{
+  "P1":{"strict":[],"malformed":[2322],"sameProgram":true,"modules":5},
+  "P2":[5,40318,0,120,360,43200,0],
+  "P3":{"history":[false,false,false,false,true],"endpoint":[true,false,true,true,true],"perfect":[false,false,false,false,true]},
+  "P4":{"success":[120,24,24],"clean":[120,24,24],"changed":[96,0,0],"avoided":[96,0,0],"recovered":[0,0,0],"exposed":[0,96,96],"applied":[120,120,120],"consulted":[120,120,0],"queries":[360,120,0],"deliveries":[5040,1680,0]},
+  "P5":{"success":[120,120,24],"clean":[120,24,24],"changed":[96,96,0],"avoided":[96,0,0],"recovered":[0,96,0],"exposed":[0,96,96],"applied":[120,360,120],"consulted":[120,120,0],"queries":[360,360,0],"deliveries":[5040,5040,0]},
+  "P6":{"before":[120,120,120,120,120],"after":[24,48,72,96,120],"scorer":[24,24,24,24,24]},
+  "P7":{"before":[24,48,72,96,120,120],"after":[24,48,72,96,120,120],"scorer":[24,24,24,24,24,24]},
+  "P8":{"success":[30,30,24],"clean":[30,24,24],"changed":[24,24,0],"avoided":[6,0,0],"recovered":[0,6,0],"exposed":[90,96,96],"applied":[120,144,120],"consulted":[120,120,0],"queries":[144,144,0],"deliveries":[2016,2016,0]},
+  "P9":{"success":[24,24,24],"clean":[24,24,24],"changed":[0,0,0],"avoided":[0,0,0],"recovered":[0,0,0],"exposed":[96,96,96],"applied":[120,120,120],"consulted":[120,120,0],"queries":[120,120,0],"deliveries":[1680,1680,0]},
+  "P10":{"before":[24,48,72,96,120,120,120,120,120,120],"after":[24,24,48,48,72,72,96,96,120,120],"scorer":[24,24,24,24,24,24,24,24,24,24]}
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CAPE 08 · How should we split the budget?</title>
+  <link rel="stylesheet" href="../06-upgrades/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../06-upgrades/model.js"></script>
+  <script defer src="../07-interaction/model.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main>
+  <header><span>CAPE &nbsp; / &nbsp; Experiment 08</span><span>Creative Agency, Predictable Execution</span></header>
+  <h1>How should we split <em>the budget?</em></h1>
+  <p class="intro">The agent can find a fitting width for each title in fewer checks. The interface can preserve more settings automatically. How much should we invest in each to solve the most tasks?</p>
+  <noscript>Enable JavaScript to run the experiment offline.</noscript>
+
+  <section class="controls" aria-label="Budgets and prices">
+    <div>
+      <label for="credits">Upgrade budget <output id="u" for="credits"></output></label>
+      <input id="credits" type="range" min="0" max="136" value="100">
+      <div class="row small"><span>One-time credits</span><label class="small"><input id="more" type="checkbox"> To 544</label></div>
+    </div>
+    <div>
+      <label for="budget">Operating budget <output id="b" for="budget"></output></label>
+      <input id="budget" type="range" min="0" max="120" value="50">
+      <div class="row small"><span id="limit"></span><label class="small"><input id="full" type="checkbox"> To 1,560</label></div>
+    </div>
+    <div class="prices">
+      <div class="row"><span>Upgrade prices</span><button id="reset" type="button">Reset</button></div>
+      <label class="red" for="agentPrice">Agent · per tier squared
+        <select id="agentPrice"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </label>
+      <label class="green" for="toolPrice">Interface · per % point
+        <select id="toolPrice"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="study" aria-label="Investment and objective coverage">
+    <figure>
+      <div class="row">
+        <h2 id="plotHeading">Every possible split</h2>
+        <button id="best" type="button">Use optimal split</button>
+      </div>
+      <div class="row axis small"><span>Packet sizes solved · out of 120</span><span>Drag to inspect</span></div>
+      <svg id="chart" role="img" aria-labelledby="plotHeading desc"></svg>
+      <figcaption><span class="green" id="peakLabel"></span><span id="cursorLabel"></span></figcaption>
+      <div class="allocation">
+        <label for="split"><span class="red">Agent <output id="x" for="split"></output></span><span class="green">Interface <output id="y" for="split"></output></span></label>
+        <input type="range" id="split" aria-label="Credits assigned to agent">
+        <div class="row small"><span id="rate"></span><span id="auto"></span></div>
+      </div>
+    </figure>
+    <aside>
+      <span class="label green" id="lead"></span>
+      <h2 id="recommendation"></h2>
+      <p class="explain" id="meaning"></p>
+      <table>
+        <thead><tr><th scope="col">Allocation</th><th scope="col">Agent / Interface</th><th scope="col">Solved</th></tr></thead>
+        <tbody id="comparisons"></tbody>
+      </table>
+      <p class="small" id="tieNote"></p>
+    </aside>
+  </section>
+  <section class="insight" role="status" aria-live="polite" aria-atomic="true">
+    <div><span class="label" id="gap"></span><h2 id="verdict"></h2></div>
+    <p id="note"></p>
+  </section>
+  <section id="trade" class="insight" aria-labelledby="why">
+    <div><span class="label">At the best split</span><h2 id="why"></h2></div>
+    <p id="tradeoff"></p>
+  </section>
+
+  <section class="series">
+    <div>
+      <span class="label">Controlled comparison</span>
+      <h2>Same 36 credits, different priorities</h2>
+      <p class="explain">Try each operating limit at the original prices. Search work grows with the number of titles. Settings grow with the square of that number.</p>
+    </div>
+    <div>
+      <div class="row small"><span>Inspections</span><span><b class="red">Agent</b> / <b class="green">Interface</b> &nbsp; Solved</span></div>
+      <div id="cases" role="group" aria-label="Load a 36-credit case at base prices"></div>
+    </div>
+  </section>
+  <section class="proof">
+    <div class="row">
+      <h2>What does one more size cost?</h2>
+      <div class="switch" role="group" aria-label="Packet size to price">
+        <button type="button" id="current">At optimum</button><button type="button" id="next">One more</button>
+      </div>
+    </div>
+    <p id="certificate"></p>
+    <div class="row key"><span>Checks per title</span><span><i class="agent"></i>Agent &nbsp; <i class="tool"></i>Interface</span><span id="lineLabel"></span></div>
+    <div id="costs"></div>
+    <p id="run" class="explain"></p>
+  </section>
+  <details>
+    <summary>What does effective intelligence mean here?</summary>
+    <p>Find the narrowest of ten widths that fits each title, or report that none fits. Preserve one setting per ordered pair of titles, including self-pairs. This is the same task as in <a href="../07-interaction/index.html">CAPE 07</a>.</p>
+    <p>Every packet gets a fresh allowance of ten inspections per operating unit. Each width check and each manual setting read costs one inspection. The score gives equal weight to all 120 packet sizes. A size counts only if the agent succeeds on every input of that size. Effective intelligence here is the fraction of sizes covered.</p>
+  </details>
+  <details>
+    <summary>How do credits buy upgrades?</summary>
+    <p>Prices are illustrative. Tier 0 scans ten widths in order. Each of six upgrades removes one worst-case check per title. At base prices, the total cost to reach each tier is 0, 1, 4, 9, 16, 25 or 36 credits. The interface can preserve up to 100% of settings in one-point increments. Each price control multiplies the corresponding costs.</p>
+    <p>Each side buys the highest level its share permits. Credits left over after reaching a cap or between levels buy no further improvement. An odd credit in the even split goes to the interface. The chart marks every winning allocation. The optimal split button funds the cheapest winning purchase with the lowest agent cost and assigns any remainder to the interface.</p>
+    <p>For a packet of <em>n</em> titles, tier <em>j</em> and preservation <em>p</em> percent, worst-case inspections equal (10 − j)n + n² − ⌊pn²/100⌋. The cost comparison finds the smallest feasible percentage for each tier independently. A dashed line marks the investment limit.</p>
+  </details>
+  <footer><a href="../07-interaction/index.html">← CAPE 07 · Interaction</a><a href="README.md">Derivation &amp; assumptions</a><a href="model.js">Model</a><a href="model.test.mjs">Tests</a></footer>
+</main>
+</body>
+</html>

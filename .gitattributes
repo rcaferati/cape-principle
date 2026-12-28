@@ -1,0 +1,5 @@
+# The offline verifiers compare frozen UTF-8 files byte for byte.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

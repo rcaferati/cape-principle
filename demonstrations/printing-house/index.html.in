@@ -1,0 +1,46 @@
+<div class="workspace">
+ <section class="bench" aria-label="Atlas proof">
+  <div class="row headrow"><span class="label" id="proofLabel">Approved edition</span>
+   <div class="seg"><button id="before">Original</button><button id="after">Proof</button><button id="overlay" aria-pressed="false">Mark changes</button></div>
+  </div>
+  <div class="mat" id="mat">
+   <div class="volume" id="volume">
+    <div class="book">
+     <div class="corners"></div>
+     <span class="smallcap">First edition</span>
+     <div class="bookname">An Atlas <i>of</i><span>Natural<br>History</span></div>
+     <div class="seal" id="seal"></div>
+     <div class="imprint">The Field Society<div class="date" id="year">1896</div></div>
+    </div>
+    <span class="fieldnote" id="yearNote"></span>
+   </div>
+   <div class="sheets" id="sheets"></div>
+  </div>
+  <div class="row below"><span id="inspection"></span><button class="link" id="reset">↺ Start over</button></div>
+ </section>
+ <aside class="order">
+  <div class="row"><span class="label red">The editor’s slip</span><span class="label" id="rev">Rev. 01</span></div>
+  <h2 id="brief"></h2>
+  <div class="row"><label class="label" for="date">Proposed year</label>
+   <select id="date"><option value="1896">1896</option><option value="1897">1897</option></select>
+  </div>
+  <div class="presspick">
+   <div class="row"><span class="label" id="choose">Choose a press</span><div class="pressbar" role="group" aria-labelledby="choose" id="pressBar"></div></div>
+   <h3 id="pressName"></h3><p id="pressRule"></p>
+  </div>
+  <div class="row test"><label for="fault">Test a submission</label>
+   <select id="fault"><option value="ok">As specified</option><option value="lost">Reset border IV</option><option value="omit">Omit a field</option><option value="stale">Outdated revision</option></select>
+  </div>
+  <button class="primary" id="print"><span>Print a proof</span><span aria-hidden="true">→</span></button>
+  <div id="verdict" aria-live="polite"></div>
+ </aside>
+</div>
+<section class="under">
+ <div class="two"><div><span class="label red">The submission</span><h2 id="requestHeading"></h2><p id="requestBody"></p>
+ <details><summary>Inspect the exact request</summary><code id="wire"></code><p id="bytes"></p></details></div>
+ <div>
+ <table><caption>Same brief on four presses</caption><thead><tr><th>Press</th><th>Borders</th><th>Values</th><th>Restated</th></tr></thead><tbody id="matrix"></tbody></table>
+ <p class="small">Minimum valid submissions, without the test error. Choose a row to compare.</p>
+ </div></div>
+</section>
+<dialog id="loupe"><div class="row"><span id="zoomTitle" class="label"></span><button id="close" aria-label="Close enlargement">Close ×</button></div><div id="enlarged"></div><p id="zoomNote"></p></dialog>

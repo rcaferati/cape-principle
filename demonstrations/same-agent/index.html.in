@@ -1,0 +1,23 @@
+<section class="commission flex">
+  <div><div id="caseID" class="label accent"></div><h2 id="brief"></h2><p id="constraints"></p></div>
+  <div class="stamp"><div class="label">Per copy</div><div id="limits"></div><p id="rule"></p></div>
+</section>
+<div class="flex predict"><span id="question">Who will finish?</span><div class="buttons" id="choices" role="group" aria-label="Predict the outcome">
+<button data-pick="0">Interleaved</button><button id="alternative" data-pick="1">Grouped</button><button data-pick="both">Both</button><button data-pick="neither">Neither</button>
+</div><button class="plain" id="swap">⇄ Swap sides</button></div>
+<section id="sides" aria-label="Synchronized workspaces"></section>
+<div class="transport">
+ <button class="solid" id="play">▶ Play</button>
+ <div class="buttons"><button id="prev" aria-label="Previous unit">←</button><button id="next" aria-label="Next unit">→</button></div>
+ <label for="clock" id="time"></label><input id="clock" type="range" min="0" value="0" aria-label="Work elapsed">
+ <button id="finish">See outcome</button>
+</div>
+<div class="reveal flex"><div aria-live="polite"><h3 id="heading"></h3><p id="why"></p></div><div class="buttons"><button id="evidence">First evidence</button><button id="action">First action</button></div></div>
+<div id="inspector" class="inspector" hidden></div>
+<details><summary>Inspect the planning record and protected state</summary><div id="log" class="halves"></div></details>
+<details><summary>How to read this comparison</summary>
+ <div class="halves notes">
+ <p>Every card names an object and a variant. A2 acts on object A using variant 2. In the museum this means moving the vase to bay 2. Choose a card to see its price, permissions and effects. You can inspect the entire catalogue. A planner learns only the cards it reads in order. The counter shows elapsed planning units for both copies. A finished copy stops spending.</p>
+ <p>Each read, test of a complete plan and final commitment with readback costs one unit. The planner needs four or fewer separate execution units. The illustrations change only after commitment. Predictions are yours alone. They never enter the recorded result.</p>
+ </div>
+</details>

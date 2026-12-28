@@ -1,0 +1,9 @@
+# S07 · Execution record
+
+All timestamps use UTC on 22 December 2026. These are local commitments, with no external timestamp service.
+
+- **01:20:10** · Before compiling probes or running study cases, the protocol and 15 predictions were committed in [forecast.sha256](forecast.sha256) with SHA-256 `b96056b8abe410c3f89108ea24d88dbdb1e46f6090200d6471c321ad38a628cb`.
+- **01:24:59** · The [first implementation manifest](preflight/1/freeze.sha256) had SHA-256 `01e81153b8185052b3edd794c6c3191b4a0ba3d8b14acb1bc4cb836deaafff4b`. Preflight stopped at the normalized emit check. The JavaScript twin retained two leading comments attached to erased type declarations. The TypeScript compiler dropped them. No compiler probe or runtime case ran.
+- **01:25:11** · Removed only the first two comment lines from [the original TypeScript source](preflight/1/replay.ts) and sealed `03aee013aadfe6ff63462ce15c824da643ba754a68688d1c594b581ed581e895`. The equality check, protocol, inputs and predictions stayed unchanged.
+- **After the first replay** · The [original verifier](preflight/2/verify.py) expected lowercase Boolean text on every platform. Native Koka printed `False` and `True`. The check stopped on the first Koka output. Retained the [first measured results](preflight/2/results.json) and [input manifest](preflight/2/freeze.sha256).
+- **01:26:03** · Changed only the verifier's expected spelling for Koka Boolean output. Its exact text comparisons still require marker lines, values and order. The [updated manifest](freeze.sha256) has SHA-256 `55b41de28d6c6f7af62f6238a259c3b0afc8c392926d9ec2bd01dc212624154f`. Recompilation reproduced the measurements and forecasts exactly. Only the manifest identifier changed between the two result records. A further rebuild reproduced the final results byte for byte. No prediction, test case, decision rule or measurement changed.

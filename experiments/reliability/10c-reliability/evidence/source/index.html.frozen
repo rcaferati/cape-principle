@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CAPE 10C · Reliable expressive freedom</title>
+  <link rel="stylesheet" href="../06-upgrades/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../10a-interfaces/model.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="display.js"></script>
+</head>
+<body>
+<main>
+  <header><span>CAPE &nbsp; / &nbsp; Experiment 10C</span><span>Creative Agency, Predictable Execution</span></header>
+  <h1>Which orders can we <em>guarantee?</em></h1>
+  <p class="intro">All three architectures can swap or move the same cards. An order counts only if one strategy can finish it safely within budget under <em>every</em> allowed combination of disturbances.</p>
+  <noscript>Enable JavaScript to run the experiment on this device.</noscript>
+
+  <section class="settings" aria-label="Experiment settings">
+    <div class="deck">
+      <label for="size">Cards
+        <select id="size">
+          <option>2</option><option>3</option><option>4</option><option>5</option>
+          <option>6</option><option>7</option><option selected>8</option>
+        </select>
+      </label>
+      <span class="small" id="universe"></span>
+    </div>
+    <div class="red">
+      <label for="budget">Call budget <output id="amount" for="budget"></output></label>
+      <input id="budget" type="range" min="0" max="13" value="11">
+    </div>
+    <div>
+      <span class="label">Compare conditions</span>
+      <div class="examples" role="group" aria-label="Compare conditions">
+        <button data-mask="0">Quiet</button>
+        <button data-mask="7">All disturbances</button>
+        <button data-mask="15">Allow partial work</button>
+      </div>
+    </div>
+  </section>
+  <section class="conditions" aria-label="Disturbance contract">
+    <label for="pause">At interruption
+      <select id="pause">
+        <option value="0">No interruption</option>
+        <option value="1" selected>Hide partial orders</option>
+        <option value="9">Allow partial orders</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="timeout" checked> Missing reply or dropped edit</label>
+    <label><input type="checkbox" id="note" checked> Another writer edits a note</label>
+  </section>
+  <p class="small" id="conditions"></p>
+
+  <section aria-label="Coverage by architecture">
+    <div class="row chart-head"><h2>Reliable expressive freedom</h2><span class="small" id="selection"></span></div>
+    <div class="matrix">
+      <div class="head small"><span>Execution</span><span>Share of orders guaranteed · 0 to 100%</span><span>Guaranteed</span><span>Over budget</span><span>Refused</span></div>
+      <div id="plots" aria-live="polite"></div>
+      <div class="foot small"><span></span><div id="ticks"></div></div>
+      <div class="foot small"><span></span><span>Calls available per target</span></div>
+    </div>
+    <p class="explain">Each bar shows the share guaranteed at that budget. Over-budget orders need more calls. Refused orders cannot meet the safety rule at any budget, so the controller leaves them untouched.</p>
+    <div class="insight">
+      <div><span class="label">Change just one rule</span><h2 id="contrast"></h2></div>
+      <p id="explanation"></p>
+    </div>
+  </section>
+
+  <section class="replay" aria-labelledby="replay-title">
+    <div class="row"><h2 id="replay-title">Follow one order through recovery</h2><span class="small" id="branches"></span></div>
+    <p class="explain">The charts above cover every allowed case. Here you can replay one case on all three architectures. The same edit number always refers to the same swap or move.</p>
+    <div class="pick">
+      <label for="length">Shortest plan <select id="length"></select></label>
+      <div class="order">
+        <button id="prev" aria-label="Previous order">←</button>
+        <div><span id="start"></span> → <strong id="target"></strong><div class="small" id="ordinal"></div></div>
+        <button id="next" aria-label="Next order">→</button>
+      </div>
+    </div>
+    <div id="plan" class="small"></div>
+    <div class="conditions specific" aria-label="Single replay settings">
+      <label for="stop">Interrupt <select id="stop"></select></label>
+      <label for="missing">Delivery <select id="missing"></select></label>
+      <label><input type="checkbox" id="race"> Late note arrives</label>
+    </div>
+    <p class="small" id="scenario"></p>
+    <div id="traces"></div>
+    <p class="small">Each numbered row costs one call. The dashed line marks the budget. Live is the shared order. Draft is private. A replay of a refused order is a counterexample in the simulator. No real write occurs.</p>
+  </section>
+  <details>
+    <summary>What each architecture does</summary>
+    <p><strong>A · Direct.</strong> Each swap or move edits the live order in place. The note stays attached. After a missing reply, read the order and retry only if necessary. If a pause could reveal an unfinished order and that is forbidden, decline before writing.</p>
+    <p><strong>B · Isolated.</strong> Copy the order and note into a private draft, then publish the whole snapshot. If another writer could change the note, reserve the writer before opening and release it after publication. This serializes the edits. The other writer may have to wait.</p>
+    <p><strong>C · Verified.</strong> Edit a private draft. Retry with the same request ID so an edit runs at most once. Publish only against the expected version. If a new note arrives, read it into the draft and publish again.</p>
+    <p>Every changed order requires a final readback. Opening, coordination, edits, reads, retries, rejected publication, resumption and verification each cost one call. The known starting order needs no calls. The calculation excludes planning, server work, waiting and elapsed time.</p>
+  </details>
+  <details>
+    <summary>Which disturbances are covered?</summary>
+    <p>Each enabled event may occur once or never. A pause may occur after any interior edit is confirmed. A missing response may hide a dropped request or a completed edit at any position. A late note can arrive just before the final live edit or the first publication attempt. All combinations are included.</p>
+    <p>Calls outside those events are reliable. A pause requires a paid read to resume. The strict rule applies at interruption boundaries. Allowing partial work changes only that rule. Neither option permits losing a note, applying an edit twice or accepting the wrong order.</p>
+    <p id="evidence"></p>
+  </details>
+  <footer>
+    <a href="../10b-freedom/index.html">← 10B · Effective expressive freedom</a>
+    <a href="README.md">Method &amp; verification</a>
+    <a href="results.json">Verified counts</a>
+  </footer>
+</main>
+</body>
+</html>

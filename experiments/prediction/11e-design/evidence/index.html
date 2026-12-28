@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Portrait Gallery · CAPE 11E</title>
+<link rel="stylesheet" href="../../../../docs/series/adversarial/journal.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="evidence.js"></script>
+<script defer src="workshop.js"></script>
+<script defer src="controller.js"></script>
+<script defer src="display.js"></script>
+</head>
+<body>
+<main id="top">
+<nav class="cape-nav" aria-label="CAPE research">
+  <a href="../../../../research/mathematics/study-notes.md" class="cape-brand">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+      <defs><ellipse id="leaf" cx="20" cy="20" rx="7" ry="18.5"/></defs>
+      <use href="#leaf"/><use href="#leaf" transform="rotate(22.5 20 20)"/><use href="#leaf" transform="rotate(45 20 20)"/>
+      <use href="#leaf" transform="rotate(67.5 20 20)"/><use href="#leaf" transform="rotate(90 20 20)"/>
+      <use href="#leaf" transform="rotate(112.5 20 20)"/><use href="#leaf" transform="rotate(135 20 20)"/>
+      <use href="#leaf" transform="rotate(157.5 20 20)"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+    </svg>
+    <span>CAPE <em>Experiments</em></span>
+  </a>
+  <div class="links"><a href="#mix">Workload ↓</a><a href="#replay">Replay ↓</a><a href="#checks">Evidence ↓</a></div>
+</nav>
+
+<header>
+  <div>
+    <div class="label">11E &nbsp; / &nbsp; Designing for realization</div>
+    <h1>The Portrait <em>Gallery</em></h1>
+    <p class="intro">An editor must preserve eleven portraits under a deadline. We could recommend a route, preview the repairs or add a recovery tool. Could we predict which change would help most?</p>
+  </div>
+  <img src="engraving.svg" width="520" height="255" alt="An engraved album of small portraits beside two framed cameos, a ribbon and a quill.">
+</header>
+<noscript>Enable JavaScript for the interactive gallery or read the <a href="RESULTS.md">full findings</a>.</noscript>
+<div id="warning" hidden role="alert">The replay disagrees with the recorded evidence. Run the verification steps in the README.</div>
+<section id="judgment">
+  <div class="row rail">
+    <div class="buttons" id="metric" role="group" aria-label="Comparison metric">
+      <button data-key="delivery" aria-pressed="true">Delivery</button>
+      <button data-key="gap" aria-pressed="false">Realization gap</button>
+      <button data-key="sure" aria-pressed="false">Guaranteed</button>
+    </div>
+    <div class="small">96 reserved albums &nbsp; / &nbsp; 6,912 decisions</div>
+  </div>
+  <div class="split">
+    <div aria-live="polite">
+      <div class="label">Frozen choice &nbsp; / &nbsp; Preview</div>
+      <h2 id="headline"></h2>
+      <p id="story"></p>
+      <a class="jump small" href="#replay">Inspect a delivery ↓</a>
+    </div>
+    <figure>
+      <figcaption id="measure"></figcaption>
+      <div id="bars"></div>
+      <p class="fine" id="definition"></p>
+    </figure>
+  </div>
+  <div class="ledger" id="ledger"></div>
+  <details>
+    <summary>How could we choose correctly and miss the gain?</summary>
+    <p>The forecaster learned from 3,456 calibration decisions, then chose Preview before the reserved run. It predicted 70.91% delivery for Preview, close to the observed 70.02%. It expected only 46.27% for Original, which delivered 51.29%. That baseline error accounts for 5.02 of the 5.90 points of overstatement.</p>
+    <p>The agent took the first route that left a tick to spare when it could. The predictor minimized a weighted cost. It got 81.44% of decisions right. A simpler rule carrying forward the calibration results would also have chosen Preview and estimated a gain of 19.10 points.</p>
+  </details>
+</section>
+<section id="mix">
+  <div class="label">01 &nbsp; / &nbsp; Change the collection</div>
+  <h2>When would <em>Recovery</em> win?</h2>
+  <p class="lead">On routine reprints, old estimates are useful. Retouches make them unreliable. Recuts make the fastest route look deceptively cheap. Change the share of reprints and split the rest equally between the other two.</p>
+  <div class="mixgrid">
+    <div class="mixcontrol">
+      <div class="row"><label for="share">Reprints</label><output for="share" id="shareLabel"></output></div>
+      <input type="range" id="share" min="0" max="300" value="100" step="1">
+      <div class="row small"><span>0%</span><button id="reset">Equal mix</button><span>100%</span></div>
+      <p id="mixture" aria-live="polite"></p>
+      <p class="fine">Exploratory reweighting after the run. The frozen recommendation stays fixed. Each album keeps all its deadlines, orders and presses.</p>
+    </div>
+    <figure id="sensitivity">
+      <figcaption><span>Preview’s delivery lead over Recovery</span><span class="small">points</span></figcaption>
+      <svg viewBox="0 0 550 203" role="img" aria-label="Forecast and observed differences in delivery as the reprint share increases" id="plot"></svg>
+      <div class="row small" id="crossings"></div>
+    </figure>
+  </div>
+  <details>
+    <summary>Compare all nine types of work</summary>
+    <p class="fine">Mean delivery under each deadline. Choose any cell to inspect its first decision in the replay. Each cell contains 32 albums in six orders with four possible presses.</p>
+    <div id="matrix"></div>
+  </details>
+</section>
+<section id="replay">
+  <div class="label">02 &nbsp; / &nbsp; Replay a commission</div>
+  <h2>One album, <em>four interfaces</em></h2>
+  <p class="lead">The editor chooses once, then the press reveals which portraits reset. The revision earns credit only if every portrait is restored, published and checked on time.</p>
+  <div class="buttons" id="examples" role="group" aria-label="Load an example">
+    <button data-kind="win">Preview wins</button>
+    <button data-kind="loss">Preview loses</button>
+    <button data-kind="archive">Recovery saves it</button>
+    <button data-kind="miss">Forecast miss</button>
+    <button data-kind="none">Impossible</button>
+  </div>
+  <div class="row inputs">
+    <label>Album <select id="album"></select></label>
+    <label>Deadline <select id="budget"></select></label>
+    <label>Order <select id="order"></select></label>
+    <label>Press <select id="press"></select></label>
+  </div>
+  <div class="row key small"><span>Choose an interface below to inspect the work.</span><span>● Receipt &nbsp; ○ No receipt</span></div>
+  <div id="routes"></div>
+  <div id="inspect" aria-live="polite">
+    <div class="row"><h3 id="subtitle"></h3><span id="status"></span></div>
+    <div id="portraits"></div>
+    <div class="row small" id="resetcount"></div>
+    <div id="timeline"></div>
+    <div id="caption"></div>
+  </div>
+  <details>
+    <summary>What the editor could see before the press ran</summary>
+    <p id="how"></p>
+    <div id="offers"></div>
+    <p class="fine">Each raw strip encodes eleven portraits, with 1 for reset. The editor reads summaries. A fully informed editor can count the raw marks. The best attainable route maximizes the chance of delivery before the press is known.</p>
+  </details>
+</section>
+<section id="checks">
+  <div class="label">03 &nbsp; / &nbsp; Evidence</div>
+  <h2>What the test <em>established</em></h2>
+  <div class="checks">
+    <article><div class="label">Design choice &nbsp; / &nbsp; Pass</div><h3>Zero delivery regret</h3><p>Preview led on delivery and closed the most gap. Its gain stayed positive in the paired 95% resampling interval of 16.45 to 21.09 points. All original routes remained possible.</p></article>
+    <article><div class="label">Gain estimate &nbsp; / &nbsp; Miss</div><h3>5.90 points too high</h3><p>The frozen tolerance was 2 points. Preview gained 1,334 deliveries and lost 39 against Original. Guaranteed coverage rose overall, though ten decisions lost their guarantee.</p></article>
+    <article><div class="label">Scope &nbsp; / &nbsp; One decision</div><h3>A limit on the claim</h3><p>One synthetic controller made every choice. The workload deliberately included misleading hints. We still need to test how well this strategy works with different agents and real workloads.</p></article>
+  </div>
+  <details>
+    <summary>Inspect the two commitments and independent checks</summary>
+    <p>The first commitment fixed the workload, controller, learning rule and tests. The second fixed the calibration record, predictions and choice. Both digests were recorded before the reserved run.</p>
+    <div id="locks"></div>
+    <p>An independent implementation reconstructed 82,944 route and press outcomes and compared 631,560 paid ticks. A separate audit refit all 6,000 rules and checked the 36 conditions, 2,000 paired resamples and both verdicts.</p>
+    <p><a href="README.md">Reproduce and verify</a> &nbsp; · &nbsp; <a href="verify.mjs">Replay verifier</a> &nbsp; · &nbsp; <a href="statistics-audit.mjs">Statistical audit</a></p>
+  </details>
+</section>
+<footer class="cape-links"><div><a href="../../11d-transfer/evidence/index.html">← 11D &nbsp; Alpine Survey</a></div>
+<div><a href="DESIGN.md">Protocol</a><a href="FORECAST.md">Frozen forecast</a><a href="RESULTS.md">Results</a><a href="#top">Top ↑</a></div></footer>
+</main>
+</body>
+</html>
