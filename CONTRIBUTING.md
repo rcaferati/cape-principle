@@ -13,7 +13,7 @@
 
 ## Contribute a recipe
 
-Start with an issue using [Share a recipe idea](.github/ISSUE_TEMPLATE/recipe.md). Describe the decision, a check and a case that changes the answer. Replace real records with a small synthetic example. An issue alone is welcome. You can also go straight to a pull request.
+[Share a recipe idea](https://github.com/rcaferati/cape-principle/issues/new?template=recipe.md) on GitHub or [read the questions offline](.github/ISSUE_TEMPLATE/recipe.md). Describe the decision, a check and a case that changes the answer. Replace real records with a small synthetic example. An issue alone is welcome. You can also go straight to a pull request.
 
 1. Check the [recipe index](recipes/README.md). If an existing recipe answers the question, improve its example or add a boundary case there.
 2. For a new decision, copy the starter from the repository root. Replace `compare-drafts` with an unused name.
@@ -59,7 +59,7 @@ For a claimed saving, name the work removed and the errors it could catch. Compa
 
 ## Challenge a claim
 
-Open an issue using the [challenge template](.github/ISSUE_TEMPLATE/challenge.md). Quote the claim, give the smallest example that meets its assumptions and explain how to check the conflicting result. No code or pull request is required.
+[Challenge a claim](https://github.com/rcaferati/cape-principle/issues/new?template=challenge.md) on GitHub or [read the questions offline](.github/ISSUE_TEMPLATE/challenge.md). Quote the claim, give the smallest example that meets its assumptions and explain how to check the conflicting result. No code or pull request is required.
 
 For a [mathematical challenge](research/mathematics/README.md), link to the section and identify the claim by label. If you are challenging a study’s use of a result, link to the exact text it used. A proof or corrected derivation can stand on its own. For a challenge to a conclusion, link its [evidence and limits](research/conclusions/evidence.md#evidence-by-conclusion) and explain which decision the counterexample changes.
 
@@ -176,4 +176,4 @@ Run `node scripts/skill.mjs` and `node --test scripts/skill.test.mjs`. Try a new
 
 The [reviewer](docs/GOVERNANCE.md#who-decides) considers benefit, verifiability, intellectual integrity and proportional complexity. All four must pass for acceptance. Reviewers can request changes or reject a fundamental failure. The maintainer decides changes to governance and authority.
 
-To [appeal](docs/GOVERNANCE.md#appeals), post a comment headed **Appeal** on the pull request. Link the decision, identify the disputed rule, describe the error or new evidence and request a correction. If comments are closed, open a linked [appeal issue](.github/ISSUE_TEMPLATE/appeal.md). The maintainer records the outcome alongside the original decision.
+To [appeal](docs/GOVERNANCE.md#appeals), post a comment headed **Appeal** on the pull request. Link the decision, identify the disputed rule, describe the error or new evidence and request a correction. If comments are closed, [open an appeal](https://github.com/rcaferati/cape-principle/issues/new?template=appeal.md) and link the pull request. The [appeal template](.github/ISSUE_TEMPLATE/appeal.md) is also available offline. The maintainer records the outcome alongside the original decision.

@@ -20,7 +20,7 @@
 2. Copy the [working experiment](../experiments/_template/README.md) into `experiments/<family>/<short-name>/`. The [contribution guide](../CONTRIBUTING.md#run-an-experiment) gives the exact commands. Anyone can choose a descriptive name. Existing study numbers serve as citation labels.
 3. Record any prediction before evaluation. Share the conditions, full results, an independent check and the limits of the claim. Link the folder from its [family guide](../experiments/README.md).
 
-An observation, derivation or counterexample can start as a short [issue](../.github/ISSUE_TEMPLATE/challenge.md). A full experiment is optional.
+[Open a challenge on GitHub](https://github.com/rcaferati/cape-principle/issues/new?template=challenge.md) to share an observation, derivation or counterexample. You can also [read the questions offline](../.github/ISSUE_TEMPLATE/challenge.md). A full experiment is optional.
 
 ## Read across studies
 

@@ -20,7 +20,7 @@ Use CAPE to design the environment an agent works in, investigate a limitation o
 
 [Choose a recipe](recipes/README.md) to work through a decision, test the advice and see when it changes.
 
-If your agent supports skills, use the [CAPE skill](skills/cape/SKILL.md). Keep the whole `skills/cape/` folder together, including `references/`.
+For general guidance, [**AGENTS.md**](AGENTS.md) stands alone. When a task calls for specific CAPE conclusions, give the agent the [conclusions and their limits](skills/cape/references/conclusions.md) or the complete [CAPE skill](skills/cape/SKILL.md). If you use the skill, keep the whole `skills/cape/` folder together, including `references/`.
 
 <table role="presentation">
 <tr>
@@ -99,7 +99,7 @@ Compare two servers with the [same agent, objective and budget](REFERENCE.md#tes
 <tr>
 <td colspan="2">
 
-Give your agent [**AGENTS.md**](AGENTS.md) and the task. The guide stands alone. Specify the outcome, the limits of the agent’s authority and the evidence you need.
+Give your agent [**AGENTS.md**](AGENTS.md), the [conclusions and their limits](skills/cape/references/conclusions.md) and the task. Specify the outcome, the limits of the agent’s authority and the evidence you need.
 
 > *Given the objectives of our programming language, identify the most relevant CAPE conclusions and create a CAPE.md to guide architectural decisions, establish verifiable criteria for success and preserve possibilities we have yet to anticipate.*
 

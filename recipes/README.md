@@ -34,6 +34,6 @@ Work through the example before applying it to your project. Replace the assumed
 
 ## Share a case
 
-[Describe a decision](../.github/ISSUE_TEMPLATE/recipe.md) using a small, sanitized example. A case where the advice fails is especially useful. To write a recipe, follow the [contributor steps](../CONTRIBUTING.md#contribute-a-recipe) and [authoring format](FORMAT.md).
+On GitHub, choose **Issues → New issue → Share a recipe idea**. Describe a decision using a small, sanitized example. You can also [read the questions offline](../.github/ISSUE_TEMPLATE/recipe.md). A case where the advice fails is especially useful. To write a recipe, follow the [contributor steps](../CONTRIBUTING.md#contribute-a-recipe) and [authoring format](FORMAT.md).
 
 [Using CAPE](../README.md#using-cape) · [Conclusions and evidence](../research/conclusions/README.md#conclusions) · [Licensing](../LICENSE.md#recipes-and-briefs)

@@ -40,7 +40,7 @@ If the user already chose the [guide](references/guide.md) or [specific conclusi
 - [Preserve future freedom](references/recipe-preserve-future-freedom.md) · Keep each promised option usable through a handoff until the person who owns the decision chooses.
 - [Restore creative freedom](references/recipe-restore-creative-freedom.md) · Recover a meaningful design choice while preserving approved content and behavior.
 
-<!-- catalogue sha256:14d7bb88080c1151070ab2a6356f33d954f883c795d204388865bf3867dd4305 -->
+<!-- catalogue sha256:50ed78a5fb3b15f6ee10b10118a41bb7c2697f4eab87043f261994a7dd64d9d7 -->
 
 ## Apply the advice
 
